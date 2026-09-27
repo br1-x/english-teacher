@@ -1,0 +1,107 @@
+"""
+Markazlashtirilgan konfiguratsiya.
+
+Barcha sozlamalar muhit o'zgaruvchilaridan (environment) yoki `.env` faylidan
+o'qiladi. Kod ichida hech qayerda "sehrli raqam" qolmasligi uchun — barcha
+tunable qiymatlar shu yerda.
+
+Ishlatilishi:
+    from config import settings
+    print(settings.ollama_model)
+"""
+
+from __future__ import annotations
+
+from functools import lru_cache
+from pathlib import Path
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    """Ilova sozlamalari. Har bir maydon ENV o'zgaruvchisi orqali almashadi."""
+
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore",  # .env dagi notanish kalitlar xato bermasin
+        case_sensitive=False,
+    )
+
+    # ------------------------------------------------------------------ Ilova
+    app_name: str = "Easy Vocabulary — Local AI English Tutor"
+    app_version: str = "0.3.0"
+    student_name: str = "Doniyor"  # AI shu ism bilan murojaat qiladi
+    # Boshlang'ich daraja (yangi o'quvchi yaratilganda ishlatiladi).
+    # Doniyor: grammatikani o'rgangan, poydevorni mustahkamlashi kerak.
+    student_level: str = "B1"
+    log_level: str = "INFO"
+
+    # ----------------------------------------------------------------- Ollama
+    ollama_base_url: str = "http://ollama:11434"
+    ollama_model: str = "qwen2.5:7b-instruct"
+    # 7B model CPU'da sekin javob beradi — timeout saxiy bo'lsin.
+    ollama_timeout: float = 300.0
+    ollama_temperature: float = 0.6
+    ollama_num_ctx: int = 8192
+    ollama_keep_alive: str = "30m"
+    # Ilova ishga tushganda model yo'q bo'lsa, avtomatik yuklab olish.
+    auto_pull_model: bool = True
+    # Ollama'ga yuboriladigan suhbat tarixi uzunligi (xabar soni).
+    # Kattaroq = ko'proq kontekst, lekin sekinroq va ko'proq token.
+    history_limit: int = 16
+
+    # ---------------------------------------------------------------- Whisper
+    whisper_model: str = "small"
+    whisper_device: str = "cpu"
+    whisper_compute_type: str = "int8"
+    # Bo'sh qiymat = tilni avtomatik aniqlash.
+    whisper_language: str | None = None
+
+    # ---------------------------------------------------------------- edge-tts
+    tts_voice_uz: str = "uz-UZ-SardorNeural"
+    tts_voice_en: str = "en-GB-SoniaNeural"
+
+    # ------------------------------------------------------------------ Yo'llar
+    data_dir: Path = Path("/app/data")
+    media_dir: Path = Path("/app/data/media")
+    tts_cache_dir: Path = Path("/app/data/tts_cache")
+    frontend_dir: Path = Path("/app/frontend")
+
+    # ------------------------------------------------------------------- Baza
+    # 4 ta slash: SQLAlchemy sintaksisi + absolyut yo'l (/app/data/tutor.db).
+    database_url: str = "sqlite+aiosqlite:////app/data/tutor.db"
+
+    # ------------------------------------------------------------------- CORS
+    # Vergul bilan ajratilgan ro'yxat. "*" — hammasi (lokal ishlatish uchun OK).
+    cors_origins: str = "*"
+
+    # ====================================================================
+    #  Hisoblanadigan (computed) maydonlar
+    # ====================================================================
+
+    @property
+    def cors_origin_list(self) -> list[str]:
+        """CORS uchun ro'yxat ko'rinishi."""
+        return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
+
+    @property
+    def language_hint(self) -> str | None:
+        """Whisper uchun til kodi. Bo'sh string -> None (avto-aniqlash)."""
+        value = (self.whisper_language or "").strip()
+        return value or None
+
+    def ensure_directories(self) -> None:
+        """Kerakli papkalar mavjudligini kafolatlaydi (idempotent)."""
+        for path in (self.data_dir, self.media_dir, self.tts_cache_dir):
+            path.mkdir(parents=True, exist_ok=True)
+
+
+@lru_cache(maxsize=1)
+def get_settings() -> Settings:
+    """Sozlamalarni bir marta o'qib, keshlab qaytaradi."""
+    return Settings()
+
+
+# Modul darajasidagi qulaylik uchun yagona nusxa.
+settings = get_settings()

@@ -1,0 +1,106 @@
+# =============================================================================
+#  Easy Vocabulary — Local AI English Tutor (IELTS Band 7+)
+#  Docker Compose stack:  Ollama (LLM)  +  FastAPI backend
+#
+#  Ishga tushirish:
+#      cp .env.example .env
+#      docker compose up -d --build
+#      docker compose exec ollama ollama pull qwen2.5:7b-instruct   # ~4.7 GB
+#      open http://localhost:8000
+# =============================================================================
+
+name: easy-vocabulary
+
+services:
+  # ---------------------------------------------------------------------------
+  # 1) OLLAMA — lokal LLM serveri (qwen2.5:7b-instruct)
+  #    Ollama o'zining ichki API'sini 11434-portda beradi.
+  # ---------------------------------------------------------------------------
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ev-ollama
+    restart: unless-stopped
+    ports:
+      # Hostdan ham ulanmoqchi bo'lsangiz (masalan `ollama run` bilan test).
+      # Xavfsizlik uchun faqat lokal interfeysga bog'laymiz.
+      - "127.0.0.1:11434:11434"
+    volumes:
+      # Modellar konteyner o'chsa ham saqlanib qoladi (4-8 GB).
+      - ollama_models:/root/.ollama
+    environment:
+      # Model xotirada 30 daqiqa turadi -> keyingi javoblar tez bo'ladi.
+      - OLLAMA_KEEP_ALIVE=30m
+      # Bitta parallel so'rov: 7B model CPU'da xotirani ko'p yeydi.
+      - OLLAMA_NUM_PARALLEL=1
+      # CPU'da ishlaganda modelni to'liq RAM'ga yuklash.
+      - OLLAMA_MAX_LOADED_MODELS=1
+    healthcheck:
+      # `ollama list` server tayyor bo'lganda 0 kod bilan qaytadi.
+      test: [ "CMD", "ollama", "list" ]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    networks:
+      - tutor-net
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [ gpu ]
+
+  # ---------------------------------------------------------------------------
+  # 2) BACKEND — FastAPI: Ollama proxy, Whisper (STT), edge-tts (TTS), SQLite
+  # ---------------------------------------------------------------------------
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: ev-backend
+    restart: unless-stopped
+    depends_on:
+      ollama:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    volumes:
+      # --- Kod (dev rejimida hot-reload uchun) ---
+      - ./backend:/app:cached
+      # --- Frontend statik fayllari: Step 5'da o'zgarishlar darhol ko'rinadi,
+      #     qayta build qilish shart emas. ---
+      - ./frontend:/app/frontend:ro
+      # --- SQLite bazasi, yuklangan audio, TTS kesh ---
+      - ./data:/app/data
+      # --- Whisper model keshi (birinchi yuklashda ~500MB yuklab oladi) ---
+      - whisper_cache:/root/.cache/huggingface
+    environment:
+      # Konteyner ichidan Ollama'ga servis nomi orqali murojaat.
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - OLLAMA_MODEL=${OLLAMA_MODEL:-qwen2.5:7b-instruct}
+      - STUDENT_NAME=${STUDENT_NAME:-Doniyor}
+      - WHISPER_MODEL=${WHISPER_MODEL:-small}
+      - WHISPER_DEVICE=${WHISPER_DEVICE:-cpu}
+      - WHISPER_COMPUTE_TYPE=${WHISPER_COMPUTE_TYPE:-int8}
+      - DATABASE_URL=sqlite+aiosqlite:////app/data/tutor.db
+      - AUTO_PULL_MODEL=${AUTO_PULL_MODEL:-true}
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+    healthcheck:
+      test: [ "CMD", "curl", "-fsS", "http://localhost:8000/api/health" ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+    networks:
+      - tutor-net
+
+networks:
+  tutor-net:
+    driver: bridge
+
+volumes:
+  ollama_models:
+    name: ev_ollama_models
+  whisper_cache:
+    name: ev_whisper_cache

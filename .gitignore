@@ -1,0 +1,24 @@
+# --- Maxfiy / lokal ---
+.env
+data/
+*.db
+*.sqlite3
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# --- Model keshlari (juda katta) ---
+*.pt
+*.bin
+models/
+
+# --- Muhit ---
+.DS_Store
+.idea/
+.vscode/

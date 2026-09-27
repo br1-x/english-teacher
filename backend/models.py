@@ -1,0 +1,478 @@
+"""
+Ma'lumotlar bazasi sxemasi (SQLAlchemy 2.0).
+
+Jadvallar xaritasi:
+
+    users ─────┬──► conversations ──► messages
+               │
+               ├──► test_results ──► test_answers
+               │
+               ├──► vocabulary          (SRS bilan takrorlash)
+               ├──► skill_stats         (zaif tomonlarni kuzatish)
+               └──► study_plan          (10 kunlik intensiv reja)
+
+Dizayn tamoyillari:
+  - Har bir jadval bitta savolga javob beradi.
+  - "Zaif tomonlar" alohida jadval emas — `skill_stats` dan hisoblanadi
+    (ma'lumot ikki joyda saqlanmasin, aks holda ular ajralib ketadi).
+  - Xatolar jurnali ham alohida jadval emas — `test_answers.is_correct=0`
+    dan olinadi.
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+from typing import Any
+
+from sqlalchemy import (
+    JSON,
+    Boolean,
+    Date,
+    DateTime,
+    Float,
+    ForeignKey,
+    Index,
+    Integer,
+    String,
+    Text,
+    UniqueConstraint,
+    func,
+)
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from database import Base
+
+# =============================================================================
+#  1) USERS — o'quvchi profili
+# =============================================================================
+
+
+class User(Base):
+    """
+    O'quvchi. Hozircha bitta (Doniyor), lekin sxema ko'p foydalanuvchini
+    qo'llab-quvvatlaydi — kelajakda oila a'zolari uchun foydali.
+    """
+
+    __tablename__ = "users"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(String(64), unique=True, index=True)
+
+    # --- Daraja ---
+    # B1: Doniyor grammatikani o'rgangan, lekin Band 7+ murakkab
+    # topshiriqlaridan oldin poydevorni mustahkamlashi kerak.
+    level: Mapped[str] = mapped_column(String(4), default="B1")
+    target_band: Mapped[float] = mapped_column(Float, default=7.0)
+    # AI to'plagan statistikaga qarab hisoblanadi (taxminiy).
+    estimated_band: Mapped[float] = mapped_column(Float, default=5.5)
+
+    # --- Zaif tomonlar ---
+    # Doniyor uchun: speaking fluency, complex sentences, advanced vocab.
+    # AI shu ro'yxatga qarab mashqlarni moslashtiradi.
+    weak_areas: Mapped[list[str]] = mapped_column(JSON, default=list)
+
+    # --- 10 kunlik intensiv reja ---
+    plan_started_at: Mapped[dt.date | None] = mapped_column(Date, nullable=True)
+    plan_day: Mapped[int] = mapped_column(Integer, default=1)
+
+    # --- Faollik ---
+    streak_days: Mapped[int] = mapped_column(Integer, default=0)
+    last_active_at: Mapped[dt.datetime | None] = mapped_column(DateTime, nullable=True)
+    total_study_minutes: Mapped[int] = mapped_column(Integer, default=0)
+
+    native_language: Mapped[str] = mapped_column(String(8), default="uz")
+
+    created_at: Mapped[dt.datetime] = mapped_column(
+        DateTime, server_default=func.now(), nullable=False
+    )
+    updated_at: Mapped[dt.datetime] = mapped_column(
+        DateTime, server_default=func.now(), onupdate=func.now(), nullable=False
+    )
+
+    # --- Bog'lanishlar ---
+    conversations: Mapped[list["Conversation"]] = relationship(
+        back_populates="user", cascade="all, delete-orphan", lazy="selectin"
+    )
+    test_results: Mapped[list["TestResult"]] = relationship(
+        back_populates="user", cascade="all, delete-orphan"
+    )
+    vocabulary: Mapped[list["Vocabulary"]] = relationship(
+        back_populates="user", cascade="all, delete-orphan"
+    )
+    skill_stats: Mapped[list["SkillStat"]] = relationship(
+        back_populates="user", cascade="all, delete-orphan", lazy="selectin"
+    )
+    plan_days: Mapped[list["StudyPlanDay"]] = relationship(
+        back_populates="user", cascade="all, delete-orphan"
+    )
+
+    def __repr__(self) -> str:
+        return f"<User {self.name} level={self.level} band={self.estimated_band}>"
+
+
+# =============================================================================
+#  2) CONVERSATIONS — suhbat sessiyalari
+# =============================================================================
+
+
+class Conversation(Base):
+    """
+    Bitta dars sessiyasi.
+
+    `mode` maydoni Reading/Listening co-pilot uchun muhim: bir xil suhbat
+    ichida chap tomonda matn, o'ng tomonda chat bo'ladi.
+    """
+
+    __tablename__ = "conversations"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), index=True
+    )
+
+    title: Mapped[str] = mapped_column(String(200), default="Yangi dars")
+    # chat | reading | listening | speaking | vocabulary | test
+    mode: Mapped[str] = mapped_column(String(20), default="chat")
+
+    # --- Co-pilot rejimi uchun (Step 5 split-screen UI) ---
+    passage_title: Mapped[str | None] = mapped_column(String(300), nullable=True)
+    passage_text: Mapped[str | None] = mapped_column(Text, nullable=True)
+    audio_path: Mapped[str | None] = mapped_column(String(500), nullable=True)
+
+    message_count: Mapped[int] = mapped_column(Integer, default=0)
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True)
+
+    started_at: Mapped[dt.datetime] = mapped_column(
+        DateTime, server_default=func.now(), nullable=False
+    )
+    last_active_at: Mapped[dt.datetime] = mapped_column(
+        DateTime, server_default=func.now(), onupdate=func.now(), nullable=False
+    )
+
+    # --- Bog'lanishlar ---
+    user: Mapped["User"] = relationship(back_populates="conversations")
+    messages: Mapped[list["Message"]] = relationship(
+        back_populates="conversation",
+        cascade="all, delete-orphan",
+        order_by="Message.id",
+    )
+
+    __table_args__ = (
+        # Eng ko'p ishlatiladigan so'rov: "shu foydalanuvchining oxirgi suhbati"
+        Index("ix_conversations_user_active", "user_id", "last_active_at"),
+    )
+
+    def __repr__(self) -> str:
+        return f"<Conversation #{self.id} mode={self.mode} msgs={self.message_count}>"
+
+
+# =============================================================================
+#  3) MESSAGES — suhbat tarixi
+# =============================================================================
+
+
+class Message(Base):
+    """
+    Bitta xabar (user / assistant / system).
+
+    Assistant xabarida test bo'lsa — `test_payload` da JSON saqlanadi.
+    Bu muhim: sahifa yangilanganda testni qayta chizish va keyin
+    javoblarni tekshirish uchun kerak.
+    """
+
+    __tablename__ = "messages"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    conversation_id: Mapped[int] = mapped_column(
+        ForeignKey("conversations.id", ondelete="CASCADE"), index=True
+    )
+
+    role: Mapped[str] = mapped_column(String(16))  # user | assistant | system
+    content: Mapped[str] = mapped_column(Text)
+
+    # --- Test ---
+    has_test: Mapped[bool] = mapped_column(Boolean, default=False)
+    test_payload: Mapped[dict[str, Any] | None] = mapped_column(JSON, nullable=True)
+
+    # --- Ovoz (STT) ---
+    # Whisper natijasi. `transcript_confidence` past bo'lsa — AI buni
+    # hisobga olishi kerak (talaffuz noaniq bo'lgan bo'lishi mumkin).
+    is_voice: Mapped[bool] = mapped_column(Boolean, default=False)
+    audio_path: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    transcript_confidence: Mapped[float | None] = mapped_column(Float, nullable=True)
+    detected_language: Mapped[str | None] = mapped_column(String(8), nullable=True)
+
+    created_at: Mapped[dt.datetime] = mapped_column(
+        DateTime, server_default=func.now(), nullable=False
+    )
+
+    conversation: Mapped["Conversation"] = relationship(back_populates="messages")
+
+    __table_args__ = (
+        # Tarixni oxiridan o'qish uchun (ORDER BY id DESC LIMIT n).
+        Index("ix_messages_conversation_id_desc", "conversation_id", "id"),
+    )
+
+    def __repr__(self) -> str:
+        preview = self.content[:40].replace("\n", " ")
+        return f"<Message {self.role}: {preview!r}>"
+
+
+# =============================================================================
+#  4) TEST_RESULTS — test urinishlari
+# =============================================================================
+
+
+class TestResult(Base):
+    """Bitta test topshirish natijasi (umumiy ball)."""
+
+    __tablename__ = "test_results"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), index=True
+    )
+    conversation_id: Mapped[int | None] = mapped_column(
+        ForeignKey("conversations.id", ondelete="SET NULL"), nullable=True
+    )
+
+    title: Mapped[str] = mapped_column(String(300), default="Test")
+    # vocabulary | grammar | reading | listening | writing | speaking
+    skill: Mapped[str] = mapped_column(String(20), index=True)
+    difficulty: Mapped[str] = mapped_column(String(4), default="B1")
+
+    total_questions: Mapped[int] = mapped_column(Integer, default=0)
+    correct_count: Mapped[int] = mapped_column(Integer, default=0)
+    score_percent: Mapped[float] = mapped_column(Float, default=0.0)
+    # Shu natijadan chiqarilgan IELTS band taxmini.
+    band_estimate: Mapped[float | None] = mapped_column(Float, nullable=True)
+
+    duration_seconds: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    is_completed: Mapped[bool] = mapped_column(Boolean, default=True)
+
+    created_at: Mapped[dt.datetime] = mapped_column(
+        DateTime, server_default=func.now(), nullable=False, index=True
+    )
+
+    user: Mapped["User"] = relationship(back_populates="test_results")
+    answers: Mapped[list["TestAnswer"]] = relationship(
+        back_populates="test_result", cascade="all, delete-orphan"
+    )
+
+    def __repr__(self) -> str:
+        return f"<TestResult {self.skill}/{self.difficulty} {self.correct_count}/{self.total_questions}>"
+
+
+# =============================================================================
+#  5) TEST_ANSWERS — har bir savolga javob (xato tahlili uchun)
+# =============================================================================
+
+
+class TestAnswer(Base):
+    """
+    Bitta savolga berilgan javob.
+
+    Bu jadval — "xatolarni tahlil qilish" xususiyatining yuragi.
+    `is_correct=0` bo'lgan yozuvlar avtomatik xatolar jurnalini tashkil qiladi.
+    """
+
+    __tablename__ = "test_answers"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    test_result_id: Mapped[int] = mapped_column(
+        ForeignKey("test_results.id", ondelete="CASCADE"), index=True
+    )
+
+    # Model bergan savol ID'si (JSON ichidagi "id").
+    question_id: Mapped[int] = mapped_column(Integer)
+    # multiple_choice | fill_blank | drag_drop | true_false | short_answer
+    kind: Mapped[str] = mapped_column(String(20))
+    prompt: Mapped[str] = mapped_column(Text)
+
+    # Javoblar JSON'da saqlanadi: matn ham, {"i1":"t2"} ham, ro'yxat ham
+    # bo'lishi mumkin — shuning uchun universal format.
+    user_answer: Mapped[Any | None] = mapped_column(JSON, nullable=True)
+    correct_answer: Mapped[Any] = mapped_column(JSON)
+
+    is_correct: Mapped[bool] = mapped_column(Boolean, default=False, index=True)
+    explanation_uz: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+    # Qaysi xato toifasi: grammar | vocabulary | spelling | comprehension |
+    # word_order | article | preposition | tense
+    error_category: Mapped[str | None] = mapped_column(String(30), nullable=True, index=True)
+    time_spent_seconds: Mapped[int | None] = mapped_column(Integer, nullable=True)
+
+    test_result: Mapped["TestResult"] = relationship(back_populates="answers")
+
+    def __repr__(self) -> str:
+        mark = "✓" if self.is_correct else "✗"
+        return f"<TestAnswer {mark} q{self.question_id} {self.kind}>"
+
+
+# =============================================================================
+#  6) VOCABULARY — lug'at banki (SRS bilan)
+# =============================================================================
+
+
+class Vocabulary(Base):
+    """
+    O'rganilayotgan so'z.
+
+    Doniyorning zaif tomonlaridan biri — "advanced vocabulary retention".
+    Shuning uchun bu yerda oddiy ro'yxat emas, **SM-2 ga asoslangan
+    takrorlash tizimi** (spaced repetition) bor: har so'zning `due_at`
+    sanasi bor va u faqat kerak paytda ko'rsatiladi.
+    """
+
+    __tablename__ = "vocabulary"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), index=True
+    )
+
+    word: Mapped[str] = mapped_column(String(120), index=True)
+    definition_en: Mapped[str | None] = mapped_column(Text, nullable=True)
+    translation_uz: Mapped[str | None] = mapped_column(Text, nullable=True)
+    example_en: Mapped[str | None] = mapped_column(Text, nullable=True)
+    phonetic: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    part_of_speech: Mapped[str | None] = mapped_column(String(30), nullable=True)
+    topic: Mapped[str | None] = mapped_column(String(60), nullable=True, index=True)
+    # Qayerdan olingan: chat | reading | test | manual
+    source: Mapped[str] = mapped_column(String(20), default="chat")
+
+    # --- Oraliq takrorlash (SRS / SM-2 yengillashtirilgan) ---
+    # new -> learning -> reviewing -> mastered
+    status: Mapped[str] = mapped_column(String(16), default="new", index=True)
+    ease: Mapped[float] = mapped_column(Float, default=2.5)      # qiyinlik koeffitsienti
+    interval_days: Mapped[int] = mapped_column(Integer, default=0)
+    repetitions: Mapped[int] = mapped_column(Integer, default=0)
+    due_at: Mapped[dt.date] = mapped_column(Date, index=True)
+
+    times_seen: Mapped[int] = mapped_column(Integer, default=0)
+    times_correct: Mapped[int] = mapped_column(Integer, default=0)
+
+    created_at: Mapped[dt.datetime] = mapped_column(
+        DateTime, server_default=func.now(), nullable=False
+    )
+    updated_at: Mapped[dt.datetime] = mapped_column(
+        DateTime, server_default=func.now(), onupdate=func.now(), nullable=False
+    )
+
+    user: Mapped["User"] = relationship(back_populates="vocabulary")
+
+    __table_args__ = (
+        # Bir so'z ikki marta qo'shilmasin.
+        UniqueConstraint("user_id", "word", name="uq_vocabulary_user_word"),
+        # Eng ko'p ishlatiladigan so'rov: "bugun takrorlash kerak bo'lganlar".
+        Index("ix_vocabulary_user_due", "user_id", "due_at"),
+    )
+
+    @property
+    def accuracy(self) -> float:
+        """To'g'ri javob berish foizi."""
+        if self.times_seen == 0:
+            return 0.0
+        return round(self.times_correct / self.times_seen * 100, 1)
+
+    def __repr__(self) -> str:
+        return f"<Vocabulary {self.word!r} status={self.status} due={self.due_at}>"
+
+
+# =============================================================================
+#  7) SKILL_STATS — ko'nikma bo'yicha statistika (zaif tomonlar shu yerdan)
+# =============================================================================
+
+
+class SkillStat(Base):
+    """
+    Har bir ko'nikma bo'yicha yig'ma natija.
+
+    "Zaif tomonlar" shu jadvaldan hisoblanadi: `accuracy` past bo'lgan
+    ko'nikmalar birinchi o'ringa chiqadi va AI mashqlarni shunga qaratadi.
+    """
+
+    __tablename__ = "skill_stats"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), index=True
+    )
+
+    # vocabulary | grammar | reading | listening | writing | speaking |
+    # sentence_structure | fluency
+    skill: Mapped[str] = mapped_column(String(30), index=True)
+
+    attempts: Mapped[int] = mapped_column(Integer, default=0)
+    correct: Mapped[int] = mapped_column(Integer, default=0)
+    accuracy: Mapped[float] = mapped_column(Float, default=0.0)
+
+    # Moslashuvchan qiyinlik: A2 -> B1 -> B2 -> C1.
+    # Ketma-ket to'g'ri javoblardan keyin oshadi, xatolardan keyin tushadi.
+    current_difficulty: Mapped[str] = mapped_column(String(4), default="B1")
+
+    # Necha marta ketma-ket to'g'ri (qiyinlikni oshirish uchun).
+    streak: Mapped[int] = mapped_column(Integer, default=0)
+
+    last_practiced_at: Mapped[dt.datetime | None] = mapped_column(DateTime, nullable=True)
+    created_at: Mapped[dt.datetime] = mapped_column(
+        DateTime, server_default=func.now(), nullable=False
+    )
+    updated_at: Mapped[dt.datetime] = mapped_column(
+        DateTime, server_default=func.now(), onupdate=func.now(), nullable=False
+    )
+
+    user: Mapped["User"] = relationship(back_populates="skill_stats")
+
+    __table_args__ = (
+        UniqueConstraint("user_id", "skill", name="uq_skill_stats_user_skill"),
+    )
+
+    def __repr__(self) -> str:
+        return f"<SkillStat {self.skill} {self.accuracy}% @{self.current_difficulty}>"
+
+
+# =============================================================================
+#  8) STUDY_PLAN — 10 kunlik intensiv reja
+# =============================================================================
+
+
+class StudyPlanDay(Base):
+    """
+    Intensiv rejaning bir kuni.
+
+    Doniyor B1 darajasida va Band 7+ dan oldin poydevorni mustahkamlashi
+    kerak. Reja 3 bosqichga bo'lingan:
+      1-3 kun  : poydevor (zamonlar, gap tuzilishi asoslari)
+      4-6 kun  : murakkab tuzilmalar (conditionals, relative clauses, passive)
+      7-8 kun  : ilg'or lug'at va collocations
+      9-10 kun : integratsiya (to'liq IELTS topshiriqlari)
+    """
+
+    __tablename__ = "study_plan"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), index=True
+    )
+
+    day_number: Mapped[int] = mapped_column(Integer)  # 1..10
+    title: Mapped[str] = mapped_column(String(200))
+    focus_skills: Mapped[list[str]] = mapped_column(JSON, default=list)
+    objectives: Mapped[list[str]] = mapped_column(JSON, default=list)
+    # AI uchun maxsus ko'rsatma (masalan, "bugun faqat speaking").
+    ai_note: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+    is_completed: Mapped[bool] = mapped_column(Boolean, default=False)
+    completed_at: Mapped[dt.datetime | None] = mapped_column(DateTime, nullable=True)
+    notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+    user: Mapped["User"] = relationship(back_populates="plan_days")
+
+    __table_args__ = (
+        UniqueConstraint("user_id", "day_number", name="uq_study_plan_user_day"),
+    )
+
+    def __repr__(self) -> str:
+        mark = "✓" if self.is_completed else "·"
+        return f"<StudyPlanDay {mark} {self.day_number}. {self.title}>"

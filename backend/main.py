@@ -1,0 +1,306 @@
+"""
+Easy Vocabulary — Local AI English Tutor
+=========================================
+
+FastAPI ilovasining kirish nuqtasi.
+
+Vazifalari:
+  1. API routerlarini ulash (/api/ai, /api/voice)
+  2. Frontend statik fayllarini tarqatish (Step 5'da to'ldiriladi)
+  3. Ollama va Whisper'ni ishga tushirishda tayyorlash (warm-up)
+  4. Health-check — tizim holatini bitta joyda ko'rsatish
+
+Ishga tushirish (lokal):
+    uvicorn main:app --reload --port 8000
+
+Ishga tushirish (Docker):
+    docker compose up -d --build
+"""
+
+from __future__ import annotations
+
+import asyncio
+import logging
+from contextlib import asynccontextmanager
+from collections.abc import AsyncIterator
+from typing import Any
+
+from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
+from sqlalchemy import text
+
+from config import settings
+from database import SessionLocal, dispose_db, init_db
+from routers import ai as ai_router
+from routers import progress as progress_router
+from routers import voice as voice_router
+from services import stt
+from services.ollama_client import ollama
+
+# =============================================================================
+#  Logging
+# =============================================================================
+logging.basicConfig(
+    level=getattr(logging, settings.log_level.upper(), logging.INFO),
+    format="%(asctime)s | %(levelname)-8s | %(name)s | %(message)s",
+    datefmt="%H:%M:%S",
+)
+logger = logging.getLogger("easy_vocabulary")
+
+
+# =============================================================================
+#  Fon vazifalari (startup)
+# =============================================================================
+
+
+async def _prepare_ollama() -> None:
+    """
+    Ollama serveri va model tayyorligini tekshiradi.
+    Model yo'q bo'lsa va AUTO_PULL_MODEL=true bo'lsa — yuklab oladi.
+
+    Bu fon vazifasi: API darhol ishga tushadi, model esa orqada yuklanadi.
+    """
+    health = await ollama.health()
+
+    if not health["reachable"]:
+        logger.error(
+            "Ollama serveriga ulanib bo'lmadi (%s). "
+            "`docker compose ps` bilan holatni tekshiring.",
+            settings.ollama_base_url,
+        )
+        return
+
+    if health["model_available"]:
+        logger.info("Model tayyor: %s", settings.ollama_model)
+        return
+
+    logger.warning(
+        "Model topilmadi: %s. Mavjudlar: %s",
+        settings.ollama_model,
+        ", ".join(health["available_models"]) or "(yo'q)",
+    )
+
+    if not settings.auto_pull_model:
+        logger.warning(
+            "AUTO_PULL_MODEL=false — qo'lda yuklang:\n"
+            "  docker compose exec ollama ollama pull %s",
+            settings.ollama_model,
+        )
+        return
+
+    # --- Avtomatik yuklab olish (uzoq davom etadi: ~4.7 GB) ---
+    logger.info("Model yuklab olinmoqda: %s (bir necha daqiqa ketishi mumkin)...", settings.ollama_model)
+    last_logged = -1
+    try:
+        async for update in ollama.pull_model():
+            total, completed = update.get("total"), update.get("completed")
+            if total and completed:
+                percent = int(completed / total * 100)
+                # Har 10% da bir marta log yozamiz (log'ni to'ldirmaslik uchun).
+                if percent // 10 > last_logged:
+                    last_logged = percent // 10
+                    logger.info("  yuklanmoqda... %d%%", percent)
+            elif update.get("status"):
+                logger.debug("  %s", update["status"])
+        logger.info("Model muvaffaqiyatli yuklandi: %s", settings.ollama_model)
+    except Exception as exc:  # noqa: BLE001
+        logger.error("Modelni yuklab bo'lmadi: %s", exc)
+
+
+# =============================================================================
+#  Lifespan — ishga tushish va to'xtash
+# =============================================================================
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    """Ilova ishga tushganda va to'xtaganda bajariladigan amallar."""
+    # --- STARTUP ---
+    settings.ensure_directories()
+    logger.info("=" * 68)
+    logger.info("  %s v%s", settings.app_name, settings.app_version)
+    logger.info("  O'quvchi     : %s", settings.student_name)
+    logger.info("  LLM          : %s @ %s", settings.ollama_model, settings.ollama_base_url)
+    logger.info("  Whisper      : %s (%s/%s)", settings.whisper_model,
+                settings.whisper_device, settings.whisper_compute_type)
+    logger.info("=" * 68)
+
+    # Baza jadvallarini yaratamiz. Bu TEZ ish (SQLite, bir necha ms) —
+    # shuning uchun fonda emas, shu yerda bajaramiz: birinchi so'rov
+    # baza tayyor bo'lmagan holatga tushmasligi kerak.
+    await init_db()
+
+    # Ikkala og'ir vazifani parallel, fonda ishga tushiramiz.
+    # API shu bilan bir vaqtda javob bera boshlaydi.
+    background: list[asyncio.Task[Any]] = [
+        asyncio.create_task(_prepare_ollama()),
+        asyncio.create_task(stt.warm_up()),
+    ]
+    app.state.background_tasks = background
+
+    yield  # <-- ilova shu yerda ishlaydi
+
+    # --- SHUTDOWN ---
+    for task in background:
+        if not task.done():
+            task.cancel()
+    # Bekor qilingan vazifalar to'liq yopilishini kutamiz.
+    await asyncio.gather(*background, return_exceptions=True)
+    await dispose_db()
+    logger.info("Ilova to'xtatildi.")
+
+
+# =============================================================================
+#  Ilova
+# =============================================================================
+
+app = FastAPI(
+    title=settings.app_name,
+    version=settings.app_version,
+    description=(
+        f"Lokal AI ingliz tili repetitori — {settings.student_name} uchun. "
+        "IELTS Band 7+ maqsadida."
+    ),
+    lifespan=lifespan,
+)
+
+# --- CORS ---
+# Lokal ishlatishda "*" qulay. Internetga chiqarsangiz — aniq domen yozing.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.cors_origin_list,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+    expose_headers=["X-TTS-Cache", "X-TTS-Voice"],
+)
+
+
+# --- Global xato ushlagich ---
+@app.exception_handler(Exception)
+async def unhandled_exception_handler(request: Request, exc: Exception) -> JSONResponse:
+    """Kutilmagan xatolar API'ni yiqitmasin — JSON qaytaramiz."""
+    logger.exception("Ishlanmagan xato: %s %s", request.method, request.url.path)
+    return JSONResponse(
+        status_code=500,
+        content={"detail": f"Ichki xato: {type(exc).__name__}: {exc}"},
+    )
+
+
+# --- Routerlar ---
+app.include_router(ai_router.router)
+app.include_router(voice_router.router)
+app.include_router(progress_router.router)
+
+
+# =============================================================================
+#  Health check
+# =============================================================================
+
+
+@app.get("/api/health", tags=["system"], summary="Tizim holati")
+async def health() -> dict[str, Any]:
+    """
+    Butun tizim holatini bitta so'rovda ko'rsatadi.
+    Frontend buni sahifa yuklanganda chaqiradi va holat indikatorini chizadi.
+    """
+    ollama_health = await ollama.health()
+    whisper_ok = stt.is_loaded()
+
+    # --- Baza ---
+    db_ok = False
+    db_error: str | None = None
+    try:
+        async with SessionLocal() as session:
+            await session.execute(text("SELECT 1"))
+        db_ok = True
+    except Exception as exc:  # noqa: BLE001
+        db_error = f"{type(exc).__name__}: {exc}"
+
+    # Ollama ishlamasa yoki model yo'q bo'lsa — "degraded".
+    healthy = ollama_health["reachable"] and ollama_health["model_available"]
+
+    return {
+        "status": "ok" if healthy else "degraded",
+        "app": settings.app_name,
+        "version": settings.app_version,
+        "student_name": settings.student_name,
+        "ollama": ollama_health,
+        "whisper": {
+            "loaded": whisper_ok,
+            "model": settings.whisper_model,
+            "device": settings.whisper_device,
+        },
+        "database": {"connected": db_ok, "error": db_error},
+    }
+
+
+# =============================================================================
+#  Frontend (statik fayllar)
+# =============================================================================
+#  DIQQAT: bu blok ENG OXIRIDA turishi shart — aks holda "/" mount'i
+#  /api/... yo'llarini "yutib" qo'yadi. FastAPI'da routerlar mount'dan
+#  oldin tekshiriladi, shuning uchun tartib muhim.
+
+_index_file = settings.frontend_dir / "index.html"
+
+if _index_file.exists():
+    # Step 5 bajarilgan — haqiqiy UI'ni tarqatamiz.
+    app.mount(
+        "/",
+        StaticFiles(directory=str(settings.frontend_dir), html=True),
+        name="frontend",
+    )
+    logger.info("Frontend ulandi: %s", settings.frontend_dir)
+else:
+    # Step 5 hali bajarilmagan — vaqtinchalik sahifa ko'rsatamiz.
+    logger.warning(
+        "index.html topilmadi (%s). Vaqtinchalik sahifa ko'rsatiladi.",
+        _index_file,
+    )
+
+    @app.get("/", response_class=HTMLResponse, include_in_schema=False)
+    async def placeholder() -> str:
+        return f"""<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{settings.app_name}</title>
+  <style>
+    body {{
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      background: #0f172a; color: #e2e8f0;
+      font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+    }}
+    .card {{
+      max-width: 640px; padding: 2.5rem; border-radius: 1rem;
+      background: #1e293b; border: 1px solid #334155;
+    }}
+    h1 {{ margin: 0 0 .5rem; font-size: 1.6rem; }}
+    .muted {{ color: #94a3b8; }}
+    code {{
+      background: #0f172a; padding: .15rem .45rem; border-radius: .3rem;
+      color: #7dd3fc; font-size: .9em;
+    }}
+    ul {{ line-height: 1.9; }}
+    a {{ color: #7dd3fc; }}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🎓 {settings.app_name}</h1>
+    <p class="muted">Backend ishlayapti. Frontend hali yaratilmagan (Step 5).</p>
+    <p><strong>Salom, {settings.student_name}!</strong> Quyidagilarni tekshirib ko'ring:</p>
+    <ul>
+      <li><a href="/docs">/docs</a> — interaktiv API hujjati</li>
+      <li><a href="/api/health">/api/health</a> — tizim holati</li>
+      <li><a href="/api/ai/health">/api/ai/health</a> — Ollama holati</li>
+      <li><a href="/api/voice/voices">/api/voice/voices</a> — mavjud ovozlar</li>
+    </ul>
+    <p class="muted">Model: <code>{settings.ollama_model}</code></p>
+  </div>
+</body>
+</html>"""

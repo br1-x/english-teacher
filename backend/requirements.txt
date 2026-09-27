@@ -1,0 +1,34 @@
+# =============================================================================
+#  Backend kutubxonalari
+#  Versiyalar "range" ko'rinishida — build hech qachon yo'q versiyaga
+#  urilib qolmasligi uchun. Ishlagach, xohlasangiz qat'iy pin qilib qo'ying:
+#      pip freeze > requirements.lock.txt
+# =============================================================================
+
+# --- Web framework ---
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.32,<1.0
+python-multipart>=0.0.12          # UploadFile (audio yuklash) uchun majburiy
+
+# --- Sozlamalar va validatsiya ---
+pydantic>=2.9,<3.0
+pydantic-settings>=2.5,<3.0
+
+# --- HTTP klient (Ollama REST API'ga async murojaat) ---
+httpx>=0.27,<1.0
+
+# --- STT: nutqni matnga ---
+# faster-whisper — OpenAI Whisper'ning CTranslate2'dagi tez implementatsiyasi.
+# CPU'da oddiy whisper'dan ~4x tez va ~2x kam RAM yeydi.
+# PyAV (audio dekodlash) va ctranslate2 o'zi bilan birga keladi.
+faster-whisper>=1.0.3
+
+# --- TTS: matnni ovozga ---
+# DIQQAT: edge-tts Microsoft bulut endpoint'idan foydalanadi (bepul, kalitsiz),
+# ya'ni to'liq offline emas. O'zbek ovozi borligi uchun tanlandi.
+edge-tts>=6.1.12
+
+# --- Baza (Step 3'da ishlatiladi) ---
+sqlalchemy>=2.0.35,<3.0
+aiosqlite>=0.20                   # SQLAlchemy uchun async SQLite drayveri
+greenlet>=3.1                     # SQLAlchemy async uchun talab qilinadi
