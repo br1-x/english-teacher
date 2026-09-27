@@ -101,16 +101,6 @@ class User(Base):
     # ishlatiladi — 30 daqiqalik reja bilan 3 soatlik reja bir xil emas.
     daily_study_minutes: Mapped[int] = mapped_column(Integer, default=60)
 
-    # --- Imtihon sanasi (Phase 4) ---
-    # Reja SHU sanaga qadar cho'ziladi: nechta kun qolgani rejaning
-    # uzunligini ham, bosqichlar nisbatini ham belgilaydi.
-    #
-    # NULLABLE, chunki 0005 dan oldingi o'quvchilarda sana yo'q. Lekin
-    # YANGI onboardingda sana MAJBURIY (`OnboardingRequest.exam_date`) —
-    # `None` faqat eski yozuvlarda uchraydi, va o'shanda reja eski
-    # 10 kunlik shaklda qoladi (`services/plan.py` ga qarang).
-    exam_date: Mapped[dt.date | None] = mapped_column(Date, nullable=True)
-
     created_at: Mapped[dt.datetime] = mapped_column(
         DateTime, server_default=func.now(), nullable=False
     )
@@ -471,19 +461,14 @@ class SkillStat(Base):
 
 class StudyPlanDay(Base):
     """
-    Intensiv rejaning bir qatori.
+    Intensiv rejaning bir kuni.
 
-    Phase 4 dan boshlab reja SHAKLI imtihon sanasiga bog'liq
-    (`services/plan.build_plan`), shuning uchun bu yerda qat'iy kun
-    soni yo'q. Bosqichlar:
-
-      foundation : poydevor (zamonlar, gap tuzilishi, core lug'at)
-      skills     : murakkab tuzilmalar va ilg'or lug'at
-      mock       : to'liq sinov imtihonlari
-      final      : yakuniy takrorlash va imtihon strategiyasi
-
-    Sana bo'lmasa reja avvalgi 10 kunlik shablon bo'yicha quriladi va
-    barcha qatorlar `foundation` bo'ladi.
+    Doniyor B1 darajasida va Band 7+ dan oldin poydevorni mustahkamlashi
+    kerak. Reja 3 bosqichga bo'lingan:
+      1-3 kun  : poydevor (zamonlar, gap tuzilishi asoslari)
+      4-6 kun  : murakkab tuzilmalar (conditionals, relative clauses, passive)
+      7-8 kun  : ilg'or lug'at va collocations
+      9-10 kun : integratsiya (to'liq IELTS topshiriqlari)
     """
 
     __tablename__ = "study_plan"
@@ -493,30 +478,12 @@ class StudyPlanDay(Base):
         ForeignKey("users.id", ondelete="CASCADE"), index=True
     )
 
-    # 1 dan boshlab KETMA-KET (bo'shliqsiz): `get_current_plan_day`
-    # "birinchi tugallanmagan qator" ni oladi.
-    day_number: Mapped[int] = mapped_column(Integer)
+    day_number: Mapped[int] = mapped_column(Integer)  # 1..10
     title: Mapped[str] = mapped_column(String(200))
     focus_skills: Mapped[list[str]] = mapped_column(JSON, default=list)
     objectives: Mapped[list[str]] = mapped_column(JSON, default=list)
     # AI uchun maxsus ko'rsatma (masalan, "bugun faqat speaking").
     ai_note: Mapped[str | None] = mapped_column(Text, nullable=True)
-
-    # --- Bosqich va davomiylik (Phase 4) ---
-    # `phase` — reja bosqichi: foundation | skills | mock | final.
-    # UI shu ustun bo'yicha guruhlaydi (10 kunlik eski reja ham shu
-    # ustunni oladi — hammasi "foundation" bo'lib qoladi).
-    phase: Mapped[str] = mapped_column(
-        String(16), default="foundation", server_default="foundation"
-    )
-    # Necha KUNNI qamrab oladi. Odatda 1 (kunlik reja), lekin imtihon
-    # uzoq bo'lsa uzoq qism haftalik nazorat nuqtalariga yig'iladi va
-    # `span_days = 7` bo'ladi. Bu shunchaki ko'rsatkich: "bugungi kun"
-    # mantiqi (`crud.get_current_plan_day`) qatorga tayanadi, sanaga
-    # emas, shuning uchun u o'zgarmaydi.
-    span_days: Mapped[int] = mapped_column(
-        Integer, default=1, server_default="1"
-    )
 
     is_completed: Mapped[bool] = mapped_column(Boolean, default=False)
     completed_at: Mapped[dt.datetime | None] = mapped_column(DateTime, nullable=True)
