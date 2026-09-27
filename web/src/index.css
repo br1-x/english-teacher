@@ -1,35 +1,198 @@
 @import 'tailwindcss';
 
 /* =============================================================================
- *  Asosiy uslublar
+ *  Dizayn tizimi — Phase 3 (premium qobiq)
  *
- *  Phase 0'da bu yerda faqat poydevor bor — Tailwind va bir necha global
- *  sozlama. To'liq dizayn tizimi (ranglar, tipografiya, komponentlar)
- *  Phase 4'da shu faylda shakllanadi.
+ *  Phase 0'dagi uch rangli poydevor o'rniga to'liq tokenlar to'plami.
+ *  Tailwind v4 `@theme` blokidagi har bir `--color-*` avtomatik ravishda
+ *  utility'ga aylanadi (`--color-ink-900` -> `bg-ink-900`, `text-ink-900`,
+ *  `border-ink-900`), shuning uchun ranglar kodda emas, FAQAT shu yerda
+ *  yoziladi.
+ *
+ *  Palitra ataylab "qorong'i, lekin yumshoq": toza qora (#000) ko'zni
+ *  charchatadi va ekranda kontrastni qo'pol qiladi. Shuning uchun fon —
+ *  ozgina ko'k tus berilgan juda to'q kulrang, sirtlar esa undan bir
+ *  pog'ona ko'tarilgan.
  * ========================================================================== */
 
 @theme {
-  /* Brend rangi — "o'rganish" ma'nosidagi moviy-yashil. */
-  --color-brand-50: oklch(0.97 0.02 220);
-  --color-brand-500: oklch(0.65 0.15 220);
-  --color-brand-600: oklch(0.58 0.16 220);
+  /* --- Brend: indigo-binafsha. O'rganish + diqqatni jamlash rangi. --- */
+  --color-brand-50: oklch(0.96 0.02 285);
+  --color-brand-100: oklch(0.92 0.04 285);
+  --color-brand-200: oklch(0.85 0.07 285);
+  --color-brand-300: oklch(0.77 0.11 285);
+  --color-brand-400: oklch(0.69 0.15 285);
+  --color-brand-500: oklch(0.62 0.18 285);
+  --color-brand-600: oklch(0.55 0.19 285);
+  --color-brand-700: oklch(0.47 0.17 285);
+  --color-brand-800: oklch(0.39 0.13 285);
+  --color-brand-900: oklch(0.31 0.09 285);
 
-  /* Sirt ranglari (dark mode asosiy). */
-  --color-surface-900: oklch(0.18 0.02 250);
-  --color-surface-800: oklch(0.23 0.02 250);
-  --color-surface-700: oklch(0.30 0.02 250);
+  /* --- Aksent: moviy-yashil. Faqat "jonli" holatlar uchun. --- */
+  --color-accent-300: oklch(0.85 0.12 195);
+  --color-accent-400: oklch(0.78 0.14 195);
+  --color-accent-500: oklch(0.70 0.14 195);
+
+  /* --- Sirtlar: fon -> panel -> ko'tarilgan panel --- */
+  --color-ink-950: oklch(0.15 0.015 275);
+  --color-ink-900: oklch(0.19 0.017 275);
+  --color-ink-850: oklch(0.22 0.019 275);
+  --color-ink-800: oklch(0.25 0.02 275);
+  --color-ink-700: oklch(0.32 0.022 275);
+  --color-ink-600: oklch(0.42 0.022 275);
+
+  /* --- Matn --- */
+  --color-mist-50: oklch(0.97 0.005 275);
+  --color-mist-100: oklch(0.94 0.006 275);
+  --color-mist-200: oklch(0.88 0.008 275);
+  --color-mist-300: oklch(0.79 0.010 275);
+  --color-mist-400: oklch(0.70 0.012 275);
+  --color-mist-500: oklch(0.60 0.014 275);
+  --color-mist-600: oklch(0.50 0.014 275);
+
+  /* --- Holat ranglari --- */
+  --color-ok-400: oklch(0.78 0.15 155);
+  --color-ok-500: oklch(0.70 0.16 155);
+  --color-warn-400: oklch(0.82 0.14 85);
+  --color-warn-500: oklch(0.75 0.15 75);
+  --color-danger-400: oklch(0.72 0.17 25);
+  --color-danger-500: oklch(0.64 0.19 25);
+
+  /* --- Burchaklar --- */
+  --radius-panel: 1rem;
+  --radius-card: 0.75rem;
+
+  /* --- Animatsiya --- */
+  --animate-rise: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade: fade 0.3s ease-out both;
+  --animate-shimmer: shimmer 1.6s ease-in-out infinite;
 }
+
+/* Tailwind v4'da `@keyframes` `@theme` ichida emas, tashqarida e'lon
+ * qilinadi — aks holda `--animate-*` ularni topa olmaydi. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+/* =============================================================================
+ *  Asosiy qatlam
+ * ========================================================================== */
 
 html {
   color-scheme: dark;
+  /* Sahifa sakraganda layout siljib ketmasin (sidebar yopiq/yopiq emas). */
+  scrollbar-gutter: stable;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background-color: var(--color-surface-900);
-  color: oklch(0.93 0.01 250);
+  background-color: var(--color-ink-950);
+  color: var(--color-mist-200);
   font-family:
-    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    'Inter var',
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Fonni "tekis qora" qilib qo'ymaslik uchun ikkita juda nozik nur.
+ * Ular `fixed` — sahifa aylantirilganda ham joyida turadi. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(
+      60rem 40rem at 12% -10%,
+      color-mix(in oklch, var(--color-brand-600) 22%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      50rem 35rem at 105% 5%,
+      color-mix(in oklch, var(--color-accent-500) 12%, transparent),
+      transparent 65%
+    );
+}
+
+/* Aylantirish paneli — sukut bo'yicha (`::-webkit-scrollbar`) juda
+ * yorqin va qobiqni arzon ko'rsatadi. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-ink-700) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--color-ink-700);
+  border-radius: 9999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-ink-600);
+}
+
+/* Klaviatura bilan yurishda fokus HAR DOIM ko'rinishi kerak — sichqoncha
+ * bilan bosilganda esa halqa chizilmaydi. */
+:focus-visible {
+  outline: 2px solid var(--color-brand-400);
+  outline-offset: 2px;
+  border-radius: 0.375rem;
+}
+
+/* =============================================================================
+ *  Qayta ishlatiladigan komponent sinflari
+ * ========================================================================== */
+
+/* Shisha panel — qobiqning asosiy yuzasi. */
+@utility panel {
+  background-color: color-mix(in oklch, var(--color-ink-900) 82%, transparent);
+  border: 1px solid color-mix(in oklch, white 7%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+/* Ko'tarilgan panel — ichma-ich joylashgan kartalar uchun. */
+@utility panel-raised {
+  background-color: color-mix(in oklch, var(--color-ink-850) 90%, transparent);
+  border: 1px solid color-mix(in oklch, white 6%, transparent);
 }

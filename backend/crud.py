@@ -18,7 +18,7 @@ import datetime as dt
 import logging
 from typing import Any
 
-from sqlalchemy import func, select
+from sqlalchemy import delete, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from config import settings
@@ -35,6 +35,19 @@ from models import (
     WritingSubmission,
 )
 
+# Reja SHAKLI va MAZMUNI `services/plan.py` da (sof modul, bazasiz —
+# shuning uchun test qilish uchun Docker ham, Ollama ham kerak emas).
+# Bog'liqlik faqat bir tomonga: `crud` -> `plan`. Aksincha import qilsak,
+# aylanma import bo'lardi.
+from services.plan import (  # noqa: E402
+    STUDY_PLAN_TEMPLATE,
+    PlanDay,
+    build_plan,
+    horizon_days,
+    order_by_weak_skills,
+    personalized_note,
+)
+
 logger = logging.getLogger(__name__)
 
 # Qiyinlik zinapoyasi — moslashuvchan o'qitish uchun.
@@ -47,123 +60,11 @@ DEFAULT_WEAK_AREAS = [
     "advanced vocabulary retention",
 ]
 
-# =============================================================================
-#  10 KUNLIK INTENSIV REJA
-# =============================================================================
-#  Mantiq: B1 poydevorini mustahkamlash -> murakkab tuzilmalar ->
-#  ilg'or lug'at -> to'liq IELTS topshiriqlari.
-STUDY_PLAN_TEMPLATE: list[dict[str, Any]] = [
-    {
-        "day_number": 1,
-        "title": "Poydevor: zamonlar tizimi",
-        "focus_skills": ["grammar", "sentence_structure"],
-        "objectives": [
-            "12 zamonni bir tizim sifatida ko'rish",
-            "Present Simple vs Continuous farqini avtomatlashtirish",
-            "Har bir zamonda 5 tadan gap tuzish",
-        ],
-        "ai_note": "Speaking'ga majburla: har javobda kamida bitta to'liq gap bo'lsin.",
-    },
-    {
-        "day_number": 2,
-        "title": "Poydevor: gap tuzilishi",
-        "focus_skills": ["sentence_structure", "grammar"],
-        "objectives": [
-            "Sodda gapdan qo'shma gapga o'tish (and/but/because)",
-            "Subject + Verb + Object tartibini mustahkamlash",
-            "5 xil uzunlikdagi gaplar yozish",
-        ],
-        "ai_note": "Doniyor qisqa gaplarga moyil — uni uzaytirishga undash.",
-    },
-    {
-        "day_number": 3,
-        "title": "Poydevor: core lug'at",
-        "focus_skills": ["vocabulary"],
-        "objectives": [
-            "Academic Word List'dan 20 ta so'z",
-            "So'zlarni kontekstda ishlatish",
-            "Synonymlar bilan almashtirish mashqi",
-        ],
-        "ai_note": "Yangi so'zlarni albatta vocabulary bankiga qo'shish.",
-    },
-    {
-        "day_number": 4,
-        "title": "Murakkab tuzilmalar: relative clauses",
-        "focus_skills": ["sentence_structure", "grammar"],
-        "objectives": [
-            "who / which / that / whose ni to'g'ri qo'llash",
-            "Defining vs non-defining farqi",
-            "Har javobda bitta relative clause ishlatish",
-        ],
-        "ai_note": "Bu Doniyorning asosiy zaif tomoni — ko'p mashq qildirish.",
-    },
-    {
-        "day_number": 5,
-        "title": "Murakkab tuzilmalar: conditionals",
-        "focus_skills": ["sentence_structure", "grammar"],
-        "objectives": [
-            "0/1/2/3-type conditionals",
-            "Mixed conditionals asoslari",
-            "Speaking'da 'If I were...' ni erkin ishlatish",
-        ],
-        "ai_note": "Band 7+ uchun conditional — majburiy element.",
-    },
-    {
-        "day_number": 6,
-        "title": "Murakkab tuzilmalar: passive & inversion",
-        "focus_skills": ["sentence_structure", "writing"],
-        "objectives": [
-            "Passive voice'ni academic yozuvda qo'llash",
-            "Inversion (Not only... but also)",
-            "Cleft sentences (It is ... that ...)",
-        ],
-        "ai_note": "Bu tuzilmalar Writing Task 2'da ball ko'taradi.",
-    },
-    {
-        "day_number": 7,
-        "title": "Ilg'or lug'at: collocations",
-        "focus_skills": ["vocabulary", "writing"],
-        "objectives": [
-            "30 ta academic collocation",
-            "So'z birikmalarini tabiiy ishlatish",
-            "Lug'atni takrorlash (SRS)",
-        ],
-        "ai_note": "Vocabulary bankidagi muddati kelgan so'zlarni takrorlash.",
-    },
-    {
-        "day_number": 8,
-        "title": "Ilg'or lug'at: paraphrasing",
-        "focus_skills": ["vocabulary", "writing", "speaking"],
-        "objectives": [
-            "Bir fikrni 3 xil usulda aytish",
-            "Lug'at boyligini ko'rsatish (lexical resource)",
-            "Takrorlanishdan qochish",
-        ],
-        "ai_note": "Band 7+ uchun lexical resource — to'rt mezonning biri.",
-    },
-    {
-        "day_number": 9,
-        "title": "Integratsiya: Writing Task 2",
-        "focus_skills": ["writing", "sentence_structure"],
-        "objectives": [
-            "To'liq essay tuzilishi (4 abzats)",
-            "Cohesive devices'ni to'g'ri qo'llash",
-            "40 daqiqada 250+ so'z yozish",
-        ],
-        "ai_note": "Doniyor yozgan essay'ni 4 mezon bo'yicha baholash.",
-    },
-    {
-        "day_number": 10,
-        "title": "Integratsiya: Speaking Parts 1-3",
-        "focus_skills": ["speaking", "fluency"],
-        "objectives": [
-            "2 daqiqa uzluksiz gapirish (Part 2)",
-            "Fluency'ni oshirish: to'xtamasdan gapirish",
-            "Murakkab tuzilmalarni erkin qo'llash",
-        ],
-        "ai_note": "Asosiy maqsad — ravonlik. Xatolarni keyin tahlil qilish.",
-    },
-]
+# Reja mavzulari (`STUDY_PLAN_TEMPLATE`) va shakl mantiqi yuqorida
+# `services.plan` dan import qilinadi — bu yerda ikkinchi nusxa
+# saqlanmaydi. Nusxa bo'lsa, u albatta ajralib ketardi: reja endi
+# imtihon sanasiga qarab o'zgaradi, va ikkita manba bo'lsa qaysi biri
+# haqiqiy ekani noma'lum bo'lib qolardi.
 
 # Har bir ko'nikma uchun boshlang'ich holat.
 DEFAULT_SKILLS = [
@@ -187,12 +88,30 @@ async def get_or_create_user(session: AsyncSession, name: str) -> User:
     """
     Foydalanuvchini topadi; bo'lmasa — yaratadi va boshlang'ich
     ma'lumotlar bilan to'ldiradi (10 kunlik reja, ko'nikma statistikasi).
+
+    Ikki bosqichli qidiruv:
+      1. `.env` dagi `STUDENT_NAME` bo'yicha (odatdagi holat).
+      2. Topilmasa — BAZADAGI YAGONA o'quvchi. Bu onboarding uchun kerak:
+         o'quvchi o'z ismini kiritganda `users.name` o'zgaradi va 1-qadam
+         endi mos kelmaydi. Usiz har so'rovda "Doniyor" ismli YANGI
+         foydalanuvchi yaratilib, butun tarix ikkiga bo'linib ketardi.
+         (Ilova bir foydalanuvchili — models.py va deps.py ga qarang.)
     """
     result = await session.execute(select(User).where(User.name == name))
     user = result.scalar_one_or_none()
 
     if user is not None:
         return user
+
+    existing = await session.execute(select(User).order_by(User.id).limit(1))
+    single = existing.scalar_one_or_none()
+    if single is not None:
+        logger.info(
+            "`%s` ismli o'quvchi yo'q — mavjud yagona o'quvchi olinadi: %s",
+            name,
+            single.name,
+        )
+        return single
 
     logger.info("Yangi o'quvchi yaratilmoqda: %s", name)
     user = User(
@@ -830,7 +749,7 @@ async def get_progress_summary(session: AsyncSession, user: User) -> dict[str, A
         "target_band": user.target_band,
         "estimated_band": user.estimated_band,
         "plan_day": user.plan_day,
-        "plan_total_days": len(STUDY_PLAN_TEMPLATE),
+        "plan_total_days": plan_total_days(user),
         "streak_days": user.streak_days,
         "total_study_minutes": user.total_study_minutes,
         "tests_taken": tests_count or 0,
@@ -840,6 +759,12 @@ async def get_progress_summary(session: AsyncSession, user: User) -> dict[str, A
         "vocabulary_due_today": due_today or 0,
         "messages_exchanged": messages_count or 0,
         "weak_areas": await get_weak_areas(session, user.id),
+        # Imtihon sanasi panelda ko'rinadi. Bu yerda MANFIY qiymat ham
+        # qaytariladi (`horizon_days` shunday ishlaydi) — o'tib ketgan
+        # imtihonni "1 kun qoldi" deb ko'rsatish yolg'on bo'lardi.
+        # Reja uzunligi uchun esa `resolve_horizon` ishlatiladi.
+        "exam_date": user.exam_date.isoformat() if user.exam_date else None,
+        "days_until_exam": horizon_days(user.exam_date) if user.exam_date else None,
     }
 
 
@@ -1053,6 +978,216 @@ async def complete_plan_day(
 
 
 # =============================================================================
+#  ONBOARDING VA SHAXSIY REJA (Phase 3.3)
+# =============================================================================
+
+
+def resolve_horizon(user: User, exam_date: dt.date | None = None) -> int | None:
+    """
+    Imtihongacha qolgan kun soni (`None` — sana noma'lum).
+
+    Ustuvorlik: aniq uzatilgan sana -> bazadagi sana -> `None`.
+    `None` — xato emas: eski o'quvchilarda sana yo'q va ular uchun reja
+    avvalgi 10 kunlik shaklda qolaveradi (migratsiya `exam_date` ni
+    NULLABLE qoldirganining sababi shu).
+
+    O'tib ketgan sana 1 kunga qisiladi va ogohlantirish yoziladi:
+    onboarding o'rtasida 500 qaytarish o'quvchini tizimdan butunlay
+    chiqarib yuborardi, holbuki yagona kerakli narsa — "ertaga imtihon"
+    degan eng qisqa reja. Sana validatsiyasi sxema qatlamida
+    (`schemas.py`), bu yerda faqat oxirgi himoya.
+    """
+    target = exam_date if exam_date is not None else user.exam_date
+    if target is None:
+        return None
+
+    remaining = horizon_days(target)
+    if remaining < 1:
+        logger.warning(
+            "Imtihon sanasi o'tib ketgan (%s) — reja 1 kunga qisildi.", target
+        )
+        return 1
+    return remaining
+
+
+def plan_total_days(user: User) -> int:
+    """
+    Joriy reja necha kunni qamraydi.
+
+    Sana bo'lsa — imtihongacha qolgan kunlar (reja aynan shunga
+    cho'zilgan, `services.plan.build_plan` kafolati). Sana bo'lmasa —
+    eski 10 kunlik shablon uzunligi.
+    """
+    return resolve_horizon(user) or len(STUDY_PLAN_TEMPLATE)
+
+
+async def regenerate_study_plan(
+    session: AsyncSession,
+    user: User,
+    *,
+    weak_skills: list[str] | None = None,
+    daily_study_minutes: int | None = None,
+    exam_date: dt.date | None = None,
+) -> list[StudyPlanDay]:
+    """
+    Rejani o'quvchining o'lchangan holati va IMTIHON SANASIGA qarab qayta quradi.
+
+    Ikki shakl bor:
+      - sana ma'lum  -> `services.plan.build_plan` kunlarni imtihongacha
+        cho'zadi va bosqichlarga (poydevor -> ko'nikmalar -> sinov ->
+        yakuniy) bo'ladi;
+      - sana yo'q    -> eski 10 kunlik shablon, zaif ko'nikmalar bo'yicha
+        qayta tartiblangan holda.
+
+    Mavjud kunlar O'CHIRILIB qayta yaratiladi. Sabab: `study_plan` da
+    `(user_id, day_number)` unikal cheklovi bor, kun raqamlari esa
+    almashadi — joyida yangilash cheklovga urilib qolardi. Reja kichik
+    (o'nlab qator) va faqat onboardingda hamda sana o'zgarganda
+    chaqiriladi, shuning uchun qayta qurish arzon va tushunarli.
+
+    DIQQAT: tugallangan kunlar ham o'chadi. Bu ataylab — imtihon sanasi
+    o'zgarsa, butun jadval boshidan quriladi va eski "bajarildi"
+    belgilar yangi rejaga mos kelmaydi.
+    """
+    weak = {skill for skill in (weak_skills or []) if skill}
+
+    if exam_date is not None:
+        # Sana shu yerda saqlanadi — `complete_onboarding` va
+        # `PUT /api/onboarding/exam-date` ikkalasi ham shu funksiyani
+        # chaqiradi, ya'ni sana va reja DOIM birga yoziladi.
+        user.exam_date = exam_date
+
+    remaining = resolve_horizon(user, exam_date)
+
+    if remaining is None:
+        # Sana yo'q — eski xatti-harakat (10 kunlik shablon).
+        planned = [
+            PlanDay(
+                day_number=position,
+                title=template["title"],
+                focus_skills=list(template.get("focus_skills") or []),
+                objectives=list(template.get("objectives") or []),
+                ai_note=personalized_note(
+                    template,
+                    weak_skills=weak,
+                    daily_study_minutes=daily_study_minutes,
+                    position=position,
+                ),
+                phase="foundation",
+                span_days=1,
+            )
+            for position, template in enumerate(
+                order_by_weak_skills(STUDY_PLAN_TEMPLATE, weak), start=1
+            )
+        ]
+    else:
+        planned = build_plan(
+            remaining,
+            weak_skills=sorted(weak),
+            daily_study_minutes=daily_study_minutes,
+        )
+
+    # Avval o'chirib, keyin qo'shamiz — aks holda bir xil
+    # (user_id, day_number) juftligi ikki marta uchrardi.
+    await session.execute(delete(StudyPlanDay).where(StudyPlanDay.user_id == user.id))
+    await session.flush()
+
+    days: list[StudyPlanDay] = []
+    for entry in planned:
+        day = StudyPlanDay(
+            user_id=user.id,
+            day_number=entry.day_number,
+            title=entry.title,
+            focus_skills=list(entry.focus_skills),
+            objectives=list(entry.objectives),
+            ai_note=entry.ai_note,
+            phase=entry.phase,
+            span_days=entry.span_days,
+        )
+        session.add(day)
+        days.append(day)
+
+    # Reja bugundan boshlanadi — 1-kunni qaytadan ochamiz.
+    user.plan_started_at = dt.date.today()
+    user.plan_day = 1
+
+    await session.commit()
+    logger.info(
+        "Reja qayta qurildi: %d qator, muddat=%s, zaif ko'nikmalar=%s",
+        len(days),
+        f"{remaining} kun" if remaining else "noma'lum",
+        sorted(weak) or "yo'q",
+    )
+    return days
+
+
+async def complete_onboarding(
+    session: AsyncSession,
+    user: User,
+    *,
+    name: str,
+    target_band: float,
+    daily_study_minutes: int,
+    estimated_band: float,
+    level: str,
+    weak_skills: list[str],
+    exam_date: dt.date | None = None,
+) -> User:
+    """
+    Diagnostikadan keyin profilni to'ldiradi va rejani shaxsiylashtiradi.
+
+    Bu — onboardingning YAKUNIY qadami va u ATOMIK: ism, maqsad, kunlik
+    vaqt, IMTIHON SANASI, o'lchangan daraja va reja birgalikda yoziladi.
+    Yarim onboarding holati qolmasligi kerak (masalan, ism saqlanib,
+    reja yangilanmay qolsa, o'quvchi eski reja bilan qolib ketardi).
+
+    `exam_date` — Phase 4 dan boshlab MAJBURIY (sxema qatlamida
+    tekshiriladi: `schemas.OnboardingRequest`). Bu yerda `None` bo'lishi
+    mumkin, chunki funksiya eski chaqiruvlar bilan ham ishlashi kerak —
+    u holda reja avvalgi 10 kunlik shaklda qoladi.
+
+    `ValueError` — ism boshqa o'quvchida band bo'lsa (router buni 409 ga
+    aylantiradi). Bir foydalanuvchili ilovada bu amalda uchramaydi, lekin
+    `users.name` da unikal cheklov bor va uni jim buzish xato bo'lardi.
+    """
+    cleaned = name.strip()
+    if cleaned != user.name:
+        clash = await session.execute(
+            select(User).where(User.name == cleaned, User.id != user.id)
+        )
+        if clash.scalar_one_or_none() is not None:
+            raise ValueError(f"`{cleaned}` ismi allaqachon band.")
+
+    user.name = cleaned
+    user.target_band = target_band
+    user.daily_study_minutes = daily_study_minutes
+    # O'lchangan qiymatlar — taxmin emas, diagnostika natijasi.
+    user.estimated_band = estimated_band
+    user.level = level
+    user.onboarding_completed_at = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None)
+
+    await regenerate_study_plan(
+        session,
+        user,
+        weak_skills=weak_skills,
+        daily_study_minutes=daily_study_minutes,
+        exam_date=exam_date,
+    )
+    await session.refresh(user)
+
+    logger.info(
+        "Onboarding yakunlandi: %s, daraja=%s, band=%s, kuniga=%s daqiqa, "
+        "imtihon=%s",
+        user.name,
+        level,
+        estimated_band,
+        daily_study_minutes,
+        user.exam_date or "belgilanmagan",
+    )
+    return user
+
+
+# =============================================================================
 #  AI UCHUN KONTEKST
 # =============================================================================
 
@@ -1073,6 +1208,10 @@ async def build_learning_context(session: AsyncSession, user: User) -> dict[str,
     # Faqat o'lchangan ko'nikmalar (attempts > 0) haqida gapiramiz.
     measured = [s for s in skill_overview if s["attempts"] > 0]
 
+    # Imtihongacha qolgan kun — repetitor shunga qarab tempni tanlaydi:
+    # "12 kun qoldi" bilan "4 oy qoldi" butunlay boshqa dars.
+    remaining = resolve_horizon(user)
+
     return {
         "weak_areas": weak_areas,
         "level": _dominant_difficulty(skill_overview) or user.level,
@@ -1080,7 +1219,10 @@ async def build_learning_context(session: AsyncSession, user: User) -> dict[str,
         "plan_title": plan_day.title if plan_day else None,
         "plan_objectives": plan_day.objectives if plan_day else [],
         "plan_note": plan_day.ai_note if plan_day else None,
-        "plan_total_days": len(STUDY_PLAN_TEMPLATE),
+        "plan_phase": plan_day.phase if plan_day else None,
+        "plan_total_days": plan_total_days(user),
+        "exam_date": user.exam_date.isoformat() if user.exam_date else None,
+        "days_until_exam": remaining,
         "streak_days": user.streak_days,
         "estimated_band": user.estimated_band,
         "target_band": user.target_band,
@@ -1227,12 +1369,20 @@ async def save_writing_submission(
     prompt: str = "",
     band_estimate: float | None = None,
     feedback_uz: str | None = None,
+    band_tr: float | None = None,
+    band_cc: float | None = None,
+    band_lr: float | None = None,
+    band_gra: float | None = None,
 ) -> WritingSubmission:
     """
     Yozma ishni saqlaydi.
 
     `word_count` bu yerda hisoblanadi — chaqiruvchi uni yuborishi shart
     emas, va ikki joyda hisoblansa ular ajralib ketardi.
+
+    To'rtta mezon bandi (`band_tr` ... `band_gra`) IXTIYORIY: model tahlil
+    tuzilishini buzmagan bo'lsa to'ldiriladi, aks holda `None` qoladi va
+    ishning o'zi baribir saqlanadi (routers/writing.py modul docstring'i).
     """
     submission = WritingSubmission(
         user_id=user_id,
@@ -1242,14 +1392,63 @@ async def save_writing_submission(
         word_count=len(body.split()),
         band_estimate=band_estimate,
         feedback_uz=feedback_uz,
+        band_tr=band_tr,
+        band_cc=band_cc,
+        band_lr=band_lr,
+        band_gra=band_gra,
     )
     session.add(submission)
     await session.commit()
     await session.refresh(submission)
     logger.info(
-        "Yozma ish saqlandi: #%s %s (%s so'z)",
+        "Yozma ish saqlandi: #%s %s (%s so'z, band=%s, mezonlar=%s)",
         submission.id,
         task_type,
         submission.word_count,
+        band_estimate,
+        "bor" if band_tr is not None else "yo'q",
     )
     return submission
+
+
+async def list_writing_submissions(
+    session: AsyncSession,
+    *,
+    user_id: int,
+    limit: int = 20,
+) -> list[WritingSubmission]:
+    """
+    O'quvchining yozma ishlari — eng yangisi birinchi.
+
+    `id` bo'yicha ham tartiblaymiz: bir sekundda ikki ish saqlansa
+    `created_at` teng bo'lishi mumkin va tartib tasodifiy bo'lardi.
+    """
+    result = await session.execute(
+        select(WritingSubmission)
+        .where(WritingSubmission.user_id == user_id)
+        .order_by(WritingSubmission.created_at.desc(), WritingSubmission.id.desc())
+        .limit(limit)
+    )
+    return list(result.scalars().all())
+
+
+async def get_writing_submission(
+    session: AsyncSession,
+    *,
+    submission_id: int,
+    user_id: int,
+) -> WritingSubmission | None:
+    """
+    Bitta yozma ish.
+
+    `user_id` bo'yicha ham filtrlanadi — aks holda ID ni bilgan har kim
+    boshqa o'quvchining ishini o'qiy olardi (`deps.get_current_user` da
+    autentifikatsiya yo'q, shuning uchun bu yagona himoya).
+    """
+    result = await session.execute(
+        select(WritingSubmission).where(
+            WritingSubmission.id == submission_id,
+            WritingSubmission.user_id == user_id,
+        )
+    )
+    return result.scalar_one_or_none()

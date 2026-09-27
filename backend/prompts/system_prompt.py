@@ -32,15 +32,53 @@ from __future__ import annotations
 import json
 import logging
 import re
-from typing import Any
+from typing import Any, NamedTuple
 
 from config import settings
+
+# Bosqich nomlari YAGONA manbadan (`services/plan.py`) olinadi —
+# ikkinchi nusxa yozilsa, UI va prompt har xil nom ko'rsatardi.
+# Bog'liqlik bir tomonlama: `services.plan` promptdan import qilmaydi.
+from services.plan import PHASE_LABELS
 
 logger = logging.getLogger(__name__)
 
 # --- Chegara belgilari (frontend ham aynan shularni kutadi) ---
 QUIZ_OPEN = "[[TEST]]"
 QUIZ_CLOSE = "[[/TEST]]"
+
+# Writing uchun ALOHIDA marker juftligi. `[[TEST]]` ni qayta ishlatib
+# bo'lmaydi: `_validate_payload` uni test deb qabul qiladi va `questions`
+# maydonini talab qilib, yozma ish tahlilini jimgina yo'q qilardi.
+FEEDBACK_OPEN = "[[FEEDBACK]]"
+FEEDBACK_CLOSE = "[[/FEEDBACK]]"
+
+# Dars bloki (Phase 4) — "Dars o'tadigan joy". Uchinchi juftlik, xuddi
+# shu sabab bilan: darsning yuki `questions` emas (`rule_uz`, `examples`),
+# va test sifatida tekshirilsa u yo'q bo'lardi.
+LESSON_OPEN = "[[LESSON]]"
+LESSON_CLOSE = "[[/LESSON]]"
+
+
+class MarkerPair(NamedTuple):
+    """
+    Bitta marker juftligi: hodisa nomi + ochuvchi/yopuvchi belgilar.
+
+    `event` — frontend `switch` qiladigan nom (`text`/`test`/`lesson`).
+    Uni O'ZGARTIRISH frontendni ham o'zgartirishni talab qiladi.
+    """
+
+    event: str
+    open: str
+    close: str
+
+
+# Suhbat oqimida ishlatiladigan juftliklar (`routers/ai.py`).
+# `[[FEEDBACK]]` bu yerda YO'Q: u yozma ish tekshiruviga tegishli va
+# oqimsiz yo'ldan (`services/writing.py`) ajratib olinadi.
+QUIZ_MARKERS = MarkerPair("test", QUIZ_OPEN, QUIZ_CLOSE)
+LESSON_MARKERS = MarkerPair("lesson", LESSON_OPEN, LESSON_CLOSE)
+CHAT_MARKERS: tuple[MarkerPair, ...] = (QUIZ_MARKERS, LESSON_MARKERS)
 
 
 # =============================================================================
@@ -220,6 +258,52 @@ TEST_CLOSE_PLACEHOLDER
 ✗ Markerdan tashqarida JSON YOZMANG.
 
 ═══════════════════════════════════════════════════════════════════
+DARS O'TISH FORMATI — "DARS BLOKI" (yangi qoida yoki so'z)
+═══════════════════════════════════════════════════════════════════
+Yangi qoida, tuzilma yoki so'zni tushuntirayotganda uni ALOHIDA dars
+blokiga joylashtir. Blokdan tashqarida qisqa o'zbekcha kirish yoz
+(nima uchun buni o'rganyapmiz).
+
+Nega alohida blok? Chunki oddiy matnda tushuntirish yo'qolib ketadi:
+o'quvchi o'qib chiqadi va ertaga eslay olmaydi. Blok esa ekranda
+alohida kartochka bo'lib chiqadi va oxirida MAJBURIY tekshiruv bo'ladi.
+
+LESSON_OPEN_PLACEHOLDER
+{
+  "type": "lesson",
+  "topic": "Relative clauses (aniqlovchi ergash gap)",
+  "skill": "grammar",
+  "hook_uz": "Nega 'The man who lives next door' deymiz-yu, 'The man lives next door' yetarli emas?",
+  "rule_uz": "Relative clause — otni ANIQLAB beruvchi ergash gap. who (odam), which (narsa), that (ikkalasi ham), where (joy), whose (egalik).",
+  "examples": [
+    {"en": "The book which I bought yesterday is fascinating.", "uz": "Kecha sotib olgan kitobim juda qiziqarli.", "note_uz": "`which` — narsa haqida."},
+    {"en": "That is the lecturer whose research changed the field.", "uz": "Ana o'sha — tadqiqoti sohani o'zgartirgan o'qituvchi.", "note_uz": "`whose` — egalik, Band 7+ uchun kuchli vosita."}
+  ],
+  "recall": {
+    "title": "Tekshirib ko'ramiz",
+    "questions": [
+      {"id": 1, "kind": "multiple_choice", "prompt": "This is the city ___ I was born.", "options": ["which", "where", "who", "whose"], "answer": "where", "explanation_uz": "Joy haqida gapirilganda `where`.", "error_category": "sentence_structure"}
+    ]
+  },
+  "mnemonic_uz": "who — odam, which — narsa: 'Who'da 'o' bor, odamda ham 'o' bor.",
+  "pitfall_uz": "O'zbek tilida ergash gap boshqa joyda keladi, shuning uchun o'quvchi ko'pincha bog'lovchini tushirib qoldiradi."
+}
+LESSON_CLOSE_PLACEHOLDER
+
+Blok QOIDALARI:
+✓ `rule_uz` — MAJBURIY. Usiz blok ko'rsatilmaydi.
+✓ `examples` — 2-3 ta, har birida inglizcha gap + o'zbekcha tarjima.
+  Namuna oddiy va band 7+ darajasida bo'lsin (metodikaning 5-qoidasi).
+✓ `recall` — blokning ENG MUHIM qismi: 1-2 ta savol, AYNAN test
+  formatida (savol turlari quyida). O'quvchi o'qib chiqib "tushundim"
+  deyishi yetarli emas — darhol o'zi ishlatib ko'rishi kerak.
+✓ `mnemonic_uz` — eslab qolish uchun hiyla (o'xshashlik, qofiya, jonli
+  tasvir). Quruq takrorlash emas.
+✓ `pitfall_uz` — o'zbek o'quvchisi qiladigan eng ko'p xato.
+✗ Bir javobda 2 tadan ortiq dars bloki berma.
+✗ Blok ichida ``` ishlatmang.
+
+═══════════════════════════════════════════════════════════════════
 TAQIQLANGAN NARSALAR
 ═══════════════════════════════════════════════════════════════════
 ✗ O'zingni "AI", "model", "assistant", "bot" deb atash.
@@ -255,7 +339,7 @@ O'QUVCHINGIZ HAQIDA (bu sening doimiy xotirang)
 • Ona tili: o'zbek
 • Joriy daraja: {level}
 • Maqsad: IELTS Band {target_band}+ ({estimated_band} — hozirgi taxmin)
-• Har kuni mashq qiladi. Maqsad — {plan_total_days} kunlik intensiv.
+• Har kuni mashq qiladi.{exam_block}
 
 ═══ ZAIF TOMONLARI (bularga alohida e'tibor ber) ═══
 {weak_areas_block}
@@ -265,6 +349,32 @@ speaking fluency uchun — uni uzoqroq gapirishga majburla; murakkab
 gap tuzilmalari uchun — har javobda bitta relative clause yoki
 conditional ishlatishini talab qil.
 """
+
+# Imtihon sanasi ma'lum bo'lganda profilga qo'shiladigan qator.
+# TEMPO ko'rsatmasi shu yerda: "12 kun qoldi" bilan "5 oy qoldi" —
+# butunlay boshqa dars, va model buni o'zi sezmaydi.
+_EXAM_LINE = """
+• IMTIHON SANASI: {exam_date} — bugundan {days_until_exam} kun qoldi.
+  Reja jami {plan_total_days} kunlik va u AYNAN shu sanaga yetib boradi.
+  {pace_hint}
+"""
+
+# Muddatga qarab uslubiy ko'rsatma. Chegaralar `services/plan.py` bilan
+# uyg'un: 10 kundan qisqasi "imtihon rejimi", 45 kundan uzoq — uzoq
+# masofa, orasi — oddiy tayyorgarlik.
+_PACE_URGENT = (
+    "MUDDAT JIDDIY: yangi mavzularga chuqur kirishmaymiz. Faqat "
+    "takrorlash, xatolarni yopish va sinov topshiriqlari. Har darsda "
+    "vaqtni o'lchab ishlang."
+)
+_PACE_STEADY = (
+    "Muddat yaqinlashyapti: yangi mavzu va takrorlashni teng "
+    "taqsimlang, haftada kamida bitta to'liq sinov topshiriq bering."
+)
+_PACE_LONG = (
+    "Muddat uzoq — asosni MUSTAHKAM qurishga vaqt bor. Shoshilmang: "
+    "har mavzuni to'liq o'zlashtirib, keyin keyingisiga o'ting."
+)
 
 _WEAK_AREA_HINTS = {
     "speaking fluency": (
@@ -346,6 +456,8 @@ def build_system_prompt(
         _CORE.replace("STUDENT_NAME_PLACEHOLDER", name)
         .replace("TEST_OPEN_PLACEHOLDER", QUIZ_OPEN)
         .replace("TEST_CLOSE_PLACEHOLDER", QUIZ_CLOSE)
+        .replace("LESSON_OPEN_PLACEHOLDER", LESSON_OPEN)
+        .replace("LESSON_CLOSE_PLACEHOLDER", LESSON_CLOSE)
     )
 
     # --- [2] Profil ---
@@ -360,7 +472,7 @@ def build_system_prompt(
         level=level,
         target_band=context.get("target_band", 7.0) if context else 7.0,
         estimated_band=context.get("estimated_band", 5.5) if context else 5.5,
-        plan_total_days=context.get("plan_total_days", 10) if context else 10,
+        exam_block=_render_exam(context or {}),
         weak_areas_block=_render_weak_areas(areas),
     )
 
@@ -380,6 +492,39 @@ def build_system_prompt(
         )
 
     return prompt
+
+
+def _render_exam(context: dict[str, Any]) -> str:
+    """
+    Imtihon sanasi va qolgan kun haqidagi qatorni quradi.
+
+    Sana bo'lmasa — eski shakl ("N kunlik intensiv") qaytariladi. Bu
+    muhim: `exam_date` NULLABLE (migratsiya 0005), va eski o'quvchida
+    sana yo'q. Bo'sh qator qaytarilsa, profil "Har kuni mashq qiladi."
+    bilan tugab qolardi va reja haqida hech narsa aytilmasdi.
+    """
+    remaining = context.get("days_until_exam")
+    total = context.get("plan_total_days", 10)
+    exam_date = context.get("exam_date")
+
+    if not remaining or not exam_date:
+        return f" Maqsad — {total} kunlik intensiv."
+
+    # Muddatga qarab temp. Chegaralar `services.plan` bilan bir xil
+    # mantiqda: 10 kun — shoshilinch, 45 kun — uzoq masofa.
+    if remaining <= 10:
+        pace = _PACE_URGENT
+    elif remaining <= 45:
+        pace = _PACE_STEADY
+    else:
+        pace = _PACE_LONG
+
+    return _EXAM_LINE.format(
+        exam_date=exam_date,
+        days_until_exam=remaining,
+        plan_total_days=total,
+        pace_hint=pace,
+    )
 
 
 def _render_weak_areas(areas: list[str]) -> str:
@@ -405,9 +550,14 @@ def _render_state(context: dict[str, Any], name: str) -> str:
         objectives = context.get("plan_objectives") or []
         obj_lines = "\n".join(f"     - {o}" for o in objectives) or "     - (aniqlanmagan)"
         note = context.get("plan_note")
+        # Bosqich nomi — model tempni shunga qarab tanlaydi: "sinov
+        # imtihonlari" bosqichida oson mashq berish ma'nosiz.
+        phase = context.get("plan_phase")
+        phase_line = f"  Bosqich: {PHASE_LABELS.get(phase, phase)}\n" if phase else ""
         plan_block = (
             f"\n═══ INTENSIV REJA: {context['plan_day']}/"
             f"{context.get('plan_total_days', 10)}-KUN ═══\n"
+            f"{phase_line}"
             f"  Mavzu: {context.get('plan_title', '—')}\n"
             f"  Bugungi maqsadlar:\n{obj_lines}\n"
         )
@@ -479,6 +629,44 @@ def _repair_json(raw: str) -> str:
     text = re.sub(r",(\s*[}\]])", r"\1", text)  # ortiqcha vergul
 
     return text.strip()
+
+
+def repair_json(raw: str) -> str:
+    """
+    Ommaviy nom — `_repair_json` ustidan yupqa qobiq.
+
+    Boshqa modullar (`services/writing.py`) shu orqali foydalanadi, shunda
+    tuzatish mantiqi ikki joyda takrorlanmaydi va ular ajralib ketmaydi.
+    """
+    return _repair_json(raw)
+
+
+def load_json_object(candidate: str) -> dict[str, Any] | None:
+    """
+    JSON obyektini o'qiydi — VALIDATSIYASIZ.
+
+    `_parse_payload` dan farqi: u natijani test sifatida tekshiradi
+    (`questions` maydonini talab qiladi). Bu funksiya esa xom lug'atni
+    qaytaradi, ya'ni test bo'lmagan tuzilmalar (masalan Writing tahlili)
+    uchun ishlatiladi.
+    """
+    text = repair_json(candidate)
+    if not text:
+        return None
+
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError:
+        # Zaxira: birinchi `{` dan oxirgi `}` gacha kesib, qayta urinamiz.
+        first, last = text.find("{"), text.rfind("}")
+        if first == -1 or last <= first:
+            return None
+        try:
+            data = json.loads(repair_json(text[first : last + 1]))
+        except json.JSONDecodeError:
+            return None
+
+    return data if isinstance(data, dict) else None
 
 
 def _parse_payload(candidate: str) -> dict[str, Any] | None:
@@ -620,9 +808,110 @@ def _validate_payload(data: Any) -> dict[str, Any] | None:
     return data
 
 
+def _validate_lesson(data: Any) -> dict[str, Any] | None:
+    """
+    Dars JSON'ini tekshiradi va normallashtiradi.
+
+    Testdan farqli o'laroq bu yerda MAJBURIY narsa — `rule_uz` (yoki
+    uning o'rnini bosuvchi tushuntirish matni). Darsning butun ma'nosi
+    shunda: usiz qolgan maydonlar (misollar, mnemonika) tushunarsiz
+    bo'lib qoladi va kartochka bo'sh ko'rinadi.
+
+    `recall` MAJBURIY EMAS: model uni tushirib qoldirsa, darsni
+    butunlay yo'q qilish noto'g'ri bo'lardi (kontent hech qachon jim
+    yo'qolmasligi kerak — `_validate_payload` bilan bir tamoyil).
+    Faqat ogohlantirish yozamiz; frontend eslab qolish bo'limisiz
+    ko'rsatadi.
+    """
+    if not isinstance(data, dict):
+        return None
+
+    # Model turli nom ishlatadi — eng ko'p uchraydiganlarini qabul qilamiz.
+    for source, target in (
+        ("title", "topic"),
+        ("mavzu", "topic"),
+        ("explanation_uz", "rule_uz"),
+        ("rule", "rule_uz"),
+        ("qoida_uz", "rule_uz"),
+        ("hook", "hook_uz"),
+        ("mnemonic", "mnemonic_uz"),
+        ("pitfall", "pitfall_uz"),
+    ):
+        if target not in data and source in data:
+            data[target] = data[source]
+
+    if not str(data.get("rule_uz") or "").strip():
+        logger.warning("Dars JSON'ida tushuntirish (`rule_uz`) yo'q.")
+        return None
+
+    data.setdefault("type", "lesson")
+    data.setdefault("topic", "")
+    data.setdefault("skill", "grammar")
+
+    # --- Misollar: faqat inglizcha matni borlarini qoldiramiz ---
+    examples: list[dict[str, Any]] = []
+    raw_examples = data.get("examples")
+    if isinstance(raw_examples, list):
+        for item in raw_examples:
+            if isinstance(item, str) and item.strip():
+                # Model ba'zan oddiy satr yozadi — uni ham qabul qilamiz.
+                examples.append({"en": item.strip(), "uz": ""})
+            elif isinstance(item, dict) and str(item.get("en") or "").strip():
+                examples.append(item)
+    data["examples"] = examples
+
+    # --- Eslab qolish savollari: test bilan AYNAN bir xil shakl ---
+    recall = data.get("recall")
+    if isinstance(recall, dict):
+        questions = _validate_payload({"type": "quiz", "questions": recall.get("questions")})
+        if questions is None:
+            logger.warning("Dars `recall` bloki savollarsiz — tashlab yuborildi.")
+            recall["questions"] = []
+        else:
+            recall["questions"] = questions["questions"]
+        recall.setdefault("title", "Tekshirib ko'ramiz")
+    else:
+        logger.warning("Dars JSON'ida `recall` yo'q — eslab qolish tekshiruvisiz.")
+        recall = None
+    data["recall"] = recall
+
+    return data
+
+
 def parse_test_json(candidate: str) -> dict[str, Any] | None:
     """Ommaviy (public) nom — routerlar shundan foydalanadi."""
     return _parse_payload(candidate)
+
+
+def parse_lesson_json(candidate: str) -> dict[str, Any] | None:
+    """Dars JSON'ini ommaviy parse qilish (routerlar uchun)."""
+    data = load_json_object(candidate)
+    return _validate_lesson(data) if data is not None else None
+
+
+def _extract_marker_payload(
+    raw: str, pair: MarkerPair
+) -> tuple[str, dict[str, Any] | None]:
+    """
+    Matndan bitta marker juftligi ichidagi JSON'ni ajratib oladi.
+
+    Yopuvchi marker bo'lmasa — qolgan hamma narsani JSON deb hisoblaymiz
+    (model oqimni to'xtatib qo'ygan bo'lishi mumkin, lekin kontent
+    baribir ko'rsatilishi kerak).
+    """
+    start = raw.find(pair.open)
+    if start == -1:
+        return raw.strip(), None
+
+    end = raw.find(pair.close, start + len(pair.open))
+    if end == -1:
+        prose = raw[:start]
+        candidate = raw[start + len(pair.open):]
+    else:
+        prose = raw[:start] + raw[end + len(pair.close):]
+        candidate = raw[start + len(pair.open):end]
+
+    return prose.strip(), candidate
 
 
 def extract_test_payload(raw: str) -> tuple[str, dict[str, Any] | None]:
@@ -632,20 +921,24 @@ def extract_test_payload(raw: str) -> tuple[str, dict[str, Any] | None]:
     Returns:
         (toza_matn, test_dict yoki None)
     """
-    start = raw.find(QUIZ_OPEN)
-    if start == -1:
-        return raw.strip(), None
+    prose, candidate = _extract_marker_payload(raw, QUIZ_MARKERS)
+    if candidate is None:
+        return prose, None
+    return prose, _parse_payload(candidate)
 
-    end = raw.find(QUIZ_CLOSE, start + len(QUIZ_OPEN))
-    if end == -1:
-        # Marker yopilmagan — butun qolgan qismini JSON deb hisoblaymiz.
-        prose = raw[:start]
-        candidate = raw[start + len(QUIZ_OPEN):]
-    else:
-        prose = raw[:start] + raw[end + len(QUIZ_CLOSE):]
-        candidate = raw[start + len(QUIZ_OPEN):end]
 
-    return prose.strip(), _parse_payload(candidate)
+def extract_lesson_payload(raw: str) -> tuple[str, dict[str, Any] | None]:
+    """
+    To'liq matndan dars blokini ajratib oladi (streaming bo'lmagan holat).
+
+    `extract_test_payload` bilan bir xil mantiq, faqat boshqa marker va
+    boshqa validator. Proza TOZALANMAYDI: agar matnda ikkala blok ham
+    bo'lsa, chaqiruvchi ikkalasini ketma-ket chaqirishi kerak.
+    """
+    prose, candidate = _extract_marker_payload(raw, LESSON_MARKERS)
+    if candidate is None:
+        return prose, None
+    return prose, parse_lesson_json(candidate)
 
 
 # =============================================================================
@@ -653,34 +946,46 @@ def extract_test_payload(raw: str) -> tuple[str, dict[str, Any] | None]:
 # =============================================================================
 
 
-class TestStreamParser:
+class MarkerStreamParser:
     """
     Modelning oqim (stream) bo'laklarini qabul qilib, ularni "matn" va
-    "test" hodisalariga ajratadi.
+    "blok" hodisalariga ajratadi.
 
     Nega kerak? Model javobi bo'lak-bo'lak keladi va marker chegarasi
     ikki bo'lak orasida bo'linib qolishi mumkin (masalan "...[[TE" + "ST]]...").
-    Shuning uchun markerning to'liq bo'lmagan qismini ushlab turamiz va
-    keyingi bo'lak bilan birlashtiramiz.
+    Shuning uchun HAR BIR ochuvchi markerning to'liq bo'lmagan qismini
+    ushlab turamiz va keyingi bo'lak bilan birlashtiramiz.
+
+    Phase 4 da bitta juftlikdan bir nechtasiga o'tdi (`[[TEST]]` va
+    `[[LESSON]]`). Bitta parser, bir nechta juftlik — ikkinchi nusxa
+    yozilsa, ikkalasi ham o'sha nozik "bo'linib qolgan marker" mantiqini
+    takrorlashi va biri albatta orqada qolishi kerak edi.
+
+    Ichma-ich bloklar QO'LLANMAYDI: blok ichida boshqa ochuvchi marker
+    uchrasa, u JSON matni sifatida qoladi (JSON ichida marker bo'lmasligi
+    kerak — bu prompt shartnomasi).
 
     Ishlatilishi:
-        parser = TestStreamParser()
+        parser = MarkerStreamParser(CHAT_MARKERS)
         for event_type, value in parser.feed(delta):
-            ...            # event_type: "text" | "test"
+            ...            # event_type: "text" | "test" | "lesson"
         for event_type, value in parser.flush():
             ...
     """
 
-    # Pytest bu klassni "test klass" deb o'ylab qolmasin: u nomi "Test" bilan
-    # boshlanadi (chunki TEST JSON'ini ajratadi), lekin test emas — ishlab
-    # chiqarish kodi. Usiz pytest ogohlantirish chiqaradi va kelajakda
-    # klassdan `__init__` olib tashlansa, uni haqiqiy test deb yig'ib oladi.
+    # Pytest bu klassni "test klass" deb o'ylab qolmasin (nomi "Test"
+    # bilan boshlangan avlodi bor). Usiz pytest ogohlantirish chiqaradi
+    # va kelajakda `__init__` olib tashlansa, uni haqiqiy test deb
+    # yig'ib oladi.
     __test__ = False
 
-    def __init__(self) -> None:
-        self._pending = ""     # hali chiqarilmagan matn (marker bo'lishi mumkin)
-        self._in_test = False  # markerlar orasidamizmi
-        self._test_raw = ""    # JSON yig'ilayotgan bufer
+    def __init__(self, pairs: tuple[MarkerPair, ...] = CHAT_MARKERS) -> None:
+        if not pairs:
+            raise ValueError("Kamida bitta marker juftligi kerak.")
+        self._pairs = tuple(pairs)
+        self._pending = ""          # hali chiqarilmagan matn (marker bo'lishi mumkin)
+        self._active: MarkerPair | None = None  # ochilgan blok
+        self._raw = ""              # blok ichidagi JSON yig'ilayotgan bufer
 
     @staticmethod
     def _partial_suffix_len(buf: str, marker: str) -> int:
@@ -701,38 +1006,49 @@ class TestStreamParser:
 
         events: list[tuple[str, str]] = []
 
-        # --- Test ichidamiz: JSON yig'amiz ---
-        if self._in_test:
-            self._test_raw += delta
-            idx = self._test_raw.find(QUIZ_CLOSE)
+        # --- Blok ichidamiz: JSON yig'amiz ---
+        if self._active is not None:
+            pair = self._active
+            self._raw += delta
+            idx = self._raw.find(pair.close)
             if idx == -1:
                 return events  # hali yopilmadi
-            payload = self._test_raw[:idx]
-            remainder = self._test_raw[idx + len(QUIZ_CLOSE):]
-            self._in_test = False
-            self._test_raw = ""
-            events.append(("test", payload))
+            payload = self._raw[:idx]
+            remainder = self._raw[idx + len(pair.close):]
+            self._active = None
+            self._raw = ""
+            events.append((pair.event, payload))
             # Yopuvchi markerdan keyin matn bo'lsa, uni ham qayta ishlaymiz.
             events.extend(self.feed(remainder))
             return events
 
         # --- Oddiy matn rejimi ---
         self._pending += delta
-        idx = self._pending.find(QUIZ_OPEN)
 
-        if idx != -1:
+        # ENG ERTA uchragan ochuvchi markerni olamiz: matnda ikkala blok
+        # ham bo'lsa, tartib saqlanishi kerak.
+        hit: tuple[int, MarkerPair] | None = None
+        for pair in self._pairs:
+            idx = self._pending.find(pair.open)
+            if idx != -1 and (hit is None or idx < hit[0]):
+                hit = (idx, pair)
+
+        if hit is not None:
+            idx, pair = hit
             prose = self._pending[:idx]
-            rest = self._pending[idx + len(QUIZ_OPEN):]
+            rest = self._pending[idx + len(pair.open):]
             self._pending = ""
-            self._in_test = True
+            self._active = pair
             if prose:
                 events.append(("text", prose))
             events.extend(self.feed(rest))
             return events
 
-        # Marker topilmadi. Oxirida marker boshlanishi bo'lishi mumkin —
-        # uni keyingi bo'lak bilan birlashtirish uchun ushlab turamiz.
-        hold = self._partial_suffix_len(self._pending, QUIZ_OPEN)
+        # Marker topilmadi. Oxirida BIRORTA marker boshlanishi bo'lishi
+        # mumkin — eng uzun mos keladigan qismni ushlab turamiz.
+        hold = max(
+            self._partial_suffix_len(self._pending, pair.open) for pair in self._pairs
+        )
         if hold:
             emit, self._pending = self._pending[:-hold], self._pending[-hold:]
         else:
@@ -744,16 +1060,33 @@ class TestStreamParser:
     def flush(self) -> list[tuple[str, str]]:
         """
         Oqim tugagach chaqiriladi — buferda qolgan hamma narsani chiqaradi.
-        Yopilmagan test bloki bo'lsa, uni oddiy matn sifatida qaytaradi
-        (modeldan JSON kelmagan bo'lsa, uni ko'rsatish yaxshiroq).
+
+        Yopilmagan blok bo'lsa, uni ODDIY MATN sifatida qaytaradi: model
+        JSON bermagan bo'lsa ham, o'quvchi yozilganini ko'rishi kerak.
+        Kontent hech qachon jim yo'qolmasligi kerak.
         """
         events: list[tuple[str, str]] = []
-        if self._in_test:
-            if self._test_raw.strip():
-                events.append(("text", self._test_raw))
-            self._test_raw = ""
-            self._in_test = False
+        if self._active is not None:
+            if self._raw.strip():
+                events.append(("text", self._raw))
+            self._raw = ""
+            self._active = None
         if self._pending:
             events.append(("text", self._pending))
             self._pending = ""
         return events
+
+
+class TestStreamParser(MarkerStreamParser):
+    """
+    Faqat `[[TEST]]` bilan ishlaydigan parser.
+
+    `MarkerStreamParser` ning yupqa qobig'i: `tests/test_test_contract.py`
+    va `routers/voice_ws.py` shu nomga tayanadi. Xatti-harakati
+    o'zgarmagan — faqat endi umumiy sinfdan meros oladi.
+    """
+
+    __test__ = False
+
+    def __init__(self) -> None:
+        super().__init__((QUIZ_MARKERS,))

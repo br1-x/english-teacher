@@ -1,0 +1,251 @@
+/**
+ * Ikonalar — qo'lda yozilgan inline SVG.
+ *
+ * Nega `lucide-react` kabi paket emas? Ilova to'liq lokal ishlashi kerak
+ * va har bir qo'shimcha bog'liqlik Docker build'ini ham, `npm ci` ni ham
+ * sekinlashtiradi. Bu yerdagi 20 ta ikona uchun bitta paket ortiqcha.
+ *
+ * Uslub YAGONA bo'lishi kerak (aks holda menyu "yig'ilgan" ko'rinmaydi):
+ *   - 24x24 ko'rinish maydoni
+ *   - `stroke="currentColor"` — rangni ota-elementdan oladi
+ *   - 1.75 qalinlik, yumaloq uchlar
+ * Shuning uchun hammasi `Icon` qobig'i orqali chiziladi.
+ */
+
+import type { SVGProps } from 'react'
+
+type IconProps = SVGProps<SVGSVGElement>
+
+/** Umumiy qobiq — barcha ikonalar shu orqali chiziladi (uslub bir xil bo'lsin). */
+function Icon({ children, ...props }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.75}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      {...props}
+    >
+      {children}
+    </svg>
+  )
+}
+
+/* =============================================================================
+ *  Bo'limlar (sidebar)
+ * ========================================================================== */
+
+/** Repetitor — bitiruv qalpog'i. */
+export function IconTutor(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M12 4 2 9l10 5 10-5-10-5Z" />
+      <path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5" />
+      <path d="M22 9v5" />
+    </Icon>
+  )
+}
+
+/** Speaking — mikrofon. */
+export function IconSpeaking(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="9" y="2.5" width="6" height="11" rx="3" />
+      <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0" />
+      <path d="M12 18v3.5" />
+    </Icon>
+  )
+}
+
+/** Listening — quloqchin. */
+export function IconListening(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M4 14v-2a8 8 0 0 1 16 0v2" />
+      <path d="M4 14h2.5a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-5Z" />
+      <path d="M20 14h-2.5a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1H19a1 1 0 0 0 1-1v-5Z" />
+    </Icon>
+  )
+}
+
+/** Reading — ochiq kitob. */
+export function IconReading(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M12 6.5C10.5 5 8.5 4.5 5.5 4.5A1.5 1.5 0 0 0 4 6v11.5a1.5 1.5 0 0 0 1.5 1.5c3 0 5 .5 6.5 2 1.5-1.5 3.5-2 6.5-2a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5c-3 0-5 .5-6.5 2Z" />
+      <path d="M12 6.5v15" />
+    </Icon>
+  )
+}
+
+/** Grammar — "A" harfi va tag chizig'i. */
+export function IconGrammar(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M6 18 12 5l6 13" />
+      <path d="M8.5 13.5h7" />
+      <path d="M5 21.5h14" />
+    </Icon>
+  )
+}
+
+/** Vocabulary — ustma-ust kartochkalar (flashcard). */
+export function IconVocabulary(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="3" y="7" width="14" height="14" rx="2.5" />
+      <path d="M7 4.5h11A2.5 2.5 0 0 1 20.5 7v11" />
+      <path d="M7 12.5h6" />
+      <path d="M7 16.5h4" />
+    </Icon>
+  )
+}
+
+/** Writing — qalam va chiziq. */
+export function IconWriting(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z" />
+      <path d="M14.5 5.5l3 3" />
+      <path d="M4 22h16" />
+    </Icon>
+  )
+}
+
+/* =============================================================================
+ *  Interfeys
+ * ========================================================================== */
+
+/** Streak — olov. */
+export function IconFlame(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M12 2.5c2.5 3 5.5 5.5 5.5 9.5a5.5 5.5 0 0 1-11 0c0-1.8.8-3.2 1.8-4.4" />
+      <path d="M12 21a3 3 0 0 0 3-3c0-1.5-1-2.4-1.8-3.3-.5.9-1.2 1.3-1.7 1.3-.8 0-1.5-.7-1.5-1.7-1 1-1.5 2-1.5 3.2A3 3 0 0 0 12 21Z" />
+    </Icon>
+  )
+}
+
+/** Maqsad — nishon. */
+export function IconTarget(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="12" cy="12" r="8.5" />
+      <circle cx="12" cy="12" r="4.5" />
+      <circle cx="12" cy="12" r="1" fill="currentColor" />
+    </Icon>
+  )
+}
+
+/** Vaqt / kunlik me'yor. */
+export function IconClock(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 7.5V12l3 2" />
+    </Icon>
+  )
+}
+
+/** Tasdiqlangan qadam / to'g'ri javob. */
+export function IconCheck(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="m4.5 12.5 5 5 10-11" />
+    </Icon>
+  )
+}
+
+/** Xato / noto'g'ri javob. */
+export function IconClose(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M6 6l12 12M18 6 6 18" />
+    </Icon>
+  )
+}
+
+/** Ogohlantirish. */
+export function IconWarning(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" />
+      <path d="M12 9v4.5" />
+      <path d="M12 17.2h.01" />
+    </Icon>
+  )
+}
+
+/** Yuklanmoqda — aylanadigan yoy (`animate-spin` bilan ishlatiladi). */
+export function IconSpinner(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5" />
+    </Icon>
+  )
+}
+
+/** Keyingi qadam — o'ngga o'q. */
+export function IconArrowRight(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M4.5 12h15" />
+      <path d="m13.5 6 6 6-6 6" />
+    </Icon>
+  )
+}
+
+/** Orqaga — chapga o'q. */
+export function IconArrowLeft(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M19.5 12h-15" />
+      <path d="m10.5 18-6-6 6-6" />
+    </Icon>
+  )
+}
+
+/** Yangilash / qayta urinish. */
+export function IconRefresh(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1" />
+      <path d="M20.5 4.5V10H15" />
+    </Icon>
+  )
+}
+
+/** Yorqinlik / AI belgisi — uchqun. */
+export function IconSparkle(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M12 3.5 13.9 9l5.6 2-5.6 2-1.9 5.5L10.1 13l-5.6-2 5.6-2Z" />
+      <path d="M19 4v3M17.5 5.5h3" />
+    </Icon>
+  )
+}
+
+/** Menyu ochish/yopish (mobil). */
+export function IconMenu(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M4 7h16M4 12h16M4 17h16" />
+    </Icon>
+  )
+}
+
+/** Diagramma — taraqqiyot ko'rsatkichlari. */
+export function IconChart(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M4 20V4" />
+      <path d="M4 20h16" />
+      <path d="M8 20v-6" />
+      <path d="M13 20V8" />
+      <path d="M18 20v-9" />
+    </Icon>
+  )
+}

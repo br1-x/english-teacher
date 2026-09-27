@@ -47,9 +47,12 @@ from database import SessionLocal, get_session
 from deps import get_current_user
 from models import Conversation, User
 from prompts import (
-    TestStreamParser,
+    CHAT_MARKERS,
+    MarkerStreamParser,
     build_system_prompt,
+    extract_lesson_payload,
     extract_test_payload,
+    parse_lesson_json,
     parse_test_json,
 )
 from schemas import ChatRequest, ChatResponse
@@ -150,9 +153,34 @@ async def chat_stream(
     # 4-6) Oqim
     # ------------------------------------------------------------------
     async def event_stream() -> AsyncIterator[str]:
-        parser = TestStreamParser()
+        parser = MarkerStreamParser(CHAT_MARKERS)
         prose_parts: list[str] = []
         test_payload: dict[str, Any] | None = None
+        lesson_payload: dict[str, Any] | None = None
+
+        # Blok turiga qarab tekshiruvchi. `test` va `lesson` bir xil
+        # oqimdan keladi, lekin tekshiruvchilari boshqa — va bu FARQ
+        # muhim: `_validate_payload` darsni "savolsiz" deb rad etardi.
+        validators = {
+            "test": parse_test_json,
+            "lesson": parse_lesson_json,
+        }
+
+        def _accept(kind: str, value: str) -> dict[str, Any] | None:
+            """
+            Blokni tekshiradi. Buzuq bo'lsa — MATN sifatida qaytaradi.
+
+            Kontent hech qachon jim yo'qolmasligi kerak: model noto'g'ri
+            JSON bersa ham, o'quvchi yozilganini ko'rishi kerak.
+            """
+            payload = validators.get(kind, lambda _: None)(value)
+            if payload:
+                return payload
+            logger.warning(
+                "%s bloki buzuq JSON, matn sifatida yuborilmoqda.", kind
+            )
+            prose_parts.append(value)
+            return None
 
         try:
             yield _ndjson(
@@ -172,27 +200,33 @@ async def chat_stream(
                     if kind == "text":
                         prose_parts.append(value)
                         yield _ndjson({"type": "text", "delta": value})
+                        continue
+
+                    payload = _accept(kind, value)
+                    if payload is None:
+                        yield _ndjson({"type": "text", "delta": value})
+                        continue
+                    if kind == "test":
+                        test_payload = payload
                     else:
-                        payload = parse_test_json(value)
-                        if payload:
-                            test_payload = payload
-                            yield _ndjson({"type": "test", "data": payload})
-                        else:
-                            # JSON buzuq — hech narsa yo'qolmasin.
-                            logger.warning("Test JSON buzuq, matn sifatida yuborilmoqda.")
-                            prose_parts.append(value)
-                            yield _ndjson({"type": "text", "delta": value})
+                        lesson_payload = payload
+                    yield _ndjson({"type": kind, "data": payload})
 
             # Buferda qolgan narsalarni chiqaramiz.
             for kind, value in parser.flush():
                 if kind == "text":
                     prose_parts.append(value)
                     yield _ndjson({"type": "text", "delta": value})
+                    continue
+                payload = _accept(kind, value)
+                if payload is None:
+                    yield _ndjson({"type": "text", "delta": value})
+                    continue
+                if kind == "test":
+                    test_payload = payload
                 else:
-                    payload = parse_test_json(value)
-                    if payload:
-                        test_payload = payload
-                        yield _ndjson({"type": "test", "data": payload})
+                    lesson_payload = payload
+                yield _ndjson({"type": kind, "data": payload})
 
             # ----------------------------------------------------------
             # Assistant javobini saqlash — YANGI sessiya (yuqoridagi
@@ -231,6 +265,9 @@ async def chat_stream(
                     "text": full_text,
                     "message_id": message_id,
                     "has_test": test_payload is not None,
+                    # Dars bloki alohida belgilanadi: frontend "dars
+                    # o'tildi" statistikasini shundan hisoblaydi.
+                    "has_lesson": lesson_payload is not None,
                 }
             )
 
@@ -306,6 +343,10 @@ async def chat(
         raise HTTPException(status_code=503, detail=str(exc)) from exc
 
     text, payload = extract_test_payload(raw)
+    # Dars bloki ham ajratiladi: `[[LESSON]]` matnda qolib ketsa,
+    # o'quvchi xom JSON'ni o'qib qolardi. Ikkalasi ham bo'lishi mumkin
+    # (dars + tekshiruv), shuning uchun ketma-ket chaqiramiz.
+    text, lesson = extract_lesson_payload(text)
 
     await add_message(
         session,
@@ -319,6 +360,7 @@ async def chat(
     return ChatResponse(
         text=text,
         test=payload,
+        lesson=lesson,
         raw=raw,
         model=settings.ollama_model,
         conversation_id=conversation.id,

@@ -295,32 +295,29 @@ async def vocabulary_review(
 
 
 # =============================================================================
-#  10 KUNLIK REJA
+#  INTENSIV REJA (imtihon sanasigacha)
 # =============================================================================
 
 
-@router.get("/plan", response_model=list[PlanDayOut], summary="10 kunlik reja")
+@router.get("/plan", response_model=list[PlanDayOut], summary="Intensiv reja")
 async def plan(
     user: User = Depends(get_current_user),
     session: AsyncSession = Depends(get_session),
 ) -> list[PlanDayOut]:
-    """Butun intensiv reja va uning bajarilish holati."""
+    """
+    Butun intensiv reja va uning bajarilish holati.
+
+    Reja uzunligi O'ZGARUVCHAN: imtihon sanasigacha qolgan kunlarga
+    qarab quriladi (`services.plan`), shuning uchun bu yerda "10 kun"
+    deb qat'iy aytilmaydi. Haftalik bloklar `span_days > 1` bilan
+    belgilanadi.
+    """
     days = await get_plan(session, user.id)
     current = await get_current_plan_day(session, user.id)
     current_number = current.day_number if current else None
 
     return [
-        PlanDayOut(
-            day_number=d.day_number,
-            title=d.title,
-            focus_skills=d.focus_skills or [],
-            objectives=d.objectives or [],
-            ai_note=d.ai_note,
-            is_completed=d.is_completed,
-            completed_at=d.completed_at.isoformat() if d.completed_at else None,
-            notes=d.notes,
-            is_current=(d.day_number == current_number),
-        )
+        PlanDayOut.from_model(d, is_current=(d.day_number == current_number))
         for d in days
     ]
 
@@ -337,17 +334,7 @@ async def complete_day(
     if day is None:
         raise HTTPException(status_code=404, detail=f"{day_number}-kun topilmadi.")
 
-    return PlanDayOut(
-        day_number=day.day_number,
-        title=day.title,
-        focus_skills=day.focus_skills or [],
-        objectives=day.objectives or [],
-        ai_note=day.ai_note,
-        is_completed=day.is_completed,
-        completed_at=day.completed_at.isoformat() if day.completed_at else None,
-        notes=day.notes,
-        is_current=False,
-    )
+    return PlanDayOut.from_model(day)
 
 
 # =============================================================================

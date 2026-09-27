@@ -34,7 +34,7 @@ curl -X POST http://localhost:8000/api/ai/chat \
   -d '{"messages":[{"role":"user","content":"Present Perfect nima?"}]}'
 ```
 
-**Tests** live in `backend/tests/` and cover the pure logic — grading, SRS scheduling, the `[[TEST]]` parser (63 test functions across three files, four of them parametrized). They need no services and run in under a second:
+**Tests** live in `backend/tests/` and cover the pure logic — grading, SRS scheduling, the marker parsers, the exam-driven planner (~300 test functions across eleven files; more once `parametrize` expands). They need no services and run in under a second:
 
 ```bash
 docker compose exec backend pytest -q
@@ -89,15 +89,25 @@ Event types the frontend switches on: `start` (carries `conversation_id`), `text
 
 ### The `[[TEST]]` contract
 
-The model emits quiz JSON between literal `[[TEST]]` / `[[/TEST]]` markers, not in a ```json fence — the model uses fences for ordinary prose, so they can't be reliably distinguished. **Do not change these markers** without changing them in three places at once: `prompts/system_prompt.py` (`QUIZ_OPEN`/`QUIZ_CLOSE`, injected into the prompt via `TEST_OPEN_PLACEHOLDER`), `TestStreamParser`, and the frontend.
+The model emits quiz JSON between literal `[[TEST]]` / `[[/TEST]]` markers, not in a ```json fence — the model uses fences for ordinary prose, so they can't be reliably distinguished. **Do not change these markers** without changing them in three places at once: `prompts/system_prompt.py` (`QUIZ_OPEN`/`QUIZ_CLOSE`, injected into the prompt via `TEST_OPEN_PLACEHOLDER`), `MarkerStreamParser` (via `QUIZ_MARKERS`), and the frontends. The same applies to `[[LESSON]]` (`LESSON_MARKERS`, rendered by `LessonCard`, not by `TestStreamParser`).
 
-`TestStreamParser` exists because a marker can be split across two stream deltas (`"...[[TE"` + `"ST]]..."`). It holds back any trailing partial-marker suffix and re-feeds it. Streaming code that touches test boundaries must go through it.
+`MarkerStreamParser` exists because a marker can be split across two stream deltas (`"...[[TE"` + `"ST]]..."`). It holds back any trailing partial-marker suffix and re-feeds it. Streaming code that touches marker boundaries must go through it. It takes the marker pairs as a constructor argument (`CHAT_MARKERS` for the chat stream); `TestStreamParser` is a thin subclass pinned to `(QUIZ_MARKERS,)` for callers that only speak tests.
 
 Malformed JSON is repaired (`_repair_json`), then validated (`_validate_payload`). If it still fails, the raw text is emitted as prose rather than dropped — content must never silently disappear.
 
 ### Duplicated answer-checking — a real invariant
 
-`checkAnswer` in `frontend/app.js` and `check_answer` in `backend/crud.py` implement the same rules independently: `drag_drop` compares as unordered dicts, `fill_blank`/`multiple_choice`/`true_false` are normalized string equality, `short_answer` passes at ≥60% keyword hits. The frontend grades instantly for UX; the backend re-grades on `POST /api/progress/tests` to store results. **Change one, change the other** — otherwise the score on screen and the score in the DB diverge.
+`check_answer` in `backend/crud.py` is the source of truth, and **two** frontends reimplement it: `checkAnswer` in the legacy `frontend/app.js`, and `checkAnswer` in `web/src/features/quiz/grade.ts` (which also mirrors `_normalize` and `_canonical_tfng` as `normalize` / `canonicalTfng`). The rules: `drag_drop`/`matching_headings` compare as unordered dicts, `true_false_not_given` is canonicalised to three states first, `fill_blank`/`multiple_choice`/`true_false` are normalized string equality, `short_answer` passes at ≥60% keyword hits. The frontends grade instantly for UX; the backend re-grades on `POST /api/progress/tests` to store results. **Change one, change all three** — otherwise the score on screen and the score in the DB diverge. The legacy `app.js` copy is the least complete (no `matching_headings`, no TFNG canonicalisation) because its renderer never produced those questions; `grade.ts` matches the backend.
+
+### The `[[LESSON]]` block
+
+`[[LESSON]]`/`[[/LESSON]]` is the third marker pair (after `[[TEST]]` and `[[FEEDBACK]]`), carrying an interactive teaching block: hook → rule → examples → an active-recall quiz → mnemonic → pitfall. It exists separately from `[[TEST]]` because `_validate_payload` requires `questions` and would discard a lesson payload.
+
+One parser handles both: `MarkerStreamParser(pairs)` buffers partial-marker suffixes across several pairs at once, and `TestStreamParser` is now a thin subclass pinned to `(QUIZ_MARKERS,)` so existing callers and tests keep their behaviour. `routers/ai.py` emits `{"type": "lesson", "data": {...}}` and validates each block with its own validator (`parse_lesson_json` vs `parse_test_json`) — a malformed lesson falls back to prose, like a malformed test.
+
+`recall.questions` deliberately reuses the `[[TEST]]` question contract: one renderer, one grader, no second code path. The React `LessonCard` **hides the mnemonic and pitfall until the recall quiz is graded** — that is the point of the feature, not a styling choice. A lesson with no `recall` renders fully with nothing locked.
+
+The legacy `app.js` has no lesson card; it converts the payload to markdown via `renderLessonAsText` so the content still reaches users of the old UI. It does **not** re-render the recall quiz as an interactive test — that would open a second grading path.
 
 ### Async session handling in streams
 

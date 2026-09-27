@@ -409,6 +409,59 @@ function appendErrorMessage(message) {
  * ========================================================================== */
 
 /**
+ * Dars blokini (`[[LESSON]]`) MATN ko'rinishida yozadi.
+ *
+ * Nega to'liq kartochka emas? Bu eski UI — u bosqichma-bosqich
+ * almashtirilmoqda (`web/` dagi React ilovasi `LessonCard` bilan).
+ * Lekin kontent YO'QOLMASLIGI kerak: system prompt endi modeldan dars
+ * blokini so'raydi, va bu yerda uni e'tiborsiz qoldirsak, o'quvchi
+ * savoliga javobning katta qismini ko'rmay qolardi.
+ *
+ * Shu sababli dars markdown sifatida qo'shiladi — u `renderMarkdown`
+ * orqali o'tadi, ya'ni qalin/kursiv/ro'yxat ishlaydi.
+ *
+ * @param {object} data — backend tekshirgan dars JSON'i
+ * @returns {string} markdown matn
+ */
+function renderLessonAsText(data) {
+  const parts = [];
+
+  const topic = (data.topic || '').trim();
+  parts.push(`📘 **${topic || 'Dars'}**`);
+
+  if (data.hook_uz) parts.push(data.hook_uz);
+  if (data.rule_uz) parts.push(`**Qoida.** ${data.rule_uz}`);
+
+  const examples = data.examples || [];
+  if (examples.length) {
+    const lines = examples
+      .map((ex) => {
+        if (typeof ex === 'string') return `- ${ex}`;
+        const note = ex.note_uz ? ` — ${ex.note_uz}` : '';
+        const uz = ex.uz ? ` (${ex.uz})` : '';
+        return `- ${ex.en}${uz}${note}`;
+      })
+      .join('\n');
+    parts.push(`**Misollar**\n${lines}`);
+  }
+
+  // Eslab qolish savollari — bu yerda FAQAT matn. Interaktiv testni
+  // qayta chizish eski UI'da ikkinchi baholash yo'lini ochardi, va
+  // CLAUDE.md dagi "bitta tekshiruv qoidasi" invarianti buzilardi.
+  const recall = data.recall || {};
+  const questions = recall.questions || [];
+  if (questions.length) {
+    const lines = questions.map((q) => `- ${q.prompt}`).join('\n');
+    parts.push(`**${recall.title || 'Tekshirib ko\'ramiz'}**\n${lines}`);
+  }
+
+  if (data.mnemonic_uz) parts.push(`🔑 **Eslab qolish.** ${data.mnemonic_uz}`);
+  if (data.pitfall_uz) parts.push(`⚠️ **Odatiy xato.** ${data.pitfall_uz}`);
+
+  return parts.join('\n\n');
+}
+
+/**
  * Testni chat oqimida chizadi.
  * @param {object} payload — backend tekshirgan va normallashtirgan test JSON'i
  */
@@ -1527,6 +1580,16 @@ async function sendMessage(text, { isVoice = false, confidence = null } = {}) {
             // (`document`) qilsak, oldingi testlardagi so'zlarga har safar
             // yangi tinglovchi qo'shilib, bosish ishlamay qolardi.
             initDragDrop(renderTest(event.data));
+            break;
+
+          case 'lesson':
+            // Dars bloki matnga aylantirilib qo'shiladi — kontent
+            // yo'qolmasligi kerak (yuqoridagi izohga qarang).
+            appendAssistantText(
+              assistantEl,
+              (rawRef.text.trim() ? '\n\n' : '') + renderLessonAsText(event.data),
+              rawRef
+            );
             break;
 
           case 'done':

@@ -41,9 +41,11 @@ from database import SessionLocal, dispose_db, init_db
 from routers import ai as ai_router
 from routers import coach as coach_router
 from routers import content as content_router
+from routers import onboarding as onboarding_router
 from routers import progress as progress_router
 from routers import voice as voice_router
 from routers import voice_ws as voice_ws_router
+from routers import writing as writing_router
 from services import stt
 from services.ollama_client import ollama
 
@@ -205,6 +207,10 @@ app.include_router(progress_router.router)
 app.include_router(coach_router.router)
 # Kontent (scraper + Reading/Listening generatsiyasi) — Phase 2.
 app.include_router(content_router.router)
+# Writing (vazifa matni + yozma ish tahlili) — Phase 3.1.
+app.include_router(writing_router.router)
+# Onboarding + diagnostika (birinchi ishga tushirish) — Phase 3.3.
+app.include_router(onboarding_router.router)
 # Ovozli WebSocket (/ws/voice) — alohida router, chunki REST emas.
 app.include_router(voice_ws_router.router)
 
