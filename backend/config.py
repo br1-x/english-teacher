@@ -62,10 +62,50 @@ class Settings(BaseSettings):
     tts_voice_uz: str = "uz-UZ-SardorNeural"
     tts_voice_en: str = "en-GB-SoniaNeural"
 
+    # ------------------------------------------------- Ovozli suhbat (WebSocket)
+    # Bitta "utterance" (foydalanuvchi bir marta gapirgani) uchun maksimal
+    # audio hajmi. REST /api/voice/stt dagi cheklov bilan bir xil mantiq.
+    voice_ws_max_audio_bytes: int = 25 * 1024 * 1024
+    # Foydalanuvchi gapira boshlaganda AI javobini to'xtatish (barge-in).
+    # O'chirilsa, AI gapirib bo'lguncha kutadi.
+    voice_barge_in_enabled: bool = True
+    # TTS'ga yuboriladigan eng qisqa gap (belgi). Bundan qisqaroqlari
+    # keyingi gapga qo'shiladi — aks holda "Ha." kabi bo'laklar uchun
+    # alohida MP3 yaratilib, ovoz maydalanib ketadi.
+    tts_sentence_min_chars: int = 12
+    # Gap shu uzunlikdan oshsa, tinish belgisi bo'lmasa ham majburan
+    # bo'lib yuboriladi (model vergul qo'ymay uzun yozib yuborsa).
+    tts_sentence_max_chars: int = 240
+
+    # ------------------------------------------- Kontent (scraper, Phase 2.1-2.3)
+    # Saytga murojaat qilganda o'zimizni tanishtiramiz. Yashirin scraper
+    # sayt egalari uchun muammo va bloklanishga olib keladi — shuning uchun
+    # User-Agent aniq va aloqa manzili ko'rsatilgan bo'lishi kerak.
+    content_user_agent: str = (
+        "EasyVocabularyBot/0.4 (shaxsiy ta'lim loyihasi; "
+        "bitta o'quvchi uchun IELTS repetitori)"
+    )
+    # >= 1 so'rov/sekund: ketma-ket so'rovlar orasidagi eng qisqa pauza.
+    content_min_request_interval: float = 1.0
+    content_timeout: float = 30.0
+    # Keshdagi maqola shu kundan keyin eskirgan hisoblanadi.
+    content_cache_ttl_days: int = 30
+    # Ajratilgan matn bundan qisqa bo'lsa — extraction muvaffaqiyatsiz
+    # hisoblanadi va keyingi qatlamga (trafilatura) o'tamiz.
+    content_min_body_chars: int = 400
+    # Reading mashqi uchun eng kam so'z soni. `content_min_body_chars` dan
+    # FARQLI maqsad: u "ajratish ishladimi?" ni, bu esa "bu haqiqatan
+    # READING MATNIMI?" ni tekshiradi. IELTS matni ~700-900 soz; 179 so'zlik
+    # "Answer Key" sahifasi birinchisidan o'tib ketgan edi (jonli tekshiruv).
+    content_min_passage_words: int = 250
+
     # ------------------------------------------------------------------ Yo'llar
     data_dir: Path = Path("/app/data")
     media_dir: Path = Path("/app/data/media")
     tts_cache_dir: Path = Path("/app/data/tts_cache")
+    # Yuklab olingan sahifalarning xom (raw) nusxasi. Maqsad — matnni qayta
+    # ajratish uchun saytga qayta murojaat qilmaslik (2.3 "cache-first").
+    content_cache_dir: Path = Path("/app/data/content_cache")
     frontend_dir: Path = Path("/app/frontend")
     # React SPA'ning yig'ilgan nusxasi (Phase 0.4 dan boshlab).
     # DIQQAT: ataylab /app dan TASHQARIDA — docker-compose `./backend:/app` ni
@@ -98,7 +138,12 @@ class Settings(BaseSettings):
 
     def ensure_directories(self) -> None:
         """Kerakli papkalar mavjudligini kafolatlaydi (idempotent)."""
-        for path in (self.data_dir, self.media_dir, self.tts_cache_dir):
+        for path in (
+            self.data_dir,
+            self.media_dir,
+            self.tts_cache_dir,
+            self.content_cache_dir,
+        ):
             path.mkdir(parents=True, exist_ok=True)
 
 

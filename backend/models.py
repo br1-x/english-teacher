@@ -9,7 +9,10 @@ Jadvallar xaritasi:
                │
                ├──► vocabulary          (SRS bilan takrorlash)
                ├──► skill_stats         (zaif tomonlarni kuzatish)
-               └──► study_plan          (10 kunlik intensiv reja)
+               ├──► study_plan          (10 kunlik intensiv reja)
+               └──► writing_submissions (yozma ishlar)
+
+    articles   (mustaqil — scraper yuklagan o'quv matnlari, Phase 2)
 
 Dizayn tamoyillari:
   - Har bir jadval bitta savolga javob beradi.
@@ -103,6 +106,9 @@ class User(Base):
         back_populates="user", cascade="all, delete-orphan", lazy="selectin"
     )
     plan_days: Mapped[list["StudyPlanDay"]] = relationship(
+        back_populates="user", cascade="all, delete-orphan"
+    )
+    writing_submissions: Mapped[list["WritingSubmission"]] = relationship(
         back_populates="user", cascade="all, delete-orphan"
     )
 
@@ -476,3 +482,95 @@ class StudyPlanDay(Base):
     def __repr__(self) -> str:
         mark = "✓" if self.is_completed else "·"
         return f"<StudyPlanDay {mark} {self.day_number}. {self.title}>"
+
+
+# =============================================================================
+#  9) ARTICLES — scraper yuklagan o'quv matnlari (Phase 2)
+# =============================================================================
+
+
+class Article(Base):
+    """
+    Tashqi manbadan yuklangan o'quv matni.
+
+    Nega alohida jadval, `conversations.passage_text` yetarli emasmi?
+    U SUHBATGA bog'langan: har yangi suhbatda matn qaytadan yuklanardi.
+    Bu jadval matnni bir marta saqlaydi va qayta ishlatadi — bu scraper
+    odobi uchun ham muhim (2.3): saytga bir marta murojaat qilib, keyin
+    o'sha nusxadan ko'p marta foydalanamiz.
+
+    `url` — tabiiy kalit. Bir xil maqola ikki marta saqlanmaydi, va
+    `INSERT ... ON CONFLICT` bilan "yukla yoki yangila" qilish mumkin.
+    """
+
+    __tablename__ = "articles"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+
+    url: Mapped[str] = mapped_column(String(600), unique=True, index=True)
+    title: Mapped[str] = mapped_column(String(300), default="")
+    body: Mapped[str] = mapped_column(Text)
+
+    # Qayerdan olingan: ieltsextremes | manual | ...
+    source: Mapped[str] = mapped_column(String(40), default="manual", index=True)
+    # Qaysi qatlam ajratgan: site | trafilatura | manual.
+    # Bu maydon 2.2 dagi ikki qatlamli tizimni kuzatish uchun kerak:
+    # agar ko'p yozuv "trafilatura" bo'lib qolsa — 1-qatlam selektorlari
+    # eskirgan, tuzatish vaqti kelgan.
+    extractor: Mapped[str] = mapped_column(String(20), default="manual")
+
+    word_count: Mapped[int] = mapped_column(Integer, default=0)
+    # A2 | B1 | B2 | C1 — matn uzunligi va so'z boyligidan hisoblangan taxmin.
+    difficulty: Mapped[str] = mapped_column(String(4), default="B1", index=True)
+
+    fetched_at: Mapped[dt.datetime] = mapped_column(
+        DateTime, server_default=func.now(), nullable=False, index=True
+    )
+    created_at: Mapped[dt.datetime] = mapped_column(
+        DateTime, server_default=func.now(), nullable=False
+    )
+
+    def __repr__(self) -> str:
+        return f"<Article {self.source} {self.word_count}w {self.title[:40]!r}>"
+
+
+# =============================================================================
+#  10) WRITING_SUBMISSIONS — yozma ishlar (Phase 2)
+# =============================================================================
+
+
+class WritingSubmission(Base):
+    """
+    Writing topshirig'i (Task 1 / Task 2) va uning tahlili.
+
+    Ataylab YENGIL jadval: bu yerda faqat yozma ishning o'zi va AI
+    izohi saqlanadi. "Zaif tomonlar" va xatolar jurnali bu yerdan
+    hisoblanmaydi — ular `skill_stats` / `test_answers` dan olinadi
+    (models.py boshidagi tamoyil: ma'lumot ikki joyda saqlanmasin).
+    """
+
+    __tablename__ = "writing_submissions"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), index=True
+    )
+
+    # task1 | task2
+    task_type: Mapped[str] = mapped_column(String(8), default="task2", index=True)
+    prompt: Mapped[str] = mapped_column(Text, default="")
+    body: Mapped[str] = mapped_column(Text)
+    word_count: Mapped[int] = mapped_column(Integer, default=0)
+
+    # IELTS band taxmini (4.0 - 9.0) va o'zbekcha izoh.
+    band_estimate: Mapped[float | None] = mapped_column(Float, nullable=True)
+    feedback_uz: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+    created_at: Mapped[dt.datetime] = mapped_column(
+        DateTime, server_default=func.now(), nullable=False, index=True
+    )
+
+    user: Mapped["User"] = relationship(back_populates="writing_submissions")
+
+    def __repr__(self) -> str:
+        return f"<WritingSubmission {self.task_type} {self.word_count}w>"

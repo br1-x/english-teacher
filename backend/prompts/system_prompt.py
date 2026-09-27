@@ -557,9 +557,25 @@ def _validate_payload(data: Any) -> dict[str, Any] | None:
             "dragdrop": "drag_drop",
             "matching": "drag_drop",
             "match": "drag_drop",
+            # IELTS Reading: paragraf -> sarlavha moslashtirish.
+            "matching headings": "matching_headings",
+            "matching-headings": "matching_headings",
+            "matching_headings": "matching_headings",
+            "match headings": "matching_headings",
+            "headings": "matching_headings",
             "true/false": "true_false",
             "truefalse": "true_false",
             "boolean": "true_false",
+            # IELTS Reading: uch holatli savol. Model ko'p nom bilan yozadi.
+            "true/false/not given": "true_false_not_given",
+            "true-false-not-given": "true_false_not_given",
+            "true false not given": "true_false_not_given",
+            "true_false_ng": "true_false_not_given",
+            "tfng": "true_false_not_given",
+            "tfn": "true_false_not_given",
+            "yes/no/not given": "true_false_not_given",
+            "ynng": "true_false_not_given",
+            "not_given": "true_false_not_given",
             "short-answer": "short_answer",
             "shortanswer": "short_answer",
             "open": "short_answer",
@@ -582,8 +598,10 @@ def _validate_payload(data: Any) -> dict[str, Any] | None:
             if isinstance(answer, int) and 0 <= answer < len(options):
                 q["answer"] = options[answer]
 
-        # drag_drop uchun items/targets/answer izchil bo'lishi kerak.
-        if q["kind"] == "drag_drop":
+        # drag_drop va matching_headings bir xil shaklda: items + targets +
+        # dict answer. Farqi faqat UI'da — drag_drop sudraladi,
+        # matching_headings har bir paragraf uchun ro'yxatdan tanlaydi.
+        if q["kind"] in ("drag_drop", "matching_headings"):
             if not isinstance(q.get("items"), list) or not isinstance(
                 q.get("targets"), list
             ):

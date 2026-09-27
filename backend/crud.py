@@ -23,6 +23,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from config import settings
 from models import (
+    Article,
     Conversation,
     Message,
     SkillStat,
@@ -31,6 +32,7 @@ from models import (
     TestResult,
     User,
     Vocabulary,
+    WritingSubmission,
 )
 
 logger = logging.getLogger(__name__)
@@ -540,20 +542,66 @@ def _normalize(value: Any) -> str:
     return str(value).strip().lower()
 
 
+# --- True / False / Not Given kanonizatsiyasi (IELTS Reading) ---
+# Model va o'quvchi bir xil holatni har xil yozadi: "NG", "N/G",
+# "not-given", "Not Given", "no information", "berilmagan". Ularni
+# solishtirishdan oldin BITTA ko'rinishga keltirmasak, to'g'ri javob
+# "xato" deb baholanardi.
+#
+# Apostrof turlari ham tushiriladi: "to'g'ri" / "toʻgʻri" / "to'g'ri".
+_TFNG_DROP = str.maketrans("", "", " \t\n\r/_-'’ʻ")
+
+_TFNG_NOT_GIVEN = frozenset(
+    {"ng", "ni", "notgiven", "noinformation", "noinfo", "berilmagan"}
+)
+_TFNG_TRUE = frozenset({"true", "t", "yes", "y", "correct", "togri"})
+_TFNG_FALSE = frozenset({"false", "f", "no", "n", "incorrect", "notogri"})
+
+
+def _canonical_tfng(value: Any) -> str:
+    """
+    True/False/Not Given javobini uchta holatdan biriga keltiradi.
+
+    Noma'lum qiymat O'ZGARTIRILMASDAN qaytariladi — noto'g'ri
+    normallashtirish to'g'ri javobni "xato" qilib ko'rsatishi mumkin,
+    bu esa o'quvchini chalg'itadi (noto'g'ri qoidadan ko'ra xavfliroq).
+
+    DIQQAT: "ng" tekshiruvi "n" dan OLDIN turadi — aks holda "no" ham,
+    "ng" ham bir xil ko'rinishga tushib qolardi.
+    """
+    compact = _normalize(value).translate(_TFNG_DROP)
+    if compact in _TFNG_NOT_GIVEN:
+        return "not given"
+    if compact in _TFNG_TRUE:
+        return "true"
+    if compact in _TFNG_FALSE:
+        return "false"
+    return _normalize(value)
+
+
 def check_answer(kind: str, given: Any, expected: Any) -> bool:
     """
     Foydalanuvchi javobini to'g'ri javob bilan solishtiradi.
 
     Har bir savol turi o'z qoidalariga ega:
-      - drag_drop : lug'at sifatida (tartib muhim emas)
-      - fill_blank: bo'sh joy va katta-kichik harfga e'tibor bermaydi
-      - short_answer: kalit so'zlar yetarli bo'lsa — to'g'ri
+      - drag_drop / matching_headings : lug'at sifatida (tartib muhim emas)
+      - fill_blank      : bo'sh joy va katta-kichik harfga e'tibor bermaydi
+      - short_answer    : kalit so'zlar yetarli bo'lsa — to'g'ri
+      - true_false_not_given : uch holatga keltirib solishtiradi
+
+    DIQQAT: bu funksiyaning `frontend/app.js` dagi `checkAnswer` bilan
+    AYNAN bir xil qoidalari bo'lishi shart. Bittasi o'zgarsa — ikkinchisi
+    ham o'zgarishi kerak, aks holda ekrandagi ball bilan bazadagi ball
+    bir-biridan farq qiladi.
     """
     if given is None:
         return False
 
-    if kind == "drag_drop":
+    if kind in ("drag_drop", "matching_headings"):
         return _normalize(given) == _normalize(expected)
+
+    if kind == "true_false_not_given":
+        return _canonical_tfng(given) == _canonical_tfng(expected)
 
     if kind == "short_answer":
         # Kutilgan javob ro'yxat yoki "|" bilan ajratilgan bo'lishi mumkin.
@@ -1054,3 +1102,154 @@ def _dominant_difficulty(skill_overview: list[dict[str, Any]]) -> str | None:
     if not practiced:
         return None
     return practiced[0]["difficulty"]
+
+
+# =============================================================================
+#  KONTENT — maqolalar (Phase 2.4)
+# =============================================================================
+#  Scraper yuklagan matnlar shu yerda saqlanadi va qayta ishlatiladi.
+#  `url` — tabiiy kalit: bir xil maqola ikki marta yozilmaydi.
+
+# So'z soni -> qiyinlik chegaralari. ATAYLAB qo'pol: haqiqiy qiyinlik so'z
+# boyligi va gap tuzilishiga bog'liq, uzunlikka emas. Lekin saqlash paytida
+# hech bo'lmaganda guruhlash kerak — keyin model aniqroq baho beradi.
+_DIFFICULTY_BY_WORDS = ((250, "A2"), (500, "B1"), (900, "B2"))
+
+
+def estimate_article_difficulty(word_count: int) -> str:
+    """So'z sonidan taxminiy qiyinlik darajasi."""
+    for limit, level in _DIFFICULTY_BY_WORDS:
+        if word_count < limit:
+            return level
+    return "C1"
+
+
+async def get_article_by_url(session: AsyncSession, url: str) -> Article | None:
+    """URL bo'yicha maqolani topadi (kesh tekshiruvi)."""
+    result = await session.execute(select(Article).where(Article.url == url))
+    return result.scalar_one_or_none()
+
+
+async def save_article(
+    session: AsyncSession,
+    *,
+    url: str,
+    title: str,
+    body: str,
+    source: str,
+    extractor: str,
+    word_count: int,
+    difficulty: str | None = None,
+) -> Article:
+    """
+    Maqolani saqlaydi yoki mavjudini yangilaydi (upsert).
+
+    Nega upsert? Saytdagi maqola tahrirlanishi mumkin, va qayta
+    yuklaganimizda dublikat yozuv paydo bo'lmasligi kerak — `url` unique.
+    """
+    article = await get_article_by_url(session, url)
+    level = difficulty or estimate_article_difficulty(word_count)
+
+    if article is None:
+        article = Article(
+            url=url,
+            title=title,
+            body=body,
+            source=source,
+            extractor=extractor,
+            word_count=word_count,
+            difficulty=level,
+        )
+        session.add(article)
+    else:
+        article.title = title
+        article.body = body
+        article.source = source
+        article.extractor = extractor
+        article.word_count = word_count
+        article.difficulty = level
+        # Qayta yuklandi — vaqtni yangilaymiz. Naive datetime: modeldagi
+        # `fetched_at` timezone'siz (qolgan jadval bilan bir xil uslub).
+        article.fetched_at = dt.datetime.now()
+
+    await session.commit()
+    await session.refresh(article)
+    logger.info(
+        "Maqola saqlandi: #%s %s (%s so'z, %s, %s)",
+        article.id,
+        url,
+        word_count,
+        level,
+        extractor,
+    )
+    return article
+
+
+async def list_articles(session: AsyncSession, limit: int = 50) -> list[Article]:
+    """Eng yangi maqolalar ro'yxati."""
+    result = await session.execute(
+        select(Article).order_by(Article.fetched_at.desc()).limit(limit)
+    )
+    return list(result.scalars().all())
+
+
+async def get_random_article(
+    session: AsyncSession,
+    *,
+    difficulty: str | None = None,
+) -> Article | None:
+    """
+    Keshdagi tasodifiy maqola.
+
+    URL berilmaganda ishlatiladi — shunda mashq tarmoqqa chiqmasdan
+    ham tuziladi.
+    """
+    stmt = select(Article)
+    if difficulty:
+        stmt = stmt.where(Article.difficulty == difficulty)
+    # `func.random()` — SQLite'ning RANDOM(). Katta jadvalda sekin, lekin
+    # bu yerda o'nlab yozuv bor.
+    result = await session.execute(stmt.order_by(func.random()).limit(1))
+    return result.scalar_one_or_none()
+
+
+# =============================================================================
+#  KONTENT — yozma ishlar (Phase 2.4)
+# =============================================================================
+
+
+async def save_writing_submission(
+    session: AsyncSession,
+    *,
+    user_id: int,
+    body: str,
+    task_type: str = "task2",
+    prompt: str = "",
+    band_estimate: float | None = None,
+    feedback_uz: str | None = None,
+) -> WritingSubmission:
+    """
+    Yozma ishni saqlaydi.
+
+    `word_count` bu yerda hisoblanadi — chaqiruvchi uni yuborishi shart
+    emas, va ikki joyda hisoblansa ular ajralib ketardi.
+    """
+    submission = WritingSubmission(
+        user_id=user_id,
+        task_type=task_type,
+        prompt=prompt,
+        body=body,
+        word_count=len(body.split()),
+        band_estimate=band_estimate,
+        feedback_uz=feedback_uz,
+    )
+    session.add(submission)
+    await session.commit()
+    await session.refresh(submission)
+    logger.info(
+        "Yozma ish saqlandi: #%s %s (%s so'z)",
+        submission.id,
+        task_type,
+        submission.word_count,
+    )
+    return submission

@@ -38,6 +38,14 @@ greenlet>=3.1                     # SQLAlchemy async uchun talab qilinadi
 # Alembic shart (Phase 3'da articles/writing_submissions qo'shiladi).
 alembic>=1.13,<2.0
 
+# --- Kontent (Phase 2: scraper) ---
+# 1-qatlam: saytga xos CSS selektorlar. `html.parser` bilan ishlaydi
+# (lxml shart emas — trafilatura o'zi olib keladi, lekin unga tayanmaymiz).
+beautifulsoup4>=4.12,<5.0
+# 2-qatlam: umumiy heuristika. Dizayn o'zgarganda matn baribir topiladi.
+# `favor_precision=True` bilan chaqiriladi — reklama/izohlar tushib qolmasin.
+trafilatura>=1.9,<2.0
+
 # --- Test (Phase 0) ---
 # Ishlab chiqish muhiti shu konteyner bo'lgani uchun (kod bind-mount,
 # hot-reload) test kutubxonasi ham shu yerga qo'shildi:

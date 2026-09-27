@@ -34,12 +34,15 @@ curl -X POST http://localhost:8000/api/ai/chat \
   -d '{"messages":[{"role":"user","content":"Present Perfect nima?"}]}'
 ```
 
-**Tests** live in `backend/tests/` and cover the pure logic — grading, SRS scheduling, the `[[TEST]]` parser. They need no services and run in under a second:
+**Tests** live in `backend/tests/` and cover the pure logic — grading, SRS scheduling, the `[[TEST]]` parser (63 test functions across three files, four of them parametrized). They need no services and run in under a second:
 
 ```bash
 docker compose exec backend pytest -q
-docker compose exec backend pytest tests/test_grading.py -k not_given    # single test
+docker compose exec backend pytest tests/test_grading.py -k short_answer          # one area
+docker compose exec backend pytest tests/test_srs.py::test_first_success_is_one_day   # one test
 ```
+
+`backend/pytest.ini` sets `testpaths = tests` and `--strict-markers` (a misspelled marker fails rather than being silently skipped); `tests/conftest.py` puts `backend/` on `sys.path`, which is why imports are bare (`from crud import ...`) and the tests only run from `backend/`.
 
 There is no linter config and no CI. Beyond the unit tests, verify by exercising endpoints (`/docs`, `curl`, `/api/health`) against a running stack.
 
@@ -68,7 +71,7 @@ docker compose exec -T backend bash -c \
 
 ### Running the backend outside Docker
 
-Works, but `config.py` defaults to container paths (`/app/data`, `/app/frontend`). Set `DATA_DIR`, `MEDIA_DIR`, `TTS_CACHE_DIR`, `FRONTEND_DIR`, `DATABASE_URL`, and `OLLAMA_BASE_URL=http://localhost:11434` first, and install `backend/requirements.txt` locally (~2 GB of torch-adjacent deps via faster-whisper). Docker is the supported path.
+Works, but `config.py` defaults to container paths (`/app/data`, `/app/frontend`, `/web_dist`). Set `DATA_DIR`, `MEDIA_DIR`, `TTS_CACHE_DIR`, `FRONTEND_DIR`, `WEB_DIST_DIR`, `DATABASE_URL`, and `OLLAMA_BASE_URL=http://localhost:11434` first, and install `backend/requirements.txt` locally (~2 GB of torch-adjacent deps via faster-whisper). Docker is the supported path.
 
 ## Architecture
 
@@ -132,11 +135,14 @@ There is none. `deps.get_current_user` resolves/creates the single user named `s
 ```bash
 cd web && npm install && npm run dev     # http://localhost:5173/
 cd web && npm run build                  # tsc --noEmit && vite build -> web/dist
+cd web && npm run typecheck              # tsc --noEmit alone
 ```
 
-The Vite dev server proxies `/api` and `/ws` to `localhost:8000`, and `base` is `/app/` for builds only. In the container, `vite build` output is copied to **`/web_dist`** and served by `main.py` under `/app` — deliberately outside `/app`, because the `./backend:/app` bind mount would otherwise shadow it. There is no `web` service in compose; the image ships a multi-stage build (that is why the build context is the repo root, not `./backend`).
+**It is still a shell.** `web/src/App.tsx` is the Phase-0 "are the wires connected?" screen: it calls `GET /api/health` via `web/src/api/client.ts` and renders a status row per subsystem. There is no routing and no feature UI yet — `react-router-dom` is installed but unused, and `/api` is the only backend call. Don't go looking for the chat/test UI in `web/`; it lives in `frontend/app.js` until Phase 4.
 
-`/app/{path}` serves a real file if one exists and falls back to `index.html` otherwise, so client-side routing survives a refresh. The legacy `/` mount and the `/app` routes are independent — each legacy surface gets deleted only once its React replacement lands.
+The Vite dev server proxies `/api` and `/ws` to `localhost:8000`, and `base` is `/app/` for builds only. (`/ws` has **no backend counterpart yet** — the proxy is there for the planned real-time voice channel.) In the container, `vite build` output is copied to **`/web_dist`** and served by `main.py` under `/app` — deliberately outside `/app`, because the `./backend:/app` bind mount would otherwise shadow it. There is no `web` service in compose; the image ships a multi-stage build (node:22-alpine → python:3.11-slim, which is why the build context is the repo root, not `./backend`). The Dockerfile uses `npm ci` when `package-lock.json` is present and falls back to `npm install` otherwise, and `.dockerignore` excludes `**/node_modules` so the host's (possibly foreign-platform) modules can't clobber the container install.
+
+`/app/{path}` serves a real file if one exists and falls back to `index.html` otherwise, so client-side routing survives a refresh. Resolved paths are checked with `is_relative_to(_web_root)`, so `../` traversal can't escape `web_dist`. If `/web_dist` was never built, `/app` answers **503 with the expected path and the rebuild command** — deliberately not a 404, so the misconfiguration names itself instead of looking like a missing route. The legacy `/` mount and the `/app` routes are independent — each legacy surface gets deleted only once its React replacement lands.
 
 **The `/` mount must stay last in `main.py`.** Mounting `/` before the routers would swallow `/api/...`. There's a fallback placeholder page when `index.html` is absent — keep the ordering intact when editing `main.py`.
 
@@ -157,7 +163,7 @@ Every tunable lives in `config.py` (`pydantic-settings`, `.env` at repo root). D
 ## Gotchas
 
 - `docker-compose.yml` currently has the ollama `deploy:` block **active** with an NVIDIA GPU reservation. The README describes it as commented out — the file disagrees. On a machine without the NVIDIA container runtime, `docker compose up` fails on that service; comment the block out for CPU-only.
-- The backend bind-mounts `./backend:/app` and `./frontend:/app/frontend:ro`, so backend edits hot-reload and frontend edits need no rebuild. `requirements.txt` changes are the exception — rebuild.
+- The backend bind-mounts `./backend:/app` and `./frontend:/app/frontend:ro`. Frontend edits therefore need no rebuild, but **backend edits do *not* hot-reload** — the compose `backend` service sets no `command:` override and the Dockerfile `CMD` is `uvicorn main:app --host 0.0.0.0 --port 8000` with no `--reload`. Editing a `.py` file changes nothing until `docker compose restart backend`. (A comment in `docker-compose.yml` claims hot-reload; the CMD disagrees.) `requirements.txt` changes need `up -d --build backend`.
 - Because `./backend:/app` hides everything the image put under `/app`, the built React SPA lives at `/web_dist`, outside the mount. Never move it back under `/app`; it will vanish silently and `/app` will 404.
 - File-watchers are unnecessary but a re-`up` picks up `docker-compose.yml`/`.env` changes.
 - Empty `backend/data/` and `backend/frontend/` directories are Docker artifacts from the bind mount, not source. Untracked and harmless; don't commit content into them.

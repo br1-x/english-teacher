@@ -39,8 +39,11 @@ from sqlalchemy import text
 from config import settings
 from database import SessionLocal, dispose_db, init_db
 from routers import ai as ai_router
+from routers import coach as coach_router
+from routers import content as content_router
 from routers import progress as progress_router
 from routers import voice as voice_router
+from routers import voice_ws as voice_ws_router
 from services import stt
 from services.ollama_client import ollama
 
@@ -198,6 +201,12 @@ async def unhandled_exception_handler(request: Request, exc: Exception) -> JSONR
 app.include_router(ai_router.router)
 app.include_router(voice_router.router)
 app.include_router(progress_router.router)
+# Test paytida yordam (hint) — Reading/Listening uchun.
+app.include_router(coach_router.router)
+# Kontent (scraper + Reading/Listening generatsiyasi) — Phase 2.
+app.include_router(content_router.router)
+# Ovozli WebSocket (/ws/voice) — alohida router, chunki REST emas.
+app.include_router(voice_ws_router.router)
 
 
 # =============================================================================
