@@ -25,9 +25,14 @@ from contextlib import asynccontextmanager
 from collections.abc import AsyncIterator
 from typing import Any
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
+from fastapi.responses import (
+    FileResponse,
+    HTMLResponse,
+    JSONResponse,
+    PlainTextResponse,
+)
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import text
 
@@ -244,54 +249,77 @@ async def health() -> dict[str, Any]:
 #  ko'chiriladi va eski UI o'chiriladi. Hech qachon "big-bang" almashtirish.
 
 _web_dist = settings.web_dist_dir
+_web_root = _web_dist.resolve()
 _web_index = _web_dist / "index.html"
+_web_ready = _web_index.exists()
 
-if _web_index.exists():
-    _web_root = _web_dist.resolve()
 
-    def _serve_spa(path: str) -> FileResponse:
-        """
-        Statik faylni yoki (topilmasa) index.html'ni qaytaradi.
+def _serve_spa(path: str) -> Response:
+    """
+    Statik faylni yoki (topilmasa) index.html'ni qaytaradi.
 
-        Ikkinchi holat React Router uchun shart: /app/reading kabi klient
-        marshrutlari serverda fayl emas, lekin yangilanganda (F5) 404
-        bo'lmasligi kerak.
-        """
-        if path:
-            candidate = (_web_root / path).resolve()
-            # Yo'l chetlanishidan himoya: "../../etc/passwd" kabi so'rovlar
-            # web_dist ichidan chiqib ketmasligi shart.
-            if candidate.is_relative_to(_web_root) and candidate.is_file():
-                # Vite fayl nomlariga hash qo'yadi (app-a1b2c3.js) — ularni
-                # abadiy keshlash xavfsiz. Qolganlari (favicon va h.k.) yo'q.
-                cache = (
-                    "public, max-age=31536000, immutable"
-                    if path.startswith("assets/")
-                    else "no-cache"
-                )
-                return FileResponse(candidate, headers={"Cache-Control": cache})
+    Ikkinchi holat React Router uchun shart: /app/reading kabi klient
+    marshrutlari serverda fayl emas, lekin yangilanganda (F5) 404
+    bo'lmasligi kerak.
+    """
+    if not _web_ready:
+        # Ataylab 404 EMAS, 503 + aniq matn. Ilgari bu holat jimgina eski
+        # UI mount'iga tushib, sababsiz 404 berardi — nosozlikni topish
+        # qiyin bo'lardi. SPA yig'ilmagan bo'lsa, buni darhol aytamiz.
+        return PlainTextResponse(
+            "SPA topilmadi.\n"
+            f"Kutilgan fayl : {_web_index}\n"
+            f"web_dist_dir  : {_web_dist}\n"
+            f"Papka mavjudmi: {_web_dist.is_dir()}\n\n"
+            "Dockerfile SPA'ni /web_dist ga ko'chiradi. Qayta yig'ing:\n"
+            "    docker compose up -d --build backend\n"
+            "Ishlab chiqish uchun:  cd web && npm run dev   (:5173)\n",
+            status_code=503,
+            media_type="text/plain; charset=utf-8",
+        )
 
-        # index.html keshlanmasin — aks holda yangi build ko'rinmay qoladi.
-        return FileResponse(_web_index, headers={"Cache-Control": "no-cache"})
+    if path:
+        candidate = (_web_root / path).resolve()
+        # Yo'l chetlanishidan himoya: "../../etc/passwd" kabi so'rovlar
+        # web_dist ichidan chiqib ketmasligi shart.
+        if candidate.is_relative_to(_web_root) and candidate.is_file():
+            # Vite fayl nomlariga hash qo'yadi (app-a1b2c3.js) — ularni
+            # abadiy keshlash xavfsiz. Qolganlari (favicon va h.k.) yo'q.
+            cache = (
+                "public, max-age=31536000, immutable"
+                if path.startswith("assets/")
+                else "no-cache"
+            )
+            return FileResponse(candidate, headers={"Cache-Control": cache})
 
-    # Ikkita alohida yo'l: bitta umumiy funksiyada `path` ni standart
-    # qiymat bilan qoldirsak, FastAPI uni /app uchun *query parametri* deb
-    # hisoblab, `?path=...` orqali chaqirishga yo'l qo'yardi.
-    @app.get("/app/", include_in_schema=False)
-    async def spa_root() -> FileResponse:
-        return _serve_spa("")
+    # index.html keshlanmasin — aks holda yangi build ko'rinmay qoladi.
+    return FileResponse(_web_index, headers={"Cache-Control": "no-cache"})
 
-    @app.get("/app/{path:path}", include_in_schema=False)
-    async def spa_path(path: str) -> FileResponse:
-        return _serve_spa(path)
 
-    # /app (oxirgi slashsiz) -> 307 -> /app/  (Starlette redirect_slashes)
+# Ikkita alohida yo'l: bitta umumiy funksiyada `path` ni standart qiymat
+# bilan qoldirsak, FastAPI uni /app uchun *query parametri* deb hisoblab,
+# `?path=...` orqali chaqirishga yo'l qo'yardi.
+#
+# Yo'llar HAR DOIM ro'yxatga olinadi — SPA yig'ilmagan bo'lsa ham. Shunda
+# xato tushunarli 503 bo'ladi, sirli 404 emas.
+@app.get("/app/", include_in_schema=False)
+async def spa_root() -> Response:
+    return _serve_spa("")
 
+
+@app.get("/app/{path:path}", include_in_schema=False)
+async def spa_path(path: str) -> Response:
+    return _serve_spa(path)
+
+
+# /app (oxirgi slashsiz) -> 307 -> /app/  (Starlette redirect_slashes)
+
+if _web_ready:
     logger.info("React SPA ulandi: %s -> /app", _web_dist)
 else:
-    logger.warning(
-        "SPA topilmadi (%s). /app mavjud emas. "
-        "Ishlab chiqishda `cd web && npm run dev` (:5173) ishlatiladi.",
+    logger.error(
+        "SPA topilmadi: %s mavjud emas — /app 503 qaytaradi. "
+        "Dockerfile uni /web_dist ga ko'chirishi kerak edi.",
         _web_index,
     )
 
