@@ -56,8 +56,10 @@ services:
   # ---------------------------------------------------------------------------
   backend:
     build:
-      context: ./backend
-      dockerfile: Dockerfile
+      # Kontekst — reponing ILDIZI, chunki Dockerfile ikki bosqichli:
+      # node bosqichi web/ ni ham ko'rishi kerak. Dockerfile backend/ da.
+      context: .
+      dockerfile: backend/Dockerfile
     container_name: ev-backend
     restart: unless-stopped
     depends_on:
@@ -68,8 +70,12 @@ services:
     volumes:
       # --- Kod (dev rejimida hot-reload uchun) ---
       - ./backend:/app:cached
-      # --- Frontend statik fayllari: Step 5'da o'zgarishlar darhol ko'rinadi,
+      # --- Eski frontend statik fayllari: o'zgarishlar darhol ko'rinadi,
       #     qayta build qilish shart emas. ---
+      #     React SPA bu yerda EMAS: u obraz ichida /web_dist da turadi
+      #     (ataylab /app dan tashqarida — yuqoridagi mount uni yashirardi).
+      #     Ishlab chiqishda SPA uchun Vite dev serveri ishlatiladi:
+      #         cd web && npm run dev     ->  http://localhost:5173/
       - ./frontend:/app/frontend:ro
       # --- SQLite bazasi, yuklangan audio, TTS kesh ---
       - ./data:/app/data

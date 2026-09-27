@@ -67,6 +67,11 @@ class Settings(BaseSettings):
     media_dir: Path = Path("/app/data/media")
     tts_cache_dir: Path = Path("/app/data/tts_cache")
     frontend_dir: Path = Path("/app/frontend")
+    # React SPA'ning yig'ilgan nusxasi (Phase 0.4 dan boshlab).
+    # DIQQAT: ataylab /app dan TASHQARIDA — docker-compose `./backend:/app` ni
+    # bind-mount qiladi va u /app/web_dist ni ko'rinmas qilib qo'yardi.
+    # Dockerfile SPA'ni shu yerga ko'chiradi.
+    web_dist_dir: Path = Path("/web_dist")
 
     # ------------------------------------------------------------------- Baza
     # 4 ta slash: SQLAlchemy sintaksisi + absolyut yo'l (/app/data/tutor.db).

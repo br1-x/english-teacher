@@ -32,3 +32,14 @@ edge-tts>=6.1.12
 sqlalchemy>=2.0.35,<3.0
 aiosqlite>=0.20                   # SQLAlchemy uchun async SQLite drayveri
 greenlet>=3.1                     # SQLAlchemy async uchun talab qilinadi
+
+# --- Migratsiyalar ---
+# `create_all` mavjud jadvalni O'ZGARTIRA olmaydi — sxema o'sishi uchun
+# Alembic shart (Phase 3'da articles/writing_submissions qo'shiladi).
+alembic>=1.13,<2.0
+
+# --- Test (Phase 0) ---
+# Ishlab chiqish muhiti shu konteyner bo'lgani uchun (kod bind-mount,
+# hot-reload) test kutubxonasi ham shu yerga qo'shildi:
+#     docker compose exec backend pytest
+pytest>=8.3,<9.0

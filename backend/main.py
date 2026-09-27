@@ -27,7 +27,7 @@ from typing import Any
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import text
 
@@ -238,7 +238,66 @@ async def health() -> dict[str, Any]:
 
 
 # =============================================================================
-#  Frontend (statik fayllar)
+#  React SPA (Phase 0.4) — /app ostida
+# =============================================================================
+#  Eski UI ("/") bilan YONMA-YON ishlaydi. Phase 4'da modullar birma-bir
+#  ko'chiriladi va eski UI o'chiriladi. Hech qachon "big-bang" almashtirish.
+
+_web_dist = settings.web_dist_dir
+_web_index = _web_dist / "index.html"
+
+if _web_index.exists():
+    _web_root = _web_dist.resolve()
+
+    def _serve_spa(path: str) -> FileResponse:
+        """
+        Statik faylni yoki (topilmasa) index.html'ni qaytaradi.
+
+        Ikkinchi holat React Router uchun shart: /app/reading kabi klient
+        marshrutlari serverda fayl emas, lekin yangilanganda (F5) 404
+        bo'lmasligi kerak.
+        """
+        if path:
+            candidate = (_web_root / path).resolve()
+            # Yo'l chetlanishidan himoya: "../../etc/passwd" kabi so'rovlar
+            # web_dist ichidan chiqib ketmasligi shart.
+            if candidate.is_relative_to(_web_root) and candidate.is_file():
+                # Vite fayl nomlariga hash qo'yadi (app-a1b2c3.js) — ularni
+                # abadiy keshlash xavfsiz. Qolganlari (favicon va h.k.) yo'q.
+                cache = (
+                    "public, max-age=31536000, immutable"
+                    if path.startswith("assets/")
+                    else "no-cache"
+                )
+                return FileResponse(candidate, headers={"Cache-Control": cache})
+
+        # index.html keshlanmasin — aks holda yangi build ko'rinmay qoladi.
+        return FileResponse(_web_index, headers={"Cache-Control": "no-cache"})
+
+    # Ikkita alohida yo'l: bitta umumiy funksiyada `path` ni standart
+    # qiymat bilan qoldirsak, FastAPI uni /app uchun *query parametri* deb
+    # hisoblab, `?path=...` orqali chaqirishga yo'l qo'yardi.
+    @app.get("/app/", include_in_schema=False)
+    async def spa_root() -> FileResponse:
+        return _serve_spa("")
+
+    @app.get("/app/{path:path}", include_in_schema=False)
+    async def spa_path(path: str) -> FileResponse:
+        return _serve_spa(path)
+
+    # /app (oxirgi slashsiz) -> 307 -> /app/  (Starlette redirect_slashes)
+
+    logger.info("React SPA ulandi: %s -> /app", _web_dist)
+else:
+    logger.warning(
+        "SPA topilmadi (%s). /app mavjud emas. "
+        "Ishlab chiqishda `cd web && npm run dev` (:5173) ishlatiladi.",
+        _web_index,
+    )
+
+
+# =============================================================================
+#  Eski frontend (statik fayllar)
 # =============================================================================
 #  DIQQAT: bu blok ENG OXIRIDA turishi shart — aks holda "/" mount'i
 #  /api/... yo'llarini "yutib" qo'yadi. FastAPI'da routerlar mount'dan

@@ -653,6 +653,12 @@ class TestStreamParser:
             ...
     """
 
+    # Pytest bu klassni "test klass" deb o'ylab qolmasin: u nomi "Test" bilan
+    # boshlanadi (chunki TEST JSON'ini ajratadi), lekin test emas — ishlab
+    # chiqarish kodi. Usiz pytest ogohlantirish chiqaradi va kelajakda
+    # klassdan `__init__` olib tashlansa, uni haqiqiy test deb yig'ib oladi.
+    __test__ = False
+
     def __init__(self) -> None:
         self._pending = ""     # hali chiqarilmagan matn (marker bo'lishi mumkin)
         self._in_test = False  # markerlar orasidamizmi
