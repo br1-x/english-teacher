@@ -7,7 +7,7 @@ import { ProfileStep, type Profile } from './ProfileStep.tsx'
 import { ResultStep } from './ResultStep.tsx'
 
 type Step = 'profile' | 'level' | 'diagnostic' | 'result'
-const STORAGE_KEY = 'easy-vocabulary-onboarding-v2'
+const STORAGE_KEY = 'selfeng-onboarding-v3'
 interface Draft { profile: Profile | null; level: Difficulty; listening: 5 | 10; answers: Record<string, string>; test: DiagnosticTest | null }
 function readDraft(): Draft {
   try {
@@ -54,15 +54,15 @@ export function OnboardingFlow({ onComplete, initialProfile, initialLevel }: {
   }
   if (step === 'result' && result) return <ResultStep result={result} onStart={onComplete} />
   if (step === 'profile') return <ProfileStep initial={draft.profile} onSubmit={profile => { setDraft(old => ({ ...old, profile })); setStep('level') }} />
-  if (step === 'level') return <OnboardingLayout current="level" title="Hozirgi darajangizni tanlang" subtitle="Bu sizning taxminingiz. A1 tanlasangiz ham AI testi orqali bilimlaringiz tekshiriladi.">
+  if (step === 'level') return <OnboardingLayout current="level" title="Hozirgi darajangizni tanlang" subtitle="Bu boshlang‘ich taxmin. Testda tanlangan darajadan yuqoriroq savollar ham bor; natija javoblaringizga qarab aniqlanadi.">
     <Panel className="mx-auto max-w-xl space-y-6 p-6">
       <Segmented value={draft.level} onChange={level => setDraft(old => ({ ...old, level, test: null, answers: {} }))} options={(['A1', 'A2', 'B1', 'B2', 'C1'] as const).map(value => ({ value, label: value }))} />
-      <p className="text-sm text-mist-400">20 ta grammatika savoli va 5 ta reading savoli barcha darajalarda majburiy. AI darajangizga mos matn, savollar va listening audiosini yaratadi.</p>
+      <p className="text-sm text-mist-400">20 ta grammatika savoli va 5 ta reading savoli barcha darajalarda majburiy. Savollarning ko‘pi tanlangan darajada, qolganlari yuqoriroq darajalarda bo‘ladi. AI matn va listening audiosini ham tayyorlaydi.</p>
       <div className="space-y-3"><p className="text-sm text-mist-300">Listening savollari</p><Segmented value={String(draft.listening)} onChange={value => setDraft(old => ({ ...old, listening: Number(value) as 5 | 10, test: null, answers: {} }))} options={[{ value: '5', label: '5 ta' }, { value: '10', label: '10 ta' }]} /></div>
       <div className="flex flex-wrap gap-3"><Button variant="outline" onClick={() => setStep('profile')}>Orqaga</Button><Button onClick={() => void prepare()}>AI diagnostikasini boshlash</Button></div>
     </Panel>
   </OnboardingLayout>
-  if (!draft.test) return <OnboardingLayout current="diagnostic" title="Darajangizga mos test tayyorlanmoqda" subtitle="AI uch bo‘lim uchun savollar, o‘qish matni va tinglash audiosini tayyorlaydi. Bu biroz vaqt olishi mumkin.">
+  if (!draft.test) return <OnboardingLayout current="diagnostic" title="Aralash darajali test tayyorlanmoqda" subtitle="Tanlovingiz boshlang‘ich taxmin. AI yuqoriroq darajalarni ham tekshiradigan uch bo‘lim uchun savollar, o‘qish matni va tinglash audiosini tayyorlaydi. Bu biroz vaqt olishi mumkin.">
     {busy ? <Loading label="Grammatika, Reading va Listening tayyorlanmoqda…" /> : <div className="space-y-4">{error && <ErrorBox message={error} onRetry={() => void prepare()} />}<Button variant="outline" onClick={() => setStep('level')}>Darajaga qaytish</Button></div>}
   </OnboardingLayout>
   return <DiagnosticStep test={draft.test} answers={draft.answers}

@@ -1,12 +1,12 @@
 """
-Easy Vocabulary — Local AI English Tutor
+SelfENG — Local AI English Tutor
 =========================================
 
 FastAPI ilovasining kirish nuqtasi.
 
 Vazifalari:
   1. API routerlarini ulash (/api/ai, /api/voice)
-  2. Frontend statik fayllarini tarqatish (Step 5'da to'ldiriladi)
+  2. React ilovasini /app/ manzilida tarqatish
   3. Ollama va Whisper'ni ishga tushirishda tayyorlash (warm-up)
   4. Health-check — tizim holatini bitta joyda ko'rsatish
 
@@ -29,11 +29,10 @@ from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import (
     FileResponse,
-    HTMLResponse,
+    RedirectResponse,
     JSONResponse,
     PlainTextResponse,
 )
-from fastapi.staticfiles import StaticFiles
 from sqlalchemy import text
 
 from config import settings
@@ -44,7 +43,6 @@ from routers import content as content_router
 from routers import onboarding as onboarding_router
 from routers import progress as progress_router
 from routers import voice as voice_router
-from routers import voice_ws as voice_ws_router
 from routers import writing as writing_router
 from routers import grammar as grammar_router
 from services import stt
@@ -58,7 +56,7 @@ logging.basicConfig(
     format="%(asctime)s | %(levelname)-8s | %(name)s | %(message)s",
     datefmt="%H:%M:%S",
 )
-logger = logging.getLogger("easy_vocabulary")
+logger = logging.getLogger("selfeng")
 
 
 # =============================================================================
@@ -217,8 +215,6 @@ app.include_router(writing_router.router)
 # Onboarding + diagnostika (birinchi ishga tushirish) — Phase 3.3.
 app.include_router(onboarding_router.router)
 app.include_router(grammar_router.router)
-# Ovozli WebSocket (/ws/voice) — alohida router, chunki REST emas.
-app.include_router(voice_ws_router.router)
 
 
 # =============================================================================
@@ -345,70 +341,7 @@ else:
     )
 
 
-# =============================================================================
-#  Eski frontend (statik fayllar)
-# =============================================================================
-#  DIQQAT: bu blok ENG OXIRIDA turishi shart — aks holda "/" mount'i
-#  /api/... yo'llarini "yutib" qo'yadi. FastAPI'da routerlar mount'dan
-#  oldin tekshiriladi, shuning uchun tartib muhim.
-
-_index_file = settings.frontend_dir / "index.html"
-
-if _index_file.exists():
-    # Step 5 bajarilgan — haqiqiy UI'ni tarqatamiz.
-    app.mount(
-        "/",
-        StaticFiles(directory=str(settings.frontend_dir), html=True),
-        name="frontend",
-    )
-    logger.info("Frontend ulandi: %s", settings.frontend_dir)
-else:
-    # Step 5 hali bajarilmagan — vaqtinchalik sahifa ko'rsatamiz.
-    logger.warning(
-        "index.html topilmadi (%s). Vaqtinchalik sahifa ko'rsatiladi.",
-        _index_file,
-    )
-
-    @app.get("/", response_class=HTMLResponse, include_in_schema=False)
-    async def placeholder() -> str:
-        return f"""<!DOCTYPE html>
-<html lang="uz">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{settings.app_name}</title>
-  <style>
-    body {{
-      margin: 0; min-height: 100vh; display: grid; place-items: center;
-      background: #0f172a; color: #e2e8f0;
-      font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
-    }}
-    .card {{
-      max-width: 640px; padding: 2.5rem; border-radius: 1rem;
-      background: #1e293b; border: 1px solid #334155;
-    }}
-    h1 {{ margin: 0 0 .5rem; font-size: 1.6rem; }}
-    .muted {{ color: #94a3b8; }}
-    code {{
-      background: #0f172a; padding: .15rem .45rem; border-radius: .3rem;
-      color: #7dd3fc; font-size: .9em;
-    }}
-    ul {{ line-height: 1.9; }}
-    a {{ color: #7dd3fc; }}
-  </style>
-</head>
-<body>
-  <div class="card">
-    <h1>🎓 {settings.app_name}</h1>
-    <p class="muted">Backend ishlayapti. Frontend hali yaratilmagan (Step 5).</p>
-    <p><strong>Salom, {settings.student_name}!</strong> Quyidagilarni tekshirib ko'ring:</p>
-    <ul>
-      <li><a href="/docs">/docs</a> — interaktiv API hujjati</li>
-      <li><a href="/api/health">/api/health</a> — tizim holati</li>
-      <li><a href="/api/ai/health">/api/ai/health</a> — Ollama holati</li>
-      <li><a href="/api/voice/voices">/api/voice/voices</a> — mavjud ovozlar</li>
-    </ul>
-    <p class="muted">Model: <code>{settings.ollama_model}</code></p>
-  </div>
-</body>
-</html>"""
+# Barcha tashriflar yangi, profil va diagnostikali SelfENG ilovasiga boradi.
+@app.get("/", include_in_schema=False)
+async def home() -> RedirectResponse:
+    return RedirectResponse("/app/", status_code=307)

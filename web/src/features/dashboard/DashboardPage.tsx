@@ -6,8 +6,8 @@ import { ErrorBox, Loading, Panel, SectionTitle } from '../../components/ui.tsx'
 import { useAsync } from '../../hooks/useAsync.ts'
 import { StudyPlanPanel } from '../progress/StudyPlanPanel.tsx'
 
-const NAMES: Record<string, string> = { grammar: 'Grammar', vocabulary: 'Vocabulary', reading: 'Reading', listening: 'Listening', writing: 'Writing', speaking: 'Speaking' }
-const PATHS: Record<string, string> = { grammar: '/grammar', vocabulary: '/vocabulary', reading: '/reading', listening: '/listening', writing: '/writing', speaking: '/speaking', fluency: '/speaking', sentence_structure: '/grammar' }
+const NAMES: Record<string, string> = { grammar: 'Grammar', vocabulary: 'Vocabulary', reading: 'Reading', listening: 'Listening', writing: 'Writing' }
+const PATHS: Record<string, string> = { grammar: '/grammar', vocabulary: '/vocabulary', reading: '/reading', listening: '/listening', writing: '/writing', sentence_structure: '/grammar' }
 
 function Books() {
   return <svg viewBox="0 0 240 210" className="h-full w-full" fill="none" aria-hidden="true">

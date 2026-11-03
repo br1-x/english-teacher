@@ -1,38 +1,42 @@
-# Docker build konteksti reponing ildizi (docker-compose.yml ga qarang),
-# shuning uchun bu fayl kontekst hajmini va tasodifiy narsalarning
-# obrazga tushib qolishini cheklaydi.
-
-# --- Versiya nazorati va muhit ---
+# Private configuration and version control
 .git
-.gitignore
 .env
 .env.*
 !.env.example
 
-# --- Python ---
+# Python environments, generated files and local databases
+**/.venv
+**/venv
 **/__pycache__
 **/*.py[cod]
 **/.pytest_cache
 **/.mypy_cache
 **/.ruff_cache
-backend/.venv
-backend/alembic/versions/*.py.bak
+**/.coverage
+**/htmlcov
+**/*.db
+**/*.db-*
+**/*.sqlite*
 
-# --- Node ---
-# Bu qator MUHIM: host'dagi node_modules (boshqa platforma uchun
-# o'rnatilgan binarlar bilan) konteynerdagi npm install natijasini
-# ustidan yozib yuborishi mumkin edi.
+# Host dependencies and build output are rebuilt inside the image
 **/node_modules
 **/dist
 **/.vite
+**/*.tsbuildinfo
 
-# --- Ma'lumotlar ---
-# SQLite bazasi va media konteynerga ./data orqali bog'lanadi,
-# obrazga ko'chirilishi shart emas.
+# Learner data and downloaded models
 data
+backend/data
+**/*.onnx
+**/*.pt
+**/*.bin
 
-# --- Muharrir / asboblar ---
+# Local settings and temporary artifacts
 .claude
+.codex
 .idea
 .vscode
-*.swp
+**/*.log
+**/*.tmp
+**/*.bak
+**/*.swp

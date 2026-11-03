@@ -13,7 +13,7 @@
 
 import type { ReactNode } from 'react'
 
-import { IconSparkle } from '../../components/icons.tsx'
+import { Brand } from '../../components/Brand.tsx'
 
 export const STEPS = [
   { key: 'profile', label: 'Tanishuv' },
@@ -90,18 +90,7 @@ export function OnboardingLayout({
     <div className="relative z-10 flex min-h-screen flex-col">
       <header className="px-6 pt-10 pb-6">
         <div className="mx-auto flex max-w-4xl flex-col items-center gap-6">
-          <span className="flex items-center gap-2.5">
-            <span
-              className="grid size-9 place-items-center rounded-xl
-                bg-linear-to-br from-brand-400 to-brand-700
-                shadow-lg shadow-brand-900/50"
-            >
-              <IconSparkle className="size-5 text-white" />
-            </span>
-            <span className="text-sm font-semibold tracking-tight text-mist-100">
-              Easy Vocabulary
-            </span>
-          </span>
+          <Brand />
           <StepIndicator current={current} />
         </div>
       </header>

@@ -103,7 +103,6 @@ async def _chat(system: str, prompt: str, temperature: float) -> str:
 
     text = (raw or "").strip()
     if not text:
-        # Bo'sh javob jimgina o'tib ketmasin — o'quvchi nima bo'lganini bilsin.
         raise HTTPException(status_code=502, detail="Model bo'sh javob qaytardi.")
     return text
 

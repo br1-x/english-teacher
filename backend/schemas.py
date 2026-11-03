@@ -63,7 +63,7 @@ class ChatRequest(BaseModel):
         default=None,
         description="Mavjud suhbat ID'si. None -> yangi suhbat ochiladi.",
     )
-    mode: Literal["chat", "reading", "listening", "speaking", "vocabulary", "test"] = "chat"
+    mode: Literal["chat", "reading", "listening", "vocabulary", "test"] = "chat"
 
     # --- Repetitor konteksti (ustuvorlik: baza -> bu maydonlar) ---
     student_name: str | None = Field(
@@ -133,16 +133,6 @@ class TTSRequest(BaseModel):
     volume: str = Field(default="+0%")
     pitch: str = Field(default="+0Hz")
 
-
-class STTResponse(BaseModel):
-    """Transkripsiya natijasi."""
-
-    text: str
-    language: str
-    language_name: str
-    language_probability: float
-    duration: float
-    segments: list[dict[str, Any]] = Field(default_factory=list)
 
 
 class VoiceOption(BaseModel):
@@ -331,10 +321,10 @@ class PlanDayOut(BaseModel):
         """
         return cls(
             day_number=day.day_number,
-            title=day.title,
-            focus_skills=day.focus_skills or [],
-            objectives=day.objectives or [],
-            ai_note=day.ai_note,
+            title="Writing: gap va matn tuzish" if "speaking" in (day.focus_skills or []) else day.title,
+            focus_skills=list(dict.fromkeys("writing" if skill in {"speaking", "fluency"} else skill for skill in (day.focus_skills or []))),
+            objectives=["To‘liq gaplar va izchil matn yozish", "Grammatik xatolarni tahlil qilish"] if "speaking" in (day.focus_skills or []) else day.objectives or [],
+            ai_note="Yozma javoblarni tahlil qiling." if "speaking" in (day.focus_skills or []) else day.ai_note,
             phase=day.phase,
             span_days=day.span_days,
             is_completed=day.is_completed,
@@ -815,7 +805,9 @@ class DiagnosticSection(BaseModel):
 
 
 class DiagnosticTestResponse(BaseModel):
-    """Tanlangan darajaga mos AI diagnostikasi (javoblarsiz)."""
+    """Aralash darajali AI diagnostikasi (javoblarsiz)."""
+
+    calibration_version: int = 2
 
     sections: list[DiagnosticSection]
     attempt_id: str | None = None

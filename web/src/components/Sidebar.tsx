@@ -2,7 +2,8 @@ import { NavLink } from 'react-router-dom'
 import { api } from '../api/client.ts'
 import { NAV_ITEMS } from '../app/nav.ts'
 import { useAsync } from '../hooks/useAsync.ts'
-import { IconBook, IconArrowRight } from './icons.tsx'
+import { IconArrowRight } from './icons.tsx'
+import { Brand } from './Brand.tsx'
 import { StatusDot } from './ui.tsx'
 
 function SystemStatus() {
@@ -30,8 +31,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <div className="flex h-full flex-col">
       <NavLink to="/today" onClick={onNavigate} className="flex items-center gap-3 px-6 py-8">
-        <span className="grid size-10 place-items-center rounded-2xl bg-brand-600 text-white"><IconBook className="size-5" /></span>
-        <span><span className="block text-sm font-bold tracking-tight text-mist-50">Easy Vocabulary<span className="text-brand-400">.</span></span><span className="mt-0.5 block text-[10px] tracking-[.17em] text-mist-500 uppercase">Your IELTS companion</span></span>
+        <Brand tagline />
       </NavLink>
       <nav className="flex-1 space-y-1 overflow-y-auto px-4" aria-label="Asosiy menyu">
         {NAV_ITEMS.map((item, index) => {

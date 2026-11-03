@@ -29,7 +29,7 @@ class Settings(BaseSettings):
     )
 
     # ------------------------------------------------------------------ Ilova
-    app_name: str = "Easy Vocabulary — Local AI English Tutor"
+    app_name: str = "SelfENG — Local AI English Tutor"
     app_version: str = "0.3.0"
     student_name: str = "O‘quvchi"  # AI shu ism bilan murojaat qiladi
     # Boshlang'ich daraja (yangi o'quvchi yaratilganda ishlatiladi).
@@ -81,33 +81,18 @@ class Settings(BaseSettings):
     tts_voice_uz: str = "uz-UZ-SardorNeural"
     tts_voice_en: str = "en-GB-SoniaNeural"
 
-    # ------------------------------------------------- Ovozli suhbat (WebSocket)
-    # Bitta "utterance" (foydalanuvchi bir marta gapirgani) uchun maksimal
-    # audio hajmi. REST /api/voice/stt dagi cheklov bilan bir xil mantiq.
-    voice_ws_max_audio_bytes: int = 25 * 1024 * 1024
-    # Foydalanuvchi gapira boshlaganda AI javobini to'xtatish (barge-in).
-    # O'chirilsa, AI gapirib bo'lguncha kutadi.
-    voice_barge_in_enabled: bool = True
-    # TTS'ga yuboriladigan eng qisqa gap (belgi). Bundan qisqaroqlari
-    # keyingi gapga qo'shiladi — aks holda "Ha." kabi bo'laklar uchun
-    # alohida MP3 yaratilib, ovoz maydalanib ketadi.
-    tts_sentence_min_chars: int = 12
-    # Gap shu uzunlikdan oshsa, tinish belgisi bo'lmasa ham majburan
-    # bo'lib yuboriladi (model vergul qo'ymay uzun yozib yuborsa).
-    tts_sentence_max_chars: int = 240
-
     # ------------------------------------------- Kontent (scraper, Phase 2.1-2.3)
     # Saytga murojaat qilganda o'zimizni tanishtiramiz. Yashirin scraper
     # sayt egalari uchun muammo va bloklanishga olib keladi — shuning uchun
     # User-Agent aniq va aloqa manzili ko'rsatilgan bo'lishi kerak.
     content_user_agent: str = (
-        "EasyVocabularyBot/0.4 (shaxsiy ta'lim loyihasi; "
+        "SelfENG/0.4 (shaxsiy ta'lim loyihasi; "
         "bitta o'quvchi uchun IELTS repetitori)"
     )
     # >= 1 so'rov/sekund: ketma-ket so'rovlar orasidagi eng qisqa pauza.
     content_min_request_interval: float = 1.0
     content_timeout: float = 30.0
-    vocabulary_image_user_agent: str = "EasyVocabularyBot/0.4 (educational app)"
+    vocabulary_image_user_agent: str = "SelfENG/0.4 (educational app)"
     # Keshdagi maqola shu kundan keyin eskirgan hisoblanadi.
     content_cache_ttl_days: int = 30
     # Ajratilgan matn bundan qisqa bo'lsa — extraction muvaffaqiyatsiz
@@ -126,7 +111,6 @@ class Settings(BaseSettings):
     # Yuklab olingan sahifalarning xom (raw) nusxasi. Maqsad — matnni qayta
     # ajratish uchun saytga qayta murojaat qilmaslik (2.3 "cache-first").
     content_cache_dir: Path = Path("/app/data/content_cache")
-    frontend_dir: Path = Path("/app/frontend")
     # React SPA'ning yig'ilgan nusxasi (Phase 0.4 dan boshlab).
     # DIQQAT: ataylab /app dan TASHQARIDA — docker-compose `./backend:/app` ni
     # bind-mount qiladi va u /app/web_dist ni ko'rinmas qilib qo'yardi.

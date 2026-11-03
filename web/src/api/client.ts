@@ -99,6 +99,7 @@ export interface DiagnosticSection {
  * Baholashni backend qiladi, shuning uchun frontend javobni "bilmaydi".
  */
 export interface DiagnosticTest {
+  calibration_version: number
   attempt_id: string
   level: Difficulty
   listening_audio_url: string | null
@@ -546,17 +547,6 @@ export interface VoiceOption {
   lang: string
 }
 
-/** `POST /api/voice/stt` javobi. */
-export interface STTResponse {
-  text: string
-  /** ISO kod, masalan `en` yoki `uz`. */
-  language: string
-  language_name: string
-  language_probability: number
-  duration: number
-  segments: Record<string, unknown>[]
-}
-
 /* =============================================================================
  *  So'rov yordamchilari
  * ========================================================================== */
@@ -618,16 +608,6 @@ function postEmpty<T>(path: string): Promise<T> {
   return request<T>(path, { method: 'POST' })
 }
 
-/**
- * Multipart yuklash (`POST /api/voice/stt`).
- *
- * `Content-Type` ATAYLAB qo'yilmaydi: `FormData` uchun brauzer o'zi
- * `multipart/form-data; boundary=...` yozadi. Qo'lda yozilsa `boundary`
- * tushib qoladi va backend faylni ajratib olmaydi.
- */
-function upload<T>(path: string, form: FormData): Promise<T> {
-  return request<T>(path, { method: 'POST', body: form })
-}
 
 /* =============================================================================
  *  Endpointlar
@@ -919,19 +899,5 @@ export const api = {
     /** Tanlanadigan ovozlar ro'yxati (o'zbek va ingliz). */
     voices: () => get<VoiceOption[]>('/api/voice/voices'),
 
-    /**
-     * Audioni matnga aylantiradi (Whisper).
-     *
-     * `file` — `MediaRecorder` bergan blob. Maydon nomi AYNAN `file`
-     * bo'lishi shart (`routers/voice.py` dagi `File(...)`).
-     *
-     * `language` berilmasa Whisper tilni o'zi aniqlaydi.
-     */
-    stt: (file: Blob, language?: 'en' | 'uz', filename = 'audio.webm') => {
-      const form = new FormData()
-      form.append('file', file, filename)
-      if (language !== undefined) form.append('language', language)
-      return upload<STTResponse>('/api/voice/stt', form)
-    },
   },
 }

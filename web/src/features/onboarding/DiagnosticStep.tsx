@@ -77,7 +77,7 @@ function QuestionCard({
         </span>
         <div className="min-w-0 flex-1">
           <p className="text-sm leading-relaxed text-mist-100">
-            {question.prompt}
+            {question.prompt} <span className="ml-2 rounded bg-brand-500/10 px-2 py-0.5 text-xs text-brand-300">{question.level}</span>
           </p>
 
           {isChoice ? (

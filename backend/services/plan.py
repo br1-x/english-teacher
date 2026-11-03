@@ -93,7 +93,7 @@ _TEMPLATE: list[dict[str, Any]] = [
             "Present Simple vs Continuous farqini avtomatlashtirish",
             "Har bir zamonda 5 tadan gap tuzish",
         ],
-        "ai_note": "Speaking'ga majburla: har javobda kamida bitta to'liq gap bo'lsin.",
+        "ai_note": "Writing'ga majburla: har javobda kamida bitta to'liq gap bo'lsin.",
     },
     {
         "day_number": 2,
@@ -104,7 +104,7 @@ _TEMPLATE: list[dict[str, Any]] = [
             "Subject + Verb + Object tartibini mustahkamlash",
             "5 xil uzunlikdagi gaplar yozish",
         ],
-        "ai_note": "Doniyor qisqa gaplarga moyil — uni uzaytirishga undash.",
+        "ai_note": "O‘quvchidan to‘liq va batafsil gaplar yozishni so‘rang.",
     },
     {
         "day_number": 3,
@@ -126,7 +126,7 @@ _TEMPLATE: list[dict[str, Any]] = [
             "Defining vs non-defining farqi",
             "Har javobda bitta relative clause ishlatish",
         ],
-        "ai_note": "Bu Doniyorning asosiy zaif tomoni — ko'p mashq qildirish.",
+        "ai_note": "Murakkab tuzilmalar bo‘yicha ko‘proq mashq qildiring.",
     },
     {
         "day_number": 5,
@@ -135,7 +135,7 @@ _TEMPLATE: list[dict[str, Any]] = [
         "objectives": [
             "0/1/2/3-type conditionals",
             "Mixed conditionals asoslari",
-            "Speaking'da 'If I were...' ni erkin ishlatish",
+            "Writing'da 'If I were...' ni erkin ishlatish",
         ],
         "ai_note": "Band 7+ uchun conditional — majburiy element.",
     },
@@ -164,7 +164,7 @@ _TEMPLATE: list[dict[str, Any]] = [
     {
         "day_number": 8,
         "title": "Ilg'or lug'at: paraphrasing",
-        "focus_skills": ["vocabulary", "writing", "speaking"],
+        "focus_skills": ["vocabulary", "writing"],
         "objectives": [
             "Bir fikrni 3 xil usulda aytish",
             "Lug'at boyligini ko'rsatish (lexical resource)",
@@ -181,15 +181,15 @@ _TEMPLATE: list[dict[str, Any]] = [
             "Cohesive devices'ni to'g'ri qo'llash",
             "40 daqiqada 250+ so'z yozish",
         ],
-        "ai_note": "Doniyor yozgan essay'ni 4 mezon bo'yicha baholash.",
+        "ai_note": "O‘quvchi yozgan essay’ni 4 mezon bo‘yicha baholang.",
     },
     {
         "day_number": 10,
-        "title": "Integratsiya: Speaking Parts 1-3",
-        "focus_skills": ["speaking", "fluency"],
+        "title": "Integratsiya: Writing Task 1 va Task 2",
+        "focus_skills": ["writing", "grammar"],
         "objectives": [
-            "2 daqiqa uzluksiz gapirish (Part 2)",
-            "Fluency'ni oshirish: to'xtamasdan gapirish",
+            "10 daqiqa davomida Task 2 uchun kirish paragrafini yozish",
+            "Fikrlarni bog‘lovchilar yordamida izchil yozish",
             "Murakkab tuzilmalarni erkin qo'llash",
         ],
         "ai_note": "Asosiy maqsad — ravonlik. Xatolarni keyin tahlil qilish.",
@@ -242,12 +242,12 @@ _MOCK_POOL: list[dict[str, Any]] = [
         "ai_note": "Qayta tinglashga yo'l qo'yma — bu sinov, mashq emas.",
     },
     {
-        "title": "Sinov: to'liq Speaking imtihoni",
-        "focus_skills": ["speaking", "fluency"],
+        "title": "Sinov: to'liq Writing imtihoni",
+        "focus_skills": ["writing", "grammar"],
         "objectives": [
-            "Part 1 → 2 → 3 ketma-ket, 11-14 daqiqa",
-            "Part 2 da 1 daqiqa tayyorgarlik, 2 daqiqa nutq",
-            "To'xtamasdan gapirishni saqlab qolish",
+            "Task 1 va Task 2 ketma-ket, 60 daqiqa",
+            "Task 2 da 5 daqiqa reja, 35 daqiqa essay",
+            "To'xtamasdan yozishni saqlab qolish",
         ],
         "ai_note": "Uzluksizlikni kuzat. Xatolarni keyin tahlil qilamiz.",
     },
@@ -266,7 +266,7 @@ _FINAL_POOL: list[dict[str, Any]] = [
     },
     {
         "title": "Yakuniy: eng zaif ko'nikma",
-        "focus_skills": ["speaking", "writing"],
+        "focus_skills": ["writing"],
         "objectives": [
             "Eng past natijali ko'nikmaga e'tibor",
             "Bitta to'liq topshiriq, vaqt bilan",
@@ -276,7 +276,7 @@ _FINAL_POOL: list[dict[str, Any]] = [
     },
     {
         "title": "Imtihon oldidan: strategiya",
-        "focus_skills": ["reading", "listening", "writing", "speaking"],
+        "focus_skills": ["reading", "listening", "writing"],
         "objectives": [
             "Har bo'lim uchun vaqt taqsimotini takrorlash",
             "Savol turlari bo'yicha tezkor eslatmalar",

@@ -97,7 +97,6 @@ export type ChatMode =
   | 'chat'
   | 'reading'
   | 'listening'
-  | 'speaking'
   | 'vocabulary'
   | 'test'
 

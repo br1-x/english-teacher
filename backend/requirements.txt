@@ -8,7 +8,6 @@
 # --- Web framework ---
 fastapi>=0.115,<1.0
 uvicorn[standard]>=0.32,<1.0
-python-multipart>=0.0.12          # UploadFile (audio yuklash) uchun majburiy
 
 # --- Sozlamalar va validatsiya ---
 pydantic>=2.9,<3.0

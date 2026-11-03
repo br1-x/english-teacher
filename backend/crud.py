@@ -56,7 +56,6 @@ LEVEL_ORDER = ["A1", "A2", "B1", "B2", "C1"]
 
 # Doniyorning zaif tomonlari (Step 3 talabiga ko'ra).
 DEFAULT_WEAK_AREAS = [
-    "speaking fluency",
     "complex sentence structures",
     "advanced vocabulary retention",
 ]
@@ -74,9 +73,7 @@ DEFAULT_SKILLS = [
     "reading",
     "listening",
     "writing",
-    "speaking",
     "sentence_structure",
-    "fluency",
 ]
 
 
@@ -399,7 +396,7 @@ async def save_test_result(
         duration_seconds=duration_seconds,
     )
     session.add(result)
-    await session.flush()  # result.id kerak
+    await session.flush()
 
     correct_count = 0
     for q in questions:
@@ -549,9 +546,8 @@ def check_answer(kind: str, given: Any, expected: Any) -> bool:
     `expected` ro'yxat bo'lsa, bu MUQOBIL javoblar — biri yetarli
     (IELTS javob kalitida "30 / thirty" kabi variantlar bor).
 
-    DIQQAT: bu funksiyaning `frontend/app.js` va
-    `web/src/features/quiz/grade.ts` dagi `checkAnswer` bilan AYNAN bir
-    xil qoidalari bo'lishi shart. Bittasi o'zgarsa — uchalasi ham
+    DIQQAT: bu funksiya va `web/src/features/quiz/grade.ts` dagi
+    `checkAnswer` qoidalari mos bo‘lishi shart. Bittasi o‘zgarsa — ikkalasi ham
     o'zgarishi kerak, aks holda ekrandagi ball bilan bazadagi ball
     bir-biridan farq qiladi.
     """
@@ -735,7 +731,7 @@ async def get_weak_areas(
         .order_by(SkillStat.accuracy.asc())
         .limit(limit)
     )
-    measured = [s.skill for s in result.scalars().all() if s.accuracy < threshold]
+    measured = [s.skill for s in result.scalars().all() if s.accuracy < threshold and s.skill not in {"speaking", "fluency"}]
 
     # O'lchangan natijalar birinchi, keyin o'zi aytganlari (takrorlanmasin).
     combined: list[str] = []
@@ -762,7 +758,7 @@ async def get_skill_overview(session: AsyncSession, user_id: int) -> list[dict[s
             "difficulty": s.current_difficulty,
             "last_practiced_at": s.last_practiced_at.isoformat() if s.last_practiced_at else None,
         }
-        for s in result.scalars().all()
+        for s in result.scalars().all() if s.skill not in {"speaking", "fluency"}
     ]
 
 

@@ -1,24 +1,49 @@
-# --- Maxfiy / lokal ---
+# Private configuration and learner data
 .env
+.env.*
+!.env.example
 data/
+backend/data/
 *.db
+*.db-*
+*.sqlite
+*.sqlite-*
 *.sqlite3
+*.sqlite3-*
+*.pem
+*.key
 
-# --- Python ---
+# Python environments and generated files
 __pycache__/
 *.py[cod]
 .venv/
 venv/
+.pytest_cache/
 .mypy_cache/
 .ruff_cache/
-.pytest_cache/
+.coverage
+htmlcov/
 
-# --- Model keshlari (juda katta) ---
+# JavaScript dependencies and builds
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+
+# Downloaded models and temporary artifacts
 *.pt
 *.bin
+*.onnx
 models/
+*.log
+*.tmp
+*.bak
 
-# --- Muhit ---
-.DS_Store
+# Local editor and agent settings
+.claude/
+.codex/
 .idea/
 .vscode/
+.DS_Store
+Thumbs.db
+*.swp

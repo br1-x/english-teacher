@@ -35,7 +35,6 @@ import { GrammarPage } from './features/grammar/GrammarPage.tsx'
 import { ListeningPage } from './features/listening/ListeningPage.tsx'
 import { OnboardingFlow } from './features/onboarding/OnboardingFlow.tsx'
 import { ReadingPage } from './features/reading/ReadingPage.tsx'
-import { SpeakingPage } from './features/speaking/SpeakingPage.tsx'
 import { ProfilePage } from './features/profile/ProfilePage.tsx'
 import { VocabularyPage } from './features/vocabulary/VocabularyPage.tsx'
 import { WritingPage } from './features/writing/WritingPage.tsx'
@@ -57,7 +56,6 @@ const PAGES: Record<string, ComponentType> = {
   '/profile': ProfilePage,
   '/today': DashboardPage,
   '/tutor': TutorPage,
-  '/speaking': SpeakingPage,
   '/listening': ListeningPage,
   '/reading': ReadingPage,
   '/grammar': GrammarPage,

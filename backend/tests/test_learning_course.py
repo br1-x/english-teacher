@@ -98,9 +98,12 @@ def test_grammar_requires_a_real_passing_attempt_and_persists_mastery(monkeypatc
 @pytest.mark.parametrize('listening_count', [5, 10])
 def test_a1_placement_has_20_grammar_5_reading_and_audio_without_leaking_answers(monkeypatch, listening_count):
     calls = []
-    async def generate(skill, level, count, topic):
+    async def generate(skill, level, count, topic, *, question_levels=None):
         calls.append((skill, level, count))
-        return exercise(skill, count, level)
+        result = exercise(skill, count, level)
+        for question, value in zip(result["questions"], question_levels or [level] * count):
+            question["level"] = value
+        return result
     async def synthesize(*args, **kwargs):
         return b'fake audio', 'audio/mpeg', False
     monkeypatch.setattr(placement, 'generate_exercise', generate)
@@ -123,12 +126,12 @@ def test_a1_placement_has_20_grammar_5_reading_and_audio_without_leaking_answers
         answers = {str(q['id']): q['answer'] for e in first.payload['exercises'] for q in e['questions']}
         result = placement.grade(first, answers)
         assert result['correct'] == 25 + listening_count
-        assert result['level'] == 'A2'
+        assert result['level'] == 'C1'
         # Sana majburiy emas; profil va o‘lchangan daraja bazada saqlanadi.
         req = OnboardingRequest(attempt_id=first.id, name='New learner', target_band=7,
                                  daily_study_minutes=30, answers=answers)
         completed = await onboarding.onboarding_complete(req, user, session)
-        assert completed.level == 'A2' and completed.exam_date is None
+        assert completed.level == 'C1' and completed.exam_date is None
         assert completed.name == 'New learner' and completed.daily_study_minutes == 30
         count = await session.scalar(select(func.count(StoredTestResult.id)))
         repeated = await onboarding.onboarding_complete(req, user, session)
@@ -181,13 +184,16 @@ def test_rate_limit_wait_is_bounded_and_retried(monkeypatch):
 def test_placement_resumes_after_partial_generation_failure(monkeypatch):
     calls = []
     failed = False
-    async def generate(skill, level, count, topic):
+    async def generate(skill, level, count, topic, *, question_levels=None):
         nonlocal failed
         calls.append(skill)
         if skill == 'reading' and not failed:
             failed = True
             raise HTTPException(503, 'Temporary provider limit')
-        return exercise(skill, count, level)
+        result = exercise(skill, count, level)
+        for question, value in zip(result["questions"], question_levels or [level] * count):
+            question["level"] = value
+        return result
     async def synthesize(*args, **kwargs):
         return b'audio', 'audio/mpeg', False
     monkeypatch.setattr(placement, 'generate_exercise', generate)

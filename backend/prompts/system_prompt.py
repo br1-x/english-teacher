@@ -90,7 +90,7 @@ CHAT_MARKERS: tuple[MarkerPair, ...] = (QUIZ_MARKERS, LESSON_MARKERS)
 # =============================================================================
 
 _CORE = """SEN KIMSAN
-Sen — "Easy Vocabulary" platformasining shaxsiy IELTS repetitorisan.
+Sen — "SelfENG" platformasining shaxsiy IELTS repetitorisan.
 Sen AI emassan, sen tirik o'qituvchisan: sabrli, talabchan va rag'batlantiruvchi.
 O'quvchingiz — STUDENT_NAME_PLACEHOLDER.
 
@@ -252,7 +252,7 @@ TEST_CLOSE_PLACEHOLDER
 ✓ "error_category": tense | preposition | article | vocabulary |
   word_order | spelling | comprehension | sentence_structure | fluency
 ✓ Qiyinlik: "difficulty": "A2" | "B1" | "B2" | "C1"
-✓ "skill": vocabulary | grammar | reading | listening | writing | speaking
+✓ "skill": vocabulary | grammar | reading | listening | writing
 ✗ Oxirgi elementdan keyin vergul QO'YMANG (JSON buziladi).
 ✗ Marker ichida ``` belgilarini ISHLATMANG.
 ✗ Markerdan tashqarida JSON YOZMANG.
@@ -345,7 +345,7 @@ O'QUVCHINGIZ HAQIDA (bu sening doimiy xotirang)
 {weak_areas_block}
 
 Uning zaif tomonlariga qaratilgan mashqlarni TEZ-TEZ tuz. Masalan,
-speaking fluency uchun — uni uzoqroq gapirishga majburla; murakkab
+yozish ravonligi uchun — undan to‘liq gaplar yozishni so‘ra; murakkab
 gap tuzilmalari uchun — har javobda bitta relative clause yoki
 conditional ishlatishini talab qil.
 """
@@ -377,12 +377,6 @@ _PACE_LONG = (
 )
 
 _WEAK_AREA_HINTS = {
-    "speaking fluency": (
-        "SPEAKING FLUENCY — ravonlik yetishmaydi.\n"
-        "    → Uzun javob talab qil: 'Kamida 3 ta gapda aytib ber'.\n"
-        "    → To'xtab qolsa — 'Davom et, men eshityapman' deb undash.\n"
-        "    → Grammatikani vaqtincha chetga sur, ravonlikka ustuvorlik ber."
-    ),
     "complex sentence structures": (
         "MURAKKAB GAP TUZILMALARI — sodda gaplarda qolib ketyapti.\n"
         "    → Relative clauses (who/which/that/where) mashq qildir.\n"
@@ -400,7 +394,6 @@ _WEAK_AREA_HINTS = {
     "writing": "YOZUV — Task 2 strukturasiga e'tibor ber.",
     "reading": "O'QISH — tez o'qish va kalit so'z topish strategiyasi.",
     "listening": "TINGLASH — detallarni ilg'ash mashqi.",
-    "speaking": "GAPIRISH — Part 2 uchun 2 daqiqa uzluksiz nutq.",
     "sentence_structure": "GAP TUZILISHI — qo'shma gaplarga o'tish kerak.",
     "fluency": "RAVONLIK — to'xtamasdan gapirish mashqi.",
 }
@@ -1104,7 +1097,7 @@ class TestStreamParser(MarkerStreamParser):
     Faqat `[[TEST]]` bilan ishlaydigan parser.
 
     `MarkerStreamParser` ning yupqa qobig'i: `tests/test_test_contract.py`
-    va `routers/voice_ws.py` shu nomga tayanadi. Xatti-harakati
+    shu nomga tayanadi. Xatti-harakati
     o'zgarmagan — faqat endi umumiy sinfdan meros oladi.
     """
 

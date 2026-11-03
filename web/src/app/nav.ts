@@ -22,7 +22,6 @@ import {
   IconTarget,
   IconListening,
   IconReading,
-  IconSpeaking,
   IconTutor,
   IconVocabulary,
   IconWriting,
@@ -58,14 +57,6 @@ export const NAV_ITEMS: NavItem[] = [
     icon: IconTutor,
     accent: 'text-brand-300',
     glow: 'from-brand-500/25',
-  },
-  {
-    path: '/speaking',
-    label: 'Speaking',
-    hint: 'Talaffuz va ravonlik',
-    icon: IconSpeaking,
-    accent: 'text-rose-300',
-    glow: 'from-rose-500/25',
   },
   {
     path: '/listening',

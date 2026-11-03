@@ -13,6 +13,48 @@ from services.content.generate import save_listening_audio
 TITLES = {'grammar': 'Grammatika', 'reading': 'O‘qish', 'listening': 'Tinglash'}
 
 
+CALIBRATION_VERSION = 2
+GRAMMAR_DISTRIBUTION = {
+    'A1': [('A1', 14), ('A2', 2), ('B1', 2), ('B2', 1), ('C1', 1)],
+    'A2': [('A2', 14), ('B1', 3), ('B2', 2), ('C1', 1)],
+    'B1': [('A2', 2), ('B1', 12), ('B2', 4), ('C1', 2)],
+    'B2': [('B1', 2), ('B2', 14), ('C1', 4)],
+    'C1': [('B2', 4), ('C1', 16)],
+}
+
+
+def question_level_schedule(level, skill, count):
+    """Asosiy savollar tanlangan darajada, kamroq savollar esa yuqoriroq darajalarda."""
+    if skill == 'grammar':
+        return [value for value, number in GRAMMAR_DISTRIBUTION[level] for _ in range(number)]
+    if skill == 'reading':
+        tail = {'A1': ['B1', 'B2'], 'A2': ['B1', 'B2'], 'B1': ['B2', 'C1'],
+                'B2': ['C1'], 'C1': ['B2']}[level]
+    else:
+        tail = {'A1': ['A2', 'C1'], 'A2': ['B1', 'C1'], 'B1': ['B2', 'C1'],
+                'B2': ['C1'], 'C1': ['B2']}[level]
+        if count == 10 and level in ('A1', 'A2'):
+            tail = [tail[0], 'B2', 'C1']
+    return [level] * (count - len(tail)) + tail
+
+
+def measured_level(stats, selected):
+    """Tanlangan daraja chegaralamaydi; kamida ikki savollik dalil va quyi tayanchlar tekshiriladi."""
+    observed = [value for value in LEVELS if stats.get(value, {}).get('total', 0) >= 2]
+    if not observed:
+        return selected
+    result = LEVELS[max(0, LEVELS.index(observed[0]) - 1)]
+    for value in observed:
+        sample = stats[value]
+        accuracy = sample['correct'] / sample['total']
+        threshold = 1.0 if sample['total'] < 4 else .75
+        supported = all(stats[lower]['correct'] / stats[lower]['total'] >= .65
+                        for lower in observed if LEVELS.index(lower) < LEVELS.index(value))
+        if accuracy >= threshold and supported:
+            result = value
+    return result
+
+
 async def prepare(session, user, level: str, listening_count: int, refresh: bool = False):
     attempt = None
     if not refresh:
@@ -20,10 +62,10 @@ async def prepare(session, user, level: str, listening_count: int, refresh: bool
             LearningAttempt.user_id == user.id, LearningAttempt.kind == 'placement',
             LearningAttempt.level == level, LearningAttempt.result.is_(None)
         ).order_by(LearningAttempt.created_at.desc()).limit(10))).all()
-        attempt = next((a for a in candidates if a.payload['listening_count'] == listening_count), None)
+        attempt = next((a for a in candidates if a.payload['listening_count'] == listening_count and a.payload.get('calibration_version') == CALIBRATION_VERSION), None)
     if attempt is None:
         attempt = LearningAttempt(id=uuid.uuid4().hex, user_id=user.id, kind='placement', level=level,
-            payload={'exercises': [], 'listening_count': listening_count})
+            payload={'exercises': [], 'listening_count': listening_count, 'calibration_version': CALIBRATION_VERSION})
         session.add(attempt)
         await session.commit()
     # Provayder token limitini birdan uch so‘rov bilan to‘ldirmaymiz.
@@ -34,12 +76,13 @@ async def prepare(session, user, level: str, listening_count: int, refresh: bool
         exercises = attempt.payload['exercises']
         if any(e['skill'] == skill for e in exercises):
             continue
-        exercise = await generate_exercise(skill, level, count, topic)
+        exercise = await generate_exercise(skill, level, count, topic, question_levels=question_level_schedule(level, skill, count))
         offset = sum(len(e['questions']) for e in exercises)
         for question in exercise['questions']:
             offset += 1
             question['id'] = offset
-            question['level'] = level
+            if question.get('level') not in LEVELS:
+                raise HTTPException(502, 'Savol darajasi ko‘rsatilmagan. Testni qayta yarating.')
         attempt.payload = {**attempt.payload, 'exercises': [*exercises, exercise]}
         await session.commit()
     if not attempt.payload.get('audio_url'):
@@ -57,10 +100,10 @@ async def prepare(session, user, level: str, listening_count: int, refresh: bool
 def public_test(attempt):
     exercises = attempt.payload['exercises']
     sections = [dict(skill=e['skill'], title_uz=TITLES[e['skill']],
-                     intro_uz=f"{attempt.level} daraja · {len(e['questions'])} ta savol. " +
+                     intro_uz=f"Asosiy daraja {attempt.level} · {len(e['questions'])} ta aralash darajali savol. " +
                      ('Avval audioni tinglang, keyin javob bering.' if e['skill'] == 'listening' else 'Har bir savolga javob bering.'),
                      questions=public_questions(e['questions'])) for e in exercises]
-    return dict(attempt_id=attempt.id, level=attempt.level, sections=sections,
+    return dict(attempt_id=attempt.id, level=attempt.level, calibration_version=CALIBRATION_VERSION, sections=sections,
                 reading_passage=next(e['material'] for e in exercises if e['skill'] == 'reading'),
                 listening_audio_url=attempt.payload['audio_url'],
                 total_questions=sum(len(e['questions']) for e in exercises), estimated_minutes=30,
@@ -68,21 +111,31 @@ def public_test(attempt):
 
 
 def grade(attempt, answers):
-    sections = []
+    if attempt.payload.get('calibration_version') != CALIBRATION_VERSION:
+        raise HTTPException(409, 'Diagnostika yangilandi. Aralash darajali testni qayta oling.')
+    sections, all_stats = [], {}
+    bands = {'A1': 2.0, 'A2': 3.5, 'B1': 5.0, 'B2': 6.0, 'C1': 7.0}
     for exercise in attempt.payload['exercises']:
         questions = exercise['questions']
+        stats, correct = {}, 0
         if any(not str(answers.get(str(q['id']), '')).strip() for q in questions):
             raise HTTPException(422, 'Diagnostikadagi barcha savollarga javob bering.')
-        correct = sum(check_answer(q['kind'], answers.get(str(q['id'])), q['answer']) for q in questions)
+        for question in questions:
+            question_level = question['level']
+            passed = check_answer(question['kind'], answers.get(str(question['id'])), question['answer'])
+            correct += passed
+            for collection in (stats, all_stats):
+                group = collection.setdefault(question_level, {'correct': 0, 'total': 0})
+                group['total'] += 1
+                group['correct'] += passed
         percent = round(correct / len(questions) * 100, 1)
-        base = {'A1': 2.0, 'A2': 3.5, 'B1': 5.0, 'B2': 6.0, 'C1': 7.0}[attempt.level]
-        band = max(1, min(8, base + (0.5 if percent >= 85 else -1 if percent < 40 else 0)))
+        section_level = measured_level(stats, attempt.level)
+        band = min(8, bands[section_level] + (.5 if percent >= 85 else 0))
         sections.append(dict(skill=exercise['skill'], title_uz=TITLES[exercise['skill']], correct=correct,
                              total=len(questions), percent=percent, band=band, weak=percent < 75))
-    percent = round(sum(s['percent'] for s in sections) / len(sections), 1)
-    index = LEVELS.index(attempt.level)
-    level = LEVELS[max(0, min(len(LEVELS) - 1, index + (1 if percent >= 85 else -1 if percent < 40 else 0)))]
+    percent = round(sum(section['percent'] for section in sections) / len(sections), 1)
+    level = measured_level(all_stats, attempt.level)
     return dict(sections=sections, correct=sum(s['correct'] for s in sections),
-                total=sum(s['total'] for s in sections), percent=percent,
-                overall_band=round(sum(s['band'] for s in sections) / len(sections) * 2) / 2,
-                level=level, weak_skills=[s['skill'] for s in sections if s['weak']])
+                total=sum(s['total'] for s in sections), percent=percent, level=level,
+                overall_band=min(8, bands[level] + (.5 if percent >= 85 else 0)),
+                weak_skills=[s['skill'] for s in sections if s['weak']], level_evidence=all_stats)

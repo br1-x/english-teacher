@@ -1,123 +1,60 @@
-# =============================================================================
-#  Easy Vocabulary — Local AI English Tutor (IELTS Band 7+)
-#  Docker Compose stack:  Ollama (LLM)  +  FastAPI backend
-#
-#  Ishga tushirish:
-#      cp .env.example .env
-#      docker compose up -d --build
-#      docker compose exec ollama ollama pull qwen2.5:7b-instruct   # ~4.7 GB
-#      open http://localhost:8000
-# =============================================================================
-
-name: easy-vocabulary
+name: selfeng
 
 services:
-  # ---------------------------------------------------------------------------
-  # 1) OLLAMA — lokal LLM serveri (qwen2.5:7b-instruct)
-  #    Ollama o'zining ichki API'sini 11434-portda beradi.
-  # ---------------------------------------------------------------------------
+  # Optional local AI provider: start with --profile ollama.
   ollama:
     image: ollama/ollama:latest
-    container_name: ev-ollama
+    container_name: selfeng-ollama
     restart: unless-stopped
-    profiles:
-      - ollama
+    profiles: [ollama]
     ports:
-      # Hostdan ham ulanmoqchi bo'lsangiz (masalan `ollama run` bilan test).
-      # Xavfsizlik uchun faqat lokal interfeysga bog'laymiz.
       - "127.0.0.1:11434:11434"
     volumes:
-      # Modellar konteyner o'chsa ham saqlanib qoladi (4-8 GB).
       - ollama_models:/root/.ollama
     environment:
-      # Model xotirada 30 daqiqa turadi -> keyingi javoblar tez bo'ladi.
-      - OLLAMA_KEEP_ALIVE=30m
-      # Bitta parallel so'rov: 7B model CPU'da xotirani ko'p yeydi.
-      - OLLAMA_NUM_PARALLEL=1
-      # CPU'da ishlaganda modelni to'liq RAM'ga yuklash.
-      - OLLAMA_MAX_LOADED_MODELS=1
+      OLLAMA_KEEP_ALIVE: 30m
+      OLLAMA_NUM_PARALLEL: 1
+      OLLAMA_MAX_LOADED_MODELS: 1
     healthcheck:
-      # `ollama list` server tayyor bo'lganda 0 kod bilan qaytadi.
-      test: [ "CMD", "ollama", "list" ]
+      test: ["CMD", "ollama", "list"]
       interval: 10s
       timeout: 5s
       retries: 12
       start_period: 30s
-    networks:
-      - tutor-net
-    # GPU kerak bo'lsa quyidagi `deploy:` blokini oching va qayta ishga tushiring.
-    # NVIDIA Container Toolkit o'rnatilgan bo'lishi shart:
-    #     https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html
-    # deploy:
-    #   resources:
-    #     reservations:
-    #       devices:
-    #         - driver: nvidia
-    #           count: all
-    #           capabilities: [ gpu ]
+    networks: [tutor-net]
 
-  # ---------------------------------------------------------------------------
-  # 2) BACKEND — FastAPI: Ollama proxy, Whisper (STT), edge-tts (TTS), SQLite
-  # ---------------------------------------------------------------------------
   backend:
     build:
-      # Kontekst — reponing ILDIZI, chunki Dockerfile ikki bosqichli:
-      # node bosqichi web/ ni ham ko'rishi kerak. Dockerfile backend/ da.
       context: .
       dockerfile: backend/Dockerfile
-    container_name: ev-backend
+    container_name: selfeng-backend
     restart: unless-stopped
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     volumes:
-      # --- Kod (dev rejimida o'zgarishlarni ko'rish uchun) ---
-      # DIQQAT: Dockerfile CMD'da `--reload` yo'q, shuning uchun `.py`
-      # fayllarni o'zgartirsangiz `docker compose restart backend` kerak.
-      - ./backend:/app:cached
-      # --- Eski frontend statik fayllari: o'zgarishlar darhol ko'rinadi,
-      #     qayta build qilish shart emas. ---
-      #     React SPA bu yerda EMAS: u obraz ichida /web_dist da turadi
-      #     (ataylab /app dan tashqarida — yuqoridagi mount uni yashirardi).
-      #     Ishlab chiqishda SPA uchun Vite dev serveri ishlatiladi:
-      #         cd web && npm run dev     ->  http://localhost:5173/
-      - ./frontend:/app/frontend:ro
-      # --- SQLite bazasi, yuklangan audio, TTS kesh ---
+      # Python edits need a backend restart. The React build lives in /web_dist.
+      - ./backend:/app
       - ./data:/app/data
-      # --- Whisper model keshi (birinchi yuklashda ~500MB yuklab oladi) ---
       - whisper_cache:/root/.cache/huggingface
     env_file:
       - .env
     environment:
-      - LLM_PROVIDER=${LLM_PROVIDER:-groq}
-      - GROQ_API_KEY=${GROQ_API_KEY:-}
-      - GROQ_MODEL=${GROQ_MODEL:-qwen/qwen3.8-27b}
-      - GROQ_BASE_URL=${GROQ_BASE_URL:-https://api.groq.com/openai/v1}
-      - MISTRAL_API_KEY=${MISTRAL_API_KEY:-}
-      - MISTRAL_MODEL=${MISTRAL_MODEL:-mistral-large-2512}
-      - MISTRAL_BASE_URL=${MISTRAL_BASE_URL:-https://api.mistral.ai/v1}
-      - OLLAMA_BASE_URL=http://ollama:11434
-      - OLLAMA_MODEL=${OLLAMA_MODEL:-qwen2.5:7b-instruct}
-      - STUDENT_NAME=${STUDENT_NAME:-Doniyor}
-      - WHISPER_MODEL=${WHISPER_MODEL:-small}
-      - WHISPER_DEVICE=${WHISPER_DEVICE:-cpu}
-      - WHISPER_COMPUTE_TYPE=${WHISPER_COMPUTE_TYPE:-int8}
-      - DATABASE_URL=sqlite+aiosqlite:////app/data/tutor.db
-      - AUTO_PULL_MODEL=${AUTO_PULL_MODEL:-false}
-      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      OLLAMA_BASE_URL: http://ollama:11434
+      DATABASE_URL: sqlite+aiosqlite:////app/data/tutor.db
     healthcheck:
-      test: [ "CMD", "curl", "-fsS", "http://localhost:8000/api/health" ]
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/api/health"]
       interval: 15s
       timeout: 5s
       retries: 5
       start_period: 40s
-    networks:
-      - tutor-net
+    networks: [tutor-net]
 
 networks:
   tutor-net:
     driver: bridge
 
 volumes:
+  # Stable names preserve models downloaded by earlier SelfENG installations.
   ollama_models:
     name: ev_ollama_models
   whisper_cache:

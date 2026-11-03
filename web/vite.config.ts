@@ -5,11 +5,10 @@ import tailwindcss from '@tailwindcss/vite'
 // Ikkita rejim bor va ularning `base`i boshqacha:
 //
 //   - Ishlab chiqish (dev):  Vite o'z serverida (:5173) `/` dan xizmat
-//     qiladi va /api, /ws ni FastAPI'ga proksilaydi. Shu tarzda hot-reload
+//     qiladi va /api ni FastAPI'ga proksilaydi. Shu tarzda hot-reload
 //     ishlaydi — har o'zgarishda image qayta qurilmaydi.
 //
-//   - Build: SPA FastAPI ichidan `/app` ostida tarqatiladi (eski UI `/` da
-//     qoladi, migratsiya tugagach u olib tashlanadi).
+//   - Build: SPA FastAPI ichidan `/app` ostida tarqatiladi (`/` shu yerga yo‘naltiradi).
 export default defineConfig(({ command }) => ({
   plugins: [react(), tailwindcss()],
 
@@ -29,11 +28,6 @@ export default defineConfig(({ command }) => ({
       '/api': {
         target: 'http://localhost:8000',
         changeOrigin: true,
-      },
-      // Phase 1'da qo'shiladigan real-vaqt ovoz kanali.
-      '/ws': {
-        target: 'ws://localhost:8000',
-        ws: true,
       },
     },
   },

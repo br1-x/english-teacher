@@ -64,7 +64,7 @@ class ClipRanker:
                 continue
             remote = BASE + (name if name == 'tokenizer.json' else 'onnx/' + name)
             temporary = path.with_suffix('.part')
-            with urlopen(Request(remote, headers={'User-Agent': 'EasyVocabulary/1.0'}), timeout=120) as response, temporary.open('wb') as output:
+            with urlopen(Request(remote, headers={'User-Agent': 'SelfENG/1.0'}), timeout=120) as response, temporary.open('wb') as output:
                 expected = int(response.headers.get('Content-Length', 0))
                 size = 0
                 while chunk := response.read(1024 * 1024):

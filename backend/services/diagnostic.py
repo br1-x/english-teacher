@@ -19,7 +19,7 @@ VAZNLANGAN (`LEVEL_WEIGHT`): B2 savoli A2 savolidan uch barobar qimmat.
 
 === Javob qanday tekshiriladi? ===
 Bu modul o'z tekshiruvini YOZMAYDI — `crud.check_answer` ishlatiladi
-(`frontend/app.js` dagi `checkAnswer` bilan bir xil qoidalar to'plami).
+(`web/src/features/quiz/grade.ts` dagi `checkAnswer` bilan bir xil qoidalar to'plami).
 Shu sababli diagnostikada `drag_drop` yo'q: u dict javob talab qiladi va
 UI'ni murakkablashtiradi, diagnostika uchun esa foyda bermaydi.
 
@@ -35,7 +35,7 @@ import logging
 from dataclasses import dataclass
 from typing import Any
 
-# Javobni tekshirishning YAGONA qoidasi (`frontend/app.js` dagi
+# Javobni tekshirishning YAGONA qoidasi (`web/src/features/quiz/grade.ts` dagi
 # `checkAnswer` bilan bir xil). Diagnostika o'z tekshiruvini yozmaydi.
 from crud import check_answer
 

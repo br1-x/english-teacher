@@ -1,9 +1,9 @@
 {
-  "name": "easy-vocabulary-web",
+  "name": "selfeng-web",
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Easy Vocabulary — IELTS tayyorlash platformasi (React + Vite + TypeScript)",
+  "description": "SelfENG — Personal English and IELTS tutor (React + Vite + TypeScript)",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
@@ -20,7 +20,6 @@
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^5.0.0",
-    "esbuild": "^0.21.5",
     "tailwindcss": "^4.1.0",
     "typescript": "^5.9.0",
     "vite": "^7.1.0"

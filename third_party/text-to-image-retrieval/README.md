@@ -1,14 +1,14 @@
-# Text-to-Image-Retrieval manbasi
+# Text-to-Image Retrieval attribution
 
-Manba: https://github.com/hz01/Text-to-Image-Retrieval
-Ko‘rilgan commit: 998224ec50708132dbbbb3fca6bad348ed2da628
-Muallif: Hazem Zein. Litsenziya: MIT (yonidagi LICENSE).
+Source: https://github.com/hz01/Text-to-Image-Retrieval
+Reviewed commit: `998224ec50708132dbbbb3fca6bad348ed2da628`
+Author: Hazem Zein. License: MIT (see the adjacent LICENSE).
 
-`backend/services/semantic_images.py` shu loyihadagi CLIP matn/rasm
-embeddinglari, L2 normalizatsiya va cosine similarity bilan retrieval
-usulini ilovaga moslashtiradi. Bu versiya CPU uchun ONNX modellarini va
-kichik, diskda keshlanadigan NumPy vektorlarini ishlatadi. Nomzod rasmlar
-Yandex Images yoki foydalanuvchining mahalliy `data/vocabulary_dataset/`
-papkasidan olinadi. Rasm tanlashda so‘zning inglizcha ma’nosi ham beriladi.
+`backend/services/semantic_images.py` adapts the project's retrieval approach:
+CLIP text/image embeddings, L2 normalization and cosine similarity. SelfENG
+uses CPU ONNX inference and caches image vectors on disk. Image candidates come
+from Yandex Images or a learner's local `data/vocabulary_dataset/` directory.
+The English meaning helps disambiguate vocabulary words.
 
 Model: https://huggingface.co/Xenova/clip-vit-base-patch32 (MIT).
+CLIP attribution is preserved in `../clip/LICENSE`.

@@ -53,7 +53,7 @@ RUN pip install -r requirements-images.txt
 # Keyin kod. Build konteksti endi reponing ILDIZI (docker-compose.yml ga
 # qarang) — chunki node bosqichi web/ ni ham ko'rishi kerak.
 COPY backend/ .
-COPY third_party/ /usr/share/easy-vocabulary/third_party/
+COPY third_party/ /usr/share/selfeng/third_party/
 
 # SPA'ni /web_dist ga joylashtiramiz — /app dan TASHQARIDA.
 # Sabab: docker-compose `./backend:/app` ni bind-mount qiladi va u
