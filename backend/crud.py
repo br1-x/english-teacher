@@ -795,6 +795,7 @@ async def get_progress_summary(session: AsyncSession, user: User) -> dict[str, A
 
     return {
         "student_name": user.name,
+        "goal_type": user.goal_type, "goal_days": user.goal_days, "target_level": user.target_level,
         "level": user.level,
         "target_band": user.target_band,
         "estimated_band": user.estimated_band,
@@ -1068,7 +1069,7 @@ def plan_total_days(user: User) -> int:
     cho'zilgan, `services.plan.build_plan` kafolati). Sana bo'lmasa —
     eski 10 kunlik shablon uzunligi.
     """
-    return resolve_horizon(user) or len(STUDY_PLAN_TEMPLATE)
+    return (getattr(user, "goal_days", 0) or 0) or resolve_horizon(user) or len(STUDY_PLAN_TEMPLATE)
 
 
 async def regenerate_study_plan(
@@ -1137,6 +1138,19 @@ async def regenerate_study_plan(
             daily_study_minutes=daily_study_minutes,
         )
 
+    task_map = {}
+    if remaining is not None and (getattr(user, 'goal_days', 0) or 0):
+        from models import GrammarProgress
+        from services.goal_plan import build_goal_plan
+        learned = set((await session.scalars(select(GrammarProgress.topic_id).where(
+            GrammarProgress.user_id == user.id, GrammarProgress.completed_at.is_not(None)))).all())
+        detailed = build_goal_plan(remaining, level=user.level, target_level=user.target_level,
+            goal_type=user.goal_type, target_band=user.target_band,
+            daily_minutes=daily_study_minutes or user.daily_study_minutes,
+            weak_skills=sorted(weak), completed_topics=learned)
+        planned = [entry for entry, _ in detailed]
+        task_map = {entry.day_number: tasks for entry, tasks in detailed}
+
     # Avval o'chirib, keyin qo'shamiz — aks holda bir xil
     # (user_id, day_number) juftligi ikki marta uchrardi.
     await session.execute(delete(StudyPlanDay).where(StudyPlanDay.user_id == user.id))
@@ -1153,6 +1167,7 @@ async def regenerate_study_plan(
             ai_note=entry.ai_note,
             phase=entry.phase,
             span_days=entry.span_days,
+            tasks=task_map.get(entry.day_number, {}),
         )
         session.add(day)
         days.append(day)
@@ -1633,6 +1648,7 @@ async def set_listening_transcript(
     *,
     status: str,
     transcript: str | None = None,
+    segments: list[dict] | None = None,
 ) -> ListeningTest:
     """
     Transkript holatini yangilaydi.
@@ -1643,6 +1659,8 @@ async def set_listening_transcript(
     row.transcript_status = status
     if transcript is not None:
         row.transcript = transcript
+    if segments is not None:
+        row.transcript_segments = segments
 
     await session.commit()
     await session.refresh(row)

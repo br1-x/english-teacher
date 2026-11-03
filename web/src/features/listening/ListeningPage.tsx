@@ -30,20 +30,15 @@ import {
   type ListeningGenerateResponse,
   type ListeningMaterialOut,
   type ListeningSyncEvent,
-  type TranscriptStatus,
 } from '../../api/client.ts'
 import { streamListeningSync } from '../../api/stream.ts'
 import {
-  IconClock,
-  IconLock,
-  IconRefresh,
   IconSparkle,
   IconWarning,
 } from '../../components/icons.tsx'
 import {
   Button,
   Chip,
-  EmptyState,
   ErrorBox,
   Field,
   Panel,
@@ -51,9 +46,7 @@ import {
   FIELD_CLASS,
 } from '../../components/ui.tsx'
 import { useAsync } from '../../hooks/useAsync.ts'
-import { MessageText } from '../chat/MessageText.tsx'
-import { QuizCard, type QuizSection } from '../quiz/QuizCard.tsx'
-import { AudioPlayer } from './AudioPlayer.tsx'
+import { ListeningWorkspace } from './ListeningWorkspace.tsx'
 
 /* =============================================================================
  *  Bo'lim tanlash
@@ -266,7 +259,7 @@ function SetupPanel({
       <Panel className="p-6">
         <SectionTitle
           title="IELTS Listening"
-          subtitle="Cambridge 1-20 kitoblari, har birida 4 ta test. Audio va savollar ieltsextremes.com dan — model ularni yozmaydi."
+          subtitle="Cambridge kitobidan test tanlang. IELTS savol qog‘ozi bilan mashq qiling, yakunda transcript va audio orqali javoblarni tahlil qiling."
           action={
             !loading && materials.length > 0 ? (
               <Chip tone="neutral">{cached} / {materials.length} yuklangan</Chip>
@@ -369,78 +362,6 @@ function SetupPanel({
   )
 }
 
-/* =============================================================================
- *  Transkript paneli
- * ========================================================================== */
-
-const TRANSCRIPT_HINTS: Record<TranscriptStatus, string> = {
-  none: 'Transkript hali so\'ralmagan.',
-  pending: 'Transkript tayyorlanmoqda (Whisper, CPU). Bu bir necha daqiqa olishi mumkin.',
-  ready: '',
-  failed: "Transkriptni yozib bo'lmadi. Audio va savollar baribir ishlaydi.",
-}
-
-function TranscriptPanel({
-  status,
-  text,
-  onRequest,
-  noQuiz = false,
-}: {
-  status: TranscriptStatus
-  text: string
-  onRequest: () => void
-  /**
-   * Testda savol yo'q (Cambridge 1-14). U holda qulf haqidagi izoh
-   * ma'nosiz: "javoblar tekshirilgach ochiladi" deb yozsak, o'quvchi
-   * bo'lmagan javoblarni kutib qolardi.
-   */
-  noQuiz?: boolean
-}) {
-  return (
-    <Panel className="overflow-hidden">
-      <div className="flex flex-wrap items-center gap-2 border-b border-line/10 bg-mist-50/5 px-4 py-3">
-        {status !== 'ready' && <IconLock className="size-4 shrink-0 text-mist-600" />}
-        <h3 className="min-w-0 flex-1 truncate text-sm font-semibold text-mist-50">
-          Transkript (tinglanadigan matn)
-        </h3>
-        {status === 'pending' && (
-          <Chip tone="warn">
-            <IconClock className="size-3" />
-            tayyorlanmoqda
-          </Chip>
-        )}
-        {status === 'ready' && <Chip tone="ok">tayyor</Chip>}
-        {status === 'failed' && <Chip tone="danger">xato</Chip>}
-      </div>
-
-      <div className="px-4 py-4">
-        {status === 'ready' && text !== '' ? (
-          <MessageText text={text} />
-        ) : (
-          <div className="text-center">
-            <p className="text-sm text-mist-400">{TRANSCRIPT_HINTS[status]}</p>
-            <p className="mx-auto mt-1 max-w-md text-xs leading-relaxed text-mist-600">
-              {noQuiz
-                ? "Bu testda tekshiriladigan javob yo'q, shuning uchun transkript shu yerda ochiladi. Avval tinglang, keyin matn bilan solishtiring."
-                : "Transkript javoblar tekshirilgandan keyin ochiladi — aks holda uni tinglash o'rniga o'qib qo'yardingiz va mashqning ma'nosi qolmasdi."}
-            </p>
-            {(status === 'none' || status === 'failed') && (
-              <Button variant="outline" className="mt-3" onClick={onRequest}>
-                <IconRefresh className="size-4" />
-                {status === 'failed' ? 'Qayta urinish' : 'Tayyorlash'}
-              </Button>
-            )}
-          </div>
-        )}
-      </div>
-    </Panel>
-  )
-}
-
-/* =============================================================================
- *  Sahifa
- * ========================================================================== */
-
 export function ListeningPage() {
   const materials = useAsync(() => api.content.listeningMaterials(), [])
 
@@ -449,11 +370,6 @@ export function ListeningPage() {
   const [exercise, setExercise] = useState<ListeningGenerateResponse | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [graded, setGraded] = useState(false)
-
-  // --- Transkript holati (javob tekshirilgach so'raladi) ---
-  const [transcriptStatus, setTranscriptStatus] = useState<TranscriptStatus>('none')
-  const [transcript, setTranscript] = useState('')
 
   // --- Sinxronizatsiya ---
   const [sync, setSync] = useState<SyncState>(IDLE_SYNC)
@@ -463,51 +379,6 @@ export function ListeningPage() {
   useEffect(() => {
     return () => syncAbort.current?.abort()
   }, [])
-
-  // --- Transkript: javob tekshirilgach so'raymiz ---
-  //
-  // Ikki holat bir xil yo'ldan ketadi:
-  //   - `pending` — Whisper fonda ishlayapti, tayyor bo'lguncha so'rab turamiz
-  //   - `ready`, lekin matn qo'lda yo'q — test ilgari ochilgan va transkript
-  //     allaqachon bazada. Bunda matn BIRINCHI so'rovda keladi.
-  //
-  // Ikkalasi bitta effektda, chunki ajratsak "ready, matn bo'sh" holati
-  // hech qachon so'ralmay qolardi va panel bo'sh ko'rinardi.
-  useEffect(() => {
-    if (!graded || exercise === null) return
-    if (transcript !== '') return
-    if (transcriptStatus !== 'pending' && transcriptStatus !== 'ready') return
-
-    let cancelled = false
-    let timer: ReturnType<typeof setTimeout> | undefined
-
-    function poll() {
-      void api.content
-        .listeningTranscript(exercise!.test_id)
-        .then((result) => {
-          if (cancelled) return
-          setTranscript(result.transcript)
-          setTranscriptStatus(result.status)
-          // Hali tayyor emas — birozdan keyin yana so'raymiz. Bu
-          // `setInterval` emas: oldingi so'rov tugamaguncha yangisi
-          // boshlanmaydi, ya'ni sekin serverda so'rovlar to'planib
-          // qolmaydi.
-          if (result.status === 'pending') timer = setTimeout(poll, 5000)
-        })
-        .catch(() => {
-          // Vaqtinchalik tarmoq xatosi — jim o'tkazamiz va qayta
-          // urinamiz: bir marta uzilish transkriptni yo'qotmasligi kerak.
-          if (!cancelled) timer = setTimeout(poll, 5000)
-        })
-    }
-
-    poll()
-
-    return () => {
-      cancelled = true
-      if (timer !== undefined) clearTimeout(timer)
-    }
-  }, [graded, exercise, transcriptStatus, transcript])
 
   async function start() {
     const material = materials.state.kind === 'ready'
@@ -529,27 +400,11 @@ export function ListeningPage() {
         test: material.test,
       })
       setExercise(result)
-      setGraded(false)
-      setTranscriptStatus(result.transcript_status)
-      setTranscript('')
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : String(caught))
     } finally {
       setBusy(false)
     }
-  }
-
-  /**
-   * Transkript tayyorlashni boshlaydi (javob tekshirilgandan keyin).
-   *
-   * So'rovni bu yerda yubormaymiz: `pending` ga o'tish yuqoridagi
-   * effektni ishga tushiradi va u birinchi so'rovni ham o'zi yuboradi.
-   * Shu tarzda "kim so'rov yuboradi" savolining javobi bitta joyda
-   * qoladi — aks holda tugma bosilganda ikki so'rov ketardi.
-   */
-  function requestTranscript() {
-    setTranscript('')
-    setTranscriptStatus('pending')
   }
 
   async function runSync(targetBook: number | null) {
@@ -631,92 +486,8 @@ export function ListeningPage() {
   //  Mashq ekrani
   // ---------------------------------------------------------------------------
 
-  const sections: QuizSection[] | undefined =
-    exercise.parts.length > 0
-      ? exercise.parts.map((part) => ({
-          title: `Part ${part.part}`,
-          instruction: part.instruction,
-          questions: part.questions,
-        }))
-      : undefined
+  return <ListeningWorkspace key={exercise.attempt_id || exercise.test_id} exercise={exercise} onClose={() => { setExercise(null); setError(null) }} />
 
-  return (
-    <div className="animate-rise space-y-5">
-      {/* --- Sarlavha --- */}
-      <Panel className="flex flex-wrap items-center gap-3 px-4 py-3">
-        <span className="text-base">🎧</span>
-        <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-semibold text-mist-50">
-            Cambridge {exercise.book} · Listening Test {exercise.test_number}
-          </p>
-          <p className="truncate text-xs text-mist-500">
-            {exercise.test === null
-              ? "savollar yo'q · faqat audio"
-              : `${exercise.test.questions.length} savol · ${exercise.parts.length} bo'lim`}
-          </p>
-        </div>
-        {exercise.from_cache && <Chip tone="ok">keshdan</Chip>}
-        {exercise.transcript_status === 'ready' && <Chip tone="neutral">transkript bor</Chip>}
-        <button
-          type="button"
-          onClick={() => {
-            setExercise(null)
-            setError(null)
-            setTranscript('')
-            setTranscriptStatus('none')
-          }}
-          className="rounded-lg px-2 py-1 text-xs text-mist-500 transition
-            hover:bg-mist-50/5 hover:text-mist-100"
-        >
-          Boshqa test
-        </button>
-      </Panel>
-
-      {error !== null && (
-        <ErrorBox message={error} onRetry={() => setError(null)} retryLabel="Yopish" />
-      )}
-
-      {exercise.audio_url === '' ? (
-        <ErrorBox message="Audio yuklanmadi. Savollarni ko'rib chiqishingiz mumkin, lekin tinglash uchun internet kerak." />
-      ) : (
-        <AudioPlayer
-          src={exercise.audio_url}
-          title={`Cambridge ${exercise.book} — Test ${exercise.test_number}`}
-        />
-      )}
-
-      {exercise.test === null ? (
-        <Panel>
-          <EmptyState
-            icon={<IconSparkle className="size-5" />}
-            title="Bu testda savollar yo'q — faqat audio"
-            hint="Manba saytda Cambridge 1-14 kitoblarining savol qog'ozi yo'q. Tinglashni shu audio bilan mashq qiling, savolli testlarni esa 15-20 kitoblardan tanlang."
-          />
-        </Panel>
-      ) : (
-        <QuizCard
-          payload={exercise.test}
-          sections={sections}
-          onGraded={() => setGraded(true)}
-          hintContext={{ mode: 'listening' }}
-        />
-      )}
-
-      {/*
-        Savolsiz testda `graded` hech qachon `true` bo'lmaydi (baholaydigan
-        savol yo'q), lekin transkript aynan shunday testda kerak: uni
-        o'qib, tinglab tushunganini tekshirishdan boshqa yo'l yo'q.
-      */}
-      {(graded || exercise.test === null) && (
-        <TranscriptPanel
-          status={transcriptStatus}
-          text={transcript}
-          onRequest={requestTranscript}
-          noQuiz={exercise.test === null}
-        />
-      )}
-    </div>
-  )
 }
 
 /* =============================================================================

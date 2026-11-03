@@ -35,10 +35,10 @@ import { OnboardingLayout } from './OnboardingLayout.tsx'
 
 /** Imtihon sanasi haqidagi qator (imtihon kuni = 1). */
 function examLine(days: number | null): string {
-  if (days === null) return 'Imtihon sanasi belgilanmagan'
-  if (days === 1) return 'Imtihon bugun!'
-  if (days <= 0) return "Imtihon sanasi o'tib ketgan"
-  return `Imtihonga ${days - 1} kun qoldi`
+  if (days === null) return 'Maqsad muddati belgilanmagan'
+  if (days === 1) return 'Maqsad sanasi bugun!'
+  if (days <= 0) return "Maqsad muddati yakunlangan"
+  return `Maqsadgacha ${days - 1} kun qoldi`
 }
 
 /** Foizga qarab rang: yashil = yaxshi, sariq = o'rtacha, qizil = zaif. */
@@ -183,10 +183,10 @@ export function ResultStep({
             <div className="flex flex-wrap items-center justify-between gap-6">
               <div>
                 <p className="text-xs font-medium tracking-wide text-mist-500 uppercase">
-                  Taxminiy band
+                  {result.goal_type === 'english' ? 'O‘lchangan daraja' : 'Taxminiy band'}
                 </p>
                 <p className="mt-2 text-5xl font-semibold tracking-tight text-mist-50">
-                  {result.estimated_band.toFixed(1)}
+                  {result.goal_type === 'english' ? result.level : result.estimated_band.toFixed(1)}
                 </p>
                 <p className="mt-2 flex items-center gap-2 text-sm text-mist-400">
                   <span className="rounded-full bg-mist-50/5 px-2.5 py-1 text-xs font-medium text-brand-200">
@@ -199,10 +199,10 @@ export function ResultStep({
               <div className="min-w-40">
                 <p className="flex items-center gap-2 text-sm text-mist-400">
                   <IconTarget className="size-4" />
-                  Maqsad: {result.target_band.toFixed(1)}
+                  Maqsad: {result.goal_type === 'english' ? result.target_level : result.target_band.toFixed(1)}
                 </p>
                 <p className="mt-2 text-sm text-mist-300">
-                  {gap > 0
+                  {result.goal_type === 'english' ? `${result.goal_days} kunlik o‘quv reja` : gap > 0
                     ? `${gap.toFixed(1)} band qoldi`
                     : "Maqsad bandga yetdingiz"}
                 </p>
@@ -249,7 +249,7 @@ export function ResultStep({
           {/* --- Reja --- */}
           <Panel className="p-6">
             <SectionTitle
-              title="Imtihongacha reja"
+              title="Maqsad muddatigacha reja"
               subtitle="Zaif ko'nikmalar ro'yxat boshiga chiqarildi, qolgani bosqichlarga bo'lindi."
               action={
                 <span className="flex items-center gap-1.5 text-xs text-mist-500">

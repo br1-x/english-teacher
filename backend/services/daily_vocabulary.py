@@ -8,7 +8,8 @@ from zoneinfo import ZoneInfo
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from models import DailyVocabulary, User, Vocabulary
+from models import DailyVocabulary, User, Vocabulary, StudyPlanDay
+from services.goal_plan import vocabulary_target
 from services.ollama_client import ollama, OllamaError
 from services.vocabulary import build_vocabulary_prompt, parse_vocabulary
 from services.vocabulary_images import remember_query
@@ -36,6 +37,16 @@ STARTER = [
     ('work', 'ishlamoq', '/wɜːk/', 'I work in a small office.'),
     ('help', 'yordam bermoq', '/help/', 'I help my sister with her homework.'),
     ('happy', 'xursand', '/ˈhæpi/', 'I am happy to see my friend.'),
+    ('orange', 'apelsin', '/ˈɒrɪndʒ/', 'I eat an orange after lunch.'),
+    ('banana', 'banan', '/bəˈnɑːnə/', 'There is a banana in my bag.'),
+    ('chair', 'stul', '/tʃeə/', 'Please sit on this chair.'),
+    ('house', 'uy', '/haʊs/', 'Our house has a small garden.'),
+    ('phone', 'telefon', '/fəʊn/', 'My phone is on the desk.'),
+    ('tree', 'daraxt', '/triː/', 'A bird is sitting in the tree.'),
+    ('dog', 'it', '/dɒɡ/', 'The dog is running in the park.'),
+    ('cat', 'mushuk', '/kæt/', 'The cat is sleeping on a chair.'),
+    ('road', 'yo‘l', '/rəʊd/', 'This road goes to the city.'),
+    ('flower', 'gul', '/ˈflaʊə/', 'This flower is yellow.'),
 ]
 
 
@@ -61,8 +72,11 @@ async def assignments(session: AsyncSession, user_id: int, day: dt.date):
 
 
 async def prepare_daily(session: AsyncSession, user: User, day: dt.date):
+    goal = vocabulary_target(user)
+    plan_day = await session.scalar(select(StudyPlanDay).where(StudyPlanDay.user_id == user.id, StudyPlanDay.is_completed.is_(False)).order_by(StudyPlanDay.day_number).limit(1))
+    topic = (plan_day.tasks or {}).get('vocabulary_topic', 'Daily English') if plan_day else 'Daily English'
     rows = await assignments(session, user.id, day)
-    if len(rows) >= GOAL:
+    if len(rows) >= goal:
         return rows
     bank = list((await session.scalars(select(Vocabulary).where(Vocabulary.user_id == user.id))).all())
     selected = {row.card_id for row, _ in rows}
@@ -70,8 +84,8 @@ async def prepare_daily(session: AsyncSession, user: User, day: dt.date):
     eligible = sorted((c for c in bank if c.id not in selected and c.example_en and c.translation_uz
                        and (c.times_seen == 0 or c.due_at <= day)),
                       key=lambda c: (c.times_seen != 0, c.due_at, c.id))
-    chosen = eligible[:GOAL - len(rows)]
-    missing = GOAL - len(rows) - len(chosen)
+    chosen = eligible[:goal - len(rows)]
+    missing = goal - len(rows) - len(chosen)
     if missing:
         known = {c.word for c in bank}
         items = []
@@ -83,7 +97,7 @@ async def prepare_daily(session: AsyncSession, user: User, day: dt.date):
             items = [dict(word=w, translation_uz=t, phonetic=p, example_en=e) for w, t, p, e in STARTER]
         else:
             system, prompt = build_vocabulary_prompt(
-                'Daily practical English. Use short complete example sentences. Avoid these words: '
+                f'Daily practical English. Topic: {topic}. Use short complete example sentences. Avoid these words: '
                 + ', '.join(sorted(known))[-12000:], 'vocabulary', user.level, count=GOAL)
             try:
                 raw = await ollama.chat([{'role': 'system', 'content': system}, {'role': 'user', 'content': prompt}],
@@ -98,7 +112,7 @@ async def prepare_daily(session: AsyncSession, user: User, day: dt.date):
                 continue
             card = Vocabulary(user_id=user.id, word=word, translation_uz=item['translation_uz'],
                               example_en=item['example_en'], phonetic=item.get('phonetic', '')[:120],
-                              definition_en=item.get('definition_en'), source='daily', topic='Daily English', due_at=day)
+                              definition_en=item.get('definition_en'), source='daily', topic=topic[:60], due_at=day)
             session.add(card)
             await session.flush()
             remember_query(word, item.get('image_query', word))

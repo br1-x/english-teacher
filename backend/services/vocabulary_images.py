@@ -61,84 +61,117 @@ def select_image(payload: dict) -> dict:
     return {}
 
 
-def select_yandex_image(markup: str) -> dict:
-    """Read Yandex's serialized results; never embed arbitrary remote image HTML."""
-    from bs4 import BeautifulSoup
+def public_https(value):
     import ipaddress
-
-    def public_https(value):
-        if not isinstance(value, str):
-            return False
-        parsed = urlparse(value)
-        if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
-            return False
-        if parsed.hostname == "localhost" or parsed.hostname.endswith((".local", ".localhost")):
-            return False
-        try:
-            return ipaddress.ip_address(parsed.hostname).is_global
-        except ValueError:
-            return "." in parsed.hostname
-
-    def walk(node):
-        if isinstance(node, dict):
-            thumb = node.get("image")
-            if not thumb and isinstance(node.get("thumb"), dict):
-                thumb = node["thumb"].get("url")
-            snippet = node.get("snippet") or {}
-            if isinstance(thumb, str) and thumb.startswith("//"):
-                thumb = "https:" + thumb
-            source = snippet.get("url") if isinstance(snippet, dict) else None
-            if (public_https(thumb) and urlparse(thumb).hostname == "avatars.mds.yandex.net"
-                    and public_https(source)):
-                return {"url": thumb, "source_url": source, "author": snippet.get("domain"),
-                        "license": None, "provider": "Yandex Images"}
-            for value in node.values():
-                result = walk(value)
-                if result:
-                    return result
-        elif isinstance(node, list):
-            for value in node:
-                result = walk(value)
-                if result:
-                    return result
-        return {}
-
-    soup = BeautifulSoup(markup, "html.parser")
-    for element in soup.select("[data-state], [data-bem]"):
-        for attr in ("data-state", "data-bem"):
-            try:
-                result = walk(json.loads(element.get(attr, "")))
-            except (ValueError, TypeError, RecursionError):
-                continue
-            if result:
-                return result
-    return {}
-
-
-async def find_image(word: str) -> dict:
-    key = word.strip().casefold()
-    cached = _CACHE.get(key)
-    if cached and time.monotonic() - cached[0] < 3600:
-        return cached[1]
-    query = key
+    if not isinstance(value, str):
+        return False
+    parsed = urlparse(value)
+    if parsed.scheme != 'https' or not parsed.hostname or parsed.username or parsed.password:
+        return False
+    if parsed.hostname == 'localhost' or parsed.hostname.endswith(('.local', '.localhost')):
+        return False
     try:
-        query = json.loads(_query_path(word).read_text(encoding="utf-8"))["query"]
+        return ipaddress.ip_address(parsed.hostname).is_global
+    except ValueError:
+        return '.' in parsed.hostname
+
+
+def yandex_candidates(markup: str, limit: int = 12) -> list[dict]:
+    """Birinchi rasmni emas, CLIP saralashi uchun bir nechta nomzodni oladi."""
+    from bs4 import BeautifulSoup
+    result, seen = [], set()
+    soup = BeautifulSoup(markup, 'html.parser')
+    stack = []
+    for element in soup.select('[data-state], [data-bem]'):
+        for attr in ('data-state', 'data-bem'):
+            try:
+                stack.append(json.loads(element.get(attr, '')))
+            except (ValueError, TypeError):
+                continue
+    while stack and len(result) < limit:
+        node = stack.pop()
+        if isinstance(node, dict):
+            thumb = node.get('image')
+            if not thumb and isinstance(node.get('thumb'), dict):
+                thumb = node['thumb'].get('url')
+            if isinstance(thumb, str) and thumb.startswith('//'):
+                thumb = 'https:' + thumb
+            snippet = node.get('snippet') or {}
+            source = snippet.get('url') if isinstance(snippet, dict) else None
+            if (public_https(thumb) and urlparse(thumb).hostname == 'avatars.mds.yandex.net'
+                    and public_https(source) and thumb not in seen):
+                seen.add(thumb)
+                result.append(dict(url=thumb, source_url=source, author=snippet.get('domain'),
+                                   license=None, provider='Yandex Images'))
+            stack.extend(reversed(list(node.values())))
+        elif isinstance(node, list):
+            stack.extend(reversed(node))
+    return result
+
+
+def select_yandex_image(markup: str) -> dict:
+    items = yandex_candidates(markup, 1)
+    return items[0] if items else {}
+
+
+async def find_image(word: str, meaning: str = '') -> dict:
+    import asyncio
+    from services import semantic_images as semantic
+    key = hashlib.sha256((word.strip().casefold() + '|' + meaning.strip().casefold()).encode()).hexdigest()
+    cache_path = semantic.image_dir() / (key + '.json')
+    try:
+        cached = json.loads(cache_path.read_text())
+        if time.time() - cached['saved_at'] < 7 * 86400:
+            image_name = cached['result']['url'].rsplit('/', 1)[-1]
+            if (semantic.image_dir() / image_name).is_file():
+                return cached['result']
     except (OSError, ValueError, KeyError):
         pass
+    if not semantic.ready():
+        return {'status': 'error' if semantic.failed() else 'loading', 'provider': 'CLIP semantic search'}
+    query = word.strip()
+    if meaning.strip():
+        query += ' ' + meaning.strip()[:180]
+    else:
+        try:
+            query = json.loads(_query_path(word).read_text(encoding='utf-8'))['query']
+        except (OSError, ValueError, KeyError):
+            query = {'apple': 'apple fruit', 'orange': 'orange fruit', 'bank': 'bank building'}.get(word.casefold(), query)
+    candidates = []
     try:
         async with httpx.AsyncClient(timeout=15, follow_redirects=True) as client:
-            response = await client.get(
-                "https://yandex.com/images/search",
-                params={"text": query + " English vocabulary", "family": "yes"},
-                headers={"User-Agent": "Mozilla/5.0"},
-            )
+            response = await client.get('https://yandex.com/images/search',
+                params={'text': query + ' photo', 'family': 'yes'}, headers={'User-Agent': 'Mozilla/5.0'})
             response.raise_for_status()
-            result = select_yandex_image(response.text)
+            candidates = yandex_candidates(response.text)
     except (httpx.HTTPError, ValueError):
-        logger.warning("Yandex vocabulary image unavailable: %s", word)
-        return {}
+        logger.warning('Rasm nomzodlarini qidirib bo‘lmadi: %s', word)
+    async def download(candidate):
+        try:
+            async with httpx.AsyncClient(timeout=12, follow_redirects=False) as client:
+                async with client.stream('GET', candidate['url']) as response:
+                    response.raise_for_status()
+                    data = bytearray()
+                    async for chunk in response.aiter_bytes():
+                        data.extend(chunk)
+                        if len(data) > 5_000_000:
+                            return None
+            path = await asyncio.to_thread(semantic.save_image, bytes(data))
+            return {**candidate, 'path': path}
+        except (httpx.HTTPError, OSError, ValueError):
+            return None
+    downloaded = [item for item in await asyncio.gather(*(download(c) for c in candidates)) if item]
+    dataset = settings.data_dir / 'vocabulary_dataset'
+    if dataset.is_dir():
+        for path in list(dataset.iterdir())[:100]:
+            if path.suffix.lower() in ('.jpg', '.jpeg', '.png', '.webp') and path.is_file():
+                try:
+                    cached_path = await asyncio.to_thread(semantic.save_image, path.read_bytes())
+                    downloaded.append(dict(path=cached_path, source_url=None, author='Mahalliy rasmlar', license=None))
+                except (OSError, ValueError):
+                    continue
+    result = await semantic.rank_images('a photograph of ' + query, downloaded) if downloaded else {}
     if result:
-        if len(_CACHE) >= 128:
-            _CACHE.pop(next(iter(_CACHE)))
-        _CACHE[key] = (time.monotonic(), result)
-    return result
+        cache_path.write_text(json.dumps({'saved_at': time.time(), 'result': result}), encoding='utf-8')
+        return result
+    return {'status': 'unavailable', 'provider': 'CLIP semantic search'}

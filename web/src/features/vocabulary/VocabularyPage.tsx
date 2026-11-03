@@ -237,7 +237,7 @@ export function VocabularyPage() {
         value={tab}
         onChange={setTab}
         options={[
-          { value: 'learn', label: 'Kunlik 20 ta so‘z' },
+          { value: 'learn', label: 'Kunlik so‘zlar' },
           { value: 'review', label: 'Takrorlash' },
           { value: 'bank', label: 'Bank' },
         ]}

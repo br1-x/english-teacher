@@ -179,6 +179,9 @@ class ProgressSummary(BaseModel):
 
     student_name: str
     level: str
+    goal_type: str = 'ielts'
+    goal_days: int = 0
+    target_level: str = 'B2'
     target_band: float
     estimated_band: float
     plan_day: int
@@ -308,6 +311,7 @@ class PlanDayOut(BaseModel):
         description="foundation | skills | mock | final.",
     )
     span_days: int = Field(default=1, description="Qator qamragan kunlar soni.")
+    tasks: dict[str, Any] = Field(default_factory=dict)
     is_completed: bool
     completed_at: str | None = None
     notes: str | None = None
@@ -336,6 +340,7 @@ class PlanDayOut(BaseModel):
             is_completed=day.is_completed,
             completed_at=day.completed_at.isoformat() if day.completed_at else None,
             notes=day.notes,
+            tasks=getattr(day, "tasks", None) or {},
             is_current=is_current,
         )
 
@@ -577,6 +582,7 @@ class ListeningGenerateRequest(BaseModel):
 
 
 class ListeningGenerateResponse(BaseModel):
+    attempt_id: str | None = None
     """
     Tayyor listening mashqi.
 
@@ -615,6 +621,8 @@ class ListeningTranscriptResponse(BaseModel):
     test_id: int
     status: str = Field(description="none | pending | ready | failed")
     transcript: str = ""
+    segments: list[dict[str, Any]] = Field(default_factory=list)
+    evidence: dict[str, Any] = Field(default_factory=dict)
 
 
 # =============================================================================
@@ -769,6 +777,9 @@ class OnboardingStatus(BaseModel):
         default=None, description="Tugatilgan vaqt (ISO). None -> hali o'tmagan."
     )
     name: str
+    goal_type: str = 'ielts'
+    goal_days: int = 0
+    target_level: str = 'B2'
     target_band: float
     estimated_band: float = Field(description="Diagnostikadan olingan taxmin.")
     level: str = Field(description="CEFR darajasi: A1 | A2 | B1 | B2 | C1.")
@@ -870,7 +881,27 @@ class ExamDateMixin(BaseModel):
         return value
 
 
-class OnboardingRequest(ExamDateMixin):
+class GoalSettings(BaseModel):
+    goal_type: Literal['ielts', 'english'] = 'ielts'
+    goal_days: int | None = Field(default=None, ge=1, le=730)
+    target_level: DifficultyLevel = 'B2'
+
+
+class ProfileUpdate(ExamDateMixin, GoalSettings):
+    name: str = Field(min_length=1, max_length=64)
+    target_band: float = Field(ge=1, le=9)
+    daily_study_minutes: int = Field(ge=15, le=480)
+    exam_date: dt.date | None = None
+
+    @field_validator('name')
+    @classmethod
+    def clean_name(cls, value):
+        if not value.strip():
+            raise ValueError('Ismingizni kiriting.')
+        return value.strip()
+
+
+class OnboardingRequest(ExamDateMixin, GoalSettings):
     """
     Onboardingni yakunlash so'rovi: profil + diagnostika javoblari.
 
@@ -913,6 +944,9 @@ class OnboardingResponse(BaseModel):
     """Onboarding natijasi: o'lchangan daraja va SHAXSIY reja."""
 
     name: str
+    goal_type: str = 'ielts'
+    goal_days: int = 0
+    target_level: str = 'B2'
     target_band: float
     daily_study_minutes: int
     estimated_band: float
@@ -947,6 +981,8 @@ class VocabularySentenceResponse(BaseModel):
 
 
 class VocabularyImageResponse(BaseModel):
+    status: str = 'ready'
+    score: float | None = None
     provider: str = "Yandex Images"
     url: str | None = None
     source_url: str | None = None

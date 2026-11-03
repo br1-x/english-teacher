@@ -94,7 +94,7 @@ export const NAV_ITEMS: NavItem[] = [
   {
     path: '/vocabulary',
     label: 'Vocabulary',
-    hint: 'Kunlik 20 ta so‘z, yozish va takrorlash',
+    hint: 'Kunlik so‘zlar, yozish va takrorlash',
     icon: IconVocabulary,
     accent: 'text-violet-300',
     glow: 'from-violet-500/25',

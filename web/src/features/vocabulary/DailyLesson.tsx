@@ -12,7 +12,7 @@ const STEPS = ['Rasm', 'Talaffuz', 'So‘zni yozish', 'Gapni yozish', 'Gap tuzis
 
 export function DailyLesson() {
   const daily = useAsync(() => api.progress.dailyVocabulary(), [])
-  if (daily.state.kind === 'loading') return <Loading label="Bugungi 20 ta so‘z avtomatik tayyorlanmoqda…" />
+  if (daily.state.kind === 'loading') return <Loading label="Kunlik rejangizdagi so‘zlar tayyorlanmoqda…" />
   if (daily.state.kind === 'error') return <ErrorBox message={daily.state.message} onRetry={daily.reload} />
   return <LessonQueue key={daily.state.data.day} initial={daily.state.data} onReload={daily.reload} />
 }
@@ -22,7 +22,7 @@ function LessonQueue({ initial, onReload }: { initial: DailyVocabularyLesson; on
   const card = lesson.cards[0]
   return <div className="space-y-5">
     <Panel className="space-y-4 p-5 sm:p-6">
-      <div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="text-xl font-semibold text-mist-50">Bugungi 20 ta so‘z</h2><p className="mt-2 text-sm text-mist-500">So‘zlar avtomatik tanlanib, bankka qo‘shiladi. Har birini besh bosqichda mashq qilasiz.</p></div><span className="rounded-xl bg-brand-500/10 px-4 py-2 text-lg font-semibold text-brand-200">{lesson.completed} / {lesson.goal}</span></div>
+      <div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="text-xl font-semibold text-mist-50">Bugungi {lesson.goal} ta so‘z</h2><p className="mt-2 text-sm text-mist-500">So‘zlar avtomatik tanlanib, bankka qo‘shiladi. Har birini besh bosqichda mashq qilasiz.</p></div><span className="rounded-xl bg-brand-500/10 px-4 py-2 text-lg font-semibold text-brand-200">{lesson.completed} / {lesson.goal}</span></div>
       <div role="progressbar" aria-label="Kunlik so‘z mashqlari" aria-valuemin={0} aria-valuemax={lesson.goal} aria-valuenow={lesson.completed} className="h-2 overflow-hidden rounded-full bg-mist-50/5"><div className="h-full bg-brand-400 transition-all" style={{ width: `${Math.min(100, lesson.completed / lesson.goal * 100)}%` }} /></div>
       <p className="text-xs text-mist-500">{lesson.day} · Kun Toshkent vaqti bilan yangilanadi. Natijangiz avtomatik saqlanadi.</p>
     </Panel>
@@ -59,7 +59,7 @@ function WordLesson({ card, day, onNext, onReload }: {
     <ol aria-label="So‘zni o‘rganish bosqichlari" className="flex flex-wrap gap-2 border-b border-line/10 p-4">{STEPS.map((label, index) => <li key={label} aria-current={index === step ? 'step' : undefined} className={`rounded-full px-3 py-1.5 text-xs ${index === step ? 'bg-brand-600 text-white' : index < step ? 'bg-ok-500/10 text-ok-400' : 'bg-mist-50/5 text-mist-500'}`}>{index + 1}. {label}</li>)}</ol>
     <div className="space-y-6 p-5 sm:p-7">
       <div><h3 className="text-3xl font-semibold text-mist-50">{card.word}</h3><p className="mt-2 text-lg text-brand-200">{card.translation_uz}</p></div>
-      {step === 0 && <><WordPicture word={card.word} /><p className="text-sm text-mist-500">Rasmni so‘zning ma’nosi bilan bog‘lang: {card.word} — {card.translation_uz}.</p><Button onClick={advance}>Talaffuzni o‘rganish</Button></>}
+      {step === 0 && <><WordPicture word={card.word} meaning={card.definition_en || card.example_en || ''} /><p className="text-sm text-mist-500">Rasmni so‘zning ma’nosi bilan bog‘lang: {card.word} — {card.translation_uz}.</p><Button onClick={advance}>Talaffuzni o‘rganish</Button></>}
       {step === 1 && <><p className="font-mono text-2xl text-mist-300">{card.phonetic || 'Talaffuzni tinglang'}</p><p className="text-sm text-mist-500">Avval so‘zni oxirigacha tinglang. Keyin ovoz chiqarib aytib ko‘ring.</p><div className="flex flex-wrap gap-3"><Button variant="outline" loading={tts.loadingKey === 'pronunciation'} onClick={() => void tts.speak(card.word, 'pronunciation')}><IconSpeaker className="size-4" />{tts.speakingKey === 'pronunciation' ? 'To‘xtatish' : 'Talaffuzni eshitish'}</Button><Button disabled={!heard} onClick={advance}>Endi so‘zni yozamiz</Button></div>{heard && <p className="text-sm text-ok-400">Talaffuz tinglandi.</p>}</>}
       {step === 2 && <><TypingPractice target={card.word} value={word} onChange={setWord} onFinished={advance} /><Button disabled={word !== card.word} onClick={advance}>Namunaviy gapga o‘tish</Button></>}
       {step === 3 && <><p className="text-sm text-mist-500">Endi namunaviy gapni Monkeytype kabi harfma-harf yozing.</p><Button variant="ghost" onClick={() => void tts.speak(target, 'example')}><IconSpeaker className="size-4" />Gapni eshitish</Button><TypingPractice key="example" target={target} value={example} onChange={setExample} onFinished={advance} /><Button disabled={!target || example !== target} onClick={advance}>O‘zim gap tuzaman</Button></>}

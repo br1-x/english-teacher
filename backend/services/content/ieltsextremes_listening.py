@@ -206,10 +206,13 @@ class ListeningPart:
     part: int
     instruction: str
     questions: list[dict[str, Any]] = field(default_factory=list)
+    title: str = ''
 
     def as_dict(self) -> dict[str, Any]:
         return {
             "part": self.part,
+            "title": self.title,
+            "heading_version": 2,
             "instruction": self.instruction,
             "questions": self.questions,
         }
@@ -956,6 +959,35 @@ def _extract_audio_url(soup: BeautifulSoup, base_url: str) -> str | None:
     return None
 
 
+def _section_title(blocks, questions=()):
+    """Sarlavha savol yoki ko‘rsatma bilan adashmasin."""
+    for block in blocks[1:]:
+        text = _clean(block.get_text(' ', strip=True))
+        if re.match(r'(?i)^(questions?|complete|write|choose|part|section|listen|label|match|which|what|where|who|why|how)\b', text):
+            continue
+        if re.match(r'^\d{1,2}(?:\s|[.)])', text):
+            continue
+        if block.name == 'table':
+            row = block.find('tr')
+            first = _clean(row.get_text(' ', strip=True)) if row else ''
+            if 'name of restaurant' in first.casefold():
+                return 'Restaurant recommendations'
+            caption = block.find('caption')
+            if caption:
+                return _clean(caption.get_text(' ', strip=True))[:180]
+            break
+        if len(text) < 160 and not re.search(r'\d+\s*[.)]|_{2,}|\.{3,}|[?]', text):
+            bold = block.find(['strong', 'b'])
+            if bold and _clean(bold.get_text(' ', strip=True)) == text:
+                return text
+    material = ' '.join(q.get('prompt', '') for q in questions).casefold()
+    for keyword, title in [('pottery', 'Pottery and ceramics'), ('loneliness', 'Research into loneliness'),
+                           ('restaurant', 'Restaurant recommendations')]:
+        if material.count(keyword) >= 2:
+            return title
+    return ''
+
+
 def _group_into_parts(blocks: list[Any]) -> list[ListeningPart]:
     """
     Bloklarni (p/table/ul/ol) hujjat tartibida PART'larga bo'ladi.
@@ -978,7 +1010,7 @@ def _group_into_parts(blocks: list[Any]) -> list[ListeningPart]:
         part_blocks = blocks[start:end]
         questions, instruction = _parse_part_blocks(part_blocks)
         parts.append(
-            ListeningPart(part=number, instruction=instruction, questions=questions)
+            ListeningPart(part=number, instruction=instruction, questions=questions, title=_section_title(part_blocks, questions))
         )
 
     return parts

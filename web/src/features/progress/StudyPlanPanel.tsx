@@ -14,6 +14,7 @@
  */
 
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 
 import type { PlanDay, ProgressSummary } from '../../api/client.ts'
 import {
@@ -34,10 +35,10 @@ import type { AsyncState } from '../../hooks/useAsync.ts'
  * yumaloqlab ko'rsatish o'quvchini chalg'itardi.
  */
 function examLine(days: number | null): string {
-  if (days === null) return 'Imtihon sanasi belgilanmagan'
-  if (days === 1) return 'Imtihon bugun!'
-  if (days <= 0) return "Imtihon sanasi o'tib ketgan"
-  return `Imtihonga ${days - 1} kun qoldi`
+  if (days === null) return 'Maqsad muddati belgilanmagan'
+  if (days === 1) return 'Maqsad sanasi bugun!'
+  if (days <= 0) return "Maqsad muddati yakunlangan"
+  return `Maqsadgacha ${days - 1} kun qoldi`
 }
 
 /** Bosqich nomlari — backend `services/plan.py` dagi `PHASE_LABELS` bilan bir xil. */
@@ -126,6 +127,7 @@ function PlanRow({ day }: { day: PlanDay }) {
           {dayRange(day)}
           {day.focus_skills.length > 0 && ` · ${day.focus_skills.join(' · ')}`}
         </p>
+        {day.tasks?.grammar_topic_ids?.length ? <div className="mt-3 flex flex-wrap gap-2"><Link to={`/grammar?topic=${day.tasks.grammar_topic_ids[0]}`} className="rounded-lg bg-brand-500/10 px-3 py-2 text-xs text-brand-200">Grammar darsini ochish</Link><Link to="/vocabulary" className="rounded-lg bg-brand-500/10 px-3 py-2 text-xs text-brand-200">{day.tasks.vocabulary_daily_goal} ta so‘z · {day.tasks.vocabulary_topic}</Link></div> : null}
         {day.ai_note !== null && day.ai_note !== '' && (
           <p className="mt-1.5 text-xs leading-relaxed text-mist-500">
             {day.ai_note}

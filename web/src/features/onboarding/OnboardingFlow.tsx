@@ -44,6 +44,7 @@ export function OnboardingFlow({ onComplete, initialProfile, initialLevel }: {
     try {
       setResult(await api.onboarding.complete({ attempt_id: draft.test.attempt_id,
         name: draft.profile.name, target_band: draft.profile.targetBand,
+        goal_type: draft.profile.goalType ?? 'ielts', goal_days: draft.profile.goalDays || 30, target_level: draft.profile.targetLevel || 'B2',
         daily_study_minutes: draft.profile.dailyMinutes, exam_date: draft.profile.examDate || null,
         answers: draft.answers }))
       sessionStorage.removeItem(STORAGE_KEY)

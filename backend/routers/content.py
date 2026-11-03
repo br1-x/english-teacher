@@ -20,10 +20,15 @@ from __future__ import annotations
 
 import json
 import logging
+import uuid
 from collections.abc import AsyncIterator
 from typing import Any
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
+from pydantic import BaseModel, Field
+from sqlalchemy import select
+from crud import check_answer, save_test_result
+from services.daily_vocabulary import user_lock
 from fastapi.responses import FileResponse, StreamingResponse
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -38,7 +43,7 @@ from crud import (
 )
 from database import SessionLocal, get_session
 from deps import get_current_user
-from models import Article, ListeningTest, User
+from models import Article, ListeningTest, User, LearningAttempt, TestResult
 from schemas import (
     ArticleOut,
     ListeningGenerateRequest,
@@ -66,6 +71,8 @@ from services.content.listening import (
     build_test_payload,
     ensure_audio,
     get_transcript,
+    ensure_transcript,
+    question_evidence,
     resolve_test,
 )
 from services.content.registry import registry
@@ -440,7 +447,15 @@ async def listening_generate(
         audio_path or "yo'q",
     )
 
+    attempt = LearningAttempt(id=uuid.uuid4().hex, user_id=user.id, kind='listening',
+        topic_id=str(row.id), level=req.difficulty, payload={'test_id': row.id})
+    session.add(attempt)
+    await session.commit()
+    if row.audio_path:
+        await ensure_transcript(session, row)
+
     return ListeningGenerateResponse(
+        attempt_id=attempt.id,
         test_id=row.id,
         title=row.title,
         book=row.book,
@@ -459,6 +474,39 @@ async def listening_generate(
     )
 
 
+class ListeningSubmit(BaseModel):
+    attempt_id: str = Field(min_length=32, max_length=40)
+    answers: dict[str, Any] = Field(default_factory=dict)
+    duration_seconds: int = Field(default=0, ge=0, le=86400)
+
+
+@router.post('/listening/{test_id}/submit')
+async def listening_submit(test_id: int, req: ListeningSubmit, user: User = Depends(get_current_user),
+                           session: AsyncSession = Depends(get_session)):
+    async with user_lock(user.id):
+        attempt = await session.scalar(select(LearningAttempt).where(LearningAttempt.id == req.attempt_id,
+            LearningAttempt.user_id == user.id, LearningAttempt.kind == 'listening', LearningAttempt.topic_id == str(test_id)))
+        if attempt is None:
+            raise HTTPException(404, 'Listening urinishi topilmadi.')
+        if attempt.result is not None:
+            return attempt.result
+        row = await get_listening_test_by_id(session, test_id)
+        if row is None:
+            raise HTTPException(404, 'Test topilmadi.')
+        details = [{**q, 'given': req.answers.get(str(q['id'])),
+                    'correct': check_answer(q['kind'], req.answers.get(str(q['id'])), q.get('answer'))}
+                   for q in (row.questions or [])]
+        correct = sum(q['correct'] for q in details)
+        result = dict(correct=correct, total=len(details), percent=round(correct / len(details) * 100, 1) if details else 0,
+                      details=details, attempt_id=attempt.id)
+        if details:
+            await save_test_result(session, user, payload=build_test_payload(row, difficulty=attempt.level),
+                                   user_answers=req.answers, duration_seconds=req.duration_seconds)
+        attempt.result = result
+        await session.commit()
+        return result
+
+
 @router.get(
     "/listening/{test_id}/transcript",
     response_model=ListeningTranscriptResponse,
@@ -466,23 +514,27 @@ async def listening_generate(
 )
 async def listening_transcript(
     test_id: int,
+    attempt_id: str | None = Query(None, max_length=40),
+    user: User = Depends(get_current_user),
     session: AsyncSession = Depends(get_session),
 ) -> ListeningTranscriptResponse:
-    """
-    Testning transkriptini qaytaradi, kerak bo'lsa yaratishni boshlaydi.
-
-    Manbada transkript yo'q, shuning uchun matn lokal Whisper bilan
-    yoziladi. Birinchi so'rov `pending` qaytaradi va hisoblash fonda
-    ketadi — frontend bir necha soniyada qayta so'raydi. Tugagach
-    `ready` va to'liq matn keladi; keyingi so'rovlar keshdan bir zumda
-    javob oladi.
-    """
     row = await get_listening_test_by_id(session, test_id)
     if row is None:
-        raise HTTPException(status_code=404, detail="Bunday listening testi yo'q.")
-
+        raise HTTPException(404, 'Listening testi topilmadi.')
+    if attempt_id:
+        attempt = await session.scalar(select(LearningAttempt).where(LearningAttempt.id == attempt_id,
+            LearningAttempt.user_id == user.id, LearningAttempt.topic_id == str(test_id), LearningAttempt.kind == 'listening'))
+        unlocked = attempt is not None and attempt.result is not None
+    else:
+        unlocked = await session.scalar(select(TestResult.id).where(TestResult.user_id == user.id,
+            TestResult.skill == 'listening', TestResult.title == row.title).limit(1)) is not None
+    if not unlocked:
+        raise HTTPException(403, 'Transcript test yakunlangandan keyin ochiladi.')
     status, text = await get_transcript(session, row)
-    return ListeningTranscriptResponse(test_id=test_id, status=status, transcript=text)
+    await session.refresh(row)
+    segments = row.transcript_segments or []
+    return ListeningTranscriptResponse(test_id=test_id, status=status, transcript=text,
+        segments=segments, evidence=question_evidence(row.questions or [], segments))
 
 
 @router.post(

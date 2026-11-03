@@ -112,6 +112,9 @@ class User(Base):
     # Kuniga o'qishga ajratiladigan vaqt (daqiqa). Reja va AI izohlarida
     # ishlatiladi — 30 daqiqalik reja bilan 3 soatlik reja bir xil emas.
     daily_study_minutes: Mapped[int] = mapped_column(Integer, default=60)
+    goal_type: Mapped[str] = mapped_column(String(12), default='ielts', server_default='ielts')
+    goal_days: Mapped[int] = mapped_column(Integer, default=0, server_default='0')
+    target_level: Mapped[str] = mapped_column(String(4), default='B2', server_default='B2')
 
     created_at: Mapped[dt.datetime] = mapped_column(
         DateTime, server_default=func.now(), nullable=False
@@ -557,6 +560,7 @@ class StudyPlanDay(Base):
     is_completed: Mapped[bool] = mapped_column(Boolean, default=False)
     completed_at: Mapped[dt.datetime | None] = mapped_column(DateTime, nullable=True)
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+    tasks: Mapped[dict] = mapped_column(JSON, default=dict, server_default='{}')
 
     user: Mapped["User"] = relationship(back_populates="plan_days")
 
@@ -671,6 +675,7 @@ class ListeningTest(Base):
     audio_bytes: Mapped[int] = mapped_column(Integer, default=0)
 
     transcript: Mapped[str | None] = mapped_column(Text, nullable=True)
+    transcript_segments: Mapped[list] = mapped_column(JSON, default=list, server_default='[]')
     transcript_status: Mapped[str] = mapped_column(
         String(16), default="none", index=True
     )

@@ -35,6 +35,7 @@ class Settings(BaseSettings):
     # Boshlang'ich daraja (yangi o'quvchi yaratilganda ishlatiladi).
     student_level: str = "A1"
     log_level: str = "INFO"
+    vocabulary_image_min_similarity: float = 0.23
 
     # ------------------------------------------------------------- LLM Provayder
     # "groq", "mistral" yoki "ollama". Agar "groq" bo'lsa, onlayn Groq API ishlatiladi.

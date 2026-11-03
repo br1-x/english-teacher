@@ -11,7 +11,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from crud import check_answer, save_test_result
 from database import get_session
 from deps import get_current_user
-from models import GrammarProgress, LearningAttempt, User
+from models import GrammarProgress, LearningAttempt, User, StudyPlanDay
 from services.ai_exercises import generate_exercise, public_questions
 from services.daily_vocabulary import user_lock
 from services.grammar_course import TOPICS, BY_ID
@@ -44,6 +44,9 @@ async def curriculum(user: User = Depends(get_current_user), session: AsyncSessi
               for topic in TOPICS]
     pending = [topic for topic in topics if not topic['completed']]
     recommended = next((topic for topic in pending if topic['level'] == user.level), pending[0] if pending else None)
+    plan = await session.scalar(select(StudyPlanDay).where(StudyPlanDay.user_id == user.id, StudyPlanDay.is_completed.is_(False)).order_by(StudyPlanDay.day_number).limit(1))
+    planned_ids = (plan.tasks or {}).get('grammar_topic_ids', []) if plan else []
+    recommended = next((topic for topic in pending if topic['id'] in planned_ids), recommended)
     return dict(topics=topics, level=user.level, next_topic_id=recommended['id'] if recommended else None,
                 completed=sum(topic['completed'] for topic in topics), total=len(topics))
 

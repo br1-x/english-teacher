@@ -537,10 +537,8 @@ Yandex bloklansa yoki rasm yuklanmasa, qayta qidirish/asl qidiruvni ochish mumki
 - Diagnostika va grammatika javob kalitlari `learning_attempts` jadvalida
   qoladi; frontendga sinovdan oldin yuborilmaydi. Grammatika natijalari
   `grammar_progress` jadvalida, foydalanuvchi va mavzu bo‘yicha saqlanadi.
-- Sxema migratsiyasi: `0008`. Yangi bazani Alembic bilan yaratishda
-  `alembic upgrade head` ni ilovani birinchi ishga tushirishdan oldin bajaring.
-  `create_all` bilan allaqachon yaratilgan bazani qayta migratsiya qilishdan
-  oldin sxema va Alembic holatini tekshiring.
+- Sxema migratsiyasi hozir `0009`. Ilova ishga tushganda migratsiyalar
+  avtomatik bajariladi; ma’lum eski `create_all` bazalari ham taniladi.
 
 Tekshirish:
 
@@ -548,3 +546,49 @@ Tekshirish:
 npm --prefix web run build
 docker compose exec -T backend pytest -q
 ```
+
+### Maqsad muddati va shaxsiy vazifalar
+
+Profilning birinchi qadamida `IELTS olish` yoki `Ingliz tilini o‘rganish`,
+maqsad ball/daraja, **necha kun** (masalan, 20 yoki 30) va kunlik vaqt
+so‘raladi. Diagnostikadan keyin reja aynan shu muddat, o‘lchangan daraja va
+zaif tomonlarga qarab tuziladi. Har kun/hafta uchun Grammar mavzu ID’lari,
+Vocabulary mavzusi, kunlik 20–30 ta so‘z va daqiqalar taqsimoti saqlanadi.
+O‘zlashtirilgan grammatika mavzulari yangi vazifalardan chiqariladi.
+Profil → **Maqsad va muddatni o‘zgartirish** orqali qayta diagnostikasiz ham
+reja yangilanadi.
+
+### Ma’noga mos rasm tanlash
+
+Rasm qidiruvi [hz01/Text-to-Image-Retrieval](https://github.com/hz01/Text-to-Image-Retrieval)
+loyihasidagi CLIP embedding va cosine similarity usuliga moslashtirilgan.
+Matn so‘zi bilan birga uning inglizcha ma’nosi ham ishlatiladi. Yandex’dan
+bir nechta nomzod olinib, CLIP bilan saralanadi; juda past moslikdagi surat
+ko‘rsatilmaydi. Tanlangan JPEG va vektorlar mahalliy diskda keshlanadi.
+
+Birinchi rasm qidiruvida taxminan 154 MB hajmli CPU/ONNX modeli avtomatik
+`data/clip_models/` ga yuklanadi. Keyingi qidiruvlarda qayta yuklanmaydi.
+Mahalliy rasmlaringizni `data/vocabulary_dataset/` papkasiga joylashtirsangiz,
+ular ham saralashga qo‘shiladi. Litsenziya va manba izohlari `third_party/` da.
+Docker tashqarisida ishlatsangiz, asosiy bog‘liqliklarga qo‘shimcha ravishda:
+
+```bash
+pip install -r backend/requirements-images.txt
+```
+
+### IELTS Listening va vaqtli transcript
+
+Section sarlavhalari, manbadagi mavzu va ko‘rsatmalar, matn ichidagi javob
+kataklari, multiple choice, bir nechta variant tanlash va savollar navigatsiyasi
+IELTS qog‘ozi uslubida chiziladi. Audio boshidan, ±10 soniya va turli tezliklarda
+ijro etiladi. Yakunlash natijasi serverda tekshiriladi va bir urinish ikki marta
+hisoblanmaydi.
+
+Transcript tayyorlash test ochilganda fonda boshlanadi, matn **test
+yakunlangandan keyin** ochiladi. Whisper’ning haqiqiy `start/end` vaqt belgilari
+saqlanadi. Yon paneldagi vaqt yoki javobning topilgan parchasi bosilsa, audio
+aynan shu oraliqdan ijro etiladi. Aniq javob va faqat mazmunga yaqin parcha
+alohida belgilanadi; vaqtlar taxmin qilinmaydi.
+
+Sxema `0009` ga o‘sdi. Ilova ishga tushganda Alembic migratsiyasi avtomatik
+bajariladi; yangi o‘rnatish va ma’lum eski `create_all` bazalari qo‘llanadi.

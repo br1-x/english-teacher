@@ -85,16 +85,52 @@ async def get_session() -> AsyncIterator[AsyncSession]:
             raise
 
 
+def _upgrade_schema():
+    """Yangi va oldingi create_all bazalarini Alembic boshqaruviga o‘tkazish."""
+    from pathlib import Path
+    from alembic import command
+    from alembic.config import Config
+    from alembic.autogenerate import compare_metadata
+    from alembic.migration import MigrationContext
+    from sqlalchemy import create_engine, inspect, text
+    from models import Base as ModelsBase
+    root = Path(__file__).resolve().parent
+    config = Config(str(root / 'alembic.ini'))
+    config.set_main_option('script_location', str(root / 'alembic'))
+    config.attributes['configure_logger'] = False
+    sync = create_engine(settings.database_url.replace('sqlite+aiosqlite', 'sqlite'))
+    stamp = None
+    with sync.connect() as connection:
+        tables = set(inspect(connection).get_table_names())
+        version = connection.scalar(text('SELECT version_num FROM alembic_version')) if 'alembic_version' in tables else None
+        if 'users' in tables and not version:
+            # Faqat ma’lum create_all sxemasini taniymiz; noma’lum sxema jim o‘zgartirilmaydi.
+            differences = compare_metadata(MigrationContext.configure(connection), ModelsBase.metadata)
+            allowed_tables = {'daily_vocabulary', 'learning_attempts', 'grammar_progress'}
+            allowed_columns = {('users', 'goal_type'), ('users', 'goal_days'), ('users', 'target_level'),
+                               ('study_plan', 'tasks'), ('listening_tests', 'transcript_segments')}
+            for difference in differences:
+                if not isinstance(difference, tuple):
+                    raise RuntimeError('Baza sxemasi aniqlanmadi. Alembic migratsiyasini tekshiring.')
+                kind = difference[0]
+                allowed = (kind == 'add_table' and difference[1].name in allowed_tables
+                    or kind == 'add_index' and difference[1].table.name in allowed_tables
+                    or kind == 'add_column' and (difference[2], difference[3].name) in allowed_columns)
+                if not allowed:
+                    raise RuntimeError('Eski baza sxemasi kutilgan tuzilishga mos emas. Migratsiya talab qilinadi.')
+            stamp = '0008' if allowed_tables <= tables else '0006'
+    sync.dispose()
+    if stamp:
+        command.stamp(config, stamp)
+    command.upgrade(config, 'head')
+
+
 async def init_db() -> None:
-    """Jadvallarni yaratadi (mavjud bo'lsa — tegmaydi)."""
-    # Modellarni shu yerda import qilamiz: `models` moduli `Base`ni shu
-    # fayldan oladi, tashqarida import qilsak — aylanma import bo'ladi.
-    from models import Base as ModelsBase  # noqa: F401
-
-    async with engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)
-
-    logger.info("Baza tayyor: %s", settings.database_url)
+    """So‘rovlar qabul qilinishidan oldin sxema migratsiyasini yakunlaydi."""
+    import asyncio
+    settings.ensure_directories()
+    await asyncio.to_thread(_upgrade_schema)
+    logger.info('Baza va migratsiyalar tayyor: %s', settings.database_url)
 
 
 async def dispose_db() -> None:

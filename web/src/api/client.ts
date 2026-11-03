@@ -61,6 +61,9 @@ export interface OnboardingStatus {
    * o'quvchi rejasiga ishonmay qo'yardi.
    */
   days_until_exam: number | null
+  goal_type: 'ielts' | 'english'
+  goal_days: number
+  target_level: Difficulty
 }
 
 /** Savol turlari — `schemas.py` dagi `QuestionKind` bilan bir xil. */
@@ -140,6 +143,7 @@ export interface PlanDay {
    * Ya'ni "180 kunlik reja" ~38 qatordan iborat bo'ladi.
    */
   span_days: number
+  tasks?: { grammar_topic_ids?: string[]; vocabulary_topic?: string; vocabulary_daily_goal?: number; minutes?: Record<string, number> }
 }
 
 /** `POST /api/onboarding/complete` natijasi. */
@@ -157,6 +161,9 @@ export interface OnboardingResult {
   plan: PlanDay[]
   exam_date: string | null
   days_until_exam: number | null
+  goal_type: 'ielts' | 'english'
+  goal_days: number
+  target_level: Difficulty
 }
 
 /** `POST /api/progress/tests` javobi. */
@@ -193,6 +200,9 @@ export interface ProgressSummary {
    * qoldi" deb yolg'on aytilmaydi.
    */
   days_until_exam: number | null
+  goal_type: 'ielts' | 'english'
+  goal_days: number
+  target_level: Difficulty
 }
 
 /* =============================================================================
@@ -284,6 +294,7 @@ export interface ListeningMaterialOut {
  * ham qaytariladi.
  */
 export interface ListeningPart {
+  title?: string
   part: number
   instruction: string
   questions: QuizQuestion[]
@@ -291,6 +302,7 @@ export interface ListeningPart {
 
 /** `POST /api/content/listening/generate` javobi. */
 export interface ListeningGenerateResponse {
+  attempt_id: string | null
   test_id: number
   title: string
   book: number
@@ -312,6 +324,13 @@ export interface ListeningTranscriptResponse {
   test_id: number
   status: TranscriptStatus
   transcript: string
+  segments: Array<{ start: number; end: number; text: string }>
+  evidence: Record<string, { segment_index: number; match: 'answer' | 'context' }>
+}
+
+export interface ListeningGrade {
+  correct: number; total: number; percent: number; attempt_id: string
+  details: Array<QuizQuestion & { given: unknown; correct: boolean }>
 }
 
 /**
@@ -619,10 +638,12 @@ export const api = {
     correct: boolean; feedback_uz: string; improved_sentence: string
   }>('/api/ai/vocabulary/sentence', { word, sentence }),
 
-  vocabularyImage: (word: string) => get<{
+  vocabularyImage: (word: string, meaning = '') => get<{
+    status: 'ready' | 'loading' | 'unavailable' | 'error'
+    score: number | null
     provider: string
     url: string | null; source_url: string | null; author: string | null; license: string | null
-  }>(`/api/ai/vocabulary/image?word=${encodeURIComponent(word)}`),
+  }>(`/api/ai/vocabulary/image?word=${encodeURIComponent(word)}&meaning=${encodeURIComponent(meaning.slice(0, 500))}`),
 
   vocabularySuggestions: (body: {
     context: string
@@ -642,6 +663,9 @@ export const api = {
   health: () => get<HealthResponse>('/api/health'),
 
   onboarding: {
+    updateProfile: (body: { name: string; target_band: number; daily_study_minutes: number;
+      goal_type: 'ielts' | 'english'; goal_days: number; target_level: Difficulty }) => request<OnboardingStatus>(
+        '/api/onboarding/profile', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }),
     status: () => get<OnboardingStatus>('/api/onboarding/status'),
     diagnostic: (body: { level: Difficulty; listening_count: 5 | 10; refresh?: boolean }) => post<DiagnosticTest>('/api/onboarding/diagnostic', body),
     /**
@@ -659,6 +683,9 @@ export const api = {
       daily_study_minutes: number
       exam_date: string | null
       answers: Record<string, string>
+      goal_type?: 'ielts' | 'english'
+      goal_days?: number
+      target_level?: Difficulty
     }) => post<OnboardingResult>('/api/onboarding/complete', body),
 
     /**
@@ -816,9 +843,11 @@ export const api = {
      * Birinchi javob odatda `pending` bo'ladi (Whisper fonda ishlaydi),
      * shuning uchun uni bir necha soniyada qayta chaqirib turing.
      */
-    listeningTranscript: (testId: number) =>
+    listeningSubmit: (testId: number, body: { attempt_id: string; answers: Record<string, unknown>; duration_seconds: number }) => post<ListeningGrade>(`/api/content/listening/${testId}/submit`, body),
+
+    listeningTranscript: (testId: number, attemptId?: string) =>
       get<ListeningTranscriptResponse>(
-        `/api/content/listening/${testId}/transcript`,
+        `/api/content/listening/${testId}/transcript${attemptId ? `?attempt_id=${encodeURIComponent(attemptId)}` : ''}`,
       ),
 
     /** Bazada saqlangan maqolalar — qayta ishlatish uchun. */

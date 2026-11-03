@@ -8,6 +8,7 @@ Imtihon sanasi ixtiyoriy, yakunlash qayta yuborilsa natija ikki marta yozilmaydi
 from __future__ import annotations
 
 import logging
+import datetime as dt
 
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -31,6 +32,7 @@ from typing import Literal
 from services import placement
 from services.daily_vocabulary import user_lock
 from schemas import (
+    ProfileUpdate,
     DiagnosticSectionResult,
     DiagnosticTestResponse,
     ExamDateUpdate,
@@ -61,6 +63,7 @@ def _status(user: User) -> OnboardingStatus:
     """ORM obyektidan holat sxemasini quradi (ikki endpoint ishlatadi)."""
     return OnboardingStatus(
         completed=user.onboarding_completed_at is not None,
+        goal_type=user.goal_type, goal_days=user.goal_days, target_level=user.target_level,
         completed_at=(
             user.onboarding_completed_at.isoformat()
             if user.onboarding_completed_at
@@ -74,6 +77,31 @@ def _status(user: User) -> OnboardingStatus:
         exam_date=user.exam_date.isoformat() if user.exam_date else None,
         days_until_exam=_days_until_exam(user),
     )
+
+
+def apply_goal_settings(user, req):
+    user.goal_type = req.goal_type
+    user.target_level = req.target_level
+    if req.goal_days:
+        user.goal_days = req.goal_days
+        user.exam_date = dt.date.today() + dt.timedelta(days=req.goal_days - 1)
+    else:
+        user.exam_date = req.exam_date
+        user.goal_days = horizon_days(req.exam_date) if req.exam_date else 0
+
+
+@router.put('/profile', response_model=OnboardingStatus)
+async def update_profile(req: ProfileUpdate, user: User = Depends(get_current_user),
+                         session: AsyncSession = Depends(get_session)):
+    async with user_lock(user.id):
+        user.name = req.name
+        user.target_band = req.target_band
+        user.daily_study_minutes = req.daily_study_minutes
+        apply_goal_settings(user, req)
+        weak = await get_weak_areas(session, user.id)
+        await regenerate_study_plan(session, user, weak_skills=weak,
+            daily_study_minutes=user.daily_study_minutes, exam_date=user.exam_date)
+        return _status(user)
 
 
 @router.get("/status", response_model=OnboardingStatus, summary="Onboarding holati")
@@ -141,6 +169,7 @@ async def _finish_onboarding(req, user, session):
     if attempt.result is not None:
         return OnboardingResponse(**attempt.result)
     result = placement.grade(attempt, req.answers)
+    apply_goal_settings(user, req)
 
     # Har bo'lim alohida saqlanadi: `save_test_result` bitta `skill` ni
     # oladi, va `skill_stats` aynan shu bilan yangilanadi. Shu tufayli
@@ -169,7 +198,7 @@ async def _finish_onboarding(req, user, session):
             estimated_band=result["overall_band"],
             level=result["level"],
             weak_skills=result["weak_skills"],
-            exam_date=req.exam_date,
+            exam_date=user.exam_date,
         )
     except ValueError as exc:
         # Ism boshqa o'quvchida band (bir foydalanuvchili ilovada amalda
@@ -194,6 +223,7 @@ async def _finish_onboarding(req, user, session):
     )
 
     response = OnboardingResponse(
+        goal_type=user.goal_type, goal_days=user.goal_days, target_level=user.target_level,
         name=user.name,
         target_band=user.target_band,
         daily_study_minutes=user.daily_study_minutes,

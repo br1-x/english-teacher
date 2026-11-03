@@ -57,6 +57,7 @@ class ListeningError(RuntimeError):
 # yuklaydi va CPU'ni to'liq egallaydi — parallellik bu yerda foyda emas,
 # faqat sekinlashuv va xotira bosimi beradi.
 _transcribe_lock = asyncio.Lock()
+_transcribing_ids: set[int] = set()
 
 
 # =============================================================================
@@ -108,9 +109,10 @@ async def resolve_test(
     Raises:
         ListeningError: Sayt yuklanmadi yoki sahifada audio/savol yo'q.
     """
+    cached = None
     if not force_refresh:
         cached = await get_listening_test(session, url)
-        if cached is not None and not _is_stale(cached):
+        if cached is not None and not _is_stale(cached) and all(part.get('heading_version') == 2 for part in (cached.parts or [])):
             logger.debug("Listening testi bazadan olindi: %s", url)
             return cached, True
         if cached is not None:
@@ -124,6 +126,8 @@ async def resolve_test(
             url, book=book, test=test, force_refresh=force_refresh
         )
     except ListeningScraperError as exc:
+        if cached is not None and not _is_stale(cached):
+            return cached, True
         raise ListeningError(str(exc)) from exc
 
     row = await save_listening_test(
@@ -192,23 +196,24 @@ async def ensure_transcript(session: AsyncSession, row: ListeningTest) -> Listen
         pending  — fonda yozilmoqda (frontend so'rab turadi)
         failed   — urinish muvaffaqiyatsiz
     """
-    if row.transcript_status == "ready" and row.transcript:
+    if row.transcript_status == "ready" and row.transcript and row.transcript_segments:
         return row
 
     # Allaqachon ishlayapti — ikkinchi vazifa boshlanmaydi.
-    if row.transcript_status == "pending":
+    if row.transcript_status == "pending" and row.id in _transcribing_ids:
         return row
 
     if not row.audio_path:
         raise ListeningError("Avval audio yuklanishi kerak.")
 
+    _transcribing_ids.add(row.id)
     row = await set_listening_transcript(session, row, status="pending")
     asyncio.create_task(_transcribe_in_background(row.id))
     return row
 
 
 async def _write_status(
-    test_id: int, status: str, transcript: str | None = None
+    test_id: int, status: str, transcript: str | None = None, segments: list[dict] | None = None
 ) -> None:
     """
     Fon vazifasi uchun holat yozuvi — har doim YANGI sessiya.
@@ -220,7 +225,7 @@ async def _write_status(
         row = await get_listening_test_by_id(session, test_id)
         if row is None:
             return
-        await set_listening_transcript(session, row, status=status, transcript=transcript)
+        await set_listening_transcript(session, row, status=status, transcript=transcript, segments=segments)
 
 
 async def _transcribe_in_background(test_id: int) -> None:
@@ -264,13 +269,17 @@ async def _transcribe_in_background(test_id: int) -> None:
             # bo'sh satr qaytaradi va uni keshga "ready" deb yozsak,
             # qayta urinish ham bo'lmaydi.
             await _write_status(
-                test_id, "ready" if text else "failed", transcript=text or None
+                test_id, "ready" if text else "failed", transcript=text or None,
+                segments=clean_segments(result.get("segments", []))
             )
             logger.info("Transkript tayyor: %d so'z (test #%s)", len(text.split()), test_id)
     except Exception:  # noqa: BLE001
         # Fon vazifasidagi xato hech kimga ko'rinmaydi — logga yozamiz,
         # aks holda u jimgina yo'qoladi.
         logger.exception("Transkript fon vazifasi yiqildi (test #%s)", test_id)
+
+    finally:
+        _transcribing_ids.discard(test_id)
 
 
 async def get_transcript(
@@ -316,3 +325,52 @@ def build_test_payload(
         "questions": questions,
         "parts": row.parts or [],
     }
+
+
+def clean_segments(segments):
+    """Faqat haqiqiy Whisper vaqtlarini saqlaymiz; vaqt taxmin qilinmaydi."""
+    import math
+    result = []
+    for segment in segments:
+        try:
+            start, end = float(segment['start']), float(segment['end'])
+            text = str(segment['text']).strip()
+            if math.isfinite(start) and math.isfinite(end) and start >= 0 and end > start and text:
+                result.append({'start': round(start, 2), 'end': round(end, 2), 'text': text})
+        except (TypeError, ValueError, KeyError):
+            continue
+    return sorted(result, key=lambda item: item['start'])
+
+
+def question_evidence(questions, segments):
+    """Javobning transkriptdagi parchasini topish; topilmasa vaqt o‘ylab topilmaydi."""
+    import re
+    def words(text):
+        return re.findall(r"[a-z0-9]+", str(text).casefold())
+    stop = {'the', 'a', 'an', 'is', 'are', 'was', 'were', 'to', 'of', 'for', 'and', 'in', 'on', 'with', 'what', 'which', 'that', 'they', 'you', 'it', 'has', 'have'}
+    evidence = {}
+    for question in questions:
+        answers = question.get('answer')
+        answers = answers if isinstance(answers, list) else [answers]
+        options = question.get('options') or []
+        variants = []
+        for answer in answers:
+            value = str(answer or '').strip()
+            if len(value) == 1 and value.upper() in 'ABCDEFGH':
+                index = ord(value.upper()) - ord('A')
+                value = options[index] if index < len(options) else ''
+            normalized = ' '.join(words(value))
+            if len(normalized) > 2:
+                variants.append(normalized)
+        matches = []
+        prompt_words = set(words(question.get('prompt', ''))) - stop
+        for index, segment in enumerate(segments):
+            normalized = ' '.join(words(segment['text']))
+            exact = any(' ' + variant + ' ' in ' ' + normalized + ' ' for variant in variants)
+            overlap = len(prompt_words & (set(words(segment['text'])) - stop))
+            if exact or overlap >= 3:
+                matches.append((100 + overlap if exact else overlap, index, exact))
+        if matches:
+            _, index, exact = max(matches, key=lambda item: item[0])
+            evidence[str(question['id'])] = {'segment_index': index, 'match': 'answer' if exact else 'context'}
+    return evidence

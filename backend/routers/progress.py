@@ -232,7 +232,7 @@ async def mistakes(
 
 
 def _daily_payload(rows, day):
-    return {"day": day.isoformat(), "goal": GOAL,
+    return {"day": day.isoformat(), "goal": max(GOAL, len(rows)),
             "completed": sum(row.completed for row, _ in rows),
             "cards": [_serialize_vocab(card) for row, card in rows if not row.completed]}
 
@@ -253,7 +253,8 @@ async def daily_vocabulary(
             rows = await assignments(session, user_id, day)
             if len(rows) < GOAL:
                 raise HTTPException(409, "Kunlik dars tayyorlanmoqda. Qayta urinib ko‘ring.")
-        if len(rows) < GOAL:
+        from services.goal_plan import vocabulary_target
+        if len(rows) < vocabulary_target(user):
             raise HTTPException(503, "20 ta so‘z hali to‘liq tayyorlanmadi. Qayta urinib ko‘ring.")
         return _daily_payload(rows, day)
 

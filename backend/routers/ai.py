@@ -486,8 +486,22 @@ async def vocabulary_suggest(
 
 
 @router.get("/vocabulary/image", response_model=VocabularyImageResponse, summary="So'z ma'nosiga mos rasm")
-async def vocabulary_image(word: str = Query(..., min_length=1, max_length=120)) -> VocabularyImageResponse:
-    return VocabularyImageResponse(**await find_image(word))
+async def vocabulary_image(word: str = Query(..., min_length=1, max_length=120),
+                           meaning: str = Query('', max_length=500)) -> VocabularyImageResponse:
+    return VocabularyImageResponse(**await find_image(word, meaning))
+
+
+@router.get('/vocabulary/image/file/{name}', include_in_schema=False)
+async def vocabulary_image_file(name: str):
+    import re
+    from fastapi.responses import FileResponse
+    from services.semantic_images import image_dir
+    if not re.fullmatch(r'[a-f0-9]{64}\.jpg', name):
+        raise HTTPException(404, 'Rasm topilmadi.')
+    path = image_dir() / name
+    if not path.is_file():
+        raise HTTPException(404, 'Rasm topilmadi.')
+    return FileResponse(path, media_type='image/jpeg', headers={'Cache-Control': 'public, max-age=604800'})
 
 
 @router.post("/vocabulary/sentence", response_model=VocabularySentenceResponse, summary="So'z bilan tuzilgan gapni tekshirish")
