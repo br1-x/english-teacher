@@ -13,6 +13,7 @@ Jadvallar xaritasi:
                └──► writing_submissions (yozma ishlar)
 
     articles   (mustaqil — scraper yuklagan o'quv matnlari, Phase 2)
+    listening_tests (mustaqil — Cambridge listening testlari, Phase 4)
 
 Dizayn tamoyillari:
   - Har bir jadval bitta savolga javob beradi.
@@ -77,6 +78,17 @@ class User(Base):
     # --- 10 kunlik intensiv reja ---
     plan_started_at: Mapped[dt.date | None] = mapped_column(Date, nullable=True)
     plan_day: Mapped[int] = mapped_column(Integer, default=1)
+
+    # --- Imtihon sanasi (Phase 4, migratsiya 0005) ---
+    # NULLABLE va shunday qolishi kerak: eski o'quvchilarda bu ustun
+    # yo'q edi va sanani o'ylab topib bo'lmaydi. `None` bo'lsa reja eski
+    # 10 kunlik shaklda quriladi (`crud.resolve_horizon`).
+    #
+    # Bu ustun `models.py` da uzoq vaqt YO'Q edi — migratsiya uni bazaga
+    # qo'shgan, ORM esa bilmasdi, natijada `user.exam_date` har qanday
+    # o'qishda `AttributeError` berardi. Migratsiya va model bir xil
+    # bo'lishi shart.
+    exam_date: Mapped[dt.date | None] = mapped_column(Date, nullable=True)
 
     # --- Faollik ---
     streak_days: Mapped[int] = mapped_column(Integer, default=0)
@@ -336,6 +348,43 @@ class TestAnswer(Base):
 # =============================================================================
 
 
+class LearningAttempt(Base):
+    """Serverda saqlanadigan diagnostika yoki grammatika sinovi va kaliti."""
+    __tablename__ = "learning_attempts"
+    id: Mapped[str] = mapped_column(String(40), primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    kind: Mapped[str] = mapped_column(String(20))
+    topic_id: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    level: Mapped[str] = mapped_column(String(4))
+    payload: Mapped[dict] = mapped_column(JSON)
+    result: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    created_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now())
+
+
+class GrammarProgress(Base):
+    """Har bir o‘quvchi uchun mavzuning eng yaxshi natijasi."""
+    __tablename__ = "grammar_progress"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    topic_id: Mapped[str] = mapped_column(String(100))
+    best_score: Mapped[float] = mapped_column(Float, default=0)
+    completed_at: Mapped[dt.datetime | None] = mapped_column(DateTime, nullable=True)
+    __table_args__ = (UniqueConstraint("user_id", "topic_id", name="uq_grammar_user_topic"),)
+
+
+class DailyVocabulary(Base):
+    """Server-side daily assignments; a word counts once after all exercises."""
+
+    __tablename__ = "daily_vocabulary"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    day: Mapped[dt.date] = mapped_column(Date)
+    card_id: Mapped[int] = mapped_column(ForeignKey("vocabulary.id", ondelete="CASCADE"))
+    completed: Mapped[bool] = mapped_column(Boolean, default=False)
+    sentence: Mapped[str | None] = mapped_column(Text, nullable=True)
+    __table_args__ = (UniqueConstraint("user_id", "day", "card_id", name="uq_daily_vocabulary"),)
+
+
 class Vocabulary(Base):
     """
     O'rganilayotgan so'z.
@@ -485,6 +534,26 @@ class StudyPlanDay(Base):
     # AI uchun maxsus ko'rsatma (masalan, "bugun faqat speaking").
     ai_note: Mapped[str | None] = mapped_column(Text, nullable=True)
 
+    # --- Bosqich va qamrov (Phase 4, migratsiya 0005) ---
+    # `phase` — reja qaysi bosqichda: foundation | skills | mock | final
+    # (`services.plan.PHASES`). `span_days` — qator nechta kunni
+    # qamraydi: 1 = kunlik, 7 = haftalik nazorat nuqtasi.
+    #
+    # Nega `span_days` kerak? Imtihon 6 oydan keyin bo'lsa, har kunga
+    # bitta qator yozish ~180 qator beradi va UI o'qib bo'lmas holga
+    # keladi — uzoq qism haftalik bloklarga yig'iladi. "Bugungi kun"
+    # mantiqi (`crud.get_current_plan_day`) QATORGA tayanadi, sanaga
+    # emas, shuning uchun bu ustun hech narsani buzmaydi.
+    #
+    # Ikkalasi ham `server_default` bilan NOT NULL: migratsiyadan oldingi
+    # 10 kunlik qatorlar mantiqan "foundation" va 1 kunlik.
+    phase: Mapped[str] = mapped_column(
+        String(16), nullable=False, default="foundation", server_default="foundation"
+    )
+    span_days: Mapped[int] = mapped_column(
+        Integer, nullable=False, default=1, server_default="1"
+    )
+
     is_completed: Mapped[bool] = mapped_column(Boolean, default=False)
     completed_at: Mapped[dt.datetime | None] = mapped_column(DateTime, nullable=True)
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
@@ -548,6 +617,83 @@ class Article(Base):
 
     def __repr__(self) -> str:
         return f"<Article {self.source} {self.word_count}w {self.title[:40]!r}>"
+
+
+# =============================================================================
+#  11) LISTENING_TESTS — Cambridge listening testlari (Phase 4)
+# =============================================================================
+
+
+class ListeningTest(Base):
+    """
+    ieltsextremes.com dan olingan Cambridge listening testi.
+
+    `Article` bilan bir xil mantiq (`url` — tabiiy kalit), lekin uchta
+    jiddiy farqi bor:
+
+    1. **Audio bizga ko'chiriladi.** Sayt MP3 ni o'z serverida saqlaydi
+       va u o'zgarishi/o'chirilishi mumkin. `audio_path` — bizning
+       nusxamiz (`data/media/listening/`), `audio_url` esa manba.
+    2. **Transkript SAYTDA YO'Q.** Bu eng muhim nuqta: manba sahifada
+       "transcript" so'zi umuman uchramaydi. Matn lokal Whisper orqali
+       yaratiladi va shu ustunda saqlanadi — shuning uchun u QIMMAT va
+       uni qayta hisoblamaslik kerak.
+    3. **Savollar tayyor keladi** — model ularni yozmaydi, saytdan
+       ajratib olinadi. `questions` va `parts` shu sababli JSON.
+
+    `transcript_status` — keshning holati, muvaffaqiyati emas:
+        none    — hali navbat yo'q (audio ham yuklanmagan bo'lishi mumkin)
+        pending — Whisper ishlayapti (CPU'da 30-60 soniya)
+        ready   — `transcript` to'liq
+        failed  — urinish muvaffaqiyatsiz; qayta urinish mumkin
+
+    `pending` ni alohida saqlashning sababi: Whisper jarayoni so'rovdan
+    uzunroq davom etadi, va bir vaqtda ikkita so'rov kelsa ikkalasi ham
+    og'ir ishni boshlab yuborardi.
+    """
+
+    __tablename__ = "listening_tests"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+
+    url: Mapped[str] = mapped_column(String(600), unique=True, index=True)
+    title: Mapped[str] = mapped_column(String(300), default="")
+
+    # Cambridge kitobi va test raqami. Kitob 12 "test 5-8" deb
+    # raqamlangan — bu yerda manbadagi raqam saqlanadi, 1-4 ga
+    # o'girilmaydi (javob kaliti ham xuddi shunday raqamlangan).
+    book: Mapped[int] = mapped_column(Integer, index=True)
+    test: Mapped[int] = mapped_column(Integer, index=True)
+
+    # Manbadagi MP3 va bizning lokal nusxamiz.
+    audio_url: Mapped[str] = mapped_column(String(600), default="")
+    audio_path: Mapped[str | None] = mapped_column(String(400), nullable=True)
+    audio_bytes: Mapped[int] = mapped_column(Integer, default=0)
+
+    transcript: Mapped[str | None] = mapped_column(Text, nullable=True)
+    transcript_status: Mapped[str] = mapped_column(
+        String(16), default="none", index=True
+    )
+
+    # Saytdan ajratib olingan savollar: tekis ro'yxat (`test_answers`
+    # uchun) va bo'limlarga ajratilgani (UI uchun).
+    questions: Mapped[list[dict[str, Any]]] = mapped_column(JSON, default=list)
+    parts: Mapped[list[dict[str, Any]]] = mapped_column(JSON, default=list)
+
+    answers_url: Mapped[str | None] = mapped_column(String(600), nullable=True)
+
+    fetched_at: Mapped[dt.datetime] = mapped_column(
+        DateTime, server_default=func.now(), nullable=False, index=True
+    )
+    created_at: Mapped[dt.datetime] = mapped_column(
+        DateTime, server_default=func.now(), nullable=False
+    )
+
+    def __repr__(self) -> str:
+        return (
+            f"<ListeningTest {self.book}/{self.test} "
+            f"{len(self.questions or [])}q {self.transcript_status}>"
+        )
 
 
 # =============================================================================

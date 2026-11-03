@@ -102,4 +102,4 @@ async def hint(
         req.stage,
     )
 
-    return HintResponse(hint=text, model=settings.ollama_model)
+    return HintResponse(hint=text, model=settings.active_model)

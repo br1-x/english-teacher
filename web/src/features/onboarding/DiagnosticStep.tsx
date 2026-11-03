@@ -1,18 +1,4 @@
-/**
- * Onboarding 2-qadam — diagnostika testi.
- *
- * Test BO'LIMMA-BO'LIM ko'rsatiladi (Grammatika → Lug'at → O'qish), hammasi
- * bitta ekranda emas: 18 ta savolni bitta uzun varaqda ko'rsatish
- * charchatadi va foydalanuvchi qayerda qolganini yo'qotadi.
- *
- * To'g'ri javoblar bu komponentda YO'Q va bo'lishi ham mumkin emas —
- * backend ularni `GET /api/onboarding/diagnostic` javobida yubormaydi
- * (`as_public_question`). Baholashni server qiladi.
- *
- * O'qish matni Reading bo'limida YONINGIZDA turadi (yopishqoq ustun),
- * chunki savol matnga qarab javob beriladi — pastga-pastga aylantirib
- * matnni qidirish o'quvchini asossiz qiynaydi.
- */
+/** AI diagnostikasi: Grammar → Reading → Listening. Kalit faqat serverda. */
 
 import { useMemo, useState } from 'react'
 
@@ -24,6 +10,7 @@ import {
 } from '../../components/icons.tsx'
 import { Button, ErrorBox, Panel } from '../../components/ui.tsx'
 import { OnboardingLayout } from './OnboardingLayout.tsx'
+import { AudioPlayer } from '../listening/AudioPlayer.tsx'
 
 /** Bitta savol varianti (tanlanadigan qator). */
 function OptionRow({
@@ -44,14 +31,14 @@ function OptionRow({
         text-sm transition ${
           selected
             ? 'border-brand-400/50 bg-brand-500/15 text-mist-50'
-            : 'border-white/10 text-mist-300 hover:border-white/20 hover:bg-white/5'
+            : 'border-line/10 text-mist-300 hover:border-line/20 hover:bg-mist-50/5'
         }`}
     >
       <span
         className={`grid size-5 shrink-0 place-items-center rounded-full border transition ${
           selected
             ? 'border-brand-400 bg-brand-400 text-ink-950'
-            : 'border-white/20 text-transparent'
+            : 'border-line/20 text-transparent'
         }`}
       >
         <IconCheck className="size-3" />
@@ -84,7 +71,7 @@ function QuestionCard({
       <div className="flex items-start gap-3">
         <span
           className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-lg
-            bg-white/5 text-xs font-semibold text-mist-400"
+            bg-mist-50/5 text-xs font-semibold text-mist-400"
         >
           {index + 1}
         </span>
@@ -117,7 +104,7 @@ function QuestionCard({
               autoComplete="off"
               autoCapitalize="off"
               spellCheck={false}
-              className="mt-4 w-full rounded-xl border border-white/10 bg-black/25 px-4 py-2.5
+              className="mt-4 w-full rounded-xl border border-line/10 bg-ink-950/25 px-4 py-2.5
                 text-sm text-mist-50 placeholder:text-mist-600
                 focus:border-brand-400/50 focus:outline-none"
             />
@@ -199,7 +186,7 @@ export function DiagnosticStep({
             <p className="text-xs text-mist-400">
               {answered}/{total} savol javoblandi
             </p>
-            <div className="mt-2 h-1 w-40 overflow-hidden rounded-full bg-white/10 sm:w-64">
+            <div className="mt-2 h-1 w-40 overflow-hidden rounded-full bg-mist-50/10 sm:w-64">
               <div
                 className="h-full rounded-full bg-linear-to-r from-brand-500 to-accent-400 transition-all"
                 style={{ width: `${percent}%` }}
@@ -221,7 +208,7 @@ export function DiagnosticStep({
             </Button>
 
             {isLast ? (
-              <Button onClick={onSubmit} loading={submitting}>
+              <Button onClick={onSubmit} loading={submitting} disabled={answered < total}>
                 Yakunlash va reja olish
                 <IconArrowRight className="size-4" />
               </Button>
@@ -238,6 +225,7 @@ export function DiagnosticStep({
       <div className="space-y-4">
         {/* --- Xatolik (masalan, 409 yoki tarmoq) --- */}
         {error !== null && <ErrorBox message={error} />}
+        {section.skill === 'listening' && test.listening_audio_url && <AudioPlayer src={test.listening_audio_url} title="Diagnostika: audioni tinglang va savollarga javob bering" />}
 
         {/* --- Bo'lim ko'rsatkichi --- */}
         <div className="flex flex-wrap items-center justify-center gap-2">
@@ -249,7 +237,7 @@ export function DiagnosticStep({
               className={`rounded-full px-3 py-1.5 text-xs font-medium transition ${
                 index === sectionIndex
                   ? 'bg-brand-500/20 text-brand-200'
-                  : 'bg-white/5 text-mist-500 hover:bg-white/10'
+                  : 'bg-mist-50/5 text-mist-500 hover:bg-mist-50/10'
               }`}
             >
               {item.title_uz}

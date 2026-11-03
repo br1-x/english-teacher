@@ -37,6 +37,9 @@ from crud import (
 from database import get_session
 from deps import get_current_user
 from models import User, Vocabulary
+from crud import schedule_next_review
+from schemas import DailyVocabularyComplete, VocabularySentenceRequest
+from services.daily_vocabulary import assignments, lesson_day, prepare_daily, user_lock, GOAL
 from schemas import (
     ConversationOut,
     MistakeOut,
@@ -226,6 +229,75 @@ async def mistakes(
 # =============================================================================
 #  LUG'AT BANKI (SRS)
 # =============================================================================
+
+
+def _daily_payload(rows, day):
+    return {"day": day.isoformat(), "goal": GOAL,
+            "completed": sum(row.completed for row, _ in rows),
+            "cards": [_serialize_vocab(card) for row, card in rows if not row.completed]}
+
+
+@router.post("/vocabulary/daily", summary="Avtomatik kunlik 20 ta so'z")
+async def daily_vocabulary(
+    user: User = Depends(get_current_user), session: AsyncSession = Depends(get_session),
+):
+    from sqlalchemy.exc import IntegrityError
+    async with user_lock(user.id):
+        day = lesson_day()
+        try:
+            rows = await prepare_daily(session, user, day)
+        except IntegrityError:
+            # Another worker may have created the same assignments concurrently.
+            user_id = user.id
+            await session.rollback()
+            rows = await assignments(session, user_id, day)
+            if len(rows) < GOAL:
+                raise HTTPException(409, "Kunlik dars tayyorlanmoqda. Qayta urinib ko‘ring.")
+        if len(rows) < GOAL:
+            raise HTTPException(503, "20 ta so‘z hali to‘liq tayyorlanmadi. Qayta urinib ko‘ring.")
+        return _daily_payload(rows, day)
+
+
+@router.post("/vocabulary/daily/{card_id}/complete", summary="Kunlik so'z mashqini yakunlash")
+async def daily_complete(
+    card_id: int, body: DailyVocabularyComplete,
+    user: User = Depends(get_current_user), session: AsyncSession = Depends(get_session),
+):
+    from routers.ai import vocabulary_sentence
+    async with user_lock(user.id):
+        if body.day != lesson_day():
+            raise HTTPException(409, "Yangi kun boshlandi. Kunlik darsni yangilang.")
+        rows = await assignments(session, user.id, body.day)
+        match = next(((r, c) for r, c in rows if c.id == card_id), None)
+        if not match:
+            raise HTTPException(404, "Bu so‘z bugungi darsga kiritilmagan.")
+        row, card = match
+        if row.completed:
+            return {**_daily_payload(rows, body.day), "correct": True,
+                    "feedback_uz": "Bu so‘z mashqi allaqachon saqlangan.", "improved_sentence": row.sentence}
+        if body.typed_word != card.word or body.typed_example != card.example_en:
+            raise HTTPException(422, "So‘z va namunaviy gapni xatosiz yozib tugating.")
+        normalize = lambda text: ' '.join(text.casefold().split()).rstrip('.!?')
+        if normalize(body.sentence) == normalize(card.example_en or ''):
+            raise HTTPException(422, "Namunadan boshqa, o‘zingizga oid gap tuzing.")
+        feedback = await vocabulary_sentence(VocabularySentenceRequest(word=card.word, sentence=body.sentence), user)
+        if feedback.correct:
+            # Conditional update makes retrying completion safe across workers too.
+            from sqlalchemy import update
+            from models import DailyVocabulary
+            result = await session.execute(update(DailyVocabulary).where(
+                DailyVocabulary.id == row.id, DailyVocabulary.completed.is_(False)
+            ).values(completed=True, sentence=body.sentence))
+            if result.rowcount:
+                card.times_seen += 1
+                card.times_correct += 1
+                schedule_next_review(card, 4)
+                import datetime as dt
+                card.due_at = body.day + dt.timedelta(days=card.interval_days)
+                await touch_activity(session, user)
+            await session.commit()
+            rows = await assignments(session, user.id, body.day)
+        return {**_daily_payload(rows, body.day), **feedback.model_dump()}
 
 
 @router.get("/vocabulary", response_model=list[VocabularyCard], summary="Lug'at banki")

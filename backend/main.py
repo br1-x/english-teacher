@@ -46,6 +46,7 @@ from routers import progress as progress_router
 from routers import voice as voice_router
 from routers import voice_ws as voice_ws_router
 from routers import writing as writing_router
+from routers import grammar as grammar_router
 from services import stt
 from services.ollama_client import ollama
 
@@ -67,12 +68,16 @@ logger = logging.getLogger("easy_vocabulary")
 
 async def _prepare_ollama() -> None:
     """
-    Ollama serveri va model tayyorligini tekshiradi.
-    Model yo'q bo'lsa va AUTO_PULL_MODEL=true bo'lsa — yuklab oladi.
-
-    Bu fon vazifasi: API darhol ishga tushadi, model esa orqada yuklanadi.
+    LLM serveri (Mistral, Groq yoki Ollama) va model tayyorligini tekshiradi.
     """
     health = await ollama.health()
+
+    if ollama.is_remote:
+        if health["reachable"] and health["model_available"]:
+            logger.info("%s API tayyor: model=%s", ollama.provider_label, settings.active_model)
+        else:
+            logger.error("%s API yoki model tayyor emas: %s", ollama.provider_label, health.get("error") or settings.active_model)
+        return
 
     if not health["reachable"]:
         logger.error(
@@ -132,7 +137,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     logger.info("=" * 68)
     logger.info("  %s v%s", settings.app_name, settings.app_version)
     logger.info("  O'quvchi     : %s", settings.student_name)
-    logger.info("  LLM          : %s @ %s", settings.ollama_model, settings.ollama_base_url)
+    logger.info("  LLM          : %s (%s)", settings.active_model, settings.llm_provider)
     logger.info("  Whisper      : %s (%s/%s)", settings.whisper_model,
                 settings.whisper_device, settings.whisper_compute_type)
     logger.info("=" * 68)
@@ -170,8 +175,8 @@ app = FastAPI(
     title=settings.app_name,
     version=settings.app_version,
     description=(
-        f"Lokal AI ingliz tili repetitori — {settings.student_name} uchun. "
-        "IELTS Band 7+ maqsadida."
+        "Shaxsiy ingliz tili va IELTS o‘quv ilovasi. "
+        "Profil, AI diagnostikasi, bosqichli grammatika va kundalik mashqlar."
     ),
     lifespan=lifespan,
 )
@@ -211,6 +216,7 @@ app.include_router(content_router.router)
 app.include_router(writing_router.router)
 # Onboarding + diagnostika (birinchi ishga tushirish) — Phase 3.3.
 app.include_router(onboarding_router.router)
+app.include_router(grammar_router.router)
 # Ovozli WebSocket (/ws/voice) — alohida router, chunki REST emas.
 app.include_router(voice_ws_router.router)
 

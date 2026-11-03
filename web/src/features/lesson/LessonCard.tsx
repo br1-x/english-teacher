@@ -62,7 +62,7 @@ export function LessonCard({
   return (
     <Panel raised className="overflow-hidden">
       {/* --- Sarlavha --- */}
-      <div className="flex flex-wrap items-center gap-2 border-b border-white/10 bg-accent-500/10 px-4 py-3">
+      <div className="flex flex-wrap items-center gap-2 border-b border-line/10 bg-accent-500/10 px-4 py-3">
         <span className="grid size-7 place-items-center rounded-lg bg-accent-500/20 text-accent-300">
           <IconSparkle className="size-4" />
         </span>
@@ -72,7 +72,7 @@ export function LessonCard({
             : "Dars"}
         </h3>
         {payload.skill !== undefined && payload.skill !== '' && (
-          <span className="rounded-full bg-white/5 px-2 py-0.5 text-xs text-mist-400">
+          <span className="rounded-full bg-mist-50/5 px-2 py-0.5 text-xs text-mist-400">
             {payload.skill}
           </span>
         )}
@@ -102,7 +102,7 @@ export function LessonCard({
               {examples.map((example, index) => (
                 <li
                   key={`${index}-${example.en}`}
-                  className="rounded-xl bg-black/25 px-3 py-2.5"
+                  className="rounded-xl bg-ink-950/25 px-3 py-2.5"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <p className="text-sm text-mist-100">{example.en}</p>
@@ -110,7 +110,7 @@ export function LessonCard({
                       type="button"
                       onClick={() => void tts.speak(example.en, `ex-${index}`)}
                       className="shrink-0 rounded-lg px-2 py-0.5 text-xs text-mist-500
-                        transition hover:bg-white/5 hover:text-accent-300"
+                        transition hover:bg-mist-50/5 hover:text-accent-300"
                       title="Tinglash"
                     >
                       {tts.loadingKey === `ex-${index}`
@@ -155,7 +155,7 @@ export function LessonCard({
 
         {/* --- Mnemonika va xato --- */}
         {locked ? (
-          <div className="rounded-xl border border-dashed border-white/10 px-3 py-4 text-center">
+          <div className="rounded-xl border border-dashed border-line/10 px-3 py-4 text-center">
             <p className="text-sm text-mist-500">
               🔒 Eslab qolish hiylasi va odatiy xato javobdan keyin ochiladi.
             </p>

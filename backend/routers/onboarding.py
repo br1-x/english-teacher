@@ -1,36 +1,8 @@
-"""
-/api/onboarding — birinchi ishga tushirish oqimi (Phase 3.3).
+"""Birinchi kirish: profil → daraja → AI diagnostikasi → shaxsiy reja.
 
-To'rt qadam:
-
-    GET  /status      o'quvchi onboardingdan o'tganmi?
-    GET  /diagnostic  qat'iy kalibrlangan test (javoblarsiz)
-    POST /complete    profil + javoblar -> o'lchangan daraja + shaxsiy reja
-    PUT  /exam-date   imtihon sanasini o'zgartirish -> reja qayta quriladi
-
-=== Nega bu router alohida? ===
-Bu oqim bir marta ishlaydi va u butun ilovaning boshlanish nuqtasi:
-ism, maqsad band, kunlik vaqt, IMTIHON SANASI va daraja shu yerdan
-o'rnatiladi. Uni `/api/progress` ichiga aralashtirish "taraqqiyot"
-tushunchasini buzardi — bu yerda taraqqiyot emas, O'LCHOV bor.
-
-=== Imtihon sanasi (Phase 4) ===
-Sana profilning bir qismi, lekin u YAGONA maydonki reja SHAKLINI
-belgilaydi: 6 oy qolsa reja bosqichlarga bo'linadi, 5 kun qolsa —
-siqiladi. Shuning uchun u `OnboardingRequest` ning majburiy maydoni va
-`PUT /exam-date` orqali keyin ham o'zgartiriladi.
-
-=== Javoblar frontendga yuborilmaydi ===
-`GET /diagnostic` to'g'ri javoblarni (`answer`) qaytarmaydi. Test qat'iy
-bo'lgani uchun kalit faqat serverda turadi — aks holda brauzer
-konsolidan javoblarni o'qib, diagnostika ma'nosiz bo'lardi.
-
-=== Saqlash ===
-Har bir bo'lim `crud.save_test_result` ga ALOHIDA topshiriladi, ya'ni
-diagnostika oddiy testlar bilan bir xil yo'ldan o'tadi: `test_results`
-yozuvi, xatolar jurnali va `skill_stats` yangilanadi. Shu sababli zaif
-tomonlar va reja HAQIQIY o'lchovdan kelib chiqadi — diagnostika uchun
-alohida jadval yo'q (models.py tamoyili).
+20 ta grammatika, 5 ta reading va 5/10 ta listening savoli yaratiladi.
+Kalit va urinish serverda qoladi. A1 tanlovi ham diagnostikani chetlab o‘tmaydi.
+Imtihon sanasi ixtiyoriy, yakunlash qayta yuborilsa natija ikki marta yozilmaydi.
 """
 
 from __future__ import annotations
@@ -52,7 +24,12 @@ from crud import (
 )
 from database import get_session
 from deps import get_current_user
-from models import User
+from models import User, LearningAttempt
+from sqlalchemy import select
+from pydantic import BaseModel
+from typing import Literal
+from services import placement
+from services.daily_vocabulary import user_lock
 from schemas import (
     DiagnosticSectionResult,
     DiagnosticTestResponse,
@@ -62,7 +39,6 @@ from schemas import (
     OnboardingStatus,
     PlanDayOut,
 )
-from services import diagnostic
 from services.plan import horizon_days
 
 logger = logging.getLogger(__name__)
@@ -114,22 +90,23 @@ async def onboarding_status(
     return _status(user)
 
 
-@router.get(
-    "/diagnostic",
-    response_model=DiagnosticTestResponse,
-    summary="Diagnostik testni olish",
-)
-async def diagnostic_test(
-    user: User = Depends(get_current_user),
-) -> DiagnosticTestResponse:
-    """
-    Qat'iy kalibrlangan test — savollar va variantlar, javoblarsiz.
+class PlacementRequest(BaseModel):
+    level: Literal['A1', 'A2', 'B1', 'B2', 'C1']
+    listening_count: Literal[5, 10] = 10
+    refresh: bool = False
 
-    Savollar `services/diagnostic.py` da qo'lda yozilgan: har o'lchov
-    bir xil bo'lishi kerak, aks holda natijani oldingi urinish bilan
-    solishtirib bo'lmaydi.
-    """
-    return DiagnosticTestResponse(**diagnostic.public_test())
+
+@router.post('/diagnostic', response_model=DiagnosticTestResponse, summary='Darajaga mos AI diagnostikasi')
+async def create_diagnostic(req: PlacementRequest, user: User = Depends(get_current_user),
+                            session: AsyncSession = Depends(get_session)):
+    async with user_lock(user.id):
+        attempt = await placement.prepare(session, user, req.level, req.listening_count, req.refresh)
+        return placement.public_test(attempt)
+
+
+@router.get('/diagnostic', response_model=DiagnosticTestResponse, deprecated=True)
+async def diagnostic_test(user: User = Depends(get_current_user), session: AsyncSession = Depends(get_session)):
+    return await create_diagnostic(PlacementRequest(level=user.level), user, session)
 
 
 @router.post(
@@ -151,17 +128,29 @@ async def onboarding_complete(
     Qayta chaqirish mumkin ("diagnostikani qayta topshirish") — reja
     yangi o'lchov bo'yicha qaytadan quriladi va 1-kundan boshlanadi.
     """
-    result = diagnostic.grade(req.answers)
+    async with user_lock(user.id):
+        return await _finish_onboarding(req, user, session)
+
+
+async def _finish_onboarding(req, user, session):
+    attempt = await session.scalar(select(LearningAttempt).where(
+        LearningAttempt.id == req.attempt_id, LearningAttempt.user_id == user.id,
+        LearningAttempt.kind == 'placement'))
+    if attempt is None:
+        raise HTTPException(404, 'Diagnostika topilmadi. Avval darajani tanlab test oling.')
+    if attempt.result is not None:
+        return OnboardingResponse(**attempt.result)
+    result = placement.grade(attempt, req.answers)
 
     # Har bo'lim alohida saqlanadi: `save_test_result` bitta `skill` ni
     # oladi, va `skill_stats` aynan shu bilan yangilanadi. Shu tufayli
     # zaif tomonlar ro'yxati (crud.get_weak_areas) haqiqiy natijaga
     # tayanadi.
-    for section in diagnostic.SECTIONS:
+    for section in attempt.payload['exercises']:
         await save_test_result(
             session,
             user,
-            payload=section.as_payload(),
+            payload=section,
             user_answers=req.answers,
         )
 
@@ -204,7 +193,7 @@ async def onboarding_complete(
         plan_total_days(user),
     )
 
-    return OnboardingResponse(
+    response = OnboardingResponse(
         name=user.name,
         target_band=user.target_band,
         daily_study_minutes=user.daily_study_minutes,
@@ -222,6 +211,10 @@ async def onboarding_complete(
             for d in plan
         ],
     )
+
+    attempt.result = response.model_dump(mode='json')
+    await session.commit()
+    return response
 
 
 @router.put(

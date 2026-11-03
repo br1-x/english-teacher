@@ -22,20 +22,48 @@
  * tushunadi, lekin `/app` aniqroq.
  */
 
-import type { ReactNode } from 'react'
+import type { ComponentType, ReactNode } from 'react'
 import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom'
 
 import { api } from './api/client.ts'
 import { DEFAULT_PATH, NAV_ITEMS } from './app/nav.ts'
 import { AppShell } from './components/AppShell.tsx'
 import { ErrorBox, Loading } from './components/ui.tsx'
+import { DashboardPage } from './features/dashboard/DashboardPage.tsx'
+import { TutorPage } from './features/chat/TutorPage.tsx'
+import { GrammarPage } from './features/grammar/GrammarPage.tsx'
+import { ListeningPage } from './features/listening/ListeningPage.tsx'
 import { OnboardingFlow } from './features/onboarding/OnboardingFlow.tsx'
+import { ReadingPage } from './features/reading/ReadingPage.tsx'
+import { SpeakingPage } from './features/speaking/SpeakingPage.tsx'
+import { ProfilePage } from './features/profile/ProfilePage.tsx'
+import { VocabularyPage } from './features/vocabulary/VocabularyPage.tsx'
+import { WritingPage } from './features/writing/WritingPage.tsx'
 import { useAsync } from './hooks/useAsync.ts'
-import { ModulePage } from './pages/ModulePage.tsx'
-import { TutorPage } from './pages/TutorPage.tsx'
 
 /** Ishlab chiqishda `/`, build'da `/app/`. */
 const BASENAME = import.meta.env.BASE_URL.replace(/\/$/, '') || '/'
+
+/**
+ * Yo'l -> sahifa.
+ *
+ * Menyu ro'yxati (`nav.ts`) va sahifalar shu yerda bog'lanadi: `nav.ts`
+ * "nima ko'rinadi" ni, bu jadval esa "nima ochiladi" ni biladi. Ikkalasi
+ * ajratilgan, chunki `nav.ts` sof ma'lumot (ikonka, rang, izoh), sahifalar
+ * esa og'ir komponentlar — ularni bir faylga tiqish ikkalasini ham
+ * o'qishni qiyinlashtirardi.
+ */
+const PAGES: Record<string, ComponentType> = {
+  '/profile': ProfilePage,
+  '/today': DashboardPage,
+  '/tutor': TutorPage,
+  '/speaking': SpeakingPage,
+  '/listening': ListeningPage,
+  '/reading': ReadingPage,
+  '/grammar': GrammarPage,
+  '/vocabulary': VocabularyPage,
+  '/writing': WritingPage,
+}
 
 /** Menyusiz ekranlar (yuklanish / xato / onboarding) uchun markazlash. */
 function Centered({ children }: { children: ReactNode }) {
@@ -65,7 +93,7 @@ function NotFound() {
           text-sm font-medium text-white shadow-lg shadow-brand-900/40 transition
           hover:bg-brand-500"
       >
-        Repetitorga qaytish
+        Bugungi rejaga qaytish
       </Link>
     </div>
   )
@@ -77,23 +105,19 @@ function AppRoutes() {
     <Routes>
       <Route element={<AppShell />}>
         <Route index element={<Navigate to={DEFAULT_PATH} replace />} />
-        {NAV_ITEMS.map((item) => (
-          <Route
-            key={item.path}
-            path={item.path}
-            // Repetitor sahifasi HAQIQIY (suhbat + reja), qolgan oltitasi
-            // hali ko'chirilmagan — ular uchun reja ko'rsatiladi
-            // (`ModulePage`). Ikkalasi ham shu yerda — `nav.ts` ga qarab
-            // qaysi biri ekani aniqlanadi.
-            element={
-              item.path === DEFAULT_PATH ? (
-                <TutorPage />
-              ) : (
-                <ModulePage item={item} />
-              )
-            }
-          />
-        ))}
+        {NAV_ITEMS.map((item) => {
+          const Page = PAGES[item.path]
+          return (
+            <Route
+              key={item.path}
+              path={item.path}
+              // `PAGES` da yo'q bo'lsa — 404. Bu `nav.ts` ga bo'lim
+              // qo'shib, sahifasini yozishni unutgan holatni JIMGINA
+              // o'tkazib yubormaydi.
+              element={Page === undefined ? <NotFound /> : <Page />}
+            />
+          )
+        })}
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

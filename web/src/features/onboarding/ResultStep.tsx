@@ -80,7 +80,7 @@ function SectionResult({
       </div>
 
       <div className="mt-2 flex items-center gap-3">
-        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10">
+        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-mist-50/10">
           <div
             className={`h-full rounded-full ${barForBand(section.band)}`}
             style={{ width: `${width}%` }}
@@ -110,7 +110,7 @@ function PlanDayRow({ day }: { day: PlanDay }) {
             text-xs font-semibold ${
               day.is_current
                 ? 'bg-brand-500/25 text-brand-200'
-                : 'bg-white/5 text-mist-500'
+                : 'bg-mist-50/5 text-mist-500'
             }`}
         >
           {day.day_number}
@@ -189,7 +189,7 @@ export function ResultStep({
                   {result.estimated_band.toFixed(1)}
                 </p>
                 <p className="mt-2 flex items-center gap-2 text-sm text-mist-400">
-                  <span className="rounded-full bg-white/5 px-2.5 py-1 text-xs font-medium text-brand-200">
+                  <span className="rounded-full bg-mist-50/5 px-2.5 py-1 text-xs font-medium text-brand-200">
                     {result.level}
                   </span>
                   <span>{result.percent.toFixed(0)}% to'g'ri javob</span>
@@ -285,6 +285,7 @@ export function ResultStep({
           </Panel>
         </div>
       </div>
+    <p className="mt-5 text-center text-xs text-mist-500">Bu qisqa AI diagnostikasi asosidagi o‘quv taxmini; rasmiy IELTS natijasi emas.</p>
     </OnboardingLayout>
   )
 }

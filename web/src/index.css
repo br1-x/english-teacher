@@ -1,198 +1,109 @@
 @import 'tailwindcss';
 
-/* =============================================================================
- *  Dizayn tizimi — Phase 3 (premium qobiq)
- *
- *  Phase 0'dagi uch rangli poydevor o'rniga to'liq tokenlar to'plami.
- *  Tailwind v4 `@theme` blokidagi har bir `--color-*` avtomatik ravishda
- *  utility'ga aylanadi (`--color-ink-900` -> `bg-ink-900`, `text-ink-900`,
- *  `border-ink-900`), shuning uchun ranglar kodda emas, FAQAT shu yerda
- *  yoziladi.
- *
- *  Palitra ataylab "qorong'i, lekin yumshoq": toza qora (#000) ko'zni
- *  charchatadi va ekranda kontrastni qo'pol qiladi. Shuning uchun fon —
- *  ozgina ko'k tus berilgan juda to'q kulrang, sirtlar esa undan bir
- *  pog'ona ko'tarilgan.
- * ========================================================================== */
-
+/* Semantik ranglar barcha sahifalarda ikki rejimni bir xil boshqaradi. */
 @theme {
-  /* --- Brend: indigo-binafsha. O'rganish + diqqatni jamlash rangi. --- */
-  --color-brand-50: oklch(0.96 0.02 285);
-  --color-brand-100: oklch(0.92 0.04 285);
-  --color-brand-200: oklch(0.85 0.07 285);
-  --color-brand-300: oklch(0.77 0.11 285);
-  --color-brand-400: oklch(0.69 0.15 285);
-  --color-brand-500: oklch(0.62 0.18 285);
-  --color-brand-600: oklch(0.55 0.19 285);
-  --color-brand-700: oklch(0.47 0.17 285);
-  --color-brand-800: oklch(0.39 0.13 285);
-  --color-brand-900: oklch(0.31 0.09 285);
-
-  /* --- Aksent: moviy-yashil. Faqat "jonli" holatlar uchun. --- */
-  --color-accent-300: oklch(0.85 0.12 195);
-  --color-accent-400: oklch(0.78 0.14 195);
-  --color-accent-500: oklch(0.70 0.14 195);
-
-  /* --- Sirtlar: fon -> panel -> ko'tarilgan panel --- */
-  --color-ink-950: oklch(0.15 0.015 275);
-  --color-ink-900: oklch(0.19 0.017 275);
-  --color-ink-850: oklch(0.22 0.019 275);
-  --color-ink-800: oklch(0.25 0.02 275);
-  --color-ink-700: oklch(0.32 0.022 275);
-  --color-ink-600: oklch(0.42 0.022 275);
-
-  /* --- Matn --- */
-  --color-mist-50: oklch(0.97 0.005 275);
-  --color-mist-100: oklch(0.94 0.006 275);
-  --color-mist-200: oklch(0.88 0.008 275);
-  --color-mist-300: oklch(0.79 0.010 275);
-  --color-mist-400: oklch(0.70 0.012 275);
-  --color-mist-500: oklch(0.60 0.014 275);
-  --color-mist-600: oklch(0.50 0.014 275);
-
-  /* --- Holat ranglari --- */
-  --color-ok-400: oklch(0.78 0.15 155);
-  --color-ok-500: oklch(0.70 0.16 155);
-  --color-warn-400: oklch(0.82 0.14 85);
-  --color-warn-500: oklch(0.75 0.15 75);
-  --color-danger-400: oklch(0.72 0.17 25);
-  --color-danger-500: oklch(0.64 0.19 25);
-
-  /* --- Burchaklar --- */
-  --radius-panel: 1rem;
-  --radius-card: 0.75rem;
-
-  /* --- Animatsiya --- */
-  --animate-rise: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-fade: fade 0.3s ease-out both;
+  --color-brand-50: #edf6ef;
+  --color-brand-100: #dceee0;
+  --color-brand-200: #a6cfb3;
+  --color-brand-300: #75b58b;
+  --color-brand-400: #4d9f6a;
+  --color-brand-500: #368656;
+  --color-brand-600: #276c43;
+  --color-brand-700: #205638;
+  --color-brand-800: #1d442f;
+  --color-brand-900: #173525;
+  --color-accent-300: #80c7be;
+  --color-accent-400: #60b5ab;
+  --color-accent-500: #32988c;
+  --color-ink-950: #121b17;
+  --color-ink-900: #1a2520;
+  --color-ink-850: #202d26;
+  --color-ink-800: #28372e;
+  --color-ink-700: #3d5044;
+  --color-ink-600: #5d7364;
+  --color-mist-50: #f5f7f3;
+  --color-mist-100: #e8eee8;
+  --color-mist-200: #d4ded5;
+  --color-mist-300: #b8c6bb;
+  --color-mist-400: #a0b1a4;
+  --color-mist-500: #91a396;
+  --color-mist-600: #829589;
+  --color-line: #b9cabb;
+  --color-ok-400: #8ac79a;
+  --color-ok-500: #5baf76;
+  --color-warn-400: #e0b565;
+  --color-warn-500: #c39747;
+  --color-danger-400: #f2958b;
+  --color-danger-500: #d8655c;
+  --radius-panel: 1.25rem;
+  --radius-card: 0.875rem;
+  --animate-rise: rise 0.35s ease-out both;
+  --animate-fade: fade 0.25s ease-out both;
   --animate-shimmer: shimmer 1.6s ease-in-out infinite;
 }
 
-/* Tailwind v4'da `@keyframes` `@theme` ichida emas, tashqarida e'lon
- * qilinadi — aks holda `--animate-*` ularni topa olmaydi. */
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+:root { color-scheme: dark; --surface-border: #ffffff12; --hero-bg: #263f31; --hero-text: #f4f7ed; }
+:root[data-theme='light'] {
+  color-scheme: light;
+  --color-ink-950: #f5f5ef;
+  --color-ink-900: #ffffff;
+  --color-ink-850: #f9faf6;
+  --color-ink-800: #edf0e8;
+  --color-ink-700: #d8dfd3;
+  --color-ink-600: #9cae9c;
+  --color-mist-50: #202e25;
+  --color-mist-100: #293a2e;
+  --color-mist-200: #34483b;
+  --color-mist-300: #4f6255;
+  --color-mist-400: #5c7062;
+  --color-mist-500: #66786b;
+  --color-mist-600: #6d7c71;
+  --color-line: #4e6553;
+  --color-brand-100: #244c31;
+  --color-brand-200: #2b653e;
+  --color-brand-300: #2e7547;
+  --color-brand-400: #368653;
+  --color-accent-300: #23786e;
+  --color-accent-400: #247f74;
+  --color-ok-400: #34784a;
+  --color-ok-500: #3d8957;
+  --color-warn-400: #946516;
+  --color-warn-500: #a77925;
+  --color-danger-400: #b44339;
+  --color-danger-500: #c84f45;
+  --surface-border: #334d3517;
+  --hero-bg: #e8eedc;
+  --hero-text: #263e2c;
 }
 
-@keyframes fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes shimmer {
-  0%,
-  100% {
-    opacity: 0.35;
-  }
-  50% {
-    opacity: 0.8;
-  }
-}
-
-/* =============================================================================
- *  Asosiy qatlam
- * ========================================================================== */
-
-html {
-  color-scheme: dark;
-  /* Sahifa sakraganda layout siljib ketmasin (sidebar yopiq/yopiq emas). */
-  scrollbar-gutter: stable;
-}
-
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes shimmer { 0%,100% { opacity: .35; } 50% { opacity: .8; } }
+html { scrollbar-gutter: stable; }
 body {
-  margin: 0;
-  min-height: 100vh;
-  background-color: var(--color-ink-950);
-  color: var(--color-mist-200);
-  font-family:
-    'Inter var',
-    Inter,
-    ui-sans-serif,
-    system-ui,
-    -apple-system,
-    'Segoe UI',
-    Roboto,
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
+  margin: 0; min-width: 320px; min-height: 100vh;
+  background: var(--color-ink-950); color: var(--color-mist-200);
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
 }
+button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; }
+button:not(:disabled), summary { cursor: pointer; }
+::selection { background: #74a98255; }
+* { scrollbar-width: thin; scrollbar-color: var(--color-ink-700) transparent; }
+:focus-visible { outline: 2px solid var(--color-brand-400); outline-offset: 4px; border-radius: 6px; }
+@utility panel { background: var(--color-ink-900); border: 1px solid var(--surface-border); }
+@utility panel-raised { background: var(--color-ink-850); border: 1px solid var(--surface-border); }
 
-/* Fonni "tekis qora" qilib qo'ymaslik uchun ikkita juda nozik nur.
- * Ular `fixed` — sahifa aylantirilganda ham joyida turadi. */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background:
-    radial-gradient(
-      60rem 40rem at 12% -10%,
-      color-mix(in oklch, var(--color-brand-600) 22%, transparent),
-      transparent 70%
-    ),
-    radial-gradient(
-      50rem 35rem at 105% 5%,
-      color-mix(in oklch, var(--color-accent-500) 12%, transparent),
-      transparent 65%
-    );
-}
-
-/* Aylantirish paneli — sukut bo'yicha (`::-webkit-scrollbar`) juda
- * yorqin va qobiqni arzon ko'rsatadi. */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-ink-700) transparent;
-}
-
-*::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-
-*::-webkit-scrollbar-thumb {
-  background-color: var(--color-ink-700);
-  border-radius: 9999px;
-  border: 3px solid transparent;
-  background-clip: content-box;
-}
-
-*::-webkit-scrollbar-thumb:hover {
-  background-color: var(--color-ink-600);
-}
-
-/* Klaviatura bilan yurishda fokus HAR DOIM ko'rinishi kerak — sichqoncha
- * bilan bosilganda esa halqa chizilmaydi. */
-:focus-visible {
-  outline: 2px solid var(--color-brand-400);
-  outline-offset: 2px;
-  border-radius: 0.375rem;
-}
-
-/* =============================================================================
- *  Qayta ishlatiladigan komponent sinflari
- * ========================================================================== */
-
-/* Shisha panel — qobiqning asosiy yuzasi. */
-@utility panel {
-  background-color: color-mix(in oklch, var(--color-ink-900) 82%, transparent);
-  border: 1px solid color-mix(in oklch, white 7%, transparent);
-  backdrop-filter: blur(12px);
-}
-
-/* Ko'tarilgan panel — ichma-ich joylashgan kartalar uchun. */
-@utility panel-raised {
-  background-color: color-mix(in oklch, var(--color-ink-850) 90%, transparent);
-  border: 1px solid color-mix(in oklch, white 6%, transparent);
+.hero-panel { background: var(--hero-bg); color: var(--hero-text); }
+.eyebrow { font-size: .65rem; line-height: 1.5; font-weight: 650; letter-spacing: .16em; text-transform: uppercase; }
+.reading-text { font-family: Georgia, 'Times New Roman', serif; font-size: var(--reading-size, 1.075rem); line-height: 1.95; }
+.dashboard-card { transition: border-color .2s, transform .2s; }
+.dashboard-card:hover { border-color: var(--color-brand-400); transform: translateY(-2px); }
+:root[data-theme='light'] :is(.text-rose-300,.text-rose-400) { color: #ae4f63; }
+:root[data-theme='light'] :is(.text-amber-300,.text-amber-400) { color: #946516; }
+:root[data-theme='light'] :is(.text-emerald-300,.text-emerald-400) { color: #287451; }
+:root[data-theme='light'] :is(.text-violet-300,.text-violet-400) { color: #7854a1; }
+:root[data-theme='light'] :is(.text-sky-300,.text-sky-400) { color: #2e789c; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }

@@ -591,7 +591,7 @@ def grade(answers: dict[str, Any]) -> dict[str, Any]:
         "correct": total_correct,
         "total": total_questions,
         "percent": (
-            round(total_correct / total_questions * 100, 1) if total_questions else 0.0
+            round(sum(s["percent"] for s in section_results) / len(section_results), 1) if section_results else 0.0
         ),
     }
 

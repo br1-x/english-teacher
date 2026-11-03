@@ -10,7 +10,7 @@
  * Shuning uchun bu yerda absolyut manzil YOZILMAYDI — nisbiy yo'l yetarli.
  */
 
-import type { TestPayload } from './stream.ts'
+import type { QuizQuestion, TestPayload } from './stream.ts'
 
 /* =============================================================================
  *  Turlar (backend sxemalariga mos — `backend/schemas.py`)
@@ -23,6 +23,7 @@ export interface HealthResponse {
   version: string
   student_name: string
   ollama: {
+    provider?: 'ollama' | 'groq' | 'mistral'
     reachable: boolean
     model: string
     model_available: boolean
@@ -95,6 +96,9 @@ export interface DiagnosticSection {
  * Baholashni backend qiladi, shuning uchun frontend javobni "bilmaydi".
  */
 export interface DiagnosticTest {
+  attempt_id: string
+  level: Difficulty
+  listening_audio_url: string | null
   sections: DiagnosticSection[]
   reading_passage: string
   total_questions: number
@@ -192,6 +196,349 @@ export interface ProgressSummary {
 }
 
 /* =============================================================================
+ *  Kontent — Reading va Listening (`backend/routers/content.py`)
+ * ========================================================================== */
+
+/** CEFR qiyinlik darajasi — `schemas.DifficultyLevel` bilan bir xil. */
+export type Difficulty = 'A1' | 'A2' | 'B1' | 'B2' | 'C1'
+
+/** `GET /api/content/articles` — keshdagi maqola (MATNSIZ, ro'yxat uchun). */
+export interface ArticleOut {
+  id: number
+  url: string
+  title: string
+  word_count: number
+  difficulty: string
+  source: string
+  /**
+   * Qaysi qatlam ajratgan (`site` | `trafilatura`). Ko'pi `trafilatura`
+   * bo'lsa — sayt selektorlari eskirgan, degani.
+   */
+  extractor: string
+  fetched_at: string
+}
+
+/** `POST /api/content/reading/generate` javobi. */
+export interface ReadingGenerateResponse {
+  article_id: number
+  url: string
+  title: string
+  word_count: number
+  difficulty: string
+  source: string
+  extractor: string
+  from_cache: boolean
+  /** O'qish matni — co-pilot panelida ko'rsatiladi. */
+  passage: string
+  /** Modelning o'zbekcha izohi (savollarsiz). */
+  prose: string
+  /** `null` bo'lishi mumkin — u holda faqat matn va izoh ko'rsatiladi. */
+  test: TestPayload | null
+  model: string
+}
+
+/* --- Listening (Cambridge 1-20) ------------------------------------------- */
+
+/**
+ * Transkript holati.
+ *
+ * Manbada transkript YO'Q — matn lokal Whisper bilan yoziladi va bu
+ * 30-60 soniya emas, bir necha daqiqa olishi mumkin (30 daqiqalik
+ * audio, CPU). Shuning uchun u alohida so'raladi va holat ko'rsatiladi:
+ *   - `none`    — hali so'ralmagan
+ *   - `pending` — fonda yozilmoqda, `ready` bo'lguncha so'rab turish kerak
+ *   - `ready`   — matn tayyor
+ *   - `failed`  — urinish muvaffaqiyatsiz (audio va savollar baribir ishlaydi)
+ */
+export type TranscriptStatus = 'none' | 'pending' | 'ready' | 'failed'
+
+/** `GET /api/content/listening/materials` elementi. */
+export interface ListeningMaterialOut {
+  url: string
+  title: string
+  book: number
+  test: number
+  /** Bazadagi nusxa id'si — `cached` bo'lmasa `null`. */
+  id: number | null
+  /** Savollar bazada bormi (ya'ni tarmoqsiz ochiladimi). */
+  cached: boolean
+  /** MP3 lokal nusxasi bormi. */
+  has_audio: boolean
+  /**
+   * Savol qog'ozi bormi.
+   *
+   * Uch holat, ikkitasi emas: `null` — test hali yuklanmagan, ya'ni
+   * NOMA'LUM; `false` — yuklangan va savollar yo'q (Cambridge 1-14:
+   * saytda faqat audio bor). Noma'lumni "savolsiz" deb ko'rsatsak,
+   * o'quvchi savolli testni tanlamay qo'yardi.
+   */
+  has_questions: boolean | null
+  transcript_status: TranscriptStatus
+}
+
+/**
+ * Listening savollari bo'limlarga ajratilgan holda.
+ *
+ * Manba to'rtta `PART n` sarlavhasidan iborat va har birining o'z
+ * ko'rsatmasi bor — shuning uchun tekis ro'yxatdan tashqari bo'limlar
+ * ham qaytariladi.
+ */
+export interface ListeningPart {
+  part: number
+  instruction: string
+  questions: QuizQuestion[]
+}
+
+/** `POST /api/content/listening/generate` javobi. */
+export interface ListeningGenerateResponse {
+  test_id: number
+  title: string
+  book: number
+  /** Kitob ichidagi test raqami. `test` EMAS — u savollar to'plami. */
+  test_number: number
+  /** Bizning MP3 yo'limiz; audio yuklanmagan bo'lsa bo'sh satr. */
+  audio_url: string
+  audio_bytes: number
+  difficulty: string
+  from_cache: boolean
+  transcript_status: TranscriptStatus
+  /** `null` bo'lishi mumkin — sahifada savol topilmagan bo'lsa. */
+  test: TestPayload | null
+  parts: ListeningPart[]
+}
+
+/** `GET /api/content/listening/{id}/transcript` javobi. */
+export interface ListeningTranscriptResponse {
+  test_id: number
+  status: TranscriptStatus
+  transcript: string
+}
+
+/**
+ * Sinxronizatsiya hodisasi — oqim o'quvchisi `api/stream.ts` da,
+ * chunki NDJSON qatorlarini bo'laklarga ajratish mantig'i o'sha yerda.
+ * Bu yerdan faqat qayta eksport qilinadi (import manzili bitta bo'lsin).
+ */
+export type { ListeningSyncEvent } from './stream.ts'
+
+/** `POST /api/coach/hint` javobi. To'g'ri javobni OSHKOR QILMAYDI. */
+export interface HintResponse {
+  hint: string
+  model: string
+}
+
+/* =============================================================================
+ *  Writing (`backend/routers/writing.py`)
+ * ========================================================================== */
+
+/** Task 1 — grafik tavsifi, Task 2 — esse. */
+export type TaskType = 'task1' | 'task2'
+
+/** `POST /api/writing/task` javobi. */
+export interface WritingTaskResponse {
+  /** Ingliz tilidagi vazifa matni (imtihondagidek). */
+  prompt: string
+  task_type: TaskType
+  /** Eng kam so'z soni — BACKEND belgilaydi, frontend qattiq yozmaydi. */
+  min_words: number
+  model: string
+}
+
+/** Bitta IELTS mezoni bahosi. */
+export interface CriterionAssessment {
+  /** 1.0–9.0, yarim ball qadamlarida. */
+  band: number
+  comment_uz: string
+}
+
+/** Tuzatilgan misol: asl gap -> yaxshilangan gap + sabab. */
+export interface CorrectedExample {
+  original: string
+  improved: string
+  why_uz: string
+}
+
+/**
+ * To'rtta mezon bo'yicha tahlil.
+ *
+ * `criteria` kalitlari `services/writing.py` dagi `CRITERIA` bilan bir
+ * xil: `task_achievement`, `coherence_cohesion`, `lexical_resource`,
+ * `grammatical_range_accuracy`. O'zbekcha nomlar `criteria_labels` da
+ * keladi — ularni frontendda qayta yozmang.
+ */
+export interface WritingFeedback {
+  criteria: Record<string, CriterionAssessment>
+  criteria_labels: Record<string, string>
+  overall_band: number
+  strengths_uz: string[]
+  improvements_uz: string[]
+  corrected_examples: CorrectedExample[]
+}
+
+/** `POST /api/writing/submit` javobi. */
+export interface WritingSubmitResponse {
+  id: number
+  task_type: TaskType
+  word_count: number
+  min_words: number
+  band_estimate: number | null
+  /** O'zbekcha izoh (tahlildan tashqari). */
+  prose: string
+  /** `null` — model tuzilishni buzgan, lekin ish va izoh SAQLANGAN. */
+  feedback: WritingFeedback | null
+  model: string
+}
+
+/** `GET /api/writing/submissions` — ro'yxatdagi yozuv (tahlilsiz). */
+export interface WritingSubmissionOut {
+  id: number
+  task_type: TaskType
+  /** Vazifa matnining boshi yoki `(vazifasiz)`. */
+  title: string
+  word_count: number
+  band_estimate: number | null
+  created_at: string
+}
+
+/** `GET /api/writing/submissions/{id}` — to'liq yozuv. */
+export interface WritingSubmissionDetail {
+  id: number
+  task_type: TaskType
+  title: string
+  prompt: string
+  body: string
+  word_count: number
+  min_words: number
+  band_estimate: number | null
+  feedback_uz: string | null
+  /** Mezon kaliti -> band. Eski yozuvlarda `null` (0003 dan oldin). */
+  criteria: Record<string, number | null> | null
+  criteria_labels: Record<string, string>
+  created_at: string
+}
+
+/* =============================================================================
+ *  Ko'nikmalar, xatolar, lug'at (`backend/routers/progress.py`)
+ * ========================================================================== */
+
+/** Bitta ko'nikma bo'yicha natija. */
+export interface SkillStat {
+  skill: string
+  accuracy: number
+  attempts: number
+  correct: number
+  /** Joriy moslashuvchan qiyinlik: A2 | B1 | B2 | C1. */
+  difficulty: string
+  last_practiced_at: string | null
+}
+
+/** Testlar tarixidagi bitta yozuv. */
+export interface TestResultOut {
+  id: number
+  title: string
+  skill: string
+  difficulty: string
+  total_questions: number
+  correct_count: number
+  score_percent: number
+  band_estimate: number | null
+  created_at: string
+}
+
+/** Xatolar jurnalidagi bitta yozuv. */
+export interface MistakeOut {
+  question_id: number
+  kind: string
+  prompt: string
+  user_answer: unknown
+  correct_answer: unknown
+  explanation_uz: string | null
+  error_category: string | null
+}
+
+/** Lug'at bankidagi so'z (SRS holati bilan). */
+export interface VocabularyCard {
+  id: number
+  word: string
+  definition_en: string | null
+  translation_uz: string | null
+  example_en: string | null
+  phonetic: string | null
+  part_of_speech: string | null
+  topic: string | null
+  /** `new` | `learning` | `review` | `mastered`. */
+  status: string
+  times_seen: number
+  times_correct: number
+  due_at: string
+  accuracy: number
+}
+
+export interface DailyVocabularyLesson {
+  day: string
+  goal: number
+  completed: number
+  cards: VocabularyCard[]
+}
+
+export interface GrammarTopic {
+  id: string; title: string; level: Difficulty; order: number; completed: boolean; best_score: number
+}
+export interface GrammarCurriculum {
+  topics: GrammarTopic[]; level: Difficulty; next_topic_id: string | null; completed: number; total: number
+}
+export interface GrammarLesson {
+  attempt_id: string; topic_id: string; title: string; level: Difficulty
+  rule_uz: string; examples: string[]; questions: DiagnosticQuestion[]
+}
+export interface GrammarGrade {
+  correct: number; total: number; percent: number; completed: boolean; next_topic_id: string | null
+  details: Array<DiagnosticQuestion & { answer: string; given: string; correct: boolean; explanation_uz: string }>
+}
+
+/** AI tavsiya qilgan so'z yoki birikma. */
+export interface VocabularySuggestion {
+  word: string
+  translation_uz: string
+  definition_en: string
+  example_en: string
+  usage_uz: string
+  phonetic?: string
+  image_query?: string
+}
+
+/** Suhbatlar ro'yxatidagi yozuv. */
+export interface ConversationOut {
+  id: number
+  title: string
+  mode: string
+  message_count: number
+  started_at: string
+  last_active_at: string
+}
+
+/* =============================================================================
+ *  Ovoz (`backend/routers/voice.py`)
+ * ========================================================================== */
+
+export interface VoiceOption {
+  id: string
+  label: string
+  lang: string
+}
+
+/** `POST /api/voice/stt` javobi. */
+export interface STTResponse {
+  text: string
+  /** ISO kod, masalan `en` yoki `uz`. */
+  language: string
+  language_name: string
+  language_probability: number
+  duration: number
+  segments: Record<string, unknown>[]
+}
+
+/* =============================================================================
  *  So'rov yordamchilari
  * ========================================================================== */
 
@@ -230,12 +577,37 @@ function get<T>(path: string): Promise<T> {
   return request<T>(path)
 }
 
-function post<T>(path: string, body: unknown): Promise<T> {
+function post<T>(path: string, body: unknown, signal?: AbortSignal): Promise<T> {
   return request<T>(path, {
     method: 'POST',
+    signal,
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
   })
+}
+
+/**
+ * Tanasi BO'LMAGAN POST (`POST /api/progress/plan/{kun}/complete`).
+ *
+ * `post(path, undefined)` yuborib bo'lmaydi: `JSON.stringify(undefined)`
+ * `undefined` qaytaradi, ya'ni so'rov tanasiz ketadi, lekin
+ * `Content-Type: application/json` sarlavhasi qolib ketadi va FastAPI
+ * bo'sh tanani JSON deb o'qishga urinib yiqiladi. Shu sababli bu yerda
+ * sarlavha umuman qo'yilmaydi.
+ */
+function postEmpty<T>(path: string): Promise<T> {
+  return request<T>(path, { method: 'POST' })
+}
+
+/**
+ * Multipart yuklash (`POST /api/voice/stt`).
+ *
+ * `Content-Type` ATAYLAB qo'yilmaydi: `FormData` uchun brauzer o'zi
+ * `multipart/form-data; boundary=...` yozadi. Qo'lda yozilsa `boundary`
+ * tushib qoladi va backend faylni ajratib olmaydi.
+ */
+function upload<T>(path: string, form: FormData): Promise<T> {
+  return request<T>(path, { method: 'POST', body: form })
 }
 
 /* =============================================================================
@@ -243,25 +615,49 @@ function post<T>(path: string, body: unknown): Promise<T> {
  * ========================================================================== */
 
 export const api = {
+  vocabularySentence: (word: string, sentence: string) => post<{
+    correct: boolean; feedback_uz: string; improved_sentence: string
+  }>('/api/ai/vocabulary/sentence', { word, sentence }),
+
+  vocabularyImage: (word: string) => get<{
+    provider: string
+    url: string | null; source_url: string | null; author: string | null; license: string | null
+  }>(`/api/ai/vocabulary/image?word=${encodeURIComponent(word)}`),
+
+  vocabularySuggestions: (body: {
+    context: string
+    mode: 'vocabulary' | 'lookup' | 'task1' | 'task2'
+    difficulty: Difficulty
+  }, signal?: AbortSignal) => post<{ items: VocabularySuggestion[]; model: string }>(
+    '/api/ai/vocabulary', body, signal,
+  ),
+
+  grammar: {
+    curriculum: () => get<GrammarCurriculum>('/api/grammar/curriculum'),
+    lesson: (topicId: string, refresh = false) => post<GrammarLesson>(`/api/grammar/${topicId}/lesson`, { refresh }),
+    grade: (topicId: string, attemptId: string, answers: Record<string, string>) => post<GrammarGrade>(
+      `/api/grammar/${topicId}/grade`, { attempt_id: attemptId, answers }),
+  },
+
   health: () => get<HealthResponse>('/api/health'),
 
   onboarding: {
     status: () => get<OnboardingStatus>('/api/onboarding/status'),
-    diagnostic: () => get<DiagnosticTest>('/api/onboarding/diagnostic'),
+    diagnostic: (body: { level: Difficulty; listening_count: 5 | 10; refresh?: boolean }) => post<DiagnosticTest>('/api/onboarding/diagnostic', body),
     /**
      * Profil + javoblarni yuboradi va shaxsiy rejani oladi.
      *
      * `answers` kalitlari — savol ID'sining SATR ko'rinishi (JSON'da
      * kalit har doim satr bo'ladi).
      *
-     * `exam_date` (`YYYY-MM-DD`) MAJBURIY: reja uzunligi va bosqichlari
-     * shundan kelib chiqadi. Usiz `422` qaytadi.
+     * `exam_date` ixtiyoriy; `attempt_id` serverdagi diagnostika kalitiga bog‘laydi.
      */
     complete: (body: {
+      attempt_id: string
       name: string
       target_band: number
       daily_study_minutes: number
-      exam_date: string
+      exam_date: string | null
       answers: Record<string, string>
     }) => post<OnboardingResult>('/api/onboarding/complete', body),
 
@@ -298,5 +694,215 @@ export const api = {
       conversation_id?: number | null
       duration_seconds?: number | null
     }) => post<SavedTestResult>('/api/progress/tests', body),
+
+    /** Ko'nikmalar bo'yicha aniqlik (eng zaifi birinchi). */
+    skills: () => get<SkillStat[]>('/api/progress/skills'),
+
+    /** Testlar tarixi (eng yangisi birinchi). */
+    tests: (limit = 20) => get<TestResultOut[]>(`/api/progress/tests?limit=${limit}`),
+
+    /** Xatolar jurnali — noto'g'ri javob berilgan savollar. */
+    mistakes: (limit = 30) =>
+      get<MistakeOut[]>(`/api/progress/mistakes?limit=${limit}`),
+
+    /* --- Lug'at banki (SRS) --- */
+
+    vocabulary: (limit = 200) =>
+      get<VocabularyCard[]>(`/api/progress/vocabulary?limit=${limit}`),
+
+    /** Bugun takrorlash muddati kelgan so'zlar. */
+    vocabularyDue: (limit = 20) =>
+      get<VocabularyCard[]>(`/api/progress/vocabulary/due?limit=${limit}`),
+
+    dailyVocabulary: () => post<DailyVocabularyLesson>('/api/progress/vocabulary/daily', {}),
+
+    completeDailyVocabulary: (cardId: number, body: {
+      day: string; typed_word: string; typed_example: string; sentence: string; heard: true
+    }) => post<DailyVocabularyLesson & { correct: boolean; feedback_uz: string; improved_sentence: string }>(
+      `/api/progress/vocabulary/daily/${cardId}/complete`, body,
+    ),
+
+    addVocabulary: (body: {
+      word: string
+      definition_en?: string | null
+      translation_uz?: string | null
+      example_en?: string | null
+      phonetic?: string | null
+      part_of_speech?: string | null
+      topic?: string | null
+    }) => post<VocabularyCard>('/api/progress/vocabulary', body),
+
+    /**
+     * Takrorlash natijasini qayd etadi va keyingi sanani belgilaydi.
+     *
+     * `quality`: 0–2 = bilmadi, 3 = qiyin esladi, 4 = esladi, 5 = oson.
+     * Oraliq SM-2 bo'yicha hisoblanadi (`crud.schedule_next_review`).
+     */
+    reviewVocabulary: (cardId: number, quality: number) =>
+      post<VocabularyCard>(`/api/progress/vocabulary/${cardId}/review`, { quality }),
+
+    /* --- Reja --- */
+
+    /** Kunni yakunlangan deb belgilaydi. `notes` — so'rov parametri. */
+    completePlanDay: (dayNumber: number, notes?: string) =>
+      postEmpty<PlanDay>(
+        `/api/progress/plan/${dayNumber}/complete` +
+          (notes !== undefined && notes !== ''
+            ? `?notes=${encodeURIComponent(notes)}`
+            : ''),
+      ),
+
+    /* --- Suhbatlar tarixi --- */
+
+    conversations: (limit = 30) =>
+      get<ConversationOut[]>(`/api/progress/conversations?limit=${limit}`),
+  },
+
+  /* ===========================================================================
+   *  Kontent — Reading va Listening
+   * ======================================================================== */
+
+  content: {
+    /**
+     * Reading mashqi tayyorlaydi (maqola + savollar).
+     *
+     * Asosiy rejim AI yaratgan original matn; cache va URL rejimlari ixtiyoriy.
+     *
+     * Bu SEKIN chaqiruv: scraper + model. Bir necha o'n soniya.
+     */
+    readingGenerate: (body: {
+      source?: 'ai' | 'cache' | 'url'
+      topic?: string
+      url?: string | null
+      difficulty?: Difficulty
+      num_questions?: number
+      force_refresh?: boolean
+    }, signal?: AbortSignal) => post<ReadingGenerateResponse>('/api/content/reading/generate', body, signal),
+
+    /**
+     * Cambridge listening testlari katalogi — 20 kitob x 4 test.
+     *
+     * Har bir element kesh holatini ham olib keladi (`cached`,
+     * `has_audio`, `transcript_status`), shuning uchun UI "bu test
+     * tayyormi yoki internet kerakmi?" ni oldindan ko'rsata oladi.
+     *
+     * Sayt javob bermasa ham ishlaydi: bazadagi testlar qaytariladi.
+     */
+    listeningMaterials: () =>
+      get<ListeningMaterialOut[]>('/api/content/listening/materials'),
+
+    /**
+     * Listening mashqini tayyorlaydi: savollar + MP3 nusxasi.
+     *
+     * Model CHAQIRILMAYDI — savollar va javob kaliti manbada tayyor.
+     *
+     * `book`/`test` ni katalogdan uzatib yuboring: URL slug'lari
+     * ishonchsiz (`cambrige-20-...`, `cambridge-ielts-20-...`).
+     *
+     * Birinchi chaqiruv SEKIN (30 MB MP3 yuklanadi), keyingilari
+     * keshdan bir zumda keladi.
+     */
+    listeningGenerate: (body: {
+      url: string
+      book?: number | null
+      test?: number | null
+      difficulty?: Difficulty
+      force_refresh?: boolean
+    }) => post<ListeningGenerateResponse>('/api/content/listening/generate', body),
+
+    /**
+     * Transkriptni so'raydi; kerak bo'lsa yaratishni boshlaydi.
+     *
+     * Birinchi javob odatda `pending` bo'ladi (Whisper fonda ishlaydi),
+     * shuning uchun uni bir necha soniyada qayta chaqirib turing.
+     */
+    listeningTranscript: (testId: number) =>
+      get<ListeningTranscriptResponse>(
+        `/api/content/listening/${testId}/transcript`,
+      ),
+
+    /** Bazada saqlangan maqolalar — qayta ishlatish uchun. */
+    articles: (limit = 50) => get<ArticleOut[]>(`/api/content/articles?limit=${limit}`),
+  },
+
+  /* ===========================================================================
+   *  Interaktiv yordam (test paytida)
+   * ======================================================================== */
+
+  coach: {
+    /**
+     * Bitta savol bo'yicha yo'l ko'rsatadi — JAVOBNI AYTM AYDI.
+     *
+     * Javob kalitini yuborish mumkin, backend uni prompt qurishdan oldin
+     * o'chiradi (`services.coaching.strip_answer_key`), ya'ni tasodifan
+     * oshkor qilish xavfi yo'q.
+     */
+    hint: (body: {
+      mode: 'reading' | 'listening'
+      question: QuizQuestion
+      passage?: string | null
+      passage_title?: string | null
+      user_answer?: unknown
+      section?: number | null
+      stage?: 'pre' | 'during' | 'post'
+      extra_note?: string | null
+      target_band?: number | null
+    }) => post<HintResponse>('/api/coach/hint', body),
+  },
+
+  /* ===========================================================================
+   *  Writing
+   * ======================================================================== */
+
+  writing: {
+    /** IELTS vazifasi matnini yozdiradi (Task 1 yoki Task 2). */
+    task: (body: {
+      task_type: TaskType
+      difficulty?: Difficulty
+      topic?: string | null
+    }) => post<WritingTaskResponse>('/api/writing/task', body),
+
+    /**
+     * Yozma ishni baholaydi va SAQLAYDI.
+     *
+     * `word_count` backendda hisoblanadi — bu yerga yuborilmaydi.
+     * Bu eng sekin chaqiruv (butun esse tahlil qilinadi).
+     */
+    submit: (body: {
+      task_type: TaskType
+      prompt: string
+      body: string
+      target_band?: number | null
+    }) => post<WritingSubmitResponse>('/api/writing/submit', body),
+
+    submissions: (limit = 20) =>
+      get<WritingSubmissionOut[]>(`/api/writing/submissions?limit=${limit}`),
+
+    submission: (id: number) =>
+      get<WritingSubmissionDetail>(`/api/writing/submissions/${id}`),
+  },
+
+  /* ===========================================================================
+   *  Ovoz
+   * ======================================================================== */
+
+  voice: {
+    /** Tanlanadigan ovozlar ro'yxati (o'zbek va ingliz). */
+    voices: () => get<VoiceOption[]>('/api/voice/voices'),
+
+    /**
+     * Audioni matnga aylantiradi (Whisper).
+     *
+     * `file` — `MediaRecorder` bergan blob. Maydon nomi AYNAN `file`
+     * bo'lishi shart (`routers/voice.py` dagi `File(...)`).
+     *
+     * `language` berilmasa Whisper tilni o'zi aniqlaydi.
+     */
+    stt: (file: Blob, language?: 'en' | 'uz', filename = 'audio.webm') => {
+      const form = new FormData()
+      form.append('file', file, filename)
+      if (language !== undefined) form.append('language', language)
+      return upload<STTResponse>('/api/voice/stt', form)
+    },
   },
 }

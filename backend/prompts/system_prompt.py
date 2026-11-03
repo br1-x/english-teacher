@@ -767,6 +767,14 @@ def _validate_payload(data: Any) -> dict[str, Any] | None:
             "short-answer": "short_answer",
             "shortanswer": "short_answer",
             "open": "short_answer",
+            # IELTS Listening: "Choose TWO letters" — javob ikkita variant.
+            "multi select": "multi_select",
+            "multi-select": "multi_select",
+            "multiselect": "multi_select",
+            "choose two": "multi_select",
+            "choose_two": "multi_select",
+            "multiple_answers": "multi_select",
+            "multiple answers": "multi_select",
         }
         q["kind"] = aliases.get(str(kind).lower().strip(), kind)
 
@@ -774,6 +782,20 @@ def _validate_payload(data: Any) -> dict[str, Any] | None:
         if "answer" not in q or q["answer"] is None:
             logger.warning("Savol %s da 'answer' yo'q — tashlab yuborildi.", q["id"])
             continue
+
+        # multi_select — javob variantlar TO'PLAMI. Kamida ikkita bo'lishi
+        # shart, aks holda u oddiy multiple_choice bo'lib qolardi va
+        # `check_answer` uni hech qachon to'g'ri deb hisoblamaydi.
+        if q["kind"] == "multi_select":
+            options = q.get("options")
+            if not isinstance(options, list) or len(options) < 3:
+                logger.warning("Savol %s da variantlar yetarli emas.", q["id"])
+                continue
+            if not isinstance(q["answer"], list) or len(q["answer"]) < 2:
+                logger.warning(
+                    "Savol %s multi_select uchun javob ro'yxat emas.", q["id"]
+                )
+                continue
 
         # multiple_choice uchun answer matn bo'lishi kerak.
         if q["kind"] == "multiple_choice":

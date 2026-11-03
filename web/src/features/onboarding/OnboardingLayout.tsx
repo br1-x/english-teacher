@@ -17,6 +17,7 @@ import { IconSparkle } from '../../components/icons.tsx'
 
 export const STEPS = [
   { key: 'profile', label: 'Tanishuv' },
+  { key: 'level', label: 'Daraja' },
   { key: 'diagnostic', label: 'Diagnostika' },
   { key: 'result', label: 'Reja' },
 ] as const
@@ -28,7 +29,7 @@ function StepIndicator({ current }: { current: StepKey }) {
   const currentIndex = STEPS.findIndex((step) => step.key === current)
 
   return (
-    <ol className="flex items-center justify-center gap-2" aria-label="Qadamlar">
+    <ol className="flex flex-wrap items-center justify-center gap-2" aria-label="Qadamlar">
       {STEPS.map((step, index) => {
         const done = index < currentIndex
         const active = index === currentIndex
@@ -42,7 +43,7 @@ function StepIndicator({ current }: { current: StepKey }) {
                     ? 'bg-brand-500/20 text-brand-200'
                     : done
                       ? 'bg-ok-500/15 text-ok-400'
-                      : 'bg-white/5 text-mist-600'
+                      : 'bg-mist-50/5 text-mist-600'
                 }`}
             >
               <span
@@ -51,7 +52,7 @@ function StepIndicator({ current }: { current: StepKey }) {
                     ? 'bg-brand-400 text-ink-950'
                     : done
                       ? 'bg-ok-500 text-ink-950'
-                      : 'bg-white/10 text-mist-500'
+                      : 'bg-mist-50/10 text-mist-500'
                 }`}
               >
                 {done ? '✓' : index + 1}
@@ -60,7 +61,7 @@ function StepIndicator({ current }: { current: StepKey }) {
             </span>
             {index < STEPS.length - 1 && (
               <span
-                className={`h-px w-6 ${done ? 'bg-ok-500/40' : 'bg-white/10'}`}
+                className={`h-px w-6 ${done ? 'bg-ok-500/40' : 'bg-mist-50/10'}`}
                 aria-hidden="true"
               />
             )}
@@ -124,7 +125,7 @@ export function OnboardingLayout({
 
       {footer !== undefined && (
         <footer className="panel sticky bottom-0 border-x-0 border-b-0 px-6 py-4">
-          <div className="mx-auto flex max-w-4xl items-center justify-between gap-4">
+          <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-4">
             {footer}
           </div>
         </footer>

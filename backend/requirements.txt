@@ -26,7 +26,7 @@ faster-whisper>=1.0.3
 # --- TTS: matnni ovozga ---
 # DIQQAT: edge-tts Microsoft bulut endpoint'idan foydalanadi (bepul, kalitsiz),
 # ya'ni to'liq offline emas. O'zbek ovozi borligi uchun tanlandi.
-edge-tts>=6.1.12
+edge-tts>=7.3.1,<8
 
 # --- Baza (Step 3'da ishlatiladi) ---
 sqlalchemy>=2.0.35,<3.0

@@ -249,3 +249,131 @@ export function IconChart(props: IconProps) {
     </Icon>
   )
 }
+
+/* =============================================================================
+ *  Ovoz va media
+ * ========================================================================== */
+
+/** Ijro etish (pleyer). */
+export function IconPlay(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M7 4.5v15l12-7.5Z" />
+    </Icon>
+  )
+}
+
+/** To'xtatib turish (pleyer). */
+export function IconPause(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M9 4.5v15M15 4.5v15" />
+    </Icon>
+  )
+}
+
+/** To'xtatish — yozib olishni ham, ijroni ham to'xtatadi. */
+export function IconStop(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="6" y="6" width="12" height="12" rx="2.5" />
+    </Icon>
+  )
+}
+
+/** Ovoz / dinamik — matnni tinglash. */
+export function IconSpeaker(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M4 9.5h3l4-3.5v12l-4-3.5H4Z" />
+      <path d="M15 9a4 4 0 0 1 0 6" />
+      <path d="M17.5 6.5a7.5 7.5 0 0 1 0 11" />
+    </Icon>
+  )
+}
+
+/* =============================================================================
+ *  Amallar
+ * ========================================================================== */
+
+/** Qo'shish. */
+export function IconPlus(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M12 5v14M5 12h14" />
+    </Icon>
+  )
+}
+
+/** O'chirish (savat). */
+export function IconTrash(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M4 7h16" />
+      <path d="M9.5 7V5.5a1.5 1.5 0 0 1 1.5-1.5h2a1.5 1.5 0 0 1 1.5 1.5V7" />
+      <path d="M6.5 7l.8 12a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4l.8-12" />
+    </Icon>
+  )
+}
+
+/** Tarix / vaqt bo'yicha ro'yxat. */
+export function IconHistory(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1" />
+      <path d="M3.5 4.5V10H9" />
+      <path d="M12 8v4.5l3 2" />
+    </Icon>
+  )
+}
+
+/** Maslahat / g'oya — "Yordam" tugmasi uchun. */
+export function IconLightbulb(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M9 17.5a6 6 0 1 1 6 0v2a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 19.5Z" />
+      <path d="M9.5 17.5h5" />
+    </Icon>
+  )
+}
+
+/** Kitob — skriptni ochish / o'qish matni. */
+export function IconBook(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v13a1.5 1.5 0 0 0-1.5-1.5H4Z" />
+      <path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v13a1.5 1.5 0 0 1 1.5-1.5H20Z" />
+    </Icon>
+  )
+}
+
+/** Ko'z — yashirilganini ko'rsatish (skript, javob). */
+export function IconEye(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" />
+      <circle cx="12" cy="12" r="3" />
+    </Icon>
+  )
+}
+
+/** Qulf — javobdan keyin ochiladigan blok. */
+export function IconLock(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="4.5" y="10.5" width="15" height="10" rx="2.5" />
+      <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" />
+    </Icon>
+  )
+}
+
+/** Ogohlantirish doirasi — uchburchakdan farqli, "e'tibor bering" ohangi. */
+export function IconAlertCircle(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 7.75v5" />
+      <path d="M12 16.25h.01" />
+    </Icon>
+  )
+}

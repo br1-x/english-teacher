@@ -24,7 +24,7 @@
  * ========================================================================== */
 
 /** Backend `_TFNG_DROP` bilan bir xil: bo'sh joy, qiyalik va apostroflar. */
-const TFNG_DROP = /[\s/_-'’ʻ]/g
+const TFNG_DROP = /[\s/_\-'’ʻ]/g
 
 const TFNG_NOT_GIVEN = new Set([
   'ng',
@@ -85,14 +85,60 @@ export function canonicalTfng(value: unknown): string {
  * ========================================================================== */
 
 /**
+ * Kutilgan javob(lar)ni massivga keltiradi.
+ *
+ * Massiv — MUQOBIL javoblar ("qabul qilinadigan variantlar"), ya'ni
+ * ulardan BIRI yetarli. Bu `multi_select` dan farq qiladi: u yerda
+ * massiv — to'plamning O'ZI va hammasi kerak (`asSet` ga qarang).
+ *
+ * Nega kerak: IELTS javob kalitida muqobillar bor —
+ * "9: (£) 30 / (£) thirty". Ularsiz to'g'ri javob "xato" bo'lardi.
+ */
+function alternatives(expected: unknown): unknown[] {
+  return Array.isArray(expected) ? expected : [expected]
+}
+
+/**
+ * Javobni taqqoslanadigan to'plamga aylantiradi (`multi_select` uchun).
+ *
+ * Frontend "a|b" ko'rinishida ham yuborishi mumkin, shuning uchun
+ * ikkala shakl ham qabul qilinadi.
+ */
+function asSet(value: unknown): Set<string> {
+  const items = Array.isArray(value)
+    ? value
+    : value === null || value === undefined
+      ? []
+      : String(value).split('|')
+
+  const result = new Set<string>()
+  for (const item of items) {
+    const key = normalize(item)
+    if (key) result.add(key)
+  }
+  return result
+}
+
+/** Ikki to'plam aynan tengmi (tartib muhim emas). */
+function setsEqual(a: Set<string>, b: Set<string>): boolean {
+  if (a.size !== b.size) return false
+  for (const item of a) if (!b.has(item)) return false
+  return true
+}
+
+/**
  * O'quvchi javobini to'g'ri javob bilan solishtiradi.
  *
  * Savol turlari bo'yicha qoidalar:
+ *   - `multi_select` — to'plam sifatida; tartib muhim emas, lekin
+ *     to'plam AYNAN teng bo'lishi kerak
  *   - `drag_drop` / `matching_headings` — lug'at sifatida (tartib muhim emas)
  *   - `true_false_not_given` — uch holatga keltirilib solishtiriladi
  *   - `short_answer` — kalit so'zlarning ≥60%i topilsa to'g'ri
  *   - qolganlari — matn tengligi (bo'sh joy va harf registriga
  *     e'tibor bermaydi)
+ *
+ * `expected` massiv bo'lsa — muqobil javoblar, biri yetarli.
  *
  * `multiple_choice` uchun `expected` — variantning AYNAN matni (indeks
  * emas). Buni `_validate_payload` backendda kafolatlaydi.
@@ -100,12 +146,20 @@ export function canonicalTfng(value: unknown): string {
 export function checkAnswer(kind: string, given: unknown, expected: unknown): boolean {
   if (given === null || given === undefined) return false
 
+  if (kind === 'multi_select') {
+    // Bo'sh javob hech qachon to'g'ri emas: aks holda javobsiz
+    // qoldirilgan savol "to'g'ri" bo'lib qolardi.
+    const givenSet = asSet(given)
+    return givenSet.size > 0 && setsEqual(givenSet, asSet(expected))
+  }
+
   if (kind === 'drag_drop' || kind === 'matching_headings') {
     return normalize(given) === normalize(expected)
   }
 
   if (kind === 'true_false_not_given') {
-    return canonicalTfng(given) === canonicalTfng(expected)
+    const canonical = canonicalTfng(given)
+    return alternatives(expected).some((alt) => canonical === canonicalTfng(alt))
   }
 
   if (kind === 'short_answer') {
@@ -121,5 +175,6 @@ export function checkAnswer(kind: string, given: unknown, expected: unknown): bo
   }
 
   // multiple_choice | fill_blank | true_false
-  return normalize(given) === normalize(expected)
+  const text = normalize(given)
+  return alternatives(expected).some((alt) => text === normalize(alt))
 }

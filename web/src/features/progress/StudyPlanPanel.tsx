@@ -103,7 +103,7 @@ function PlanRow({ day }: { day: PlanDay }) {
             ? 'bg-ok-500/20 text-ok-400'
             : day.is_current
               ? 'bg-brand-500/25 text-brand-200'
-              : 'bg-white/5 text-mist-500'
+              : 'bg-mist-50/5 text-mist-500'
         }`}
       >
         {day.is_completed ? '✓' : day.day_number}
@@ -195,7 +195,7 @@ export function StudyPlanPanel({
 
       {/* --- Ochilgan reja --- */}
       {open && (
-        <div className="animate-fade mt-5 border-t border-white/10 pt-5">
+        <div className="animate-fade mt-5 border-t border-line/10 pt-5">
           {plan.kind === 'loading' && <Loading label="Reja yuklanmoqda…" />}
           {plan.kind === 'error' && <ErrorBox message={plan.message} />}
 

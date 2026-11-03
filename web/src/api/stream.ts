@@ -122,38 +122,22 @@ export interface StreamChatOptions {
 }
 
 /**
- * Chat oqimini ochadi va hodisalarni KETMA-KET qaytaradi.
+ * NDJSON javobini qatorlarga ajratib beradi.
  *
- * Async generator: `for await (const event of streamChat(...))`.
- * Xato (tarmoq uzilishi, 503) `throw` qilinadi — oqim ichidagi xatolar
- * esa `{type:'error'}` hodisasi bo'lib keladi (server sarlavhalarni
- * allaqachon yuborgan bo'ladi va HTTP kodini o'zgartira olmaydi).
+ * Butun ilova uchun YAGONA joy: yuqoridagi "bo'laklarga bo'linish"
+ * muammosi har bir oqim uchun bir xil hal qilinishi kerak. Ikkinchi
+ * nusxa yozilsa, unda bu buferlash unutilishi va xato faqat sekin
+ * tarmoqda ko'rinishi mumkin edi.
  */
-export async function* streamChat(
-  options: StreamChatOptions,
-): AsyncGenerator<ChatEvent, void, undefined> {
-  const response = await fetch('/api/ai/chat/stream', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Accept: 'application/x-ndjson',
-    },
-    body: JSON.stringify({
-      messages: options.messages,
-      conversation_id: options.conversationId ?? null,
-      mode: options.mode ?? 'chat',
-      extra_context: options.extraContext ?? null,
-      ...(options.temperature !== undefined && { temperature: options.temperature }),
-      ...(options.numPredict !== undefined && { num_predict: options.numPredict }),
-    }),
-    signal: options.signal,
-  })
-
+async function* readNdjson<T>(
+  response: Response,
+  parse: (line: string) => T | null,
+): AsyncGenerator<T, void, undefined> {
   if (!response.ok) {
     throw new Error(await readErrorMessage(response))
   }
   if (!response.body) {
-    throw new Error("Server javob tanasisiz qaytdi (streaming qo'llanmaydi).")
+    throw new Error('Server javob tanasisiz qaytdi (streaming qo\'llanmaydi).')
   }
 
   const reader = response.body.getReader()
@@ -174,14 +158,14 @@ export async function* streamChat(
       buffer = lines.pop() ?? ''
 
       for (const line of lines) {
-        const event = parseLine(line)
+        const event = parse(line)
         if (event) yield event
       }
     }
 
     // Oqim tugadi: dekoderda va buferda qolganini chiqaramiz.
     buffer += decoder.decode()
-    const tail = parseLine(buffer)
+    const tail = parse(buffer)
     if (tail) yield tail
   } finally {
     // O'qishni to'xtatgan bo'lsak (abort), ulanishni bo'shatamiz.
@@ -190,22 +174,123 @@ export async function* streamChat(
 }
 
 /**
- * Bitta NDJSON qatorini hodisaga aylantiradi.
+ * Bitta NDJSON qatorini obyektga aylantiradi.
  *
  * Bo'sh qator va buzuq JSON JIM o'tkazib yuboriladi: bitta yaroqsiz
  * qator butun javobni yo'q qilmasligi kerak. Lekin buzuq qator
  * `console.warn` qilinadi — aks holda muammo ko'rinmay qolardi.
  */
-function parseLine(line: string): ChatEvent | null {
+function parseLine<T>(line: string): T | null {
   const trimmed = line.trim()
   if (!trimmed) return null
 
   try {
-    return JSON.parse(trimmed) as ChatEvent
+    return JSON.parse(trimmed) as T
   } catch {
     console.warn('NDJSON qatorini parse qilib bo\'lmadi:', trimmed.slice(0, 200))
     return null
   }
+}
+
+/** NDJSON POST qiladi va tayyor `Response` ni qaytaradi. */
+async function postNdjson(
+  url: string,
+  body: unknown,
+  signal?: AbortSignal,
+): Promise<Response> {
+  return fetch(url, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/x-ndjson',
+    },
+    body: JSON.stringify(body),
+    signal,
+  })
+}
+
+/**
+ * Chat oqimini ochadi va hodisalarni KETMA-KET qaytaradi.
+ *
+ * Async generator: `for await (const event of streamChat(...))`.
+ * Xato (tarmoq uzilishi, 503) `throw` qilinadi — oqim ichidagi xatolar
+ * esa `{type:'error'}` hodisasi bo'lib keladi (server sarlavhalarni
+ * allaqachon yuborgan bo'ladi va HTTP kodini o'zgartira olmaydi).
+ */
+export async function* streamChat(
+  options: StreamChatOptions,
+): AsyncGenerator<ChatEvent, void, undefined> {
+  const response = await postNdjson(
+    '/api/ai/chat/stream',
+    {
+      messages: options.messages,
+      conversation_id: options.conversationId ?? null,
+      mode: options.mode ?? 'chat',
+      extra_context: options.extraContext ?? null,
+      ...(options.temperature !== undefined && { temperature: options.temperature }),
+      ...(options.numPredict !== undefined && { num_predict: options.numPredict }),
+    },
+    options.signal,
+  )
+
+  yield* readNdjson<ChatEvent>(response, parseLine)
+}
+
+/* =============================================================================
+ *  Listening sinxronizatsiyasi (`POST /api/content/listening/sync`)
+ * ========================================================================== */
+
+/** Oqimdagi bitta hodisa — `routers/content.py` `listening_sync()` bilan mos. */
+export interface ListeningSyncEvent {
+  status: 'start' | 'progress' | 'skip' | 'done' | 'error'
+  total?: number
+  index?: number
+  book?: number
+  test?: number
+  title?: string
+  questions?: number
+  audio?: boolean
+  saved?: number
+  message?: string
+}
+
+export interface ListeningSyncOptions {
+  /** Bitta chaqiruvda nechta test (standart 4 = bitta kitob). */
+  limit?: number
+  /** Faqat shu kitob. */
+  book?: number | null
+  forceRefresh?: boolean
+  signal?: AbortSignal
+}
+
+/**
+ * Testlarni oldindan yuklaydi va jarayonni oqim sifatida beradi.
+ *
+ * `0` — "hammasi": backendda `limit > 0` tekshiruvi bor, shuning uchun
+ * 0 yuborilsa butun katalog (80 test) ketadi.
+ *
+ * DIQQAT: bu SEKIN — har bir test o'z MP3 sini yuklaydi (30 MB gacha).
+ * Transkript bu yerda yozilmaydi (Whisper bir test uchun bir necha
+ * daqiqa), u test ochilganda alohida so'raladi.
+ */
+export async function* streamListeningSync(
+  options: ListeningSyncOptions = {},
+): AsyncGenerator<ListeningSyncEvent, void, undefined> {
+  const params = new URLSearchParams()
+  if (options.limit !== undefined) params.set('limit', String(options.limit))
+  if (options.book !== undefined && options.book !== null) {
+    params.set('book', String(options.book))
+  }
+  if (options.forceRefresh) params.set('force_refresh', 'true')
+
+  const query = params.toString()
+  const response = await postNdjson(
+    `/api/content/listening/sync${query ? `?${query}` : ''}`,
+    {},
+    options.signal,
+  )
+
+  yield* readNdjson<ListeningSyncEvent>(response, parseLine)
 }
 
 /** FastAPI `detail` maydonini o'qish (xato matni uchun). */

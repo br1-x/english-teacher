@@ -184,7 +184,7 @@ class VoiceSession:
             {
                 "type": "ready",
                 "conversation_id": self._conversation_id,
-                "model": settings.ollama_model,
+                "model": settings.active_model,
                 "mode": self._mode,
                 "barge_in": settings.voice_barge_in_enabled,
             }

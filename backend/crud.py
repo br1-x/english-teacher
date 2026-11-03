@@ -25,6 +25,7 @@ from config import settings
 from models import (
     Article,
     Conversation,
+    ListeningTest,
     Message,
     SkillStat,
     StudyPlanDay,
@@ -51,7 +52,7 @@ from services.plan import (  # noqa: E402
 logger = logging.getLogger(__name__)
 
 # Qiyinlik zinapoyasi — moslashuvchan o'qitish uchun.
-LEVEL_ORDER = ["A2", "B1", "B2", "C1"]
+LEVEL_ORDER = ["A1", "A2", "B1", "B2", "C1"]
 
 # Doniyorning zaif tomonlari (Step 3 talabiga ko'ra).
 DEFAULT_WEAK_AREAS = [
@@ -119,7 +120,7 @@ async def get_or_create_user(session: AsyncSession, name: str) -> User:
         level=settings.student_level,  # .env: STUDENT_LEVEL (standart B1)
         target_band=7.0,
         estimated_band=5.5,
-        weak_areas=list(DEFAULT_WEAK_AREAS),
+        weak_areas=[],
         plan_started_at=dt.date.today(),  # 10 kunlik intensiv shu kundan
         plan_day=1,
         streak_days=0,
@@ -498,29 +499,77 @@ def _canonical_tfng(value: Any) -> str:
     return _normalize(value)
 
 
+def _alternatives(expected: Any) -> list[Any]:
+    """
+    Kutilgan javob(lar)ni ro'yxatga keltiradi.
+
+    Ro'yxat — MUQOBIL javoblar ("qabul qilinadigan variantlar"), ya'ni
+    ulardan BIRI yetarli. Bu `multi_select` dan farq qiladi: u yerda
+    ro'yxat — to'plamning O'ZI va hammasi kerak (`_as_set` ga qarang).
+
+    Nega kerak: IELTS javob kalitida muqobillar bor —
+    "9: (£) 30 / (£) thirty". Ularsiz o'quvchi to'g'ri javob yozsa ham
+    "xato" olardi.
+    """
+    if isinstance(expected, (list, tuple, set)):
+        return list(expected)
+    return [expected]
+
+
+def _as_set(value: Any) -> set[str]:
+    """
+    Javobni taqqoslanadigan to'plamga aylantiradi (`multi_select` uchun).
+
+    Frontend "a|b" ko'rinishida ham yuborishi mumkin (u yerda javob
+    ko'pincha satr bo'lib keladi), shuning uchun ikkala shakl ham
+    qabul qilinadi.
+    """
+    if isinstance(value, (list, tuple, set)):
+        items = list(value)
+    elif value is None:
+        items = []
+    else:
+        items = str(value).split("|")
+
+    return {_normalize(item) for item in items if _normalize(item)}
+
+
 def check_answer(kind: str, given: Any, expected: Any) -> bool:
     """
     Foydalanuvchi javobini to'g'ri javob bilan solishtiradi.
 
     Har bir savol turi o'z qoidalariga ega:
+      - multi_select    : javob — TO'PLAM; tartib muhim emas, lekin
+                          to'plam AYNAN teng bo'lishi kerak
       - drag_drop / matching_headings : lug'at sifatida (tartib muhim emas)
       - fill_blank      : bo'sh joy va katta-kichik harfga e'tibor bermaydi
       - short_answer    : kalit so'zlar yetarli bo'lsa — to'g'ri
       - true_false_not_given : uch holatga keltirib solishtiradi
 
-    DIQQAT: bu funksiyaning `frontend/app.js` dagi `checkAnswer` bilan
-    AYNAN bir xil qoidalari bo'lishi shart. Bittasi o'zgarsa — ikkinchisi
-    ham o'zgarishi kerak, aks holda ekrandagi ball bilan bazadagi ball
+    `expected` ro'yxat bo'lsa, bu MUQOBIL javoblar — biri yetarli
+    (IELTS javob kalitida "30 / thirty" kabi variantlar bor).
+
+    DIQQAT: bu funksiyaning `frontend/app.js` va
+    `web/src/features/quiz/grade.ts` dagi `checkAnswer` bilan AYNAN bir
+    xil qoidalari bo'lishi shart. Bittasi o'zgarsa — uchalasi ham
+    o'zgarishi kerak, aks holda ekrandagi ball bilan bazadagi ball
     bir-biridan farq qiladi.
     """
     if given is None:
         return False
 
+    if kind == "multi_select":
+        # Bo'sh javob hech qachon to'g'ri emas: aks holda javobsiz
+        # qoldirilgan savol "to'g'ri" bo'lib qolardi.
+        given_set, expected_set = _as_set(given), _as_set(expected)
+        return bool(given_set) and given_set == expected_set
+
     if kind in ("drag_drop", "matching_headings"):
         return _normalize(given) == _normalize(expected)
 
     if kind == "true_false_not_given":
-        return _canonical_tfng(given) == _canonical_tfng(expected)
+        canonical = _canonical_tfng(given)
+        return any(canonical == _canonical_tfng(alt) for alt in _alternatives(expected))
 
     if kind == "short_answer":
         # Kutilgan javob ro'yxat yoki "|" bilan ajratilgan bo'lishi mumkin.
@@ -535,7 +584,8 @@ def check_answer(kind: str, given: Any, expected: Any) -> bool:
         return hits / max(1, len(keywords)) >= 0.6
 
     # multiple_choice | fill_blank | true_false
-    return _normalize(given) == _normalize(expected)
+    normalized = _normalize(given)
+    return any(normalized == _normalize(alt) for alt in _alternatives(expected))
 
 
 def classify_error(question: dict[str, Any]) -> str | None:
@@ -1452,3 +1502,148 @@ async def get_writing_submission(
         )
     )
     return result.scalar_one_or_none()
+
+
+# =============================================================================
+#  Listening testlari (Phase 4)
+# =============================================================================
+
+
+async def get_listening_test(session: AsyncSession, url: str) -> ListeningTest | None:
+    """URL bo'yicha listening testini topadi (kesh tekshiruvi)."""
+    result = await session.execute(
+        select(ListeningTest).where(ListeningTest.url == url)
+    )
+    return result.scalar_one_or_none()
+
+
+async def get_listening_test_by_id(
+    session: AsyncSession, test_id: int
+) -> ListeningTest | None:
+    """ID bo'yicha listening testi."""
+    result = await session.execute(
+        select(ListeningTest).where(ListeningTest.id == test_id)
+    )
+    return result.scalar_one_or_none()
+
+
+async def list_listening_tests(
+    session: AsyncSession,
+    *,
+    book: int | None = None,
+) -> list[ListeningTest]:
+    """
+    Keshdagi listening testlari.
+
+    `book` berilsa — faqat o'sha kitob. Tartib kitob/test bo'yicha
+    (yuklangan vaqti bo'yicha emas): ro'yxat o'quvchi uchun
+    "Cambridge 1 -> 20" ketma-ketligida o'qilishi kerak.
+    """
+    stmt = select(ListeningTest)
+    if book is not None:
+        stmt = stmt.where(ListeningTest.book == book)
+    stmt = stmt.order_by(ListeningTest.book, ListeningTest.test)
+
+    result = await session.execute(stmt)
+    return list(result.scalars().all())
+
+
+async def save_listening_test(
+    session: AsyncSession,
+    *,
+    url: str,
+    title: str,
+    book: int,
+    test: int,
+    audio_url: str,
+    questions: list[dict[str, Any]],
+    parts: list[dict[str, Any]],
+    answers_url: str | None = None,
+) -> ListeningTest:
+    """
+    Testni saqlaydi yoki mavjudini yangilaydi (upsert).
+
+    DIQQAT: `transcript` va `audio_path` ATAYLAB tegilmaydi. Ular
+    qimmat (Whisper CPU'da 30-60 soniya, MP3 — tarmoq trafigi), va
+    savollarni yangilash ularni qaytadan hisoblash uchun sabab emas.
+    Ularni faqat `set_listening_audio` / `set_listening_transcript`
+    o'zgartiradi.
+    """
+    row = await get_listening_test(session, url)
+
+    if row is None:
+        row = ListeningTest(
+            url=url,
+            title=title,
+            book=book,
+            test=test,
+            audio_url=audio_url,
+            questions=questions,
+            parts=parts,
+            answers_url=answers_url,
+        )
+        session.add(row)
+    else:
+        row.title = title
+        row.book = book
+        row.test = test
+        row.audio_url = audio_url
+        row.questions = questions
+        row.parts = parts
+        row.answers_url = answers_url
+        row.fetched_at = dt.datetime.now()
+
+    await session.commit()
+    await session.refresh(row)
+    logger.info(
+        "Listening testi saqlandi: #%s Cambridge %s test %s (%d savol)",
+        row.id,
+        book,
+        test,
+        len(questions),
+    )
+    return row
+
+
+async def set_listening_audio(
+    session: AsyncSession,
+    row: ListeningTest,
+    *,
+    audio_path: str,
+    audio_bytes: int,
+) -> ListeningTest:
+    """Yuklangan MP3 nusxasini yozib qo'yadi."""
+    row.audio_path = audio_path
+    row.audio_bytes = audio_bytes
+
+    # Transkript yo'q bo'lsa — endi uni tayyorlash MUMKIN. `failed`
+    # holatini ham qaytaramiz: audio almashgan bo'lsa eski xato
+    # sababi o'zgargan bo'lishi mumkin.
+    if row.transcript_status in ("none", "failed"):
+        row.transcript_status = "none"
+
+    await session.commit()
+    await session.refresh(row)
+    return row
+
+
+async def set_listening_transcript(
+    session: AsyncSession,
+    row: ListeningTest,
+    *,
+    status: str,
+    transcript: str | None = None,
+) -> ListeningTest:
+    """
+    Transkript holatini yangilaydi.
+
+    Xato MATNI saqlanmaydi: u foydalanuvchiga ko'rsatilmaydi va
+    bazani shovqin bilan to'ldiradi. Sabab log faylida qoladi.
+    """
+    row.transcript_status = status
+    if transcript is not None:
+        row.transcript = transcript
+
+    await session.commit()
+    await session.refresh(row)
+    return row

@@ -20,6 +20,7 @@ import { api, type SavedTestResult } from '../../api/client.ts'
 import type { QuizQuestion, TestPayload } from '../../api/stream.ts'
 import { IconRefresh, IconSparkle } from '../../components/icons.tsx'
 import { Button, Panel } from '../../components/ui.tsx'
+import { HintButton, type HintContext } from '../coach/HintButton.tsx'
 import { checkAnswer } from './grade.ts'
 import { AnswerMark, QuestionView, formatAnswer } from './QuestionView.tsx'
 
@@ -30,8 +31,30 @@ interface Detail {
   isCorrect: boolean
 }
 
+/**
+ * Savollarni guruhlarga bo'lib ko'rsatish (Cambridge listening).
+ *
+ * Nega bitta karta, to'rtta karta emas? Har bir karta o'z natijasini
+ * `POST /api/progress/tests` ga yuboradi va bu `skill_stats` uchun
+ * bitta "sessiya" hisoblanadi. To'rtta karta — to'rtta sessiya, ya'ni
+ * moslashuvchan qiyinlik (3 ketma-ket ≥85%) bir testdayoq ishga
+ * tushib ketardi. Savollar ketma-ketligi manbadagidek qoladi, faqat
+ * orasiga sarlavha qo'shiladi.
+ */
+export interface QuizSection {
+  title: string
+  /** Savol ustida chiqadigan ko'rsatma ("Choose TWO letters, A-E"). */
+  instruction?: string
+  questions: QuizQuestion[]
+}
+
 export interface QuizCardProps {
   payload: TestPayload
+  /**
+   * Berilsa — savollar shu guruhlar bo'yicha chiziladi.
+   * Berilmasa — `payload.questions` tekis ro'yxat bo'lib chiqadi.
+   */
+  sections?: QuizSection[]
   /** Natija shu suhbatga bog'lanadi (statistikada ko'rinadi). */
   conversationId?: number | null
   /**
@@ -44,13 +67,102 @@ export interface QuizCardProps {
   onAskAboutMistakes?: (prompt: string) => void
   /** Baholash tugagach (natija saqlanishidan QAT'I NAZAR). */
   onGraded?: (summary: { correct: number; total: number; percent: number }) => void
+  /**
+   * Berilsa, har bir savol ostida "Yordam" tugmasi chiqadi
+   * (`POST /api/coach/hint`). Repetitor suhbatida bu kerak emas —
+   * u yerda o'quvchi shunchaki so'ray oladi, shuning uchun ixtiyoriy.
+   */
+  hintContext?: HintContext
+}
+
+/**
+ * Bitta savol bloki — raqam, matn, javob maydoni va baho.
+ *
+ * Alohida komponent, chunki u ikki xil ro'yxatda ishlatiladi: tekis
+ * (`payload.questions`) va guruhlangan (`sections`). Nusxa ko'chirilsa,
+ * ikkalasidan biri albatta orqada qolardi.
+ */
+function QuestionBlock({
+  question,
+  label,
+  value,
+  detail,
+  disabled,
+  hintContext,
+  onChange,
+}: {
+  question: QuizQuestion
+  label: number | string
+  value: unknown
+  detail: Detail | undefined
+  disabled: boolean
+  hintContext: HintContext | undefined
+  onChange: (value: unknown) => void
+}) {
+  return (
+    <div
+      className={`rounded-xl p-2 transition ${
+        detail === undefined ? '' : detail.isCorrect ? 'bg-ok-500/5' : 'bg-danger-500/5'
+      }`}
+    >
+      <div className="mb-2.5 flex items-start gap-2.5">
+        <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-md bg-mist-50/5 text-xs font-medium text-mist-400">
+          {label}
+        </span>
+        <p className="flex-1 text-sm leading-relaxed text-mist-100">{question.prompt}</p>
+      </div>
+
+      <div className="ml-7">
+        <QuestionView
+          question={question}
+          value={value}
+          onChange={onChange}
+          disabled={disabled}
+        />
+
+        {/* Yordam — javobdan OLDIN ham, keyin ham foydali: oldin
+            yo'l ko'rsatadi, keyin xatoni tushuntiradi. */}
+        {hintContext !== undefined && (
+          <HintButton context={hintContext} question={question} userAnswer={value} />
+        )}
+      </div>
+
+      {detail !== undefined && (
+        <div
+          className={`mt-2 ml-7 rounded-xl border px-3 py-2 text-xs ${
+            detail.isCorrect
+              ? 'border-ok-400/25 bg-ok-500/10'
+              : 'border-danger-400/25 bg-danger-500/10'
+          }`}
+        >
+          <AnswerMark correct={detail.isCorrect} />
+          {!detail.isCorrect && (
+            <p className="mt-1 text-mist-400">
+              To'g'ri javob:{' '}
+              <span className="font-medium text-ok-400">
+                {formatAnswer(detail.question.answer)}
+              </span>
+            </p>
+          )}
+          {detail.question.explanation_uz !== undefined &&
+            detail.question.explanation_uz !== '' && (
+              <p className="mt-1 leading-relaxed text-mist-400">
+                {detail.question.explanation_uz}
+              </p>
+            )}
+        </div>
+      )}
+    </div>
+  )
 }
 
 export function QuizCard({
   payload,
+  sections,
   conversationId,
   onAskAboutMistakes,
   onGraded,
+  hintContext,
 }: QuizCardProps) {
   const questions = payload.questions
 
@@ -156,13 +268,13 @@ export function QuizCard({
   return (
     <Panel raised className="overflow-hidden">
       {/* --- Sarlavha --- */}
-      <div className="flex flex-wrap items-center gap-2 border-b border-white/10 bg-brand-500/10 px-4 py-3">
+      <div className="flex flex-wrap items-center gap-2 border-b border-line/10 bg-brand-500/10 px-4 py-3">
         <span className="text-base">📝</span>
         <h3 className="text-sm font-semibold text-mist-50">
           {payload.title ?? 'Test'}
         </h3>
         {payload.skill !== undefined && payload.skill !== '' && (
-          <span className="rounded-full bg-white/5 px-2 py-0.5 text-xs text-mist-400">
+          <span className="rounded-full bg-mist-50/5 px-2 py-0.5 text-xs text-mist-400">
             {payload.skill}
           </span>
         )}
@@ -177,75 +289,73 @@ export function QuizCard({
       </div>
 
       {/* --- Savollar --- */}
-      <div className="space-y-5 p-4">
-        {questions.map((question, index) => {
-          const detail = details?.find(
-            (candidate) => String(candidate.question.id) === String(question.id),
-          )
-
-          return (
-            <div
-              key={String(question.id)}
-              className={`rounded-xl p-2 transition ${
-                detail === undefined
-                  ? ''
-                  : detail.isCorrect
-                    ? 'bg-ok-500/5'
-                    : 'bg-danger-500/5'
-              }`}
-            >
-              <div className="mb-2.5 flex items-start gap-2.5">
-                <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-md bg-white/5 text-xs font-medium text-mist-400">
-                  {index + 1}
-                </span>
-                <p className="flex-1 text-sm leading-relaxed text-mist-100">
-                  {question.prompt}
-                </p>
-              </div>
-
-              <div className="ml-7">
-                <QuestionView
-                  question={question}
-                  value={answers[String(question.id)]}
-                  onChange={(value) => setAnswer(question.id, value)}
-                  disabled={submitted}
-                />
-              </div>
-
-              {detail !== undefined && (
-                <div
-                  className={`mt-2 ml-7 rounded-xl border px-3 py-2 text-xs ${
-                    detail.isCorrect
-                      ? 'border-ok-400/25 bg-ok-500/10'
-                      : 'border-danger-400/25 bg-danger-500/10'
+      <div className="p-4">
+        {sections === undefined ? (
+          <div className="space-y-5">
+            {questions.map((question, index) => (
+              <QuestionBlock
+                key={String(question.id)}
+                question={question}
+                label={index + 1}
+                value={answers[String(question.id)]}
+                detail={details?.find(
+                  (candidate) => String(candidate.question.id) === String(question.id),
+                )}
+                disabled={submitted}
+                hintContext={hintContext}
+                onChange={(value) => setAnswer(question.id, value)}
+              />
+            ))}
+          </div>
+        ) : (
+          <div className="space-y-7">
+            {sections.map((section, index) => (
+              <section key={section.title} className="space-y-4">
+                <header
+                  className={`rounded-xl bg-mist-50/5 px-3 py-2.5 ${
+                    index > 0 ? 'border-t border-line/10 pt-3' : ''
                   }`}
                 >
-                  <AnswerMark correct={detail.isCorrect} />
-                  {!detail.isCorrect && (
-                    <p className="mt-1 text-mist-400">
-                      To'g'ri javob:{' '}
-                      <span className="font-medium text-ok-400">
-                        {formatAnswer(detail.question.answer)}
-                      </span>
+                  <h4 className="text-xs font-semibold tracking-wide text-accent-300 uppercase">
+                    {section.title}
+                  </h4>
+                  {section.instruction !== undefined && section.instruction !== '' && (
+                    <p className="mt-1 text-xs leading-relaxed text-mist-400">
+                      {section.instruction}
                     </p>
                   )}
-                  {detail.question.explanation_uz !== undefined &&
-                    detail.question.explanation_uz !== '' && (
-                      <p className="mt-1 leading-relaxed text-mist-400">
-                        {detail.question.explanation_uz}
-                      </p>
-                    )}
+                </header>
+
+                <div className="space-y-5">
+                  {section.questions.map((question) => (
+                    <QuestionBlock
+                      key={String(question.id)}
+                      question={question}
+                      // Guruhda RAQAM manbadan olinadi (IELTS'da savol
+                      // raqami muhim: o'quvchi "qaysi savolda qoldim"
+                      // ni shu bilan kuzatadi), indeks emas.
+                      label={question.id}
+                      value={answers[String(question.id)]}
+                      detail={details?.find(
+                        (candidate) =>
+                          String(candidate.question.id) === String(question.id),
+                      )}
+                      disabled={submitted}
+                      hintContext={hintContext}
+                      onChange={(value) => setAnswer(question.id, value)}
+                    />
+                  ))}
                 </div>
-              )}
-            </div>
-          )
-        })}
+              </section>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* --- Natija --- */}
       {submitted && (
         <div
-          className={`border-t border-white/10 px-4 py-3 ${
+          className={`border-t border-line/10 px-4 py-3 ${
             passed ? 'bg-ok-500/10' : 'bg-warn-500/10'
           }`}
         >
@@ -275,7 +385,7 @@ export function QuizCard({
       )}
 
       {/* --- Amallar --- */}
-      <div className="flex flex-wrap items-center gap-2 border-t border-white/10 px-4 py-3">
+      <div className="flex flex-wrap items-center gap-2 border-t border-line/10 px-4 py-3">
         {!submitted ? (
           <>
             <Button onClick={() => void handleCheck()} disabled={answeredCount === 0}>

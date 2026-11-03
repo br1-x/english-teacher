@@ -1,14 +1,15 @@
 """
-/api/content — tashqi manbadan o'quv mashqi tayyorlash (Phase 2.5 / 2.7).
+/api/content — tashqi manbadan o'quv mashqi tayyorlash.
 
 Ikki oqim:
 
-  Reading  (2.5):  URL -> scraper (2.1-2.3) -> baza kesh -> `ollama.chat()`
-                   -> `[[TEST]]` shaklidagi savollar.
+  Reading:   URL -> scraper -> baza kesh -> `ollama.chat()`
+             -> `[[TEST]]` shaklidagi savollar.
 
-  Listening (2.7): hech qanday scraper YO'Q. Model skript yozadi, savollar
-                   ham o'shandan chiqadi, keyin `tts.synthesize()` skriptni
-                   MP3 ga aylantiradi va fayl diskdan beriladi.
+  Listening: URL -> scraper -> baza kesh -> audio nusxasi diskda.
+             Model BU YO'LDA QATNASHMAYDI: Cambridge savollari va javob
+             kaliti manbada tayyor, ularni modelga qayta yozdirish
+             savol matni bilan kalitni bir-biridan uzoqlashtirardi.
 
 Nega `ollama.chat()` (oqimsiz)?  Mashq JSON butun bo'lishi shart — uni
 bo'lak-bo'lak yig'ish keraksiz murakkablik. Oqim faqat repetitor suhbati
@@ -17,25 +18,36 @@ uchun kerak, u yerda o'quvchi harflar yozilishini ko'radi.
 
 from __future__ import annotations
 
+import json
 import logging
+from collections.abc import AsyncIterator
+from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, StreamingResponse
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from config import settings
-from crud import get_article_by_url, get_random_article, list_articles, save_article
-from database import get_session
+from crud import (
+    get_article_by_url,
+    get_listening_test_by_id,
+    get_random_article,
+    list_articles,
+    list_listening_tests,
+    save_article,
+)
+from database import SessionLocal, get_session
 from deps import get_current_user
-from models import Article, User
+from models import Article, ListeningTest, User
 from schemas import (
     ArticleOut,
     ListeningGenerateRequest,
     ListeningGenerateResponse,
+    ListeningMaterialOut,
+    ListeningTranscriptResponse,
     ReadingGenerateRequest,
     ReadingGenerateResponse,
 )
-from services import tts
 from services.content import generate
 from services.content.ieltsextremes import (
     IELTSEXTREMES_HOST,
@@ -44,8 +56,21 @@ from services.content.ieltsextremes import (
     looks_like_answer_key,
     normalize_url,
 )
+from services.content.ieltsextremes_listening import (
+    ListeningItem,
+    ListeningScraperError,
+    listening_scraper,
+)
+from services.content.listening import (
+    ListeningError,
+    build_test_payload,
+    ensure_audio,
+    get_transcript,
+    resolve_test,
+)
 from services.content.registry import registry
 from services.ollama_client import OllamaError, ollama
+from services.ai_exercises import generate_exercise
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/content", tags=["content"])
@@ -53,7 +78,16 @@ router = APIRouter(prefix="/api/content", tags=["content"])
 # Tahliliy vazifa: past harorat barqarorroq va aniqroq JSON beradi
 # (`coach.py` dagi bilan bir xil mantiq).
 READING_TEMPERATURE = 0.4
-LISTENING_TEMPERATURE = 0.5
+
+
+def _ndjson(payload: dict[str, Any]) -> str:
+    """
+    Obyektni bitta NDJSON qatoriga aylantiradi.
+
+    `ensure_ascii=False` — o'zbek harflari Unicode escape ko'rinishiga
+    aylanmasin (`routers/ai.py` dagi bilan bir xil).
+    """
+    return json.dumps(payload, ensure_ascii=False) + "\n"
 
 
 # =============================================================================
@@ -216,6 +250,16 @@ async def reading_generate(
     matn va izoh BARIBIR qaytariladi: kontent jimgina yo'qolmasligi kerak
     (CLAUDE.md tamoyili).
     """
+    if req.source == 'ai' and not req.url:
+        exercise = await generate_exercise('reading', req.difficulty, req.num_questions, req.topic)
+        return ReadingGenerateResponse(
+            article_id=0, url='', title=exercise['title'],
+            word_count=len(exercise['material'].split()), difficulty=req.difficulty,
+            source='ai', extractor='ai', from_cache=False, passage=exercise['material'],
+            prose='Matnni o‘qing va savollarga faqat matndagi ma’lumot asosida javob bering.',
+            test={key: exercise[key] for key in ('title', 'skill', 'difficulty', 'questions')},
+            model=settings.active_model,
+        )
     article, from_cache = await _resolve_article(session, req)
 
     system, prompt = generate.build_reading_prompt(
@@ -228,17 +272,19 @@ async def reading_generate(
     prose, test = generate.extract_script_and_test(raw)
 
     if test is None:
-        logger.warning(
-            "Reading: savollar ajratilmadi (maqola=%s). Xom javob uzunligi=%d",
-            article.url,
-            len(raw),
-        )
+        raw = await _chat(system, prompt + '\nReturn a complete [[TEST]] JSON block with all requested questions.', READING_TEMPERATURE)
+        prose, test = generate.extract_script_and_test(raw)
+    if test is None:
+        raise HTTPException(502, 'Matn topildi, lekin AI savollarni tuza olmadi. Qayta urinib ko‘ring.')
+    questions = test.get('questions') or [q for section in test.get('sections', []) for q in section.get('questions', [])]
+    if len(questions) != req.num_questions:
+        raise HTTPException(502, f'AI {req.num_questions} ta savolni to‘liq tuzmadi. Qayta urinib ko‘ring.')
 
     logger.info(
         "Reading mashqi tayyor: maqola=#%s extractor=%s savollar=%s",
         article.id,
         article.extractor,
-        len(test["questions"]) if test else 0,
+        len(questions),
     )
 
     return ReadingGenerateResponse(
@@ -246,91 +292,300 @@ async def reading_generate(
         url=article.url,
         title=article.title,
         word_count=article.word_count,
-        difficulty=article.difficulty,
+        difficulty=req.difficulty,
         source=article.source,
         extractor=article.extractor,
         from_cache=from_cache,
         passage=article.body,
         prose=prose,
         test=test,
-        model=settings.ollama_model,
+        model=settings.active_model,
     )
 
 
 # =============================================================================
-#  Listening (2.7)
+#  Listening (Cambridge 1-20)
 # =============================================================================
+#
+#  Eskidan bu yerda "model skript yozadi, TTS ovozga aylantiradi" oqimi
+#  bor edi va haqiqiy manba (ieltsextremes.com) faqat ro'yxat sifatida
+#  ishlatilardi. Endi teskarisi: manba — HAQIQIY Cambridge audiosi va
+#  savollari, model esa bu yo'lda umuman qatnashmaydi. Shu sababli
+#  `tts` va `LISTENING_TEMPERATURE` bu moduldan olib tashlandi.
+#
+#  Uch qatlamli kesh (CLAUDE.md, "cache-first"):
+#    disk HTML  -> `PoliteFetcher`
+#    baza qatori -> `listening_tests` (savollar + audio manzili)
+#    audio fayl -> `data/media/listening/<hash>.mp3`
+
+
+def _material_out(item: ListeningItem, row: ListeningTest | None) -> ListeningMaterialOut:
+    """Katalog yozuvini kesh holati bilan birlashtiradi."""
+    return ListeningMaterialOut(
+        url=item.url,
+        title=item.title,
+        book=item.book,
+        test=item.test,
+        id=row.id if row else None,
+        cached=row is not None,
+        has_audio=bool(row and row.audio_path),
+        transcript_status=row.transcript_status if row else "none",
+        # Keshda yo'q test uchun noma'lum (`None`) — yuklamasdan turib
+        # savol bor-yo'qligini bilishning yo'li yo'q.
+        has_questions=bool(row.questions) if row else None,
+    )
+
+
+@router.get(
+    "/listening/materials",
+    response_model=list[ListeningMaterialOut],
+    summary="Cambridge listening testlari ro'yxati (1-20 kitob)",
+)
+async def listening_materials(
+    force_refresh: bool = False,
+    session: AsyncSession = Depends(get_session),
+) -> list[ListeningMaterialOut]:
+    """
+    Katalog: 20 kitob x 4 test, har biri kesh holati bilan.
+
+    Katalog sahifasi tarmoqdan olinadi (30 kunlik disk keshida), lekin
+    u yuklanmasa ham endpoint ISHLASHDA DAVOM ETADI: bazadagi
+    yuklangan testlar qaytariladi. Sabab — sayt vaqtincha yopilsa,
+    allaqachon yuklab olingan mashqlar ochilmasdan qolmasligi kerak.
+    """
+    try:
+        items = await listening_scraper.list_materials(force_refresh=force_refresh)
+    except ListeningScraperError as exc:
+        cached_rows = await list_listening_tests(session)
+        if not cached_rows:
+            raise HTTPException(
+                status_code=502, detail=f"Ro'yxat yuklanmadi: {exc}"
+            ) from exc
+        logger.warning("Katalog yuklanmadi, baza keshidan foydalanamiz: %s", exc)
+        return [
+            ListeningMaterialOut(
+                url=row.url,
+                title=row.title,
+                book=row.book,
+                test=row.test,
+                id=row.id,
+                cached=True,
+                has_audio=bool(row.audio_path),
+                transcript_status=row.transcript_status,
+            )
+            for row in cached_rows
+        ]
+
+    # Kesh holatini bitta so'rovda olamiz — har bir element uchun alohida
+    # so'rov yuborilsa 80 ta SELECT bo'lardi.
+    rows = {row.url: row for row in await list_listening_tests(session)}
+    return [_material_out(item, rows.get(item.url)) for item in items]
 
 
 @router.post(
     "/listening/generate",
     response_model=ListeningGenerateResponse,
-    summary="Listening mashqi (skript + savollar + MP3)",
+    summary="Listening mashqini tayyorlash (audio + savollar)",
 )
 async def listening_generate(
     req: ListeningGenerateRequest,
     user: User = Depends(get_current_user),
+    session: AsyncSession = Depends(get_session),
 ) -> ListeningGenerateResponse:
     """
-    Skript yozadi, savollar tuzadi va skriptni MP3 ga aylantiradi.
+    Testni tayyorlaydi: savollar bazadan (yoki saytdan), MP3 esa lokal
+    nusxadan.
 
-    Skript — model markerlardan OLDIN yozgan matn. Ya'ni `prose` shu
-    yerda "izoh" emas, "tinglanadigan matn" ma'nosini beradi.
+    Model CHAQIRILMAYDI — savollar manbada tayyor. Bu ataylab: model
+    ularni qayta yozsa, savol matni va javob kaliti bir-biridan
+    uzoqlashib ketardi.
+
+    Transkript bu javobda KELMAYDI (u 30-60 soniya CPU talab qiladi) —
+    `transcript_status` qaytadi, matnni `GET /listening/{id}/transcript`
+    dan olinadi.
     """
-    system, prompt = generate.build_listening_prompt(
-        topic=req.topic,
-        section=req.section,
-        difficulty=req.difficulty,
-        num_questions=req.num_questions,
-    )
-    raw = await _chat(system, prompt, LISTENING_TEMPERATURE)
-    script, test = generate.extract_script_and_test(raw)
-
-    if not script:
+    if not listening_scraper.matches(req.url):
         raise HTTPException(
-            status_code=502,
-            detail="Model tinglanadigan matn yozmadi — faqat savollar qaytardi.",
+            status_code=400,
+            detail=f"Faqat {listening_scraper.host} saytidan URL qabul qilinadi.",
         )
 
-    # TTS: `synthesize()` MP3 BAYTLARINI qaytaradi, yo'lni emas — shuning
-    # uchun faylni o'zimiz yozamiz va keyin `FileResponse` bilan beramiz.
     try:
-        audio, _content_type, tts_cached = await tts.synthesize(
-            script, voice=req.voice, lang="en"
+        row, from_cache = await resolve_test(
+            session,
+            req.url,
+            book=req.book,
+            test=req.test,
+            force_refresh=req.force_refresh,
         )
-    except tts.TTSError as exc:
-        raise HTTPException(
-            status_code=503,
-            detail=f"Ovoz yaratilmadi: {exc}",
-        ) from exc
+    except ListeningError as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
 
-    name = generate.save_listening_audio(audio)
-    voice_used = tts.resolve_voice(req.voice, "en")
+    # Audio yuklanmasa ham savollar qaytariladi: tinglash imkoni
+    # bo'lmasa, o'quvchi hech bo'lmasa savollarni ko'rib chiqadi.
+    try:
+        row = await ensure_audio(session, row)
+    except ListeningError as exc:
+        logger.warning("Audio yuklanmadi (test #%s): %s", row.id, exc)
+    audio_path = row.audio_path
+
+    payload = build_test_payload(row, difficulty=req.difficulty)
 
     logger.info(
-        "Listening mashqi tayyor: section=%s skript=%d so'z audio=%s (tts kesh=%s)",
-        req.section,
-        len(script.split()),
-        name,
-        tts_cached,
+        "Listening tayyor: Cambridge %s test %s — %d savol, %d bo'lim, audio=%s",
+        row.book,
+        row.test,
+        len(row.questions or []),
+        len(row.parts or []),
+        audio_path or "yo'q",
     )
 
     return ListeningGenerateResponse(
-        script=script,
-        test=test,
-        audio_url=f"/api/content/listening/audio/{name}",
-        voice=voice_used,
-        model=settings.ollama_model,
+        test_id=row.id,
+        title=row.title,
+        book=row.book,
+        test_number=row.test,
+        # `audio_path` None bo'lsa bo'sh satr: sxema `str` kutadi va
+        # frontend "audio yo'q" ni shu bilan taniydi.
+        audio_url=(
+            f"{router.prefix}/listening/audio/{audio_path}" if audio_path else ""
+        ),
+        audio_bytes=row.audio_bytes,
+        difficulty=req.difficulty,
+        from_cache=from_cache,
+        transcript_status=row.transcript_status,
+        test=payload,
+        parts=row.parts or [],
+    )
+
+
+@router.get(
+    "/listening/{test_id}/transcript",
+    response_model=ListeningTranscriptResponse,
+    summary="Transkript (Whisper bilan yaratiladi, keshga saqlanadi)",
+)
+async def listening_transcript(
+    test_id: int,
+    session: AsyncSession = Depends(get_session),
+) -> ListeningTranscriptResponse:
+    """
+    Testning transkriptini qaytaradi, kerak bo'lsa yaratishni boshlaydi.
+
+    Manbada transkript yo'q, shuning uchun matn lokal Whisper bilan
+    yoziladi. Birinchi so'rov `pending` qaytaradi va hisoblash fonda
+    ketadi — frontend bir necha soniyada qayta so'raydi. Tugagach
+    `ready` va to'liq matn keladi; keyingi so'rovlar keshdan bir zumda
+    javob oladi.
+    """
+    row = await get_listening_test_by_id(session, test_id)
+    if row is None:
+        raise HTTPException(status_code=404, detail="Bunday listening testi yo'q.")
+
+    status, text = await get_transcript(session, row)
+    return ListeningTranscriptResponse(test_id=test_id, status=status, transcript=text)
+
+
+@router.post(
+    "/listening/sync",
+    summary="Barcha testlarni oldindan yuklash (NDJSON jarayon oqimi)",
+)
+async def listening_sync(
+    limit: int = 4,
+    book: int | None = None,
+    force_refresh: bool = False,
+) -> StreamingResponse:
+    """
+    Katalogdagi testlarni ketma-ket yuklaydi: savollar + MP3.
+
+    `limit` — bitta chaqiruvda nechta test (standart 4 = bitta kitob).
+    Hammasini birdan yuklash ~80 MP3 demakdir; o'quvchi bir kitobdan
+    boshlaydi va qolganini keyin bosishi mumkin.
+
+    Oqim NDJSON: har bir satr — bitta hodisa
+    (`{"status": "start|progress|done|error", ...}`). Transkript bu
+    yerda ATAYLAB yozilmaydi: u har bir test uchun 30-60 soniya CPU,
+    ya'ni 80 test uchun bir necha soat. Transkript o'quvchi testni
+    ochganda, kerak bo'lganda yaratiladi.
+    """
+
+    async def progress() -> AsyncIterator[str]:
+        # So'rov sessiyasi bu yerda ISHLATILMAYDI (CLAUDE.md: generator
+        # ishga tushganda FastAPI uni allaqachon yopgan bo'lishi mumkin).
+        try:
+            async with SessionLocal() as session:
+                try:
+                    items = await listening_scraper.list_materials(
+                        force_refresh=force_refresh
+                    )
+                except ListeningScraperError as exc:
+                    yield _ndjson({"status": "error", "message": str(exc)})
+                    return
+
+                if book is not None:
+                    items = [i for i in items if i.book == book]
+
+                total = min(limit, len(items)) if limit > 0 else len(items)
+                yield _ndjson({"status": "start", "total": total})
+
+                done = 0
+                for index, item in enumerate(items[:total], start=1):
+                    try:
+                        row, _ = await resolve_test(
+                            session,
+                            item.url,
+                            book=item.book,
+                            test=item.test,
+                            force_refresh=force_refresh,
+                        )
+                        await ensure_audio(session, row)
+                        done += 1
+                        yield _ndjson(
+                            {
+                                "status": "progress",
+                                "index": index,
+                                "total": total,
+                                "book": item.book,
+                                "test": item.test,
+                                "title": item.title,
+                                "questions": len(row.questions or []),
+                                "audio": bool(row.audio_path),
+                            }
+                        )
+                    except Exception as exc:  # noqa: BLE001
+                        # Bitta test yiqilsa butun sinxronizatsiya
+                        # to'xtamaydi — qolganlari davom etadi.
+                        logger.warning("Sinxronizatsiya xatosi (%s): %s", item.url, exc)
+                        yield _ndjson(
+                            {
+                                "status": "skip",
+                                "index": index,
+                                "total": total,
+                                "book": item.book,
+                                "test": item.test,
+                                "message": str(exc),
+                            }
+                        )
+
+                yield _ndjson({"status": "done", "saved": done, "total": total})
+        except Exception as exc:  # noqa: BLE001
+            logger.exception("Sinxronizatsiya oqimi yiqildi")
+            yield _ndjson({"status": "error", "message": str(exc)})
+
+    return StreamingResponse(
+        progress(),
+        media_type="application/x-ndjson",
+        headers={"X-Accel-Buffering": "no"},
     )
 
 
 @router.get("/listening/audio/{name}", include_in_schema=False)
 async def listening_audio(name: str) -> FileResponse:
     """
-    Tayyor MP3 ni beradi.
+    Yuklangan MP3 ni beradi.
 
-    Fayl nomi hash bo'lgani uchun kontent o'zgarmaydi — shuning uchun
-    uzoq muddatli kesh xavfsiz (`main.py` dagi `assets/` bilan bir xil).
+    Fayl nomi kontent hash'i bo'lgani uchun mazmun hech qachon
+    o'zgarmaydi — shuning uchun uzoq muddatli kesh xavfsiz
+    (`main.py` dagi `assets/` bilan bir xil).
     """
     path = generate.resolve_listening_audio(name)
     if path is None:

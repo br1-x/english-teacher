@@ -89,13 +89,26 @@ class PoliteFetcher:
         self._gate = asyncio.Lock()
         self._last_request_at: float | None = None
         self._inflight: dict[str, asyncio.Task[FetchResult]] = {}
+        # Ikkilik fayllar (MP3) uchun alohida single-flight: ular HTML
+        # keshiga yozilmaydi, shuning uchun turi ham boshqa.
+        self._inflight_binary: dict[str, asyncio.Task[bytes]] = {}
 
     # ------------------------------------------------------------- Sarlavhalar
-    def headers(self) -> dict[str, str]:
-        """O'zimizni tanishtiradigan sarlavhalar."""
+    def headers(self, *, binary: bool = False) -> dict[str, str]:
+        """
+        O'zimizni tanishtiradigan sarlavhalar.
+
+        `binary=True` — audio uchun. `Accept` ni o'zgartirmasak, ba'zi
+        serverlar HTML qaytaradi va biz uni MP3 deb saqlab qo'yardik.
+        """
+        accept = (
+            "audio/mpeg,audio/*;q=0.9,*/*;q=0.5"
+            if binary
+            else "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+        )
         return {
             "User-Agent": self.user_agent,
-            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept": accept,
             "Accept-Language": "en-GB,en;q=0.9,uz;q=0.8",
         }
 
@@ -243,6 +256,69 @@ class PoliteFetcher:
             return await asyncio.shield(task)
         finally:
             self._inflight.pop(url, None)
+
+    # ---------------------------------------------------------- Ikkilik fayl
+    async def _fetch_bytes_network(self, url: str) -> bytes:
+        """MP3 ni yuklaydi. HTML keshiga yozmaydi — faylni chaqiruvchi saqlaydi."""
+        async with self._gate:
+            await self._wait_for_slot()
+            logger.info("Fayl yuklanmoqda: %s", url)
+            try:
+                async with httpx.AsyncClient(
+                    timeout=self.timeout,
+                    headers=self.headers(binary=True),
+                    follow_redirects=True,
+                ) as client:
+                    resp = await client.get(url)
+            except httpx.RequestError as exc:
+                raise FetchError(f"Faylni yuklab bo'lmadi ({url}): {exc}") from exc
+            finally:
+                self._last_request_at = asyncio.get_running_loop().time()
+
+        if resp.status_code >= 400:
+            raise FetchError(f"Sayt {resp.status_code} kodini qaytardi: {url}")
+
+        data = resp.content
+        if not data:
+            raise FetchError(f"Fayl bo'sh keldi: {url}")
+
+        # Ba'zi serverlar xato sahifasini 200 bilan qaytaradi. MP3 ning
+        # birinchi baytlari ("ID3" yoki frame sinxronizatsiyasi 0xFF 0xEx)
+        # bo'lmasa — bu audio emas, va uni saqlash keyin "o'ynalmaydigan
+        # fayl" ko'rinishida chiqadi.
+        if len(data) < 1024 or not _looks_like_mp3(data[:3]):
+            raise FetchError(
+                f"Javob MP3 ga o'xshamaydi ({len(data)} bayt): {url}"
+            )
+
+        return data
+
+    async def fetch_bytes(self, url: str) -> bytes:
+        """
+        Ikkilik faylni oladi (audio). Kesh YO'Q — buni chaqiruvchi
+        hal qiladi, chunki fayl diskda alohida saqlanadi.
+
+        Odoblilik qoidalari baribir amal qiladi: pauza va single-flight.
+        """
+        existing = self._inflight_binary.get(url)
+        if existing is not None:
+            logger.debug("Single-flight: mavjud fayl so'rovi kutilmoqda — %s", url)
+            return await asyncio.shield(existing)
+
+        task: asyncio.Task[bytes] = asyncio.create_task(self._fetch_bytes_network(url))
+        self._inflight_binary[url] = task
+        try:
+            return await asyncio.shield(task)
+        finally:
+            self._inflight_binary.pop(url, None)
+
+
+def _looks_like_mp3(head: bytes) -> bool:
+    """Fayl boshidagi baytlar MP3 ekanini ko'rsatadimi."""
+    if head[:3] == b"ID3":
+        return True
+    # MP3 frame sinxronizatsiyasi: 11 ta bir bit.
+    return len(head) >= 2 and head[0] == 0xFF and (head[1] & 0xE0) == 0xE0
 
 
 # Yagona umumiy nusxa.

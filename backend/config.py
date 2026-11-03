@@ -22,7 +22,7 @@ class Settings(BaseSettings):
     """Ilova sozlamalari. Har bir maydon ENV o'zgaruvchisi orqali almashadi."""
 
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=(".env", "../.env"),
         env_file_encoding="utf-8",
         extra="ignore",  # .env dagi notanish kalitlar xato bermasin
         case_sensitive=False,
@@ -31,11 +31,20 @@ class Settings(BaseSettings):
     # ------------------------------------------------------------------ Ilova
     app_name: str = "Easy Vocabulary — Local AI English Tutor"
     app_version: str = "0.3.0"
-    student_name: str = "Doniyor"  # AI shu ism bilan murojaat qiladi
+    student_name: str = "O‘quvchi"  # AI shu ism bilan murojaat qiladi
     # Boshlang'ich daraja (yangi o'quvchi yaratilganda ishlatiladi).
-    # Doniyor: grammatikani o'rgangan, poydevorni mustahkamlashi kerak.
-    student_level: str = "B1"
+    student_level: str = "A1"
     log_level: str = "INFO"
+
+    # ------------------------------------------------------------- LLM Provayder
+    # "groq", "mistral" yoki "ollama". Agar "groq" bo'lsa, onlayn Groq API ishlatiladi.
+    llm_provider: str = "groq"
+    groq_api_key: str = ""
+    groq_model: str = "qwen/qwen3.8-27b"
+    groq_base_url: str = "https://api.groq.com/openai/v1"
+    mistral_api_key: str = ""
+    mistral_model: str = "mistral-large-2512"
+    mistral_base_url: str = "https://api.mistral.ai/v1"
 
     # ----------------------------------------------------------------- Ollama
     ollama_base_url: str = "http://ollama:11434"
@@ -46,10 +55,19 @@ class Settings(BaseSettings):
     ollama_num_ctx: int = 8192
     ollama_keep_alive: str = "30m"
     # Ilova ishga tushganda model yo'q bo'lsa, avtomatik yuklab olish.
-    auto_pull_model: bool = True
-    # Ollama'ga yuboriladigan suhbat tarixi uzunligi (xabar soni).
+    auto_pull_model: bool = False
+    # LLM'ga yuboriladigan suhbat tarixi uzunligi (xabar soni).
     # Kattaroq = ko'proq kontekst, lekin sekinroq va ko'proq token.
     history_limit: int = 16
+
+    @property
+    def active_model(self) -> str:
+        """Hozirgi faol model nomi (provayderga qarab)."""
+        if self.llm_provider.lower() == "mistral":
+            return self.mistral_model
+        if self.llm_provider.lower() == "groq":
+            return self.groq_model
+        return self.ollama_model
 
     # ---------------------------------------------------------------- Whisper
     whisper_model: str = "small"
@@ -88,6 +106,7 @@ class Settings(BaseSettings):
     # >= 1 so'rov/sekund: ketma-ket so'rovlar orasidagi eng qisqa pauza.
     content_min_request_interval: float = 1.0
     content_timeout: float = 30.0
+    vocabulary_image_user_agent: str = "EasyVocabularyBot/0.4 (educational app)"
     # Keshdagi maqola shu kundan keyin eskirgan hisoblanadi.
     content_cache_ttl_days: int = 30
     # Ajratilgan matn bundan qisqa bo'lsa — extraction muvaffaqiyatsiz

@@ -1,0 +1,70 @@
+import { useEffect, useState } from 'react'
+import { api, type DailyVocabularyLesson, type VocabularyCard } from '../../api/client.ts'
+import { Button, ErrorBox, FIELD_CLASS, Loading, Panel } from '../../components/ui.tsx'
+import { IconCheck, IconSpeaker } from '../../components/icons.tsx'
+import { useAsync } from '../../hooks/useAsync.ts'
+import { useTts } from '../tts/useTts.ts'
+import { WordPicture } from './WordPicture.tsx'
+import { TypingPractice } from './TypingPractice.tsx'
+
+type Result = DailyVocabularyLesson & { correct: boolean; feedback_uz: string; improved_sentence: string }
+const STEPS = ['Rasm', 'Talaffuz', 'So‘zni yozish', 'Gapni yozish', 'Gap tuzish']
+
+export function DailyLesson() {
+  const daily = useAsync(() => api.progress.dailyVocabulary(), [])
+  if (daily.state.kind === 'loading') return <Loading label="Bugungi 20 ta so‘z avtomatik tayyorlanmoqda…" />
+  if (daily.state.kind === 'error') return <ErrorBox message={daily.state.message} onRetry={daily.reload} />
+  return <LessonQueue key={daily.state.data.day} initial={daily.state.data} onReload={daily.reload} />
+}
+
+function LessonQueue({ initial, onReload }: { initial: DailyVocabularyLesson; onReload: () => void }) {
+  const [lesson, setLesson] = useState(initial)
+  const card = lesson.cards[0]
+  return <div className="space-y-5">
+    <Panel className="space-y-4 p-5 sm:p-6">
+      <div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="text-xl font-semibold text-mist-50">Bugungi 20 ta so‘z</h2><p className="mt-2 text-sm text-mist-500">So‘zlar avtomatik tanlanib, bankka qo‘shiladi. Har birini besh bosqichda mashq qilasiz.</p></div><span className="rounded-xl bg-brand-500/10 px-4 py-2 text-lg font-semibold text-brand-200">{lesson.completed} / {lesson.goal}</span></div>
+      <div role="progressbar" aria-label="Kunlik so‘z mashqlari" aria-valuemin={0} aria-valuemax={lesson.goal} aria-valuenow={lesson.completed} className="h-2 overflow-hidden rounded-full bg-mist-50/5"><div className="h-full bg-brand-400 transition-all" style={{ width: `${Math.min(100, lesson.completed / lesson.goal * 100)}%` }} /></div>
+      <p className="text-xs text-mist-500">{lesson.day} · Kun Toshkent vaqti bilan yangilanadi. Natijangiz avtomatik saqlanadi.</p>
+    </Panel>
+    {card ? <WordLesson key={card.id} card={card} day={lesson.day} onNext={setLesson} onReload={onReload} /> : <Panel className="space-y-4 p-7"><IconCheck className="size-9 text-ok-400" /><h3 className="text-xl font-semibold text-mist-50">Bugungi {lesson.completed} ta so‘z mashqi bajarildi!</h3><p className="text-sm text-mist-500">Rasm, talaffuz, yozish va mustaqil gap tuzish tugallandi. Ertaga yangi kunlik dars ochiladi; hozir “Takrorlash” bo‘limida davom etishingiz mumkin.</p><Button variant="outline" onClick={onReload}>Kunlik holatni yangilash</Button></Panel>}
+  </div>
+}
+
+function WordLesson({ card, day, onNext, onReload }: {
+  card: VocabularyCard; day: string; onNext: (lesson: DailyVocabularyLesson) => void; onReload: () => void
+}) {
+  const [step, setStep] = useState(0)
+  const [word, setWord] = useState('')
+  const [example, setExample] = useState('')
+  const [sentence, setSentence] = useState('')
+  const [heard, setHeard] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const [result, setResult] = useState<Result | null>(null)
+  const tts = useTts()
+  useEffect(() => { if (tts.completedKey === 'pronunciation') setHeard(true) }, [tts.completedKey])
+  const target = card.example_en || ''
+  function advance() { tts.stop(); setStep(value => value + 1) }
+  async function submit() {
+    if (busy || !heard) return
+    setBusy(true); setError(null); setResult(null)
+    try {
+      setResult(await api.progress.completeDailyVocabulary(card.id, {
+        day, typed_word: word, typed_example: example, sentence: sentence.trim(), heard: true,
+      }))
+    } catch (caught) { setError(caught instanceof Error ? caught.message : String(caught)) }
+    finally { setBusy(false) }
+  }
+  return <Panel className="overflow-hidden">
+    <ol aria-label="So‘zni o‘rganish bosqichlari" className="flex flex-wrap gap-2 border-b border-line/10 p-4">{STEPS.map((label, index) => <li key={label} aria-current={index === step ? 'step' : undefined} className={`rounded-full px-3 py-1.5 text-xs ${index === step ? 'bg-brand-600 text-white' : index < step ? 'bg-ok-500/10 text-ok-400' : 'bg-mist-50/5 text-mist-500'}`}>{index + 1}. {label}</li>)}</ol>
+    <div className="space-y-6 p-5 sm:p-7">
+      <div><h3 className="text-3xl font-semibold text-mist-50">{card.word}</h3><p className="mt-2 text-lg text-brand-200">{card.translation_uz}</p></div>
+      {step === 0 && <><WordPicture word={card.word} /><p className="text-sm text-mist-500">Rasmni so‘zning ma’nosi bilan bog‘lang: {card.word} — {card.translation_uz}.</p><Button onClick={advance}>Talaffuzni o‘rganish</Button></>}
+      {step === 1 && <><p className="font-mono text-2xl text-mist-300">{card.phonetic || 'Talaffuzni tinglang'}</p><p className="text-sm text-mist-500">Avval so‘zni oxirigacha tinglang. Keyin ovoz chiqarib aytib ko‘ring.</p><div className="flex flex-wrap gap-3"><Button variant="outline" loading={tts.loadingKey === 'pronunciation'} onClick={() => void tts.speak(card.word, 'pronunciation')}><IconSpeaker className="size-4" />{tts.speakingKey === 'pronunciation' ? 'To‘xtatish' : 'Talaffuzni eshitish'}</Button><Button disabled={!heard} onClick={advance}>Endi so‘zni yozamiz</Button></div>{heard && <p className="text-sm text-ok-400">Talaffuz tinglandi.</p>}</>}
+      {step === 2 && <><TypingPractice target={card.word} value={word} onChange={setWord} onFinished={advance} /><Button disabled={word !== card.word} onClick={advance}>Namunaviy gapga o‘tish</Button></>}
+      {step === 3 && <><p className="text-sm text-mist-500">Endi namunaviy gapni Monkeytype kabi harfma-harf yozing.</p><Button variant="ghost" onClick={() => void tts.speak(target, 'example')}><IconSpeaker className="size-4" />Gapni eshitish</Button><TypingPractice key="example" target={target} value={example} onChange={setExample} onFinished={advance} /><Button disabled={!target || example !== target} onClick={advance}>O‘zim gap tuzaman</Button></>}
+      {step === 4 && <form className="space-y-4" onSubmit={event => { event.preventDefault(); void submit() }}><label className="block space-y-2 text-sm text-mist-400"><span>“{card.word}” bilan o‘zingizga oid yangi inglizcha gap tuzing.</span><textarea autoFocus value={sentence} disabled={busy || result?.correct} maxLength={1500} rows={3} className={FIELD_CLASS} placeholder="Namunani ko‘chirmang — o‘z fikringizni yozing…" onChange={event => { setSentence(event.target.value); setResult(null) }} /></label>{!result?.correct && <Button type="submit" loading={busy} disabled={sentence.trim().length < 3}>Gapni tekshirish va saqlash</Button>}{result && <div role="status" className={`space-y-3 rounded-xl p-4 ${result.correct ? 'bg-ok-500/10' : 'bg-warn-500/10'}`}><p className="text-sm text-mist-200">{result.feedback_uz}</p><p className="text-sm text-mist-300">{result.improved_sentence}</p>{result.correct && <Button type="button" onClick={() => { tts.stop(); onNext(result) }}><IconCheck className="size-4" />Saqlandi — keyingi so‘z</Button>}</div>}</form>}
+      {(error || tts.error) && <div role="alert" className="space-y-2 text-sm text-danger-400"><p>{error || `Talaffuz yuklanmadi: ${tts.error}`}</p>{error && <button className="underline" onClick={onReload}>Kunlik holatni qayta yuklash</button>}</div>}
+    </div>
+  </Panel>
+}

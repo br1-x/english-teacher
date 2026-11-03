@@ -31,7 +31,7 @@ function cn(...parts: Array<string | false | null | undefined>): string {
 }
 
 const INPUT_CLASS =
-  'w-full rounded-xl border border-white/10 bg-black/25 px-3 py-2 text-sm text-mist-100 ' +
+  'w-full rounded-xl border border-line/10 bg-ink-950/25 px-3 py-2 text-sm text-mist-100 ' +
   'placeholder:text-mist-600 focus:border-brand-400/50 focus:outline-none ' +
   'disabled:cursor-not-allowed disabled:opacity-60'
 
@@ -55,7 +55,7 @@ function OptionRow({
         'flex cursor-pointer items-center gap-2.5 rounded-xl border px-3 py-2 transition',
         checked
           ? 'border-brand-400/50 bg-brand-500/10'
-          : 'border-transparent bg-white/5 hover:bg-white/10',
+          : 'border-transparent bg-mist-50/5 hover:bg-mist-50/10',
         disabled && 'cursor-not-allowed opacity-70',
       )}
     >
@@ -103,7 +103,7 @@ function ChoiceButton({
         'flex-1 rounded-xl border px-4 py-2 text-sm font-medium transition sm:flex-none',
         selected
           ? selectedClass
-          : 'border-white/10 text-mist-300 hover:border-white/20 hover:bg-white/5',
+          : 'border-line/10 text-mist-300 hover:border-line/20 hover:bg-mist-50/5',
         disabled && 'cursor-not-allowed opacity-70',
       )}
     >
@@ -139,6 +139,68 @@ function MultipleChoice({
           onSelect={() => onChange(option)}
         />
       ))}
+    </div>
+  )
+}
+
+/**
+ * `multi_select` — IELTS'dagi "Choose TWO letters, A-E".
+ *
+ * `multiple_choice` dan farqi: javob BITTA emas, TO'PLAM. Shu sababli
+ * qiymat `string[]` va uni tekshirish `grade.ts` da to'plam tengligi
+ * bilan bajariladi (tartib muhim emas).
+ *
+ * Nechta variant tanlash kerakligi bu yerda KO'RSATILMAYDI: bu son
+ * `question.answer` ning uzunligi, ya'ni javobning o'zi. U savol
+ * ko'rsatmasida yozilgan ("Choose TWO letters") va Listening sahifasi
+ * uni savol ustida chiqaradi.
+ */
+function MultiSelect({ question, value, onChange, disabled }: ViewProps) {
+  const options = question.options ?? []
+  const selected = Array.isArray(value) ? value.filter((v) => typeof v === 'string') : []
+
+  function toggle(option: string) {
+    // Tartib SAQLANADI (tanlangan tartibda) — baholash to'plam
+    // sifatida qiladi, lekin o'quvchi o'zi tanlagan ketma-ketlikni
+    // ko'rib turishi kerak.
+    onChange(
+      selected.includes(option)
+        ? selected.filter((item) => item !== option)
+        : [...selected, option],
+    )
+  }
+
+  return (
+    <div className="space-y-1.5">
+      {options.map((option, index) => {
+        const checked = selected.includes(option)
+        return (
+          <label
+            key={option}
+            className={cn(
+              'flex cursor-pointer items-center gap-2.5 rounded-xl border px-3 py-2 transition',
+              checked
+                ? 'border-brand-400/50 bg-brand-500/10'
+                : 'border-transparent bg-mist-50/5 hover:bg-mist-50/10',
+              disabled && 'cursor-not-allowed opacity-70',
+            )}
+          >
+            <input
+              type="checkbox"
+              checked={checked}
+              disabled={disabled}
+              onChange={() => toggle(option)}
+              className="size-3.5 shrink-0 accent-brand-500"
+            />
+            <span className="text-sm text-mist-200">
+              {String.fromCharCode(65 + index)}. {option}
+            </span>
+          </label>
+        )
+      })}
+      <p className="pt-1 text-xs text-mist-600">
+        {selected.length} ta variant tanlandi
+      </p>
     </div>
   )
 }
@@ -322,7 +384,7 @@ function DragDrop({ question, value, onChange, disabled }: ViewProps) {
   return (
     <div className="space-y-3">
       {/* So'zlar havzasi */}
-      <div className="flex min-h-12 flex-wrap gap-2 rounded-xl bg-black/25 p-2.5">
+      <div className="flex min-h-12 flex-wrap gap-2 rounded-xl bg-ink-950/25 p-2.5">
         {pool.length === 0 && (
           <span className="px-2 py-1 text-xs text-mist-600">
             Barcha so'zlar joylashtirildi
@@ -345,7 +407,7 @@ function DragDrop({ question, value, onChange, disabled }: ViewProps) {
               'rounded-lg border px-3 py-1.5 text-sm transition',
               selected === item.id
                 ? 'border-brand-400/70 bg-brand-500/20 text-brand-100'
-                : 'border-white/10 bg-white/5 text-mist-200 hover:border-brand-400/40',
+                : 'border-line/10 bg-mist-50/5 text-mist-200 hover:border-brand-400/40',
               disabled && 'cursor-not-allowed opacity-60',
             )}
           >
@@ -380,7 +442,7 @@ function DragDrop({ question, value, onChange, disabled }: ViewProps) {
                   'flex min-h-11 flex-1 items-center rounded-xl border-2 border-dashed px-3 py-2 text-left transition',
                   item !== undefined
                     ? 'border-brand-400/50 bg-brand-500/10 text-mist-100'
-                    : 'border-white/15 text-mist-600 hover:border-white/25',
+                    : 'border-line/15 text-mist-600 hover:border-line/25',
                   selected !== null && item === undefined && 'border-brand-400/40',
                   disabled && 'cursor-not-allowed opacity-70',
                 )}
@@ -434,6 +496,8 @@ export function QuestionView(props: ViewProps) {
   switch (props.question.kind) {
     case 'multiple_choice':
       return <MultipleChoice {...props} />
+    case 'multi_select':
+      return <MultiSelect {...props} />
     case 'fill_blank':
       return <TextAnswer {...props} />
     case 'short_answer':

@@ -1,7 +1,12 @@
 # 🎓 Easy Vocabulary — Local AI English Tutor
 
-> **Doniyor** uchun shaxsiy IELTS repetitori. To'liq lokal ishlaydi, ma'lumotlar
-> hech qayerga ketmaydi. Maqsad: **Band 7+**.
+> Har kim o‘z kompyuterida ishga tushiradigan ingliz tili va IELTS o‘quv ilovasi.
+> Birinchi kirishda ism, maqsad ball, kunlik vaqt va taxminiy A1–C1 darajasi
+> so‘raladi. Profil va natijalar mahalliy SQLite bazasida saqlanadi.
+>
+> AI uchun Ollama, Groq yoki Mistral tanlanadi. Groq/Mistral ishlatilganda
+> so‘rovlar tanlangan provayderga, talaffuz va listening audiosi uchun matn
+> Microsoft TTS xizmatiga yuboriladi.
 
 ---
 
@@ -17,25 +22,73 @@
 
 ---
 
-## Tez boshlash
+## Mistral AI ulash
 
-```bash
-# 1) Sozlamalar
-cp .env.example .env
+Mistral chat, Writing, Reading va Vocabulary uchun bitta umumiy klient
+orqali ishlaydi. `.env` faylida quyidagilarni sozlang:
 
-# 2) Konteynerlarni ko'tarish
-docker compose up -d --build
-
-# 3) Modelni yuklab olish (~4.7 GB, bir marta)
-docker compose exec ollama ollama pull qwen2.5:7b-instruct
-
-# 4) Ochish
-#    http://localhost:8000        <- UI
-#    http://localhost:8000/docs   <- interaktiv API hujjati
+```dotenv
+LLM_PROVIDER=mistral
+MISTRAL_API_KEY=
+MISTRAL_MODEL=mistral-large-2512
+MISTRAL_BASE_URL=https://api.mistral.ai/v1
 ```
 
-> **Birinchi ishga tushirish sekin.** Whisper modeli (~500 MB) va LLM (~4.7 GB)
-> yuklab olinadi. Keyingi safar tez ishga tushadi.
+`MISTRAL_API_KEY` maydoniga Mistral hisobingizdagi API kalitini yozing.
+Large 3 (`mistral-large-2512`) rasmiy hujjatda 2026-10-31 dan eskirgan;
+yangi Large 4 uchun `MISTRAL_MODEL=mistral-large-4` ishlatiladi.
+Model hisobingizda mavjudligini tekshiring:
+[Mistral modellari](https://docs.mistral.ai/models/mistral-large-3-25-12),
+[hisob limitlari](https://docs.mistral.ai/admin/billing-usage/usage-limits).
+
+`.env` o'zgargach konteyner muhitini yangilash uchun:
+
+```bash
+docker compose up -d --build --no-deps backend
+```
+
+`GET /api/ai/health` javobida `provider: "mistral"` va tanlangan model
+ko'rinadi. Kalit kiritilmasa aniq xato chiqadi; provayder yashirincha
+Ollama yoki Groq'ga almashmaydi. Groq'ga qaytish: `LLM_PROVIDER=groq`.
+
+---
+
+## Tez boshlash
+
+Docker va Docker Compose o‘rnatilgan bo‘lishi kerak. Har bir foydalanuvchi
+alohida nusxani o‘z kompyuterida ishga tushiradi; bu versiya umumiy internet
+sayti uchun akkaunt va login tizimini taqdim etmaydi.
+
+```bash
+cp .env.example .env
+```
+
+`.env` ichida provayderni sozlang. Masalan, `LLM_PROVIDER=groq` va o‘zingizning
+`GROQ_API_KEY` qiymatingizni kiriting. So‘ng:
+
+```bash
+docker compose up -d --build backend
+# Oching: http://localhost:8000/app/
+```
+
+Ollama bilan ishlatish uchun `.env` da `LLM_PROVIDER=ollama` tanlang:
+
+```bash
+docker compose --profile ollama up -d --build
+docker compose exec ollama ollama pull qwen2.5:7b-instruct
+```
+
+Saytni birinchi ochganda profil yaratiladi, keyin A1–C1 darajasi tanlanadi.
+AI barcha darajalarda, A1 da ham, **20 ta Grammar + 5 ta Reading + 5 yoki 10 ta
+Listening** savoli yaratadi. Listening uchun original matn va unga mos audio
+birga tayyorlanadi. Imtihon sanasi ixtiyoriy. Test qoralamasi sahifa
+yangilanganda tiklanadi; natija va shaxsiy reja serverda saqlanadi.
+
+Mavjud o‘rnatishda **Profil** sahifasidan qayta diagnostika topshirish mumkin.
+Bunda eski so‘zlar, testlar va grammatika natijalari o‘chirilmaydi.
+`.env`, `data/`, API kalitlar va haqiqiy o‘quvchi bazasini tarqatmang;
+repoda ular `.gitignore` bilan chiqarilgan.
+
 
 ---
 
@@ -422,10 +475,12 @@ curl -X POST http://localhost:8000/api/ai/chat \
 
 ### GPU (NVIDIA) ishlatish
 
-`docker-compose.yml` dagi `ollama` servisida `deploy:` bloki izohga olingan.
-Uni oching va qayta ishga tushiring:
+`docker-compose.yml` dagi `ollama` servisida `deploy:` bloki STANDART bo'yicha
+izohga olingan. Uni oching va qayta ishga tushiring:
 
 ```bash
+# 1) docker-compose.yml da deploy: blokini izohdan chiqaring
+# 2) Qayta ishga tushiring
 docker compose up -d
 docker compose exec ollama nvidia-smi   # GPU ko'rinyaptimi?
 ```
@@ -448,3 +503,48 @@ docker compose exec ollama nvidia-smi   # GPU ko'rinyaptimi?
 ## Litsenziya
 
 Shaxsiy ta'lim loyihasi.
+
+### Avtomatik kunlik lug‘at darsi
+
+`/app/vocabulary` sahifasi kuniga 20 ta so‘zni avtomatik bankka qo‘shadi va
+quyidagi tartibda mashq qildiradi: Yandex Images rasmi → IPA va audio talaffuzni
+oxirigacha tinglash → so‘zni yozish → namunaviy gapni Monkeytype kabi
+harfma-harf yozish → mustaqil gap tuzish va AI bilan tekshirish.
+Yozish mashqlarida joylash/paste bloklangan, xatolar harfma-harf ko‘rsatiladi.
+Kunlik hisob faqat barcha bosqichlar va to‘g‘ri mustaqil gapdan keyin oshadi.
+
+Dars va bajarilgan so‘zlar `daily_vocabulary` jadvalida saqlanadi (migratsiya
+`0007`); sahifa yangilanishi hisobni o‘chirmaydi. Kun Asia/Tashkent vaqti bilan
+almashadi. Birinchi dars uchun 20 ta tayyor so‘z mavjud; keyingi darslar
+bankdagi o‘rganilmagan/takrorlash muddati kelgan so‘zlar va darajaga mos AI
+so‘zlaridan to‘ldiriladi. AI ishlamasa tayyor yoki mavjud so‘zlar ishlatiladi.
+Yandex bloklansa yoki rasm yuklanmasa, qayta qidirish/asl qidiruvni ochish mumkin.
+
+- `POST /api/progress/vocabulary/daily` — bugungi darsni tayyorlash yoki tiklash.
+- `POST /api/progress/vocabulary/daily/{id}/complete` — yozilgan so‘z, namunaviy
+  gap va mustaqil gapni tekshirib, natijani bir marta saqlash.
+- `/app/vocabulary?tab=review` — mavjud SRS takrorlash bo‘limi.
+
+### Bosqichli grammatika va Reading
+
+- **Grammar:** A1–C1 bo‘yicha 87 mavzu, jumladan 12 zamon, artikllar,
+  modallar, shart gaplar, passive, reported speech va akademik tuzilmalar.
+  Har dars: qoida → misollar → serverda baholanadigan 5 savol. Kamida
+  80% bilan o‘tilgan mavzular “O‘rganilganlar” qismiga tushadi.
+- **Reading:** asosiy rejim AI yaratadigan original matn va savollar;
+  bo‘sh kesh yoki tashqi sayt mavjudligiga bog‘liq emas. A1–C1 tanlanadi.
+  Saqlangan maqola va IELTS Extremes URL rejimlari ham mavjud.
+- Diagnostika va grammatika javob kalitlari `learning_attempts` jadvalida
+  qoladi; frontendga sinovdan oldin yuborilmaydi. Grammatika natijalari
+  `grammar_progress` jadvalida, foydalanuvchi va mavzu bo‘yicha saqlanadi.
+- Sxema migratsiyasi: `0008`. Yangi bazani Alembic bilan yaratishda
+  `alembic upgrade head` ni ilovani birinchi ishga tushirishdan oldin bajaring.
+  `create_all` bilan allaqachon yaratilgan bazani qayta migratsiya qilishdan
+  oldin sxema va Alembic holatini tekshiring.
+
+Tekshirish:
+
+```bash
+npm --prefix web run build
+docker compose exec -T backend pytest -q
+```

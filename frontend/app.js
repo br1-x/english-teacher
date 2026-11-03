@@ -722,8 +722,41 @@ function normalizeAnswer(value) {
 }
 
 /** Backend bilan bir xil tekshirish mantig'i (crud.check_answer). */
+/**
+ * Javobni taqqoslanadigan to'plamga aylantiradi (`multi_select` uchun).
+ * "a|b" ko'rinishidagi javob ham qabul qilinadi.
+ */
+function answerSet(value) {
+  const items = Array.isArray(value)
+    ? value
+    : value === null || value === undefined
+      ? []
+      : String(value).split('|');
+
+  const set = new Set();
+  for (const item of items) {
+    const key = normalizeAnswer(item);
+    if (key) set.add(key);
+  }
+  return set;
+}
+
+/** Ikki to'plam aynan tengmi (tartib muhim emas). */
+function setsEqual(a, b) {
+  if (a.size !== b.size) return false;
+  for (const item of a) if (!b.has(item)) return false;
+  return true;
+}
+
 function checkAnswer(kind, given, expected) {
   if (given === null || given === undefined) return false;
+
+  // IELTS Listening "Choose TWO letters": javob — to'plam.
+  // `backend/crud.py` va `web/src/features/quiz/grade.ts` bilan bir xil.
+  if (kind === 'multi_select') {
+    const givenSet = answerSet(given);
+    return givenSet.size > 0 && setsEqual(givenSet, answerSet(expected));
+  }
 
   if (kind === 'drag_drop') {
     return normalizeAnswer(given) === normalizeAnswer(expected);
@@ -736,7 +769,10 @@ function checkAnswer(kind, given, expected) {
     return hits / Math.max(1, keywords.length) >= 0.6;
   }
 
-  return normalizeAnswer(given) === normalizeAnswer(expected);
+  // Massiv — muqobil javoblar ("30 / thirty"): biri yetarli.
+  const alternatives = Array.isArray(expected) ? expected : [expected];
+  const text = normalizeAnswer(given);
+  return alternatives.some((alt) => text === normalizeAnswer(alt));
 }
 
 /** Testni tekshiradi: mahalliy baho + serverga saqlash. */

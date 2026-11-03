@@ -26,6 +26,7 @@ QuestionKind = Literal[
     "short_answer",         # qisqa yozma javob
     "true_false_not_given", # IELTS Reading: True / False / Not Given (3 holat)
     "matching_headings",    # IELTS Reading: paragraf -> sarlavha moslashtirish
+    "multi_select",         # IELTS Listening: "Choose TWO letters" (javob — to'plam)
 ]
 
 
@@ -239,6 +240,47 @@ class VocabularyCreate(BaseModel):
     topic: str | None = None
     source: str = "manual"
 
+    @field_validator("word")
+    @classmethod
+    def clean_word(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("So'z bo'sh bo'lishi mumkin emas.")
+        return value
+
+
+class VocabularySuggestRequest(BaseModel):
+    """Mavzu yoki joriy Writing vazifasi asosida so'zlar olish."""
+
+    context: str = Field(..., min_length=2, max_length=12000)
+    mode: Literal["vocabulary", "lookup", "task1", "task2"] = "vocabulary"
+    difficulty: Literal["A2", "B1", "B2", "C1"] = "B1"
+
+    @field_validator("context")
+    @classmethod
+    def clean_context(cls, value: str) -> str:
+        value = value.strip()
+        if len(value) < 2:
+            raise ValueError("Mavzu yoki vazifa matnini kiriting.")
+        return value
+
+
+class VocabularySuggestion(BaseModel):
+    """Bitta so'z yoki birikma va undan foydalanish misoli."""
+
+    word: str
+    translation_uz: str
+    definition_en: str
+    example_en: str
+    usage_uz: str
+    phonetic: str = ""
+    image_query: str = ""
+
+
+class VocabularySuggestResponse(BaseModel):
+    items: list[VocabularySuggestion]
+    model: str
+
 
 class VocabularyReview(BaseModel):
     """SRS takrorlash natijasi. quality: 0..5 (5 = oson esladi)."""
@@ -417,7 +459,7 @@ class HintResponse(BaseModel):
 # Moslashuvchan qiyinlik `skill_stats.current_difficulty` bilan bir xil
 # shkalada — shunda generatsiya qilingan mashq o'quvchining joriy
 # darajasiga to'g'ridan-to'g'ri mos keladi.
-DifficultyLevel = Literal["A2", "B1", "B2", "C1"]
+DifficultyLevel = Literal["A1", "A2", "B1", "B2", "C1"]
 
 
 class ArticleOut(BaseModel):
@@ -448,6 +490,8 @@ class ReadingGenerateRequest(BaseModel):
         description="Manba maqola URL'i (ieltsextremes.com). None -> keshdan olinadi.",
     )
     difficulty: DifficultyLevel = "B1"
+    source: Literal["ai", "cache", "url"] = "ai"
+    topic: str = Field(default="Everyday life, learning and the world", max_length=200)
     num_questions: int = Field(default=5, ge=1, le=13)
     force_refresh: bool = Field(
         default=False, description="True -> kesh chetlab o'tilib, sahifa qayta yuklanadi."
@@ -476,31 +520,101 @@ class ReadingGenerateResponse(BaseModel):
     model: str
 
 
+# --- Listening (Cambridge 1-20, ieltsextremes.com dan) -----------------------
+#  Manba BITTA MP3 beradi (butun test, 4 bo'lim) va savollarni sahifa
+#  matnida. Skript/transkript manbada YO'Q — u lokal Whisper bilan
+#  yaratiladi, shuning uchun u alohida endpoint va alohida holat
+#  (`transcript_status`) orqali keladi: tayyorlash 30-60 soniya oladi
+#  va uni `generate` javobiga qo'shish butun so'rovni kutdirardi.
+
+
+class ListeningMaterialOut(BaseModel):
+    """
+    Katalogdagi bitta test — va uning kesh holati.
+
+    Kesh maydonlari (`cached`, `has_audio`, `transcript_status`) UI ga
+    "bu test tayyormi yoki internet kerakmi?" ni ko'rsatadi.
+    """
+
+    url: str
+    title: str
+    book: int
+    test: int
+    # Bazada saqlangan nusxa bo'lsa — id; aks holda None.
+    id: int | None = None
+    cached: bool = False
+    has_audio: bool = False
+    transcript_status: str = "none"
+    # Savol qog'ozi bormi. `None` — hali yuklanmagan, ya'ni NOMA'LUM;
+    # `False` — yuklangan va savollar yo'q (1-14 kitoblar: saytda faqat
+    # audio bor). Bu ikkisini aralashtirib bo'lmaydi: noma'lumni
+    # "savolsiz" deb ko'rsatsak, o'quvchi savolli testni tanlamay qo'yardi.
+    has_questions: bool | None = None
+
+
 class ListeningGenerateRequest(BaseModel):
     """
-    Listening mashqi generatsiyasi so'rovi.
+    Listening mashqini tayyorlash so'rovi.
 
-    DIQQAT: bu yerda scraper YO'Q — skript model tomonidan yoziladi,
-    keyin `tts.synthesize()` orqali ovozga aylantiriladi.
+    `book`/`test` IXTIYORIY, lekin tavsiya etiladi: katalogdagi havola
+    matnidan olinadi. URL slug'lari ishonchsiz (ba'zi sahifalar
+    `cambrige-20-...`, ba'zilari `cambridge-10-...-recording/`), shuning
+    uchun raqamlarni URL'dan taxmin qilishdan ko'ra katalogdan uzatish
+    aniqroq.
     """
 
-    topic: str = Field(default="IELTS Listening", max_length=200)
-    section: int = Field(default=2, ge=1, le=4, description="IELTS Listening Section 1-4")
-    num_questions: int = Field(default=5, ge=1, le=10)
+    url: str = Field(
+        max_length=500,
+        description="IELTS Extremes listening sahifasining to'liq URL'i.",
+    )
+    book: int | None = Field(default=None, ge=1, le=20)
+    test: int | None = Field(default=None, ge=1, le=8)
     difficulty: DifficultyLevel = "B1"
-    voice: str | None = Field(
-        default=None, description="Masalan 'en-GB-SoniaNeural'. None -> tilga qarab."
+    force_refresh: bool = Field(
+        default=False,
+        description="True -> baza keshi chetlab o'tilib, sahifa qayta yuklanadi.",
     )
 
 
 class ListeningGenerateResponse(BaseModel):
-    """Listening mashqi: skript + savollar + tayyor MP3 havolasi."""
+    """
+    Tayyor listening mashqi.
 
-    script: str = Field(description="Tinglanadigan matn (yashirin — javob tekshirish uchun).")
-    test: dict[str, Any] | None = None
-    audio_url: str = Field(description="Tayyor MP3 ni yuklab olish yo'li.")
-    voice: str
-    model: str
+    `audio_url` — BIZNING backend manzili (`/api/content/listening/audio/...`),
+    saytdagisi emas: MP3 bir marta yuklab olinadi va shundan keyin
+    o'ynash tashqi saytga bog'liq bo'lmaydi.
+    """
+
+    test_id: int
+    title: str
+    book: int
+    # `test` EMAS: butun loyihada `test` — savollar to'plami
+    # (`[[TEST]]` shakli, `ReadingGenerateResponse.test`). Bu yerda
+    # kitob ichidagi test raqami kerak, shuning uchun nom aniqroq.
+    test_number: int
+    audio_url: str
+    audio_bytes: int
+    difficulty: str
+    from_cache: bool
+    transcript_status: str = Field(
+        description="none | pending | ready | failed — transkript alohida so'raladi."
+    )
+    test: dict[str, Any] | None = Field(
+        default=None,
+        description="[[TEST]] shaklidagi savollar (baholash uchun tekis ro'yxat).",
+    )
+    parts: list[dict[str, Any]] = Field(
+        default_factory=list,
+        description="Savollar bo'limlarga ajratilgan holda (har birining o'z ko'rsatmasi).",
+    )
+
+
+class ListeningTranscriptResponse(BaseModel):
+    """Transkript so'rovi javobi. `pending` bo'lsa matn hali bo'sh."""
+
+    test_id: int
+    status: str = Field(description="none | pending | ready | failed")
+    transcript: str = ""
 
 
 # =============================================================================
@@ -632,9 +746,8 @@ class WritingSubmissionDetail(BaseModel):
 #      GET  /api/onboarding/diagnostic  -> qat'iy test (javoblarsiz)
 #      POST /api/onboarding/complete    -> profil + javoblar -> reja
 #
-#  Savollar `services/diagnostic.py` da qo'lda yozilgan va O'ZGARMAS.
-#  Shu sababli javoblar (`answer`) bu sxemalarda YO'Q — ular faqat
-#  serverda qoladi.
+#  AI savollari va javob kaliti serverdagi `learning_attempts` da saqlanadi.
+#  Frontend ushbu sxemalardan faqat savollarni oladi.
 
 
 class OnboardingStatus(BaseModel):
@@ -658,7 +771,7 @@ class OnboardingStatus(BaseModel):
     name: str
     target_band: float
     estimated_band: float = Field(description="Diagnostikadan olingan taxmin.")
-    level: str = Field(description="CEFR darajasi: A2 | B1 | B2 | C1.")
+    level: str = Field(description="CEFR darajasi: A1 | A2 | B1 | B2 | C1.")
     daily_study_minutes: int
     exam_date: str | None = Field(
         default=None, description="Imtihon sanasi (ISO). None -> belgilanmagan."
@@ -691,9 +804,12 @@ class DiagnosticSection(BaseModel):
 
 
 class DiagnosticTestResponse(BaseModel):
-    """Qat'iy kalibrlangan diagnostik test."""
+    """Tanlangan darajaga mos AI diagnostikasi (javoblarsiz)."""
 
     sections: list[DiagnosticSection]
+    attempt_id: str | None = None
+    level: str = "B1"
+    listening_audio_url: str | None = None
     reading_passage: str = Field(
         description="Reading bo'limi savollari tayanadigan matn."
     )
@@ -737,7 +853,9 @@ class ExamDateMixin(BaseModel):
 
     @field_validator("exam_date")
     @classmethod
-    def _validate_exam_date(cls, value: dt.date) -> dt.date:
+    def _validate_exam_date(cls, value: dt.date | None) -> dt.date | None:
+        if value is None:
+            return None
         remaining = horizon_days(value)
         if remaining < MIN_HORIZON_DAYS:
             raise ValueError(
@@ -763,6 +881,8 @@ class OnboardingRequest(ExamDateMixin):
     """
 
     name: str = Field(..., min_length=1, max_length=64)
+    exam_date: dt.date | None = None
+    attempt_id: str = Field(min_length=32, max_length=40)
     target_band: float = Field(..., ge=1.0, le=9.0)
     daily_study_minutes: int = Field(
         ..., ge=15, le=480, description="Kuniga o'qishga ajratiladigan daqiqa."
@@ -771,6 +891,13 @@ class OnboardingRequest(ExamDateMixin):
         default_factory=dict,
         description="`{savol_id: javob}`. Yetishmagan savol — noto'g'ri hisoblanadi.",
     )
+
+    @field_validator('name')
+    @classmethod
+    def _clean_name(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError('Ismingizni kiriting.')
+        return value.strip()
 
 
 class ExamDateUpdate(ExamDateMixin):
@@ -804,3 +931,32 @@ class OnboardingResponse(BaseModel):
     plan: list[PlanDayOut] = Field(
         description="Imtihon sanasigacha cho'zilgan, bosqichlarga bo'lingan reja."
     )
+
+
+class VocabularySentenceRequest(BaseModel):
+    """Yangi so'z bilan tuzilgan gapni tekshirish."""
+
+    word: str = Field(..., min_length=1, max_length=120)
+    sentence: str = Field(..., min_length=3, max_length=2000)
+
+
+class VocabularySentenceResponse(BaseModel):
+    correct: bool
+    feedback_uz: str
+    improved_sentence: str
+
+
+class VocabularyImageResponse(BaseModel):
+    provider: str = "Yandex Images"
+    url: str | None = None
+    source_url: str | None = None
+    author: str | None = None
+    license: str | None = None
+
+
+class DailyVocabularyComplete(BaseModel):
+    day: dt.date
+    typed_word: str = Field(min_length=1, max_length=120)
+    typed_example: str = Field(min_length=1, max_length=1500)
+    sentence: str = Field(min_length=3, max_length=1500)
+    heard: Literal[True]

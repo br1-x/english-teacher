@@ -172,7 +172,7 @@ Every tunable lives in `config.py` (`pydantic-settings`, `.env` at repo root). D
 
 ## Gotchas
 
-- `docker-compose.yml` currently has the ollama `deploy:` block **active** with an NVIDIA GPU reservation. The README describes it as commented out — the file disagrees. On a machine without the NVIDIA container runtime, `docker compose up` fails on that service; comment the block out for CPU-only.
+- `docker-compose.yml` currently has the ollama `deploy:` block **commented out** (CPU-only by default). On a machine without the NVIDIA container runtime, leaving it active would cause `docker compose up` to fail on that service. Uncomment the block to enable GPU acceleration.
 - The backend bind-mounts `./backend:/app` and `./frontend:/app/frontend:ro`. Frontend edits therefore need no rebuild, but **backend edits do *not* hot-reload** — the compose `backend` service sets no `command:` override and the Dockerfile `CMD` is `uvicorn main:app --host 0.0.0.0 --port 8000` with no `--reload`. Editing a `.py` file changes nothing until `docker compose restart backend`. (A comment in `docker-compose.yml` claims hot-reload; the CMD disagrees.) `requirements.txt` changes need `up -d --build backend`.
 - Because `./backend:/app` hides everything the image put under `/app`, the built React SPA lives at `/web_dist`, outside the mount. Never move it back under `/app`; it will vanish silently and `/app` will 404.
 - File-watchers are unnecessary but a re-`up` picks up `docker-compose.yml`/`.env` changes.

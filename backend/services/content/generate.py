@@ -159,6 +159,32 @@ then write {num_questions} questions about it.
     return LISTENING_SYSTEM, user
 
 
+def build_listening_questions_prompt(
+    *,
+    script: str,
+    section: int,
+    difficulty: str,
+    num_questions: int,
+) -> tuple[str, str]:
+    """
+    Tayyor skript bo'lganda faqat savollar uchun prompt.
+
+    IELTS Extremes materiallaridan foydalanganda skript allaqachon
+    tayyor, shuning uchun model faqat savollar tuzadi.
+    """
+    user = f"""You have the following IELTS Listening Section {section} transcript:
+
+---
+{script[:2000]}
+---
+
+Write {num_questions} IELTS-style questions based on this transcript.
+Target difficulty: {difficulty} (CEFR)
+
+{_QUIZ_CONTRACT}"""
+    return LISTENING_SYSTEM, user
+
+
 # =============================================================================
 #  Listening audiosi (2.7)
 # =============================================================================

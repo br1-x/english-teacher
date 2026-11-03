@@ -5,6 +5,11 @@
  * (`App.tsx`). Yagona manba bo'lgani uchun yangi bo'lim qo'shish uchun
  * faqat shu yerga yozish kifoya — menyu va router birga yangilanadi.
  *
+ * Phase 4 dan boshlab BARCHA bo'limlar haqiqiy sahifa. Ilgari bu yerda
+ * `planned` ro'yxati bor edi va u ko'chirilmagan bo'limlar uchun "reja"
+ * ko'rsatardi; endi o'sha ro'yxat bajarildi va maydon olib tashlandi.
+ * Yo'l -> sahifa bog'lanishi `App.tsx` dagi `PAGES` jadvalida.
+ *
  * `accent` sinflari Tailwind uchun TO'LIQ yozilgan bo'lishi shart
  * (dinamik qurilgan sinf nomi — masalan `text-${tone}-300` — Tailwind
  * skanerida topilmaydi va uslub jimgina yo'qoladi).
@@ -14,6 +19,7 @@ import type { ComponentType, SVGProps } from 'react'
 
 import {
   IconGrammar,
+  IconTarget,
   IconListening,
   IconReading,
   IconSpeaking,
@@ -34,19 +40,17 @@ export interface NavItem {
   accent: string
   /** Faol holatdagi fon (yumshoq nur). */
   glow: string
-  /**
-   * Shu bo'limda rejalashtirilgan imkoniyatlar.
-   *
-   * Hali ko'chirilmagan bo'limlarda sahifa bo'sh o'rin emas — reja shu
-   * ro'yxatdan ko'rsatiladi (Phase 3'da shunday kelishilgan). Repetitor
-   * bo'limi endi HAQIQIY sahifa (`TutorPage.tsx`), shuning uchun uning
-   * ro'yxati bajarilgan ishlarni sanaydi — `ModulePage` faqat qolgan
-   * oltitasiga ishlatiladi.
-   */
-  planned: string[]
 }
 
 export const NAV_ITEMS: NavItem[] = [
+  {
+    path: '/today',
+    label: 'Bugun',
+    hint: 'Shaxsiy reja va bugungi mashg‘ulotlar',
+    icon: IconTarget,
+    accent: 'text-brand-300',
+    glow: 'from-brand-500/25',
+  },
   {
     path: '/tutor',
     label: 'Repetitor',
@@ -54,13 +58,6 @@ export const NAV_ITEMS: NavItem[] = [
     icon: IconTutor,
     accent: 'text-brand-300',
     glow: 'from-brand-500/25',
-    planned: [
-      'Oqimli (streaming) suhbat va tarixni tiklash',
-      'Zaif tomonlarga qarab mashq tuzish',
-      'Suhbat ichida interaktiv testlar ([[TEST]] shartnomasi)',
-      "Dars bloklari: qoida, misollar, faol eslash ([[LESSON]])",
-      'Imtihon sanasigacha bo\'lgan moslashuvchan reja',
-    ],
   },
   {
     path: '/speaking',
@@ -69,12 +66,6 @@ export const NAV_ITEMS: NavItem[] = [
     icon: IconSpeaking,
     accent: 'text-rose-300',
     glow: 'from-rose-500/25',
-    planned: [
-      'Mikrofon orqali javob yozib olish (Whisper)',
-      'IELTS Part 1/2/3 savollari bilan mashq',
-      'Ravonlik, talaffuz va murakkab tuzilmalar tahlili',
-      'AI javobni ovoz bilan qaytarishi (TTS)',
-    ],
   },
   {
     path: '/listening',
@@ -83,12 +74,6 @@ export const NAV_ITEMS: NavItem[] = [
     icon: IconListening,
     accent: 'text-amber-300',
     glow: 'from-amber-500/25',
-    planned: [
-      'Matn + savol generatsiyasi va tayyor MP3',
-      'Sekin/normal tezlikda qayta tinglash',
-      'Skriptni keyin ochish (javobni tekshirgach)',
-      'Xatolarni toifalash (comprehension)',
-    ],
   },
   {
     path: '/reading',
@@ -97,12 +82,6 @@ export const NAV_ITEMS: NavItem[] = [
     icon: IconReading,
     accent: 'text-accent-300',
     glow: 'from-accent-500/25',
-    planned: [
-      "Co-pilot: chapda matn, o'ngda suhbat",
-      'TRUE / FALSE / NOT GIVEN va matching headings',
-      'Har bir savolga izoh: matnning qayeridan chiqadi',
-      'Yuklangan maqolalar keshidan mashq tuzish',
-    ],
   },
   {
     path: '/grammar',
@@ -111,26 +90,14 @@ export const NAV_ITEMS: NavItem[] = [
     icon: IconGrammar,
     accent: 'text-emerald-300',
     glow: 'from-emerald-500/25',
-    planned: [
-      "Ko'nikma bo'yicha moslashuvchan qiyinlik (A2 → C1)",
-      'Zamonlar, conditionals, passive, inversion',
-      'Xatolar jurnalidan takrorlash mashqlari',
-      "Har bir xato uchun o'zbekcha izoh",
-    ],
   },
   {
     path: '/vocabulary',
     label: 'Vocabulary',
-    hint: "Lug'at banki va takrorlash (SRS)",
+    hint: 'Kunlik 20 ta so‘z, yozish va takrorlash',
     icon: IconVocabulary,
     accent: 'text-violet-300',
     glow: 'from-violet-500/25',
-    planned: [
-      'So\'z qo\'shish: tarjima, ta\'rif, misol, talaffuz',
-      'SM-2 oralig\'i bo\'yicha takrorlash (1 → 3 → … → 180 kun)',
-      'Bugun takrorlash kerak bo\'lgan so\'zlar',
-      'Collocations va mavzu bo\'yicha guruhlash',
-    ],
   },
   {
     path: '/writing',
@@ -139,17 +106,12 @@ export const NAV_ITEMS: NavItem[] = [
     icon: IconWriting,
     accent: 'text-sky-300',
     glow: 'from-sky-500/25',
-    planned: [
-      'Vazifa matnini generatsiya qilish (Task 1 / Task 2)',
-      "To'rtta IELTS mezoni bo'yicha alohida band",
-      "Mezonlar tarixi: vaqt o'tishi bilan qaysi mezon o'sdi",
-      "Tuzatilgan misollar (asl → yaxshilangan + sabab)",
-    ],
   },
+  { path: '/profile', label: 'Profil', hint: 'Maqsad, kunlik vaqt va diagnostika', icon: IconTarget, accent: 'text-brand-300', glow: 'from-brand-500/25' },
 ]
 
 /** Boshlang'ich sahifa — `/` shu yerga yo'naltiradi. */
-export const DEFAULT_PATH = '/tutor'
+export const DEFAULT_PATH = '/today'
 
 /** Yo'l bo'yicha bo'limni topadi (sarlavha uchun). */
 export function findNavItem(path: string): NavItem | undefined {

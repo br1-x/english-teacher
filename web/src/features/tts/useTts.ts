@@ -71,6 +71,7 @@ export function stripForSpeech(text: string): string {
 }
 
 export interface UseTtsResult {
+  completedKey: string | null
   /** Hozir o'qilayotgan matn kaliti (`null` — hech narsa o'qilmayapti). */
   speakingKey: string | null
   /** Ovoz yuklanmoqda (bosilgandan to birinchi tovushgacha). */
@@ -86,6 +87,7 @@ export interface UseTtsResult {
 }
 
 export function useTts(): UseTtsResult {
+  const [completedKey, setCompletedKey] = useState<string | null>(null)
   const cache = useRef(new Map<string, string>())
   const audio = useRef<HTMLAudioElement | null>(null)
   const [speakingKey, setSpeakingKey] = useState<string | null>(null)
@@ -124,6 +126,7 @@ export function useTts(): UseTtsResult {
 
       stop()
       setError(null)
+      setCompletedKey(null)
 
       const cached = cache.current.get(clean)
       if (cached !== undefined) {
@@ -158,6 +161,7 @@ export function useTts(): UseTtsResult {
   function play(url: string, key: string) {
     const element = new Audio(url)
     element.addEventListener('ended', () => {
+      if (audio.current === element) setCompletedKey(key)
       // Faqat hali ham shu element o'qilayotgan bo'lsa holatni tozalaymiz:
       // foydalanuvchi boshqa tugmani bosgan bo'lsa, u allaqachon
       // almashgan bo'ladi.
@@ -179,5 +183,5 @@ export function useTts(): UseTtsResult {
     })
   }
 
-  return { speakingKey, loadingKey, error, speak, stop }
+  return { completedKey, speakingKey, loadingKey, error, speak, stop }
 }

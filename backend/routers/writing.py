@@ -141,7 +141,7 @@ async def writing_task(
         prompt=text,
         task_type=req.task_type,
         min_words=writing.min_words_for(req.task_type),
-        model=settings.ollama_model,
+        model=settings.active_model,
     )
 
 
@@ -218,7 +218,7 @@ async def writing_submit(
         band_estimate=band,
         prose=prose,
         feedback=feedback,
-        model=settings.ollama_model,
+        model=settings.active_model,
     )
 
 

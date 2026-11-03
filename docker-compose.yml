@@ -20,6 +20,8 @@ services:
     image: ollama/ollama:latest
     container_name: ev-ollama
     restart: unless-stopped
+    profiles:
+      - ollama
     ports:
       # Hostdan ham ulanmoqchi bo'lsangiz (masalan `ollama run` bilan test).
       # Xavfsizlik uchun faqat lokal interfeysga bog'laymiz.
@@ -43,13 +45,16 @@ services:
       start_period: 30s
     networks:
       - tutor-net
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: all
-              capabilities: [ gpu ]
+    # GPU kerak bo'lsa quyidagi `deploy:` blokini oching va qayta ishga tushiring.
+    # NVIDIA Container Toolkit o'rnatilgan bo'lishi shart:
+    #     https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [ gpu ]
 
   # ---------------------------------------------------------------------------
   # 2) BACKEND — FastAPI: Ollama proxy, Whisper (STT), edge-tts (TTS), SQLite
@@ -62,13 +67,12 @@ services:
       dockerfile: backend/Dockerfile
     container_name: ev-backend
     restart: unless-stopped
-    depends_on:
-      ollama:
-        condition: service_healthy
     ports:
       - "8000:8000"
     volumes:
-      # --- Kod (dev rejimida hot-reload uchun) ---
+      # --- Kod (dev rejimida o'zgarishlarni ko'rish uchun) ---
+      # DIQQAT: Dockerfile CMD'da `--reload` yo'q, shuning uchun `.py`
+      # fayllarni o'zgartirsangiz `docker compose restart backend` kerak.
       - ./backend:/app:cached
       # --- Eski frontend statik fayllari: o'zgarishlar darhol ko'rinadi,
       #     qayta build qilish shart emas. ---
@@ -81,8 +85,16 @@ services:
       - ./data:/app/data
       # --- Whisper model keshi (birinchi yuklashda ~500MB yuklab oladi) ---
       - whisper_cache:/root/.cache/huggingface
+    env_file:
+      - .env
     environment:
-      # Konteyner ichidan Ollama'ga servis nomi orqali murojaat.
+      - LLM_PROVIDER=${LLM_PROVIDER:-groq}
+      - GROQ_API_KEY=${GROQ_API_KEY:-}
+      - GROQ_MODEL=${GROQ_MODEL:-qwen/qwen3.8-27b}
+      - GROQ_BASE_URL=${GROQ_BASE_URL:-https://api.groq.com/openai/v1}
+      - MISTRAL_API_KEY=${MISTRAL_API_KEY:-}
+      - MISTRAL_MODEL=${MISTRAL_MODEL:-mistral-large-2512}
+      - MISTRAL_BASE_URL=${MISTRAL_BASE_URL:-https://api.mistral.ai/v1}
       - OLLAMA_BASE_URL=http://ollama:11434
       - OLLAMA_MODEL=${OLLAMA_MODEL:-qwen2.5:7b-instruct}
       - STUDENT_NAME=${STUDENT_NAME:-Doniyor}
@@ -90,7 +102,7 @@ services:
       - WHISPER_DEVICE=${WHISPER_DEVICE:-cpu}
       - WHISPER_COMPUTE_TYPE=${WHISPER_COMPUTE_TYPE:-int8}
       - DATABASE_URL=sqlite+aiosqlite:////app/data/tutor.db
-      - AUTO_PULL_MODEL=${AUTO_PULL_MODEL:-true}
+      - AUTO_PULL_MODEL=${AUTO_PULL_MODEL:-false}
       - LOG_LEVEL=${LOG_LEVEL:-INFO}
     healthcheck:
       test: [ "CMD", "curl", "-fsS", "http://localhost:8000/api/health" ]

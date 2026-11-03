@@ -160,3 +160,92 @@ def test_none_expected_with_empty_given_string_matches() -> None:
 def test_unknown_kind_falls_back_to_normalized_equality() -> None:
     """Yangi `kind` qo'shilsa-yu qoida yozilmasa — oddiy solishtirish ishlaydi."""
     assert check_answer("matching_headings", "Heading B", "heading b") is True
+
+
+# =============================================================================
+#  Muqobil javoblar (`expected` — ro'yxat)
+# =============================================================================
+# IELTS javob kalitida bir savol uchun bir nechta qabul qilinadigan javob
+# bo'ladi: "9: (£) 30 / (£) thirty". Ro'yxatdagi BIRI mos kelsa — to'g'ri.
+# Diqqat: bu `multi_select` dan farq qiladi, u yerda HAMMASI kerak.
+
+
+@pytest.mark.parametrize(
+    ("kind", "given"),
+    [
+        # Parser qavsni ochib beradi ("(£) 30" -> ["£30", "30"]), shuning
+        # uchun bu yerda ikkala ko'rinish ham qabul qilinadi.
+        ("fill_blank", "£30"),
+        ("fill_blank", "30"),
+        ("multiple_choice", "thirty"),
+    ],
+)
+def test_alternatives_any_variant_passes(kind: str, given: str) -> None:
+    assert check_answer(kind, given, ["£30", "30", "thirty"]) is True
+
+
+def test_alternatives_non_matching_variant_fails() -> None:
+    assert check_answer("fill_blank", "13", ["£30", "30", "thirty"]) is False
+
+
+def test_single_string_expected_still_works() -> None:
+    """Ro'yxat bo'lmagan javob o'zgarishsiz ishlashda davom etadi."""
+    assert check_answer("fill_blank", "fish", "fish") is True
+    assert check_answer("fill_blank", "roof", "fish") is False
+
+
+def test_tfng_alternatives_are_canonicalised() -> None:
+    """TFNG'da muqobil ham uch holatga keltiriladi ("NG" == "Not Given")."""
+    assert check_answer("true_false_not_given", "NG", ["Not Given"]) is True
+    assert check_answer("true_false_not_given", "Yes", ["True", "Not Given"]) is True
+
+
+# =============================================================================
+#  multi_select — IELTS Listening "Choose TWO letters"
+# =============================================================================
+
+
+def test_multi_select_exact_set_passes_regardless_of_order() -> None:
+    expected = ["what their function is", "when they were invented"]
+    assert check_answer("multi_select", list(reversed(expected)), expected) is True
+    assert check_answer("multi_select", expected, expected) is True
+
+
+def test_multi_select_partial_answer_fails() -> None:
+    """IELTS qoidasi: ikkitadan bittasi to'g'ri bo'lsa ham savol hisoblanmaydi."""
+    expected = ["what their function is", "when they were invented"]
+    assert check_answer("multi_select", ["what their function is"], expected) is False
+    assert (
+        check_answer(
+            "multi_select",
+            ["what their function is", "ways of keeping them safe"],
+            expected,
+        )
+        is False
+    )
+
+
+def test_multi_select_too_many_answers_fails() -> None:
+    expected = ["A", "B"]
+    assert check_answer("multi_select", ["A", "B", "C"], expected) is False
+
+
+def test_multi_select_is_case_and_space_insensitive() -> None:
+    assert check_answer("multi_select", ["Social Media", "  urban design "], ["social media", "urban design"]) is True
+
+
+def test_multi_select_pipe_string_equals_list() -> None:
+    """Frontend javobni "a|b" ko'rinishida yuborishi mumkin."""
+    assert check_answer("multi_select", "a|b", ["a", "b"]) is True
+
+
+def test_multi_select_empty_given_is_false() -> None:
+    """Javobsiz qoldirilgan savol "to'g'ri" bo'lib qolmasligi kerak."""
+    assert check_answer("multi_select", [], ["a", "b"]) is False
+    assert check_answer("multi_select", "", ["a", "b"]) is False
+    assert check_answer("multi_select", None, ["a", "b"]) is False
+
+
+def test_multi_select_empty_expected_is_false() -> None:
+    """Javobsiz savol (bo'sh `expected`) hech kimga to'g'ri bo'lmaydi."""
+    assert check_answer("multi_select", ["a"], []) is False

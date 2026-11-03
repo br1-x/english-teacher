@@ -1,0 +1,205 @@
+"""AI diagnostikasi, grammatika kursi va Reading oqimining shartnomalari."""
+import asyncio
+import json
+from types import SimpleNamespace
+
+import pytest
+from fastapi import HTTPException
+from sqlalchemy import select, func
+
+from models import GrammarProgress, LearningAttempt, TestResult as StoredTestResult
+from routers import content, grammar, onboarding
+from schemas import OnboardingRequest, ReadingGenerateRequest
+from services import ai_exercises, placement
+from services.grammar_course import TOPICS
+from test_daily_vocabulary import database_scenario
+
+
+def exercise(skill='grammar', count=5, level='A1'):
+    return dict(skill=skill, difficulty=level, title='Learning English', material='A useful English passage. ' * 10,
+        examples=['I am a student. — Men o‘quvchiman.'] * 3,
+        questions=[dict(id=i + 1, kind='multiple_choice', prompt=f'Question {i + 1}: I ___ a student.',
+            options=['am', 'is', 'are', 'be'], answer='am', explanation_uz='I bilan am ishlatiladi.') for i in range(count)])
+
+
+def test_curriculum_has_every_level_and_all_twelve_tenses():
+    assert len(TOPICS) == 87
+    assert len({t['id'] for t in TOPICS}) == len(TOPICS)
+    assert {t['level'] for t in TOPICS} == set(ai_exercises.LEVELS)
+    for slug in ('present-simple', 'present-continuous', 'present-perfect', 'perfect-continuous',
+                 'past-simple', 'past-continuous', 'past-perfect', 'past-perfect-continuous',
+                 'future-will', 'future-continuous', 'future-perfect', 'future-perfect-continuous'):
+        assert any(t['id'].endswith('-' + slug) for t in TOPICS)
+
+
+@pytest.mark.parametrize('mutation', [
+    lambda p: p['questions'].pop(),
+    lambda p: p['questions'][0].update(answer='missing'),
+    lambda p: p['questions'][0].update(options=['same', 'same']),
+    lambda p: p['questions'][0].update(explanation_uz=''),
+    lambda p: p['questions'][1].update(prompt=p['questions'][0]['prompt']),
+])
+def test_malformed_ai_questions_are_rejected(mutation):
+    payload = exercise()
+    mutation(payload)
+    with pytest.raises(ValueError):
+        ai_exercises.validate_questions(payload, 5)
+
+
+def test_generation_repairs_invalid_output_and_respects_level(monkeypatch):
+    calls = []
+    async def chat(messages, **kwargs):
+        calls.append(messages)
+        return 'broken JSON' if len(calls) == 1 else json.dumps(exercise('reading'))
+    monkeypatch.setattr(ai_exercises.ollama, 'chat', chat)
+    result = asyncio.run(ai_exercises.generate_exercise('reading', 'A1', 5, 'school'))
+    assert len(result['questions']) == 5
+    assert len(calls) == 2
+    assert 'CEFR A1' in calls[0][0]['content']
+    assert 'Previous response was invalid' in calls[1][1]['content']
+
+
+def test_grammar_requires_a_real_passing_attempt_and_persists_mastery(monkeypatch):
+    calls = []
+    async def generate(*args):
+        calls.append(args)
+        return exercise()
+    monkeypatch.setattr(grammar, 'generate_exercise', generate)
+    async def scenario(session, user):
+        first = await grammar.lesson('a1-be', grammar.LessonRequest(), user, session)
+        again = await grammar.lesson('a1-be', grammar.LessonRequest(), user, session)
+        assert first['attempt_id'] == again['attempt_id'] and len(calls) == 1
+        assert 'answer' not in json.dumps(first)
+        with pytest.raises(HTTPException) as exc:
+            await grammar.grade('a1-be', grammar.GradeRequest(attempt_id=first['attempt_id'], answers={}), user, session)
+        assert exc.value.status_code == 422
+        answers = {str(i): 'am' if i < 4 else 'is' for i in range(1, 6)}
+        fail = await grammar.grade('a1-be', grammar.GradeRequest(attempt_id=first['attempt_id'], answers=answers), user, session)
+        assert fail['percent'] == 60 and not fail['completed']
+        # Baholangan urinishga boshqa javob yuborib o‘zlashtirish belgisi olinmaydi.
+        all_correct = {str(i): 'am' for i in range(1, 6)}
+        same = await grammar.grade('a1-be', grammar.GradeRequest(attempt_id=first['attempt_id'], answers=all_correct), user, session)
+        assert same['percent'] == 60
+        second = await grammar.lesson('a1-be', grammar.LessonRequest(refresh=True), user, session)
+        passed = await grammar.grade('a1-be', grammar.GradeRequest(attempt_id=second['attempt_id'], answers=all_correct), user, session)
+        assert passed['completed'] and passed['percent'] == 100
+        course = await grammar.curriculum(user, session)
+        topic = next(t for t in course['topics'] if t['id'] == 'a1-be')
+        assert topic['completed'] and topic['best_score'] == 100 and course['completed'] == 1
+        assert await session.scalar(select(func.count(GrammarProgress.id))) == 1
+        assert await session.scalar(select(func.count(StoredTestResult.id))) == 2
+        other = SimpleNamespace(id=user.id + 1)
+        with pytest.raises(HTTPException) as exc:
+            await grammar.grade('a1-be', grammar.GradeRequest(attempt_id=second['attempt_id'], answers=all_correct), other, session)
+        assert exc.value.status_code == 404
+    asyncio.run(database_scenario(scenario))
+
+
+@pytest.mark.parametrize('listening_count', [5, 10])
+def test_a1_placement_has_20_grammar_5_reading_and_audio_without_leaking_answers(monkeypatch, listening_count):
+    calls = []
+    async def generate(skill, level, count, topic):
+        calls.append((skill, level, count))
+        return exercise(skill, count, level)
+    async def synthesize(*args, **kwargs):
+        return b'fake audio', 'audio/mpeg', False
+    monkeypatch.setattr(placement, 'generate_exercise', generate)
+    monkeypatch.setattr(placement.tts, 'synthesize', synthesize)
+    monkeypatch.setattr(placement, 'save_listening_audio', lambda data: 'test.mp3')
+    async def scenario(session, user):
+        first = await placement.prepare(session, user, 'A1', listening_count)
+        second = await placement.prepare(session, user, 'A1', listening_count)
+        assert first.id == second.id and len(calls) == 3
+        public = placement.public_test(first)
+        assert [len(s['questions']) for s in public['sections']] == [20, 5, listening_count]
+        assert public['listening_audio_url'].endswith('test.mp3')
+        ids = [q['id'] for s in public['sections'] for q in s['questions']]
+        assert len(set(ids)) == len(ids)
+        assert 'answer' not in json.dumps(public)
+        assert 'explanation_uz' not in json.dumps(public)
+        assert 'listening_script' not in public
+        with pytest.raises(HTTPException):
+            placement.grade(first, {})
+        answers = {str(q['id']): q['answer'] for e in first.payload['exercises'] for q in e['questions']}
+        result = placement.grade(first, answers)
+        assert result['correct'] == 25 + listening_count
+        assert result['level'] == 'A2'
+        # Sana majburiy emas; profil va o‘lchangan daraja bazada saqlanadi.
+        req = OnboardingRequest(attempt_id=first.id, name='New learner', target_band=7,
+                                 daily_study_minutes=30, answers=answers)
+        completed = await onboarding.onboarding_complete(req, user, session)
+        assert completed.level == 'A2' and completed.exam_date is None
+        assert completed.name == 'New learner' and completed.daily_study_minutes == 30
+        count = await session.scalar(select(func.count(StoredTestResult.id)))
+        repeated = await onboarding.onboarding_complete(req, user, session)
+        assert repeated.total == completed.total
+        assert await session.scalar(select(func.count(StoredTestResult.id))) == count == 3
+    asyncio.run(database_scenario(scenario))
+
+
+def test_reading_ai_mode_needs_no_cache_or_scraper(monkeypatch):
+    async def generate(*args):
+        assert args[:3] == ('reading', 'A1', 5)
+        return exercise('reading')
+    async def forbidden(*args):
+        raise AssertionError('AI rejimida kesh va scraper chaqirilmasin')
+    monkeypatch.setattr(content, 'generate_exercise', generate)
+    monkeypatch.setattr(content, '_resolve_article', forbidden)
+    result = asyncio.run(content.reading_generate(ReadingGenerateRequest(difficulty='A1'), SimpleNamespace(), None))
+    assert result.source == 'ai' and result.difficulty == 'A1'
+    assert len(result.test['questions']) == 5 and result.passage
+
+
+def test_reading_broken_questions_are_not_returned_as_success(monkeypatch):
+    async def resolve(*args):
+        return SimpleNamespace(title='Passage', body='Text ' * 300, url='https://example.org', id=1), True
+    async def chat(*args):
+        return 'No quiz'
+    monkeypatch.setattr(content, '_resolve_article', resolve)
+    monkeypatch.setattr(content, '_chat', chat)
+    with pytest.raises(HTTPException) as exc:
+        asyncio.run(content.reading_generate(ReadingGenerateRequest(source='cache'), SimpleNamespace(), None))
+    assert exc.value.status_code == 502
+
+
+def test_rate_limit_wait_is_bounded_and_retried(monkeypatch):
+    calls, waits = [], []
+    async def chat(*args, **kwargs):
+        calls.append(kwargs)
+        if len(calls) == 1:
+            raise ai_exercises.OllamaError('API limiti (429). 12 soniyadan keyin qayta urinib ko‘ring.')
+        return json.dumps(exercise('reading'))
+    async def sleep(seconds):
+        waits.append(seconds)
+    monkeypatch.setattr(ai_exercises.ollama, 'chat', chat)
+    monkeypatch.setattr(ai_exercises.asyncio, 'sleep', sleep)
+    assert asyncio.run(ai_exercises.generate_exercise('reading', 'A1', 5))['questions']
+    assert waits == [12]
+    assert calls[-1]['num_predict'] == 1750
+
+
+def test_placement_resumes_after_partial_generation_failure(monkeypatch):
+    calls = []
+    failed = False
+    async def generate(skill, level, count, topic):
+        nonlocal failed
+        calls.append(skill)
+        if skill == 'reading' and not failed:
+            failed = True
+            raise HTTPException(503, 'Temporary provider limit')
+        return exercise(skill, count, level)
+    async def synthesize(*args, **kwargs):
+        return b'audio', 'audio/mpeg', False
+    monkeypatch.setattr(placement, 'generate_exercise', generate)
+    monkeypatch.setattr(placement.tts, 'synthesize', synthesize)
+    monkeypatch.setattr(placement, 'save_listening_audio', lambda _: 'test.mp3')
+    async def scenario(session, user):
+        with pytest.raises(HTTPException):
+            await placement.prepare(session, user, 'A1', 5)
+        stored = await session.scalar(select(LearningAttempt))
+        assert [e['skill'] for e in stored.payload['exercises']] == ['grammar']
+        resumed = await placement.prepare(session, user, 'A1', 5)
+        assert resumed.id == stored.id
+        assert len(resumed.payload['exercises']) == 3
+        assert calls == ['grammar', 'reading', 'reading', 'listening']
+    asyncio.run(database_scenario(scenario))
