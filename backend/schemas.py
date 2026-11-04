@@ -242,6 +242,44 @@ class VocabularyCreate(BaseModel):
         return value
 
 
+class ProgressCount(BaseModel):
+    completed: int
+    total: int
+    percent: float
+
+
+class ScorePoint(BaseModel):
+    date: str
+    score: float
+
+
+class ProgressTrend(BaseModel):
+    key: str
+    label: str
+    unit: Literal['band', 'percent']
+    count: int
+    baseline: float | None
+    current: float | None
+    change: float | None
+    window_size: int
+    history: list[ScorePoint]
+    diagnosis: str
+
+
+class WritingTrend(ProgressTrend):
+    criteria: list[ProgressTrend]
+
+
+class LearningStatistics(BaseModel):
+    vocabulary: ProgressCount
+    vocabulary_mastered: int
+    vocabulary_today: ProgressCount
+    grammar: ProgressCount
+    writing: list[WritingTrend]
+    listening: list[ProgressTrend]
+    target_band: float
+
+
 class VocabularySuggestRequest(BaseModel):
     """Mavzu yoki joriy Writing vazifasi asosida so'zlar olish."""
 
@@ -258,6 +296,19 @@ class VocabularySuggestRequest(BaseModel):
         return value
 
 
+class ReadingVocabularyRequest(BaseModel):
+    passage: str = Field(min_length=20, max_length=30000)
+    difficulty: Literal['A1', 'A2', 'B1', 'B2', 'C1'] = 'A1'
+
+    @field_validator('passage')
+    @classmethod
+    def clean_passage(cls, value: str) -> str:
+        value = value.strip()
+        if len(value) < 20:
+            raise ValueError('Tahlil uchun reading matnini kiriting.')
+        return value
+
+
 class VocabularySuggestion(BaseModel):
     """Bitta so'z yoki birikma va undan foydalanish misoli."""
 
@@ -268,6 +319,13 @@ class VocabularySuggestion(BaseModel):
     usage_uz: str
     phonetic: str = ""
     image_query: str = ""
+    image_url: str = ""
+    br_audio: str = ""
+    us_audio: str = ""
+    source_url: str = ""
+    provider: str = ""
+    word_class: str = ""
+    examples: list[str] = Field(default_factory=list)
 
 
 class VocabularySuggestResponse(BaseModel):

@@ -41,6 +41,7 @@ from crud import schedule_next_review
 from schemas import DailyVocabularyComplete, VocabularySentenceRequest
 from services.daily_vocabulary import assignments, lesson_day, prepare_daily, user_lock, GOAL
 from schemas import (
+    LearningStatistics,
     ConversationOut,
     MistakeOut,
     PlanDayOut,
@@ -55,6 +56,12 @@ from schemas import (
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/progress", tags=["progress"])
+
+
+@router.get('/statistics', response_model=LearningStatistics, summary='O‘rganish statistikasi va o‘sish tahlili')
+async def statistics(user: User = Depends(get_current_user), session: AsyncSession = Depends(get_session)):
+    from services.statistics import learning_statistics
+    return await learning_statistics(session, user)
 
 
 def _serialize_vocab(card: Vocabulary) -> VocabularyCard:

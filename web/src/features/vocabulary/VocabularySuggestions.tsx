@@ -62,7 +62,7 @@ export function VocabularySuggestions({ context, mode = 'vocabulary', difficulty
   return <div className="space-y-4">
     <div className="flex flex-wrap items-center gap-3">
       <Button variant="outline" onClick={() => void suggest()} loading={busy} disabled={context.trim().length < 2}>
-        <IconLightbulb className="size-4" />{busy ? 'AI so‘zlarni tayyorlamoqda…' : items ? 'Yana so‘rash' : mode === 'lookup' ? 'AI’dan so‘rash' : mode === 'vocabulary' ? 'So‘zlar tayyorlash' : 'Hint — foydali so‘zlar'}
+        <IconLightbulb className="size-4" />{busy ? 'So‘zlar tayyorlanmoqda…' : items ? 'Yana so‘rash' : mode === 'lookup' ? 'Lug‘atdan qidirish' : mode === 'vocabulary' ? 'So‘zlar tayyorlash' : 'Hint — foydali so‘zlar'}
       </Button>
       {items && <><span className="text-xs text-mist-500">{items.length} ta so‘z va birikma</span><button type="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)} className="text-xs text-brand-200 underline">{expanded ? 'Yashirish' : 'So‘zlarni ko‘rsatish'}</button></>}
     </div>
@@ -72,6 +72,7 @@ export function VocabularySuggestions({ context, mode = 'vocabulary', difficulty
       {items.map(item => <Panel key={item.word} raised className="min-w-0 space-y-3 p-4">
         <div className="flex items-start justify-between gap-2"><div className="min-w-0"><h4 className="break-words text-base font-semibold text-mist-50">{item.word}</h4>{item.phonetic && <p className="mt-1 text-xs text-mist-500">{item.phonetic}</p>}</div><button type="button" aria-label={`${item.word} talaffuzi`} disabled={tts.loadingKey === item.word} onClick={() => void tts.speak(item.word, item.word)} className="rounded-lg p-2 text-brand-300"><IconSpeaker className="size-4" /></button></div>
         <p className="text-sm text-brand-200">{item.translation_uz}</p>
+        {item.provider === 'Wisdom' && <div className="space-y-2"><a href={item.source_url} target="_blank" rel="noreferrer" className="text-xs text-mist-500 underline">Wisdom lug‘ati{item.word_class ? ` · ${item.word_class}` : ''}</a>{[['BrE', item.br_audio], ['AmE', item.us_audio]].map(([label, url]) => url && <label key={label} className="block space-y-1 text-xs text-mist-500"><span>{label}</span><audio controls preload="none" src={url} className="h-9 w-full" /></label>)}</div>}
         <p className="text-xs leading-relaxed text-mist-500">{item.definition_en}</p>
         <p className="rounded-lg bg-ink-950/40 p-3 text-sm leading-relaxed text-mist-200">{item.example_en}</p>
         <p className="text-xs leading-relaxed text-mist-500">{item.usage_uz}</p>

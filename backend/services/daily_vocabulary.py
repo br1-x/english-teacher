@@ -13,6 +13,7 @@ from services.goal_plan import vocabulary_target
 from services.ollama_client import ollama, OllamaError
 from services.vocabulary import build_vocabulary_prompt, parse_vocabulary
 from services.vocabulary_images import remember_query
+from services import wisdom
 
 GOAL = 20
 # Deterministic starter lesson also works when the model is unavailable.
@@ -110,6 +111,7 @@ async def prepare_daily(session: AsyncSession, user: User, day: dt.date):
             word = item['word'].strip().lower()
             if word in known:
                 continue
+            item = wisdom.enrich(item, await wisdom.lookup(word))
             card = Vocabulary(user_id=user.id, word=word, translation_uz=item['translation_uz'],
                               example_en=item['example_en'], phonetic=item.get('phonetic', '')[:120],
                               definition_en=item.get('definition_en'), source='daily', topic=topic[:60], due_at=day)

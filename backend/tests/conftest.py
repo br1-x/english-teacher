@@ -16,3 +16,19 @@ from pathlib import Path
 BACKEND_DIR = Path(__file__).resolve().parent.parent
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
+
+
+import pytest
+
+
+@pytest.fixture(autouse=True)
+def offline_wisdom(monkeypatch):
+    """Dictionary lookups never send external requests during regression tests."""
+    from services import wisdom
+    from services.content.politeness import FetchResult
+
+    async def empty_search(url):
+        return FetchResult(url, '{"data":{"items":[]}}', 200, False)
+
+    monkeypatch.setattr(wisdom.fetcher, 'fetch', empty_search)
+    monkeypatch.setattr(wisdom, '_retry_after', 0.0)

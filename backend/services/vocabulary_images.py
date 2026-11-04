@@ -115,6 +115,11 @@ def select_yandex_image(markup: str) -> dict:
 
 
 async def find_image(word: str, meaning: str = '') -> dict:
+    from services.wisdom import lookup
+    entry = await lookup(word)
+    if entry and entry.get('image_url'):
+        return dict(url=entry['image_url'], source_url=entry['source_url'],
+                    author='Wisdom', provider='Wisdom', license=None)
     import asyncio
     from services import semantic_images as semantic
     key = hashlib.sha256((word.strip().casefold() + '|' + meaning.strip().casefold()).encode()).hexdigest()

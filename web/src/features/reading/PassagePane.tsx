@@ -14,7 +14,8 @@
  * ko'rinmas bo'shliqlar paydo bo'lardi.
  */
 
-import { type CSSProperties, useMemo, useRef, useState } from 'react'
+import { type CSSProperties, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
+import type { Difficulty, VocabularySuggestion } from '../../api/client.ts'
 
 import { IconArrowRight, IconRefresh, IconSpeaker, IconSpinner } from '../../components/icons.tsx'
 import { Button, Chip, FIELD_CLASS, Panel } from '../../components/ui.tsx'
@@ -22,10 +23,16 @@ import { cn } from '../../lib/cn.ts'
 import { Turn } from '../chat/Turn.tsx'
 import { useChat } from '../chat/useChat.ts'
 import { useTts } from '../tts/useTts.ts'
+import { highlightPassage } from './highlight.ts'
+import { useReadingVocabulary, WordPopover, type SelectedWord } from './ReadingVocabulary.tsx'
 
 /** Bitta abzats + uning tinglash tugmasi. */
-function Paragraph({ text, index }: { text: string; index: number }) {
+function Paragraph({ text, index, items, prefix, selectedId, onSelect }: {
+  text: string; index: number; items: VocabularySuggestion[]; prefix: string; selectedId?: string
+  onSelect: (item: VocabularySuggestion, trigger: HTMLButtonElement) => void
+}) {
   const tts = useTts()
+  const parts = useMemo(() => highlightPassage(text, items.map(item => item.word)), [text, items])
   const key = `p-${index}`
   const busy = tts.loadingKey === key
   const speaking = tts.speakingKey === key
@@ -50,7 +57,11 @@ function Paragraph({ text, index }: { text: string; index: number }) {
           <IconSpeaker className="size-3.5" />
         )}
       </button>
-      <p className="reading-text flex-1 text-mist-200">{text}</p>
+      <p className="reading-text min-w-0 flex-1 text-mist-200">{parts.map(part => {
+        const item = part.itemIndex === null ? undefined : items[part.itemIndex]
+        const id = `${prefix}-${index}-${part.offset}`
+        return item ? <button key={part.offset} id={id} type="button" aria-haspopup="dialog" aria-expanded={selectedId === id} aria-label={`${part.text} ma’nosi`} onClick={event => onSelect(item, event.currentTarget)} className="inline rounded bg-brand-500/10 px-0.5 text-brand-200 underline decoration-brand-400/50 decoration-dotted underline-offset-4 transition hover:bg-brand-500/25 focus-visible:outline-2 focus-visible:outline-brand-400">{part.text}</button> : part.text
+      })}</p>
     </div>
   )
 }
@@ -59,16 +70,27 @@ export function PassagePane({
   title,
   passage,
   badge,
+  difficulty = 'A1',
 }: {
   title: string
   passage: string
   /** Sarlavha yonidagi qo'shimcha belgi (masalan "keshdan"). */
   badge?: string
+  difficulty?: Difficulty
 }) {
   const tts = useTts()
   const chat = useChat({ mode: 'reading', extraContext: passage })
   const [draft, setDraft] = useState('')
   const [largeText, setLargeText] = useState(false)
+  const vocabulary = useReadingVocabulary(passage, difficulty)
+  const [selected, setSelected] = useState<SelectedWord | null>(null)
+  const [saved, setSaved] = useState<Set<string>>(new Set())
+  const prefix = useId()
+  useEffect(() => { setSelected(null); setSaved(new Set()) }, [passage, difficulty])
+  const closePopover = useCallback((restoreFocus = false) => {
+    if (restoreFocus) selected?.trigger.focus({ preventScroll: true })
+    setSelected(null)
+  }, [selected])
   const askRef = useRef<HTMLTextAreaElement | null>(null)
 
   const paragraphs = useMemo(
@@ -110,12 +132,17 @@ export function PassagePane({
         </button>
       </div>
 
+      <div className="border-b border-line/10 px-5 py-2.5 text-xs text-mist-500" aria-live="polite">
+        {vocabulary.busy ? 'Matndagi foydali so‘zlar tahlil qilinmoqda. O‘qishni boshlashingiz mumkin…' : vocabulary.error ? <span>So‘zlar tahlili yuklanmadi. <button type="button" onClick={vocabulary.retry} className="text-brand-200 underline">Qayta urinish</button></span> : `${vocabulary.items.length} ta foydali so‘z va birikma yashil bilan belgilandi. Ma’nosini ko‘rish va bankka saqlash uchun bosing.`}
+      </div>
+
       {/* --- Matn --- */}
       <div style={{ '--reading-size': largeText ? '1.25rem' : '1.075rem' } as CSSProperties} className="min-h-0 flex-1 space-y-5 overflow-y-auto px-5 py-6 lg:max-h-[55vh]">
         {paragraphs.map((paragraph, index) => (
-          <Paragraph key={index} text={paragraph} index={index} />
+          <Paragraph key={index} text={paragraph} index={index} items={vocabulary.items} prefix={prefix} selectedId={selected?.trigger.id} onSelect={(item, trigger) => setSelected(current => current?.trigger === trigger ? null : { item, trigger })} />
         ))}
       </div>
+      {selected && <WordPopover key={selected.item.word} selected={selected} title={title} saved={saved.has(selected.item.word)} onClose={closePopover} onSaved={() => setSaved(previous => new Set(previous).add(selected.item.word))} />}
 
       {/* --- AI dan so'rash --- */}
       <div className="border-t border-line/10 bg-ink-950/20 p-3">

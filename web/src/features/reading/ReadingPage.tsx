@@ -51,7 +51,7 @@ export function ReadingPage() {
     </Panel>
     {exercise && <div key={version} className={busy ? 'pointer-events-none space-y-4 opacity-50' : 'space-y-4'} aria-busy={busy}>
       <div className="flex flex-wrap items-center gap-3"><h2 className="text-lg font-semibold text-mist-50">{exercise.title}</h2><Chip tone="accent">{exercise.difficulty}</Chip><span className="text-xs text-mist-500">{exercise.word_count} so‘z · {exercise.source === 'ai' ? 'AI yaratgan original matn' : 'Maqola asosida'}</span></div>
-      <div className="grid items-start gap-5 lg:grid-cols-2"><PassagePane title={exercise.title} passage={exercise.passage} /><div>{exercise.test ? <QuizCard payload={exercise.test} hintContext={{ mode: 'reading', passage: exercise.passage, passageTitle: exercise.title }} /> : <ErrorBox message="Savollar to‘liq tuzilmadi. Yangi mashq tuzing." onRetry={() => void generate()} />}</div></div>
+      <div className="grid items-start gap-5 lg:grid-cols-2"><PassagePane title={exercise.title} passage={exercise.passage} difficulty={exercise.difficulty} /><div>{exercise.test ? <QuizCard payload={exercise.test} hintContext={{ mode: 'reading', passage: exercise.passage, passageTitle: exercise.title }} /> : <ErrorBox message="Savollar to‘liq tuzilmadi. Yangi mashq tuzing." onRetry={() => void generate()} />}</div></div>
     </div>}
   </div>
 }

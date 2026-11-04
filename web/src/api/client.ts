@@ -178,6 +178,29 @@ export interface SavedTestResult {
 }
 
 /** `GET /api/progress/summary` — dashboard raqamlari. */
+export interface ProgressCount { completed: number; total: number; percent: number }
+export interface ProgressTrend {
+  key: string
+  label: string
+  unit: 'band' | 'percent'
+  count: number
+  baseline: number | null
+  current: number | null
+  change: number | null
+  window_size: number
+  history: { date: string; score: number }[]
+  diagnosis: string
+}
+export interface LearningStatistics {
+  vocabulary: ProgressCount
+  vocabulary_mastered: number
+  vocabulary_today: ProgressCount
+  grammar: ProgressCount
+  writing: (ProgressTrend & { criteria: ProgressTrend[] })[]
+  listening: ProgressTrend[]
+  target_band: number
+}
+
 export interface ProgressSummary {
   student_name: string
   level: string
@@ -235,7 +258,7 @@ export interface ReadingGenerateResponse {
   url: string
   title: string
   word_count: number
-  difficulty: string
+  difficulty: Difficulty
   source: string
   extractor: string
   from_cache: boolean
@@ -525,6 +548,13 @@ export interface VocabularySuggestion {
   usage_uz: string
   phonetic?: string
   image_query?: string
+  image_url?: string
+  br_audio?: string
+  us_audio?: string
+  source_url?: string
+  provider?: string
+  word_class?: string
+  examples?: string[]
 }
 
 /** Suhbatlar ro'yxatidagi yozuv. */
@@ -614,9 +644,15 @@ function postEmpty<T>(path: string): Promise<T> {
  * ========================================================================== */
 
 export const api = {
+  readingVocabulary: (passage: string, difficulty: Difficulty, signal?: AbortSignal) =>
+    post<{ items: VocabularySuggestion[]; model: string }>('/api/ai/reading/vocabulary', { passage, difficulty }, signal),
   vocabularySentence: (word: string, sentence: string) => post<{
     correct: boolean; feedback_uz: string; improved_sentence: string
   }>('/api/ai/vocabulary/sentence', { word, sentence }),
+
+  vocabularyDictionary: (word: string) => get<VocabularySuggestion | null>(
+    `/api/ai/vocabulary/dictionary?word=${encodeURIComponent(word)}`,
+  ),
 
   vocabularyImage: (word: string, meaning = '') => get<{
     status: 'ready' | 'loading' | 'unavailable' | 'error'
@@ -684,6 +720,7 @@ export const api = {
   },
 
   progress: {
+    statistics: () => get<LearningStatistics>('/api/progress/statistics'),
     summary: () => get<ProgressSummary>('/api/progress/summary'),
     plan: () => get<PlanDay[]>('/api/progress/plan'),
     weakAreas: () => get<string[]>('/api/progress/weak-areas'),
@@ -737,6 +774,7 @@ export const api = {
       phonetic?: string | null
       part_of_speech?: string | null
       topic?: string | null
+      source?: string
     }) => post<VocabularyCard>('/api/progress/vocabulary', body),
 
     /**

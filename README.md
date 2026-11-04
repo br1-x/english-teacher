@@ -19,14 +19,28 @@ Uzbek, with English exercises.
   exceeds your self-estimated A1–C1 level.
 - **Daily vocabulary:** at least 20 automatically assigned words, contextual
   pictures, pronunciation audio, typing practice, examples and your own sentences.
+  The tutor selects words; exact matches in Wisdom supply dictionary translations,
+  definitions, examples, pictures and British/American pronunciation. Missing entries
+  or service outages keep the tutor's original content. Dictionary responses use
+  the local content cache and throttled requests.
 - **Grammar course:** 87 topics across A1–C1, with explanations, examples and
   quizzes. Completed topics move below those you still need to learn.
 - **Reading:** AI-generated passages, imported articles and comprehension quizzes.
+  Useful words and collocations are highlighted in green. Click one for its
+  contextual Uzbek meaning and passage example, optional Wisdom dictionary details,
+  and a button to save it to your vocabulary bank. Analysis runs in the background;
+  saving a word requires your click.
 - **Listening:** exam-style questions, audio playback and seeking, followed by
   transcript review with clickable timestamps after submission.
 - **Writing:** Task 1/Task 2 practice, AI feedback and vocabulary suggestions.
 - **AI tutor:** explanations, exercises and conversations informed by your progress.
 - **Local progress:** a SQLite database stores your profile and learning history.
+- **Learning statistics:** progress bars show practiced vocabulary, SRS mastery,
+  today's word exercises and completed grammar topics. Writing trends compare
+  Task 1 and Task 2 separately, including four assessment criteria; Listening
+  trends compare results within the same CEFR level. Charts and result history
+  show improvements and declines using separate first/latest windows of up to
+  three scored attempts. Fewer than two results show no improvement estimate.
 
 ## Get started
 
@@ -76,7 +90,8 @@ IDs can change; check your provider's model list when configuring `.env`.
 
 Progress is stored on your computer. With a cloud AI provider, prompts, answers
 and relevant learning context are sent to that provider. Pronunciation uses
-Microsoft's online TTS service through `edge-tts`. Image search and imported
+Wisdom audio when available, with Microsoft's online TTS service through `edge-tts`
+also available. Dictionary requests, image search and imported
 reading/listening materials also need internet access. Whisper transcribes
 listening audio locally; CLIP ranks vocabulary pictures locally after its model
 has downloaded. Choosing Ollama makes LLM inference local, but does not make
@@ -91,6 +106,9 @@ docker compose exec -T backend pytest -q
 # Frontend dependencies and TypeScript/production build
 npm --prefix web ci
 npm --prefix web run build
+
+# Reading word/phrase matching tests (Node.js 22.18+)
+node --experimental-strip-types --test web/tests/reading-vocabulary.test.ts
 ```
 
 For a native Python/Node.js setup and Vite development, see

@@ -123,7 +123,7 @@ function AddWordForm({ onAdded }: { onAdded: () => void }) {
   const [word, setWord] = useState('')
   if (!open) return <Button variant="outline" onClick={() => setOpen(true)}><IconPlus className="size-4" />So'z qo'shish</Button>
   return <div className="w-full space-y-4 rounded-2xl border border-line/10 bg-ink-950/20 p-4">
-    <Field label="O‘rganmoqchi bo‘lgan so‘z yoki birikma" hint="AI tarjima, talaffuz va misol tayyorlaydi. Keyin bankka saqlang.">
+    <Field label="O‘rganmoqchi bo‘lgan so‘z yoki birikma" hint="Lug‘atdan tarjima, talaffuz va misol oling. Keyin bankka saqlang.">
       <input autoFocus value={word} maxLength={120} onChange={event => setWord(event.target.value)} placeholder="Masalan: sustainable" className={FIELD_CLASS} />
     </Field>
     <VocabularySuggestions context={word} mode="lookup" onSaved={onAdded} />

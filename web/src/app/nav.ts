@@ -19,6 +19,7 @@ import type { ComponentType, SVGProps } from 'react'
 
 import {
   IconGrammar,
+  IconChart,
   IconTarget,
   IconListening,
   IconReading,
@@ -98,6 +99,7 @@ export const NAV_ITEMS: NavItem[] = [
     accent: 'text-sky-300',
     glow: 'from-sky-500/25',
   },
+  { path: '/statistics', label: 'Statistika', hint: 'So‘zlar, grammatika va natijalardagi o‘sish', icon: IconChart, accent: 'text-brand-300', glow: 'from-brand-500/25' },
   { path: '/profile', label: 'Profil', hint: 'Maqsad, kunlik vaqt va diagnostika', icon: IconTarget, accent: 'text-brand-300', glow: 'from-brand-500/25' },
 ]
 

@@ -38,6 +38,7 @@ import { ReadingPage } from './features/reading/ReadingPage.tsx'
 import { ProfilePage } from './features/profile/ProfilePage.tsx'
 import { VocabularyPage } from './features/vocabulary/VocabularyPage.tsx'
 import { WritingPage } from './features/writing/WritingPage.tsx'
+import { StatisticsPage } from './features/progress/StatisticsPage.tsx'
 import { useAsync } from './hooks/useAsync.ts'
 
 /** Ishlab chiqishda `/`, build'da `/app/`. */
@@ -53,6 +54,7 @@ const BASENAME = import.meta.env.BASE_URL.replace(/\/$/, '') || '/'
  * o'qishni qiyinlashtirardi.
  */
 const PAGES: Record<string, ComponentType> = {
+  '/statistics': StatisticsPage,
   '/profile': ProfilePage,
   '/today': DashboardPage,
   '/tutor': TutorPage,

@@ -5,6 +5,7 @@ import { IconArrowRight, IconBook, IconCheck, IconClock, IconFlame, IconTarget, 
 import { ErrorBox, Loading, Panel, SectionTitle } from '../../components/ui.tsx'
 import { useAsync } from '../../hooks/useAsync.ts'
 import { StudyPlanPanel } from '../progress/StudyPlanPanel.tsx'
+import { ProgressOverview } from '../progress/ProgressOverview.tsx'
 
 const NAMES: Record<string, string> = { grammar: 'Grammar', vocabulary: 'Vocabulary', reading: 'Reading', listening: 'Listening', writing: 'Writing' }
 const PATHS: Record<string, string> = { grammar: '/grammar', vocabulary: '/vocabulary', reading: '/reading', listening: '/listening', writing: '/writing', sentence_structure: '/grammar' }
@@ -34,7 +35,7 @@ export function DashboardPage() {
   const months = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr']
   const weekdays = ['yakshanba', 'dushanba', 'seshanba', 'chorshanba', 'payshanba', 'juma', 'shanba']
   const date = `${now.getDate()}-${months[now.getMonth()]}, ${weekdays[now.getDay()]}`
-  const practice = NAV_ITEMS.filter(item => !['/today', '/tutor', '/profile'].includes(item.path))
+  const practice = NAV_ITEMS.filter(item => !['/today', '/tutor', '/profile', '/statistics'].includes(item.path))
   const skillList = skills.state.kind === 'ready' ? skills.state.data.filter(skill => NAMES[skill.skill]) : []
 
   return <div className="animate-rise space-y-8">
@@ -66,6 +67,7 @@ export function DashboardPage() {
         { label: 'O‘qishga ajratilgan', value: `${data.total_study_minutes}`, unit: 'daqiqa', icon: IconClock, hint: 'Qayd etilgan umumiy vaqt' },
       ].map(stat => <Panel key={stat.label} className="p-4 sm:p-5"><div className="flex items-center justify-between gap-2"><p className="text-[11px] text-mist-500">{stat.label}</p><stat.icon className="size-4 shrink-0 text-brand-300" /></div><p className="mt-4 text-3xl font-semibold tracking-tight text-mist-50">{stat.value} <span className="text-xs font-normal tracking-normal text-mist-500">{stat.unit}</span></p><p className="mt-2 text-[10px] text-mist-600">{stat.hint}</p></Panel>)}
     </div>
+    <ProgressOverview />
     <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1.85fr)_minmax(260px,1fr)]">
       <div className="min-w-0 space-y-6">
         <section><SectionTitle title="Bugun nimani mashq qilamiz?" subtitle="Bir yo‘nalishni tanlang va mashg‘ulotga kirishing." /><div className="mt-5 grid gap-3 sm:grid-cols-2">

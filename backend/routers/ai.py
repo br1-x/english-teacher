@@ -56,11 +56,12 @@ from prompts import (
     parse_test_json,
 )
 from schemas import (
-    ChatRequest, ChatResponse, VocabularySuggestRequest, VocabularySuggestResponse,
-    VocabularySentenceRequest, VocabularySentenceResponse, VocabularyImageResponse,
+    ChatRequest, ChatResponse, VocabularySuggestRequest, VocabularySuggestResponse, VocabularySuggestion,
+    VocabularySentenceRequest, VocabularySentenceResponse, VocabularyImageResponse, ReadingVocabularyRequest,
 )
 from services.vocabulary_images import find_image, remember_query
 from services.vocabulary import build_vocabulary_prompt, parse_vocabulary
+from services import wisdom
 from services.ollama_client import OllamaError, ollama
 
 logger = logging.getLogger(__name__)
@@ -466,6 +467,10 @@ async def vocabulary_suggest(
     user: User = Depends(get_current_user),
 ) -> VocabularySuggestResponse:
     """Tavsiyalar holatsiz; faqat o'quvchi tanlagan so'zlar bankka yoziladi."""
+    if req.mode == 'lookup':
+        entry = await wisdom.lookup(req.context)
+        if entry and entry['translation_uz']:
+            return VocabularySuggestResponse(items=[entry], model='Wisdom')
     system, prompt = build_vocabulary_prompt(req.context, req.mode, req.difficulty)
     try:
         raw = await ollama.chat(
@@ -480,9 +485,30 @@ async def vocabulary_suggest(
         raise HTTPException(status_code=502, detail="Foydali so'zlar tuzilmadi. Qayta urinib ko'ring.")
     if req.mode == "lookup":
         items = items[:1]
+    items = [wisdom.enrich(item, await wisdom.lookup(item['word'])) for item in items]
     for item in items:
         remember_query(item["word"], item.get("image_query", ""))
     return VocabularySuggestResponse(items=items, model=settings.active_model)
+
+
+@router.post('/reading/vocabulary', response_model=VocabularySuggestResponse, summary='Reading matnidagi foydali so‘zlar')
+async def reading_vocabulary(req: ReadingVocabularyRequest, user: User = Depends(get_current_user)):
+    from services.reading_vocabulary import build_reading_vocabulary_prompt, parse_reading_vocabulary
+    system, prompt = build_reading_vocabulary_prompt(req.passage, req.difficulty)
+    try:
+        raw = await ollama.chat([{'role': 'system', 'content': system}, {'role': 'user', 'content': prompt}],
+                                temperature=0.2, num_predict=3500)
+    except OllamaError as exc:
+        raise HTTPException(503, str(exc)) from exc
+    items = parse_reading_vocabulary(raw or '', req.passage)
+    if not items:
+        raise HTTPException(502, 'Matndagi so‘zlar tahlil qilinmadi. Qayta urinib ko‘ring.')
+    return VocabularySuggestResponse(items=items, model=settings.active_model)
+
+
+@router.get('/vocabulary/dictionary', response_model=VocabularySuggestion | None)
+async def vocabulary_dictionary(word: str = Query(..., min_length=1, max_length=120)):
+    return await wisdom.lookup(word)
 
 
 @router.get("/vocabulary/image", response_model=VocabularyImageResponse, summary="So'z ma'nosiga mos rasm")
