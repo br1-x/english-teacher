@@ -1,0 +1,171 @@
+#!/usr/bin/env python3
+"""One-command, password-protected ngrok access for a Linux development machine."""
+import getpass
+import base64
+import json
+import shutil
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+LOCAL = ROOT / '.tunnel'
+CREDENTIALS = LOCAL / 'credentials.json'
+POLICY = LOCAL / 'policy.json'
+UNIT = 'selfeng-phone-tunnel'
+
+
+def command(*args, check=True):
+    return subprocess.run(args, cwd=ROOT, text=True, capture_output=True, check=check)
+
+
+def active():
+    return command('systemctl', '--user', 'is-active', '--quiet', UNIT, check=False).returncode == 0
+
+
+def read_json(url):
+    with urllib.request.urlopen(url, timeout=3) as response:
+        return json.load(response)
+
+
+def public_url():
+    try:
+        tunnels = read_json('http://127.0.0.1:4040/api/tunnels')['tunnels']
+        return next((row['public_url'] for row in tunnels
+                     if row.get('public_url', '').startswith('https://')
+                     and row.get('config', {}).get('addr', '').rstrip('/') == 'http://127.0.0.1:8000'), None)
+    except (OSError, ValueError, KeyError):
+        return None
+
+
+def save_private(path, value):
+    LOCAL.mkdir(mode=0o700, exist_ok=True)
+    LOCAL.chmod(0o700)
+    # Create with private permissions before writing credentials.
+    import os
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, 'w') as output:
+        json.dump(value, output, indent=2)
+    path.chmod(0o600)
+
+
+def configure():
+    username = input('Tunnel login: ').strip()
+    password = getpass.getpass('Tunnel parol: ')
+    if not username or ':' in username or not password:
+        raise ValueError('Login va parolni kiriting. Loginda : belgisi bo‘lmasin.')
+    save_private(CREDENTIALS, {'username': username, 'password': password})
+    print('Login va parol saqlandi.')
+
+
+def credentials():
+    if not CREDENTIALS.exists():
+        configure()
+    data = json.loads(CREDENTIALS.read_text())
+    if not data.get('username') or ':' in data['username'] or not data.get('password'):
+        raise ValueError('Login/parolni qayta sozlang: ./tunnel configure')
+    return data
+
+
+def show(url, data):
+    print(f'\nTelefonda oching: {url}/app/')
+    print(f'Login: {data["username"]}')
+    print(f'Parol: {data["password"]}')
+    print('\nTunnelni yopish: ./tunnel stop')
+
+
+def stop():
+    command('systemctl', '--user', 'stop', UNIT, check=False)
+    if active():
+        raise ValueError('Tunnelni yopib bo‘lmadi. ./tunnel status bilan tekshiring.')
+    print('Tunnel yopildi.')
+
+
+def start():
+    if not shutil.which('ngrok'):
+        raise ValueError('ngrok o‘rnatilmagan. Avval ngrok o‘rnating va hisobingizni ulang.')
+    data = credentials()
+    if active():
+        url = public_url()
+        if url:
+            show(url, data)
+            return
+        raise ValueError('Tunnel hali ulanmoqda. Birozdan keyin ./tunnel status bajaring.')
+    try:
+        read_json('http://127.0.0.1:8000/api/health')
+    except (OSError, ValueError):
+        print('Ilova ishga tushirilmoqda…', flush=True)
+        command('docker', 'compose', 'up', '-d', '--no-build', 'backend')
+        for _ in range(30):
+            try:
+                read_json('http://127.0.0.1:8000/api/health')
+                break
+            except (OSError, ValueError):
+                time.sleep(1)
+        else:
+            raise ValueError('Ilova ochilmadi. docker compose logs backend bilan tekshiring.')
+    # Issue a standard browser Basic challenge while honoring the user's chosen
+    # credentials, including passwords shorter than ngrok's built-in minimum.
+    authorization = 'Basic ' + base64.b64encode((data['username'] + ':' + data['password']).encode()).decode()
+    save_private(POLICY, {'on_http_request': [{
+        'expressions': ["!('authorization' in req.headers && " + json.dumps(authorization)
+                        + " in req.headers['authorization'])"],
+        'actions': [{'type': 'custom-response', 'config': {
+            'status_code': 401, 'body': 'Login va parolni kiriting.',
+            'headers': {'www-authenticate': 'Basic realm="SelfENG", charset="UTF-8"',
+                        'cache-control': 'no-store', 'content-type': 'text/plain; charset=utf-8'}
+        }}]
+    }]})
+    print('Parolli HTTPS tunnel ochilmoqda…', flush=True)
+    command('systemd-run', '--user', '--unit=' + UNIT, '--collect',
+            '--property=Restart=on-failure', '--property=RestartSec=5',
+            shutil.which('ngrok'), 'http', 'http://127.0.0.1:8000',
+            '--traffic-policy-file', str(POLICY), '--inspect=false', '--log', 'stdout', '--log-format', 'json')
+    for _ in range(25):
+        url = public_url()
+        if active() and url:
+            show(url, data)
+            return
+        time.sleep(1)
+    command('systemctl', '--user', 'stop', UNIT, check=False)
+    raise ValueError('Tunnel ulanmagan. Tekshiring: journalctl --user -u selfeng-phone-tunnel -n 20')
+
+
+def main():
+    action = sys.argv[1] if len(sys.argv) > 1 else 'start'
+    if action in ('-h', '--help', 'help'):
+        print('Ochish: ./tunnel\nYopish: ./tunnel stop\nHolat: ./tunnel status\nQayta ochish: ./tunnel restart\nLogin/parol: ./tunnel configure')
+        return
+    if action not in ('start', 'stop', 'status', 'restart', 'configure'):
+        raise ValueError('Noma’lum buyruq. Yordam: ./tunnel --help')
+    if not shutil.which('systemd-run'):
+        raise ValueError('Bu yordamchi Linux va systemd foydalanuvchi xizmatini talab qiladi.')
+    if action == 'stop':
+        stop()
+    elif action == 'status':
+        url = public_url() if active() else None
+        if url:
+            show(url, credentials())
+        else:
+            print('Tunnel yopiq yoki hali ulanmoqda. Ochish: ./tunnel')
+    elif action == 'configure':
+        configure()
+        if active():
+            stop()
+            start()
+    else:
+        if action == 'restart':
+            stop()
+        start()
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        message = error.stderr.strip() if isinstance(error, subprocess.CalledProcessError) else str(error)
+        print('Xato: ' + message, file=sys.stderr)
+        sys.exit(1)

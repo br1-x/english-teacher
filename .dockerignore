@@ -1,6 +1,7 @@
 # Private configuration and version control
 .git
 .env
+.tunnel
 .env.*
 !.env.example
 

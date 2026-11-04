@@ -1,5 +1,6 @@
 # Private configuration and learner data
 .env
+.tunnel/
 .env.*
 !.env.example
 data/

@@ -86,6 +86,30 @@ their own installation. No account registration service is required.
 **Full instructions:** [Windows, Linux, native development, package installation,
 updates and troubleshooting](docs/SETUP.md).
 
+## Open the app on your phone
+
+On Linux with systemd, an installed ngrok agent and a configured ngrok account,
+run this from the project directory:
+
+```sh
+./tunnel
+```
+
+The helper starts the existing backend image if needed, opens a password-protected
+HTTPS tunnel and prints the phone URL and credentials. The first run asks for a
+username and password. The tunnel keeps running when you close the terminal;
+keep the computer awake and connected to the internet.
+
+```sh
+./tunnel stop       # Close phone access
+./tunnel status     # Show the current URL
+./tunnel restart    # Reconnect
+./tunnel configure  # Change the username/password
+```
+
+Credentials and traffic policies stay in the local `.tunnel/` directory, excluded
+from Git and Docker build contexts.
+
 ## AI and internet access
 
 Choose Groq, Mistral or Ollama for the tutor and generated exercises. Provider
