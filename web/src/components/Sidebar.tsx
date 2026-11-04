@@ -18,7 +18,8 @@ function SystemStatus() {
       </summary>
       <div className="mt-3 space-y-2 border-t border-line/10 pt-3 leading-relaxed text-mist-500">
         {state.kind === 'ready' ? <>
-          <p>AI ({state.data.ollama.provider === 'mistral' ? 'Mistral' : state.data.ollama.provider === 'groq' ? 'Groq' : 'Ollama'}): {state.data.ollama.reachable && state.data.ollama.model_available ? 'tayyor' : 'hozircha mavjud emas'}</p>
+          <p>AI ({state.data.ollama.provider === 'dahl' ? 'Dahl' : state.data.ollama.provider === 'openrouter' ? 'OpenRouter' : state.data.ollama.provider === 'mistral' ? 'Mistral' : state.data.ollama.provider === 'groq' ? 'Groq' : 'Ollama'}): {state.data.ollama.reachable && state.data.ollama.model_available ? 'tayyor' : 'hozircha mavjud emas'}</p>
+          {state.data.ollama.provider === 'dahl' && state.data.ollama.available_tokens !== undefined && <p>Qolgan tokenlar: {state.data.ollama.available_tokens.toLocaleString('uz-UZ')}</p>}
           <p>Ovoz tanish: {state.data.whisper.loaded ? 'tayyor' : 'yuklanmoqda'}</p>
           <p>Ma’lumotlar bazasi: {state.data.database.connected ? 'ulangan' : 'ulanmagan'}</p>
         </> : <p>{state.kind === 'error' ? 'Serverga ulanib bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.' : 'Holat yuklanmoqda…'}</p>}

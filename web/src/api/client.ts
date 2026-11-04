@@ -23,7 +23,8 @@ export interface HealthResponse {
   version: string
   student_name: string
   ollama: {
-    provider?: 'ollama' | 'groq' | 'mistral'
+    provider?: 'ollama' | 'groq' | 'mistral' | 'openrouter' | 'dahl'
+    available_tokens?: number
     reachable: boolean
     model: string
     model_available: boolean

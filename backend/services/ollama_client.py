@@ -1,5 +1,5 @@
 """
-LLM (Ollama, Groq yoki Mistral API) bilan ishlash uchun async klient.
+LLM (Ollama, Groq, Mistral, OpenRouter yoki Dahl) uchun async klient.
 
 Nega `/api/chat` va `/api/generate` ikkalasi ham?
   - `/api/chat`  — ko'p bosqichli suhbat uchun (rollar: system/user/assistant).
@@ -10,13 +10,14 @@ Nega `/api/chat` va `/api/generate` ikkalasi ham?
 
 Streaming formati:
   - Ollama: NDJSON (har bir qatorda bitta JSON obyekt)
-  - Groq/Mistral (OpenAI-compatible): Server-Sent Events (`data: {...}`)
+  - Groq/Mistral/OpenRouter/Dahl: Server-Sent Events (`data: {...}`)
 """
 
 from __future__ import annotations
 
 import json
 import logging
+from urllib.parse import urljoin
 from collections.abc import AsyncIterator
 from typing import Any
 
@@ -28,11 +29,45 @@ logger = logging.getLogger(__name__)
 
 
 class OllamaError(RuntimeError):
-    """LLM (Ollama, Groq yoki Mistral) bilan aloqada yuz bergan xatolik."""
+    """Tanlangan LLM provayderi bilan aloqa xatosi."""
+
+
+class _ThinkFilter:
+    """Remove inline reasoning tags, including tags split across SSE chunks."""
+
+    def __init__(self):
+        self.buffer = ''
+        self.inside = False
+
+    def feed(self, text: str) -> str:
+        self.buffer += text
+        output = ''
+        while self.buffer:
+            marker = '</think>' if self.inside else '<think>'
+            position = self.buffer.find(marker)
+            if position >= 0:
+                if not self.inside:
+                    output += self.buffer[:position]
+                self.buffer = self.buffer[position + len(marker):]
+                self.inside = not self.inside
+                continue
+            keep = max((size for size in range(1, len(marker))
+                        if self.buffer.endswith(marker[:size])), default=0)
+            ready = self.buffer[:-keep] if keep else self.buffer
+            if not self.inside:
+                output += ready
+            self.buffer = self.buffer[-keep:] if keep else ''
+            break
+        return output
+
+    def finish(self) -> str:
+        output = '' if self.inside else self.buffer
+        self.buffer = ''
+        return output
 
 
 class OllamaClient:
-    """Ollama, Groq va Mistral API serveriga async klient."""
+    """Ollama, Groq, Mistral, OpenRouter va Dahl uchun yagona klient."""
 
     def __init__(self, base_url: str | None = None, timeout: float | None = None) -> None:
         self.base_url = (base_url or settings.ollama_base_url).rstrip("/")
@@ -45,28 +80,40 @@ class OllamaClient:
     @property
     def is_remote(self) -> bool:
         """API kaliti yo'q bo'lsa ham tanlangan provayder o'zgarmaydi."""
-        return settings.llm_provider.lower() in {"groq", "mistral"}
+        return settings.llm_provider.lower() in {"groq", "mistral", "openrouter", 'dahl'}
 
     @property
     def provider_label(self) -> str:
-        return "Mistral" if settings.llm_provider.lower() == "mistral" else "Groq"
+        return {'mistral': 'Mistral', 'groq': 'Groq', 'openrouter': 'OpenRouter', 'dahl': 'Dahl'}.get(settings.llm_provider.lower(), 'Ollama')
 
     @property
     def api_base_url(self) -> str:
+        if settings.llm_provider.lower() == 'dahl':
+            return settings.dahl_base_url.rstrip('/')
+        if settings.llm_provider.lower() == 'openrouter':
+            return settings.openrouter_base_url.rstrip('/')
         url = settings.mistral_base_url if settings.llm_provider.lower() == "mistral" else settings.groq_base_url
         return url.rstrip("/")
 
     def _api_headers(self) -> dict[str, str]:
-        key = settings.mistral_api_key if settings.llm_provider.lower() == "mistral" else settings.groq_api_key
+        provider = settings.llm_provider.lower()
+        key = getattr(settings, f'{provider}_api_key')
         if not key.strip():
-            variable = "MISTRAL_API_KEY" if settings.llm_provider.lower() == "mistral" else "GROQ_API_KEY"
+            variable = provider.upper() + '_API_KEY'
             raise OllamaError(f"{self.provider_label}: {variable} kiritilmagan. .env faylida sozlang.")
-        return {"Authorization": f"Bearer {key.strip()}", "Content-Type": "application/json"}
+        headers = {"Authorization": f"Bearer {key.strip()}", "Content-Type": "application/json"}
+        if provider == 'openrouter':
+            headers['X-OpenRouter-Title'] = 'SelfENG'
+        return headers
 
     def _api_error(self, response: httpx.Response, body: str) -> str:
+        if settings.llm_provider.lower() == 'dahl' and response.status_code == 402:
+            return 'Dahl kalitidagi tokenlar tugagan yoki ajratilmagan (402). Account → API keys → Allocate tokens bo‘limini tekshiring.'
         if response.status_code == 429:
             wait = response.headers.get("retry-after")
             retry = f" {wait} soniyadan keyin qayta urinib ko'ring." if wait and wait.isdigit() else " Birozdan keyin qayta urinib ko'ring yoki hisob limitini tekshiring."
+            if settings.llm_provider.lower() == 'dahl':
+                return 'Dahl modeli band yoki parallel so‘rovlar limiti (429).' + retry
             return f"{self.provider_label} API limiti tugadi (429)." + retry
         return f"{self.provider_label} API {response.status_code}: {body[:400]}"
 
@@ -106,7 +153,7 @@ class OllamaClient:
     async def health(self) -> dict[str, Any]:
         """
         Server tirikmi va kerakli model bormi — tekshiradi.
-        Mistral, Groq yoki Ollama holatini qaytaradi.
+        Tanlangan provayder va model holatini qaytaradi.
         Xato tashlamaydi, natijani har doim qaytaradi (UI uchun qulay).
         """
         if self.is_remote:
@@ -120,6 +167,18 @@ class OllamaClient:
             }
             try:
                 async with httpx.AsyncClient(timeout=httpx.Timeout(10.0)) as client:
+                    if settings.llm_provider.lower() == 'openrouter':
+                        # Its model catalogue is public, so check the key itself
+                        # before reporting the configured provider as ready.
+                        key_response = await client.get(f'{self.api_base_url}/key', headers=self._api_headers())
+                        key_response.raise_for_status()
+                    if settings.llm_provider.lower() == 'dahl':
+                        balance_response = await client.get(urljoin(self.api_base_url, '/tokens/current'), headers=self._api_headers())
+                        balance_response.raise_for_status()
+                        balance = balance_response.json()['available_tokens']
+                        result['available_tokens'] = balance
+                        if not isinstance(balance, (int, float)) or balance <= 0:
+                            raise OllamaError('Dahl kalitiga token ajratilmagan. Account → API keys → Allocate tokens bo‘limini tekshiring.')
                     resp = await client.get(
                         f"{self.api_base_url}/models",
                         headers=self._api_headers(),
@@ -235,8 +294,9 @@ class OllamaClient:
             if stop:
                 payload["stop"] = stop
 
+            reasoning_filter = _ThinkFilter() if settings.llm_provider.lower() == 'dahl' else None
             try:
-                timeout = httpx.Timeout(connect=10.0, read=90.0, write=15.0, pool=10.0)
+                timeout = httpx.Timeout(connect=10.0, read=self.timeout if settings.llm_provider.lower() == 'dahl' else 90.0, write=15.0, pool=10.0)
                 async with httpx.AsyncClient(timeout=timeout) as client:
                     async with client.stream(
                         "POST",
@@ -262,9 +322,15 @@ class OllamaClient:
                                     delta = choices[0].get("delta", {})
                                     piece = delta.get("content", "")
                                     if piece:
-                                        yield piece
+                                        visible = reasoning_filter.feed(piece) if reasoning_filter else piece
+                                        if visible:
+                                            yield visible
                             except json.JSONDecodeError:
                                 continue
+                        if reasoning_filter:
+                            remaining = reasoning_filter.finish()
+                            if remaining:
+                                yield remaining
             except httpx.RequestError as exc:
                 raise OllamaError(f"{self.provider_label} API bilan aloqa uzildi: {exc}") from exc
             return
@@ -319,6 +385,11 @@ class OllamaClient:
         Test generatsiyasi va javoblarni tekshirish uchun ishlatiladi:
         u yerda JSON butun bo'lishi shart, bo'lak-bo'lak kerak emas.
         """
+        if settings.llm_provider.lower() == 'dahl':
+            # Use the gateway's SSE transport even for JSON callers. It keeps
+            # the connection active while a reasoning model prepares a reply.
+            return ''.join([piece async for piece in self.chat_stream(
+                messages, temperature=temperature, num_predict=num_predict, stop=stop)]).strip()
         if self.is_remote:
             payload: dict[str, Any] = {
                 "model": settings.active_model,
@@ -342,10 +413,13 @@ class OllamaClient:
                     if resp.status_code >= 400:
                         raise OllamaError(self._api_error(resp, resp.text))
                     data = resp.json()
+                    if data.get('error'):
+                        raise OllamaError(f"{self.provider_label} API xatosi: {str(data['error'])[:400]}")
                     choices = data.get("choices", [])
                     if not choices:
                         return ""
-                    return choices[0].get("message", {}).get("content", "")
+                    content = choices[0].get("message", {}).get("content", "") or ''
+                    return content
             except httpx.RequestError as exc:
                 raise OllamaError(f"{self.provider_label} API ga ulanib bo'lmadi: {exc}") from exc
 

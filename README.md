@@ -69,7 +69,7 @@ your computer separately.
    ```
 
 4. Set an AI provider and your own API key in `.env`. The default provider is
-   Groq; Mistral and local Ollama are also supported. See
+   Groq; Mistral, OpenRouter, Dahl and local Ollama are also supported. See
    [provider configuration](docs/SETUP.md#choose-an-ai-provider).
 5. Start the tutor:
 
@@ -112,7 +112,7 @@ from Git and Docker build contexts.
 
 ## AI and internet access
 
-Choose Groq, Mistral or Ollama for the tutor and generated exercises. Provider
+Choose Groq, Mistral, OpenRouter, Dahl or Ollama for the tutor and generated exercises. Provider
 model access, API pricing and rate limits depend on your account. Available model
 IDs can change; check your provider's model list when configuring `.env`.
 

@@ -38,7 +38,7 @@ class Settings(BaseSettings):
     vocabulary_image_min_similarity: float = 0.23
 
     # ------------------------------------------------------------- LLM Provayder
-    # "groq", "mistral" yoki "ollama". Agar "groq" bo'lsa, onlayn Groq API ishlatiladi.
+    # "groq", "mistral", "openrouter", "dahl" yoki "ollama".
     llm_provider: str = "groq"
     groq_api_key: str = ""
     groq_model: str = "qwen/qwen3.8-27b"
@@ -46,6 +46,12 @@ class Settings(BaseSettings):
     mistral_api_key: str = ""
     mistral_model: str = "mistral-large-2512"
     mistral_base_url: str = "https://api.mistral.ai/v1"
+    openrouter_api_key: str = ""
+    openrouter_model: str = "openrouter/free"
+    openrouter_base_url: str = "https://openrouter.ai/api/v1"
+    dahl_api_key: str = ""
+    dahl_model: str = "MiniMaxAI/MiniMax-M2.7"
+    dahl_base_url: str = "https://inference.dahl.global/v1"
 
     # ----------------------------------------------------------------- Ollama
     ollama_base_url: str = "http://ollama:11434"
@@ -64,6 +70,10 @@ class Settings(BaseSettings):
     @property
     def active_model(self) -> str:
         """Hozirgi faol model nomi (provayderga qarab)."""
+        if self.llm_provider.lower() == "dahl":
+            return self.dahl_model
+        if self.llm_provider.lower() == "openrouter":
+            return self.openrouter_model
         if self.llm_provider.lower() == "mistral":
             return self.mistral_model
         if self.llm_provider.lower() == "groq":

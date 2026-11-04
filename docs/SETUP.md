@@ -149,6 +149,46 @@ MISTRAL_MODEL=mistral-small-latest
 Choose a different available chat model if necessary. The Groq fields are unused
 when Mistral is selected.
 
+### OpenRouter
+
+Create an API key in [OpenRouter settings](https://openrouter.ai/settings/keys).
+Set these values in `.env`:
+
+```dotenv
+LLM_PROVIDER=openrouter
+OPENROUTER_API_KEY=replace_with_your_key
+OPENROUTER_MODEL=openrouter/free
+OPENROUTER_BASE_URL=https://openrouter.ai/api/v1
+```
+
+`openrouter/free` routes requests to available free models. You can choose an
+explicit model ID from the [OpenRouter model catalogue](https://openrouter.ai/models)
+instead. Model capabilities, output quality, availability and limits vary.
+OpenRouter still has its own account/model limits; free models are not unlimited.
+Chat streaming, exercise generation, reading vocabulary and sentence feedback
+all use the selected provider. Switching providers does not erase study progress.
+
+See the [OpenRouter quickstart](https://openrouter.ai/docs/quickstart).
+
+### Dahl Inference
+
+Follow the [Dahl quickstart](https://inference.dahl.global/docs/quickstart/).
+The account's welcome grant goes into a pool; allocate tokens to an API key in
+the account page before calling inference. Configure:
+
+```dotenv
+LLM_PROVIDER=dahl
+DAHL_API_KEY=replace_with_your_key
+DAHL_MODEL=MiniMaxAI/MiniMax-M2.7
+DAHL_BASE_URL=https://inference.dahl.global/v1
+```
+
+For DeepSeek, set `DAHL_MODEL=deepseek-ai/DeepSeek-V4-Flash-0731`.
+Confirm the current IDs with `GET https://inference.dahl.global/v1/models`.
+The app's system status checks the authenticated key balance and shows remaining
+tokens. A zero balance requires allocation from the pool or a top-up.
+Inference needs the API key only; do not put the account fingerprint in app config.
+
 ### Ollama: local LLM
 
 Set the following in `.env`:
