@@ -19,6 +19,10 @@ Uzbek, with English exercises.
   exceeds your self-estimated A1–C1 level.
 - **Daily vocabulary:** at least 20 automatically assigned words, contextual
   pictures, pronunciation audio, typing practice, examples and your own sentences.
+  Daily quotas follow the saved study plan. After completing a set, add another
+  5 or 10 words, or a full plan-sized batch, repeatedly throughout the day.
+  Extra assignments and completion persist across reloads; the next day starts
+  with its planned quota. Retried requests do not append the same batch twice.
   The tutor selects words; exact matches in Wisdom supply dictionary translations,
   definitions, examples, pictures and British/American pronunciation. Missing entries
   or service outages keep the tutor's original content. Dictionary responses use

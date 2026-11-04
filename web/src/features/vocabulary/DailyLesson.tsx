@@ -19,14 +19,38 @@ export function DailyLesson() {
 
 function LessonQueue({ initial, onReload }: { initial: DailyVocabularyLesson; onReload: () => void }) {
   const [lesson, setLesson] = useState(initial)
+  const [extending, setExtending] = useState<5 | 10 | 'plan' | null>(null)
+  const [extendError, setExtendError] = useState<string | null>(null)
   const card = lesson.cards[0]
+  async function extend(count: 5 | 10 | null) {
+    if (extending !== null) return
+    setExtending(count ?? 'plan'); setExtendError(null)
+    try {
+      setLesson(await api.progress.extendDailyVocabulary(lesson.day, lesson.goal, count))
+    } catch (caught) {
+      setExtendError(caught instanceof Error ? caught.message : String(caught))
+    } finally { setExtending(null) }
+  }
   return <div className="space-y-5">
     <Panel className="space-y-4 p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="text-xl font-semibold text-mist-50">Bugungi {lesson.goal} ta so‘z</h2><p className="mt-2 text-sm text-mist-500">So‘zlar avtomatik tanlanib, bankka qo‘shiladi. Har birini besh bosqichda mashq qilasiz.</p></div><span className="rounded-xl bg-brand-500/10 px-4 py-2 text-lg font-semibold text-brand-200">{lesson.completed} / {lesson.goal}</span></div>
       <div role="progressbar" aria-label="Kunlik so‘z mashqlari" aria-valuemin={0} aria-valuemax={lesson.goal} aria-valuenow={lesson.completed} className="h-2 overflow-hidden rounded-full bg-mist-50/5"><div className="h-full bg-brand-400 transition-all" style={{ width: `${Math.min(100, lesson.completed / lesson.goal * 100)}%` }} /></div>
+      <p className="text-sm text-mist-400">Kunlik reja: {Math.min(lesson.completed, lesson.planned_goal)} / {lesson.planned_goal}{lesson.goal > lesson.planned_goal && ` · qo‘shimcha mashqlar: ${Math.max(0, lesson.completed - lesson.planned_goal)} / ${lesson.goal - lesson.planned_goal}`}</p>
       <p className="text-xs text-mist-500">{lesson.day} · Kun Toshkent vaqti bilan yangilanadi. Natijangiz avtomatik saqlanadi.</p>
     </Panel>
-    {card ? <WordLesson key={card.id} card={card} day={lesson.day} onNext={setLesson} onReload={onReload} /> : <Panel className="space-y-4 p-7"><IconCheck className="size-9 text-ok-400" /><h3 className="text-xl font-semibold text-mist-50">Bugungi {lesson.completed} ta so‘z mashqi bajarildi!</h3><p className="text-sm text-mist-500">Rasm, talaffuz, yozish va mustaqil gap tuzish tugallandi. Ertaga yangi kunlik dars ochiladi; hozir “Takrorlash” bo‘limida davom etishingiz mumkin.</p><Button variant="outline" onClick={onReload}>Kunlik holatni yangilash</Button></Panel>}
+    {card ? <WordLesson key={card.id} card={card} day={lesson.day} onNext={setLesson} onReload={onReload} /> : <Panel className="space-y-5 p-7">
+      <IconCheck className="size-9 text-ok-400" />
+      <h3 className="text-xl font-semibold text-mist-50">Bugungi {lesson.completed} ta so‘z mashqi bajarildi!</h3>
+      <p className="text-sm leading-relaxed text-mist-500">Davom etishingiz mumkin. Yana 5 yoki 10 ta, yoki kunlik rejangizdagi {lesson.planned_goal} ta so‘z miqdorida yangi so‘zlar qo‘shing. Har safar yangi to‘plamni tugatgach, yana davom etasiz.</p>
+      <div className="flex flex-wrap gap-3">
+        <Button variant="outline" disabled={extending !== null} loading={extending === 5} onClick={() => void extend(5)}>Yana 5 ta so‘z</Button>
+        <Button variant="outline" disabled={extending !== null} loading={extending === 10} onClick={() => void extend(10)}>Yana 10 ta so‘z</Button>
+        <Button disabled={extending !== null} loading={extending === 'plan'} onClick={() => void extend(null)}>Reja bo‘yicha +{lesson.planned_goal} ta</Button>
+      </div>
+      {extending !== null && <p role="status" className="text-sm text-mist-500">Darajangizga mos yangi so‘zlar va lug‘at ma’lumotlari tayyorlanmoqda…</p>}
+      {extendError && <ErrorBox message={extendError} onRetry={onReload} />}
+      <Button variant="ghost" disabled={extending !== null} onClick={onReload}>Kunlik holatni yangilash</Button>
+    </Panel>}
   </div>
 }
 

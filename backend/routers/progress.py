@@ -38,8 +38,8 @@ from database import get_session
 from deps import get_current_user
 from models import User, Vocabulary
 from crud import schedule_next_review
-from schemas import DailyVocabularyComplete, VocabularySentenceRequest
-from services.daily_vocabulary import assignments, lesson_day, prepare_daily, user_lock, GOAL
+from schemas import DailyVocabularyComplete, DailyVocabularyExtend, VocabularySentenceRequest
+from services.daily_vocabulary import assignments, lesson_day, prepare_daily, user_lock, GOAL, daily_plan, DailyVocabularyUnavailable
 from schemas import (
     LearningStatistics,
     ConversationOut,
@@ -238,19 +238,20 @@ async def mistakes(
 # =============================================================================
 
 
-def _daily_payload(rows, day):
-    return {"day": day.isoformat(), "goal": max(GOAL, len(rows)),
+def _daily_payload(rows, day, planned_goal=GOAL):
+    return {"day": day.isoformat(), "goal": max(planned_goal, len(rows)), "planned_goal": planned_goal,
             "completed": sum(row.completed for row, _ in rows),
             "cards": [_serialize_vocab(card) for row, card in rows if not row.completed]}
 
 
-@router.post("/vocabulary/daily", summary="Avtomatik kunlik 20 ta so'z")
+@router.post("/vocabulary/daily", summary="Rejaga mos kunlik so'zlar")
 async def daily_vocabulary(
     user: User = Depends(get_current_user), session: AsyncSession = Depends(get_session),
 ):
     from sqlalchemy.exc import IntegrityError
     async with user_lock(user.id):
         day = lesson_day()
+        goal, _ = await daily_plan(session, user)
         try:
             rows = await prepare_daily(session, user, day)
         except IntegrityError:
@@ -258,12 +259,42 @@ async def daily_vocabulary(
             user_id = user.id
             await session.rollback()
             rows = await assignments(session, user_id, day)
-            if len(rows) < GOAL:
+            if len(rows) < goal:
                 raise HTTPException(409, "Kunlik dars tayyorlanmoqda. Qayta urinib ko‘ring.")
-        from services.goal_plan import vocabulary_target
-        if len(rows) < vocabulary_target(user):
-            raise HTTPException(503, "20 ta so‘z hali to‘liq tayyorlanmadi. Qayta urinib ko‘ring.")
-        return _daily_payload(rows, day)
+        except DailyVocabularyUnavailable as exc:
+            await session.rollback()
+            raise HTTPException(503, str(exc)) from exc
+        return _daily_payload(rows, day, goal)
+
+
+@router.post('/vocabulary/daily/extend', summary='Yana 5, 10 yoki rejadagi miqdorcha so‘z qo‘shish')
+async def daily_extend(body: DailyVocabularyExtend, user: User = Depends(get_current_user),
+                       session: AsyncSession = Depends(get_session)):
+    from sqlalchemy.exc import IntegrityError
+    async with user_lock(user.id):
+        day = lesson_day()
+        if body.day != day:
+            raise HTTPException(409, 'Yangi kun boshlandi. Kunlik darsni yangilang.')
+        goal, _ = await daily_plan(session, user)
+        rows = await assignments(session, user.id, day)
+        target = body.expected_total + (body.count if body.count is not None else goal)
+        # Replaying a completed request cannot append another batch.
+        if len(rows) >= target:
+            return _daily_payload(rows, day, goal)
+        if len(rows) != body.expected_total or len(rows) < goal:
+            raise HTTPException(409, 'Kunlik ro‘yxat o‘zgardi. Holatni yangilab, qayta urinib ko‘ring.')
+        user_id = user.id
+        try:
+            rows = await prepare_daily(session, user, day, target=target, new_only=True)
+        except DailyVocabularyUnavailable as exc:
+            await session.rollback()
+            raise HTTPException(503, str(exc)) from exc
+        except IntegrityError as exc:
+            await session.rollback()
+            rows = await assignments(session, user_id, day)
+            if len(rows) < target:
+                raise HTTPException(409, 'Qo‘shimcha dars tayyorlanmoqda. Holatni yangilang.') from exc
+        return _daily_payload(rows, day, goal)
 
 
 @router.post("/vocabulary/daily/{card_id}/complete", summary="Kunlik so'z mashqini yakunlash")
@@ -276,12 +307,13 @@ async def daily_complete(
         if body.day != lesson_day():
             raise HTTPException(409, "Yangi kun boshlandi. Kunlik darsni yangilang.")
         rows = await assignments(session, user.id, body.day)
+        planned_goal, _ = await daily_plan(session, user)
         match = next(((r, c) for r, c in rows if c.id == card_id), None)
         if not match:
             raise HTTPException(404, "Bu so‘z bugungi darsga kiritilmagan.")
         row, card = match
         if row.completed:
-            return {**_daily_payload(rows, body.day), "correct": True,
+            return {**_daily_payload(rows, body.day, planned_goal), "correct": True,
                     "feedback_uz": "Bu so‘z mashqi allaqachon saqlangan.", "improved_sentence": row.sentence}
         if body.typed_word != card.word or body.typed_example != card.example_en:
             raise HTTPException(422, "So‘z va namunaviy gapni xatosiz yozib tugating.")
@@ -305,7 +337,7 @@ async def daily_complete(
                 await touch_activity(session, user)
             await session.commit()
             rows = await assignments(session, user.id, body.day)
-        return {**_daily_payload(rows, body.day), **feedback.model_dump()}
+        return {**_daily_payload(rows, body.day, planned_goal), **feedback.model_dump()}
 
 
 @router.get("/vocabulary", response_model=list[VocabularyCard], summary="Lug'at banki")

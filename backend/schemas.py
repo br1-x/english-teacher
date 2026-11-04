@@ -1040,6 +1040,12 @@ class VocabularyImageResponse(BaseModel):
     license: str | None = None
 
 
+class DailyVocabularyExtend(BaseModel):
+    day: dt.date
+    count: Literal[5, 10] | None = None
+    expected_total: int = Field(ge=0)
+
+
 class DailyVocabularyComplete(BaseModel):
     day: dt.date
     typed_word: str = Field(min_length=1, max_length=120)

@@ -8,8 +8,7 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from models import DailyVocabulary, GrammarProgress, TestResult, User, Vocabulary, WritingSubmission
-from services.daily_vocabulary import lesson_day
-from services.goal_plan import vocabulary_target
+from services.daily_vocabulary import lesson_day, daily_plan
 from services.grammar_course import TOPICS
 
 
@@ -54,6 +53,7 @@ async def learning_statistics(session: AsyncSession, user: User) -> dict:
         Vocabulary.user_id == user.id, Vocabulary.status == 'mastered'))
     today = (await session.scalars(select(DailyVocabulary).where(
         DailyVocabulary.user_id == user.id, DailyVocabulary.day == lesson_day()))).all()
+    planned_goal, _ = await daily_plan(session, user)
     grammar_done = await session.scalar(select(func.count(GrammarProgress.id)).where(
         GrammarProgress.user_id == user.id, GrammarProgress.completed_at.is_not(None),
         GrammarProgress.topic_id.in_([topic['id'] for topic in TOPICS])))
@@ -90,6 +90,6 @@ async def learning_statistics(session: AsyncSession, user: User) -> dict:
     listening = [trend(level, level, 'percent', grouped[level]) for level in levels]
     return dict(vocabulary=count_progress(learned, vocab_total), vocabulary_mastered=mastered,
                 vocabulary_today=count_progress(sum(row.completed for row in today),
-                                                max(vocabulary_target(user), len(today))),
+                                                max(planned_goal, len(today))),
                 grammar=count_progress(grammar_done, len(TOPICS)), writing=writing,
                 listening=listening, target_band=user.target_band)

@@ -520,6 +520,7 @@ export interface VocabularyCard {
 export interface DailyVocabularyLesson {
   day: string
   goal: number
+  planned_goal: number
   completed: number
   cards: VocabularyCard[]
 }
@@ -759,6 +760,11 @@ export const api = {
       get<VocabularyCard[]>(`/api/progress/vocabulary/due?limit=${limit}`),
 
     dailyVocabulary: () => post<DailyVocabularyLesson>('/api/progress/vocabulary/daily', {}),
+
+    extendDailyVocabulary: (day: string, expectedTotal: number, count: 5 | 10 | null) =>
+      post<DailyVocabularyLesson>('/api/progress/vocabulary/daily/extend', {
+        day, expected_total: expectedTotal, count,
+      }),
 
     completeDailyVocabulary: (cardId: number, body: {
       day: string; typed_word: string; typed_example: string; sentence: string; heard: true

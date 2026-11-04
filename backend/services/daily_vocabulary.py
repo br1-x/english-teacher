@@ -72,10 +72,23 @@ async def assignments(session: AsyncSession, user_id: int, day: dt.date):
     )).all())
 
 
-async def prepare_daily(session: AsyncSession, user: User, day: dt.date):
-    goal = vocabulary_target(user)
+class DailyVocabularyUnavailable(RuntimeError):
+    """A complete requested batch could not be prepared."""
+
+
+async def daily_plan(session: AsyncSession, user: User) -> tuple[int, str]:
+    """Use the saved plan's quota; profile settings are the fallback."""
     plan_day = await session.scalar(select(StudyPlanDay).where(StudyPlanDay.user_id == user.id, StudyPlanDay.is_completed.is_(False)).order_by(StudyPlanDay.day_number).limit(1))
-    topic = (plan_day.tasks or {}).get('vocabulary_topic', 'Daily English') if plan_day else 'Daily English'
+    tasks = (plan_day.tasks or {}) if plan_day else {}
+    quota = tasks.get('vocabulary_daily_goal')
+    goal = quota if isinstance(quota, int) and not isinstance(quota, bool) and quota > 0 else vocabulary_target(user)
+    return goal, str(tasks.get('vocabulary_topic') or 'Daily English')
+
+
+async def prepare_daily(session: AsyncSession, user: User, day: dt.date, *, target: int | None = None,
+                        new_only: bool = False):
+    planned_goal, topic = await daily_plan(session, user)
+    goal = target if target is not None else planned_goal
     rows = await assignments(session, user.id, day)
     if len(rows) >= goal:
         return rows
@@ -83,51 +96,62 @@ async def prepare_daily(session: AsyncSession, user: User, day: dt.date):
     selected = {row.card_id for row, _ in rows}
     # Unseen words first, then words whose review date has arrived.
     eligible = sorted((c for c in bank if c.id not in selected and c.example_en and c.translation_uz
-                       and (c.times_seen == 0 or c.due_at <= day)),
+                       and (c.times_seen == 0 or (not new_only and c.due_at <= day))),
                       key=lambda c: (c.times_seen != 0, c.due_at, c.id))
     chosen = eligible[:goal - len(rows)]
     missing = goal - len(rows) - len(chosen)
     if missing:
         known = {c.word for c in bank}
-        items = []
-        # The first lesson has clear, concrete starter words. Later lessons use the student's level.
         previous_lesson = await session.scalar(select(DailyVocabulary.id).where(
             DailyVocabulary.user_id == user.id, DailyVocabulary.day < day
         ).limit(1))
-        if previous_lesson is None:
-            items = [dict(word=w, translation_uz=t, phonetic=p, example_en=e) for w, t, p, e in STARTER]
-        else:
+        starters = [dict(word=w, translation_uz=t, phonetic=p, example_en=e) for w, t, p, e in STARTER]
+
+        async def add_items(items):
+            nonlocal missing
+            for item in items:
+                word = item['word'].strip().lower()
+                if word in known:
+                    continue
+                item = wisdom.enrich(item, await wisdom.lookup(word))
+                card = Vocabulary(user_id=user.id, word=word, translation_uz=item['translation_uz'],
+                                  example_en=item['example_en'], phonetic=item.get('phonetic', '')[:120],
+                                  definition_en=item.get('definition_en'), source='daily', topic=topic[:60], due_at=day)
+                session.add(card)
+                await session.flush()
+                remember_query(word, item.get('image_query', word))
+                chosen.append(card)
+                known.add(word)
+                missing -= 1
+                if not missing:
+                    break
+
+        # Keep the existing first lesson usable without a model.
+        if previous_lesson is None and not rows:
+            await add_items(starters)
+        # More words can be generated repeatedly, including on the first day.
+        for _ in range((missing + 29) // 30 + 2 if missing else 0):
+            batch_count = min(missing, 30)
             system, prompt = build_vocabulary_prompt(
                 f'Daily practical English. Topic: {topic}. Use short complete example sentences. Avoid these words: '
-                + ', '.join(sorted(known))[-12000:], 'vocabulary', user.level, count=GOAL)
+                + ', '.join(sorted(known))[-12000:], 'vocabulary', user.level, count=batch_count)
             try:
                 raw = await ollama.chat([{'role': 'system', 'content': system}, {'role': 'user', 'content': prompt}],
-                                        temperature=0.5, num_predict=6000)
-                items = parse_vocabulary(raw or '', limit=GOAL)
+                                        temperature=0.5, num_predict=max(2200, batch_count * 300))
+                await add_items(parse_vocabulary(raw or '', limit=batch_count))
             except OllamaError:
-                pass
-            items += [dict(word=w, translation_uz=t, phonetic=p, example_en=e) for w, t, p, e in STARTER]
-        for item in items:
-            word = item['word'].strip().lower()
-            if word in known:
-                continue
-            item = wisdom.enrich(item, await wisdom.lookup(word))
-            card = Vocabulary(user_id=user.id, word=word, translation_uz=item['translation_uz'],
-                              example_en=item['example_en'], phonetic=item.get('phonetic', '')[:120],
-                              definition_en=item.get('definition_en'), source='daily', topic=topic[:60], due_at=day)
-            session.add(card)
-            await session.flush()
-            remember_query(word, item.get('image_query', word))
-            chosen.append(card)
-            known.add(word)
-            missing -= 1
+                break
             if not missing:
                 break
-        # If generation fails, keep the daily goal usable with existing words.
         if missing:
+            await add_items(starters)
+        # If generation fails, keep the daily goal usable with existing words.
+        if missing and not new_only:
             used = selected | {c.id for c in chosen}
             chosen += sorted((c for c in bank if c.id not in used and c.example_en and c.translation_uz),
                              key=lambda c: (c.due_at, c.id))[:missing]
+    if len(rows) + len(chosen) < goal:
+        raise DailyVocabularyUnavailable('Qo‘shimcha so‘zlar to‘liq tayyorlanmadi. Qayta urinib ko‘ring.')
     for card in chosen:
         session.add(DailyVocabulary(user_id=user.id, day=day, card_id=card.id, completed=False))
     await session.commit()
