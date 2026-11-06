@@ -386,6 +386,7 @@ class DailyVocabulary(Base):
     card_id: Mapped[int] = mapped_column(ForeignKey("vocabulary.id", ondelete="CASCADE"))
     completed: Mapped[bool] = mapped_column(Boolean, default=False)
     sentence: Mapped[str | None] = mapped_column(Text, nullable=True)
+    replaced_card_ids: Mapped[list[int]] = mapped_column(JSON, default=list, server_default='[]')
     __table_args__ = (UniqueConstraint("user_id", "day", "card_id", name="uq_daily_vocabulary"),)
 
 
@@ -415,6 +416,8 @@ class Vocabulary(Base):
     topic: Mapped[str | None] = mapped_column(String(60), nullable=True, index=True)
     # Qayerdan olingan: chat | reading | test | manual
     source: Mapped[str] = mapped_column(String(20), default="chat")
+    # Intended exercise level; NULL means a legacy/manual word was not classified.
+    level: Mapped[str | None] = mapped_column(String(4), nullable=True)
 
     # --- Oraliq takrorlash (SRS / SM-2 yengillashtirilgan) ---
     # new -> learning -> reviewing -> mastered

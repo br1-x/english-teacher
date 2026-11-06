@@ -52,10 +52,10 @@ function OptionRow({
   return (
     <label
       className={cn(
-        'flex cursor-pointer items-center gap-2.5 rounded-xl border px-3 py-2 transition',
+        'flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 transition focus-within:ring-2 focus-within:ring-brand-400/40',
         checked
           ? 'border-brand-400/50 bg-brand-500/10'
-          : 'border-transparent bg-mist-50/5 hover:bg-mist-50/10',
+          : 'border-line/10 bg-ink-950/15 hover:border-brand-400/40 hover:bg-mist-50/5',
         disabled && 'cursor-not-allowed opacity-70',
       )}
     >

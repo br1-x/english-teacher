@@ -35,6 +35,7 @@ async def database_scenario(callback):
 def test_daily_twenty_are_auto_added_and_same_after_reload(monkeypatch):
     monkeypatch.setattr(daily, 'remember_query', lambda *args: None)
     async def scenario(session, user):
+        user.level = 'A1'
         first = await daily.prepare_daily(session, user, dt.date(2026, 11, 3))
         second = await daily.prepare_daily(session, user, dt.date(2026, 11, 3))
         assert len(first) == len(second) == 20

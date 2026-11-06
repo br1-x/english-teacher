@@ -127,7 +127,7 @@ def test_daily_dictionary_fields_are_persisted_without_changing_word_selection(m
             await connection.run_sync(Base.metadata.create_all)
         try:
             async with async_sessionmaker(engine, expire_on_commit=False)() as session:
-                user = User(name='Dictionary tester')
+                user = User(name='Dictionary tester', level='A1')
                 session.add(user)
                 await session.commit()
                 day = dt.date(2026, 11, 4)

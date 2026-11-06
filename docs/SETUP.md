@@ -249,6 +249,14 @@ A plain `docker compose restart` does not reload Compose environment values.
    from **Vocabulary**; **Repetitor** opens the AI tutor.
 4. Use **Profil** (Profile) to update your goals or take another assessment.
 
+Daily vocabulary uses the learner's current CEFR profile level, including for
+word replacements. Each level has a separate starter/fallback pool. Higher-level
+lessons never fall back to the A1 object-word list. Cards show the intended
+exercise level; this is teaching guidance, not an official CEFR word rating.
+Changing profile level preserves today's assignments and completed work. Replace
+an unfinished word or start a new day's lesson to use the updated level. Legacy
+words without a recorded level remain in the word bank and review queue.
+
 Database migrations run automatically on backend startup. You do not need to
 create a database manually. Keep the terminal open only when following logs;
 `docker compose up -d` runs the application in the background.
@@ -270,6 +278,8 @@ docker compose --profile ollama down
 
 Do not add `--volumes` to the last command unless you intend to remove the
 model caches too.
+
+For a hardened single-host release, see [Production deployment](PRODUCTION.md).
 
 ## Data and backups
 

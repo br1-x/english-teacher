@@ -50,6 +50,7 @@ from services.plan import (  # noqa: E402
 )
 
 logger = logging.getLogger(__name__)
+from services.study_clock import study_day
 
 # Qiyinlik zinapoyasi — moslashuvchan o'qitish uchun.
 LEVEL_ORDER = ["A1", "A2", "B1", "B2", "C1"]
@@ -739,10 +740,12 @@ async def get_weak_areas(
     )
     measured = [s.skill for s in result.scalars().all() if s.accuracy < threshold and s.skill not in {"speaking", "fluency"}]
 
-    # O'lchangan natijalar birinchi, keyin o'zi aytganlari (takrorlanmasin).
+    learner = await session.get(User, user_id)
+    reported = learner.weak_areas if learner else []
+    # O'lchangan natijalar birinchi, keyin shu o‘quvchining diagnostikasi.
     combined: list[str] = []
-    for area in [*measured, *DEFAULT_WEAK_AREAS]:
-        if area not in combined:
+    for area in [*measured, *(reported or [])]:
+        if area not in combined and area not in {'speaking', 'fluency'}:
             combined.append(area)
 
     return combined[:limit]
@@ -786,7 +789,7 @@ async def get_progress_summary(session: AsyncSession, user: User) -> dict[str, A
     )
     due_today = await session.scalar(
         select(func.count(Vocabulary.id)).where(
-            Vocabulary.user_id == user.id, Vocabulary.due_at <= dt.date.today()
+            Vocabulary.user_id == user.id, Vocabulary.status != 'skipped', Vocabulary.due_at <= study_day()
         )
     )
     messages_count = await session.scalar(
@@ -879,7 +882,7 @@ async def upsert_vocabulary(
         ease=2.5,
         interval_days=0,
         repetitions=0,
-        due_at=dt.date.today(),  # yangi so'z darhol takrorlashga tayyor
+        due_at=study_day(),  # yangi so'z darhol takrorlashga tayyor
     )
     session.add(card)
     await session.commit()
@@ -919,7 +922,7 @@ def schedule_next_review(card: Vocabulary, quality: int) -> None:
 
     # Qiyinlik koeffitsienti (SM-2 formulasi).
     card.ease = max(1.3, card.ease + (0.1 - (5 - quality) * 0.08))
-    card.due_at = dt.date.today() + dt.timedelta(days=card.interval_days)
+    card.due_at = study_day() + dt.timedelta(days=card.interval_days)
 
 
 async def review_vocabulary(
@@ -949,7 +952,7 @@ async def get_due_vocabulary(
     """Bugun takrorlash kerak bo'lgan so'zlar."""
     result = await session.execute(
         select(Vocabulary)
-        .where(Vocabulary.user_id == user_id, Vocabulary.due_at <= dt.date.today())
+        .where(Vocabulary.user_id == user_id, Vocabulary.status != 'skipped', Vocabulary.due_at <= study_day())
         .order_by(Vocabulary.due_at.asc(), Vocabulary.times_seen.asc())
         .limit(limit)
     )
@@ -1271,6 +1274,7 @@ async def build_learning_context(session: AsyncSession, user: User) -> dict[str,
     skill_overview = await get_skill_overview(session, user.id)
     due_words = await get_due_vocabulary(session, user.id, limit=5)
     recent_tests = await get_recent_tests(session, user.id, limit=3)
+    recent_mistakes = await get_mistakes(session, user.id, limit=4)
 
     # Faqat o'lchangan ko'nikmalar (attempts > 0) haqida gapiramiz.
     measured = [s for s in skill_overview if s["attempts"] > 0]
@@ -1294,8 +1298,10 @@ async def build_learning_context(session: AsyncSession, user: User) -> dict[str,
         "estimated_band": user.estimated_band,
         "target_band": user.target_band,
         "skill_accuracy": {
-            s["skill"]: s["accuracy"] for s in measured if s["accuracy"] > 0
+            s["skill"]: s["accuracy"] for s in measured
         },
+        "recent_mistakes": [dict(prompt=m.prompt[:500], given=m.user_answer,
+                                 explanation=m.explanation_uz) for m in recent_mistakes],
         "due_vocabulary": [w.word for w in due_words],
         "recent_test_summary": [
             f"{t.skill} {t.difficulty}: {t.correct_count}/{t.total_questions} "

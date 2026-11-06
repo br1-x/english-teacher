@@ -16,34 +16,23 @@
  */
 
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 
 import { api } from '../../api/client.ts'
-import { IconArrowRight } from '../../components/icons.tsx'
+import { IconArrowRight, IconRefresh, IconTutor } from '../../components/icons.tsx'
+import { LearningHero } from '../../components/LearningUI.tsx'
 import { Button, ErrorBox, Loading, Panel } from '../../components/ui.tsx'
 import { useAsync } from '../../hooks/useAsync.ts'
-import { StudyPlanPanel } from '../progress/StudyPlanPanel.tsx'
 import { Turn } from './Turn.tsx'
 import { useChat } from './useChat.ts'
 
-/**
- * Bo'sh ekranda taklif qilinadigan savollar.
- *
- * Tasodifiy emas: uchtasi ham modelning kuchli tomonlariga tushadi
- * (grammatika tushuntirishi, lug'at, xatolar tahlili) va o'quvchi bir
- * marta bosish bilan "nima so'rashni bilmayman" holatidan chiqadi.
- */
-const SUGGESTIONS = [
-  'Present Perfect bilan Past Simple farqini tushuntir',
-  'Menga C1 darajali 5 ta foydali so\'zni misollar bilan ber',
-  'Writing Task 2 uchun kirish qismini qanday yozish kerak?',
-]
-
 export function TutorPage() {
   const summary = useAsync(() => api.progress.summary(), [])
-  const plan = useAsync(() => api.progress.plan(), [])
 
   const chat = useChat({ mode: 'chat' })
   const [draft, setDraft] = useState('')
+  const [rotation, setRotation] = useState(0)
+  const suggestions = useAsync(() => api.coach.suggestions(rotation), [rotation, chat.busy])
 
   const inputRef = useRef<HTMLTextAreaElement | null>(null)
   const bottomRef = useRef<HTMLDivElement | null>(null)
@@ -106,41 +95,16 @@ export function TutorPage() {
   }
 
   return (
-    <div className="animate-rise space-y-5">
-      <StudyPlanPanel summary={summary.state.data} plan={plan.state} />
+    <div className="animate-rise flex flex-col gap-5">
+      <div className="order-1">{chat.turns.length === 0 ? <LearningHero eyebrow={`Shaxsiy repetitor · ${summary.state.data.level}`} title={`${summary.state.data.student_name}, bugun nimani o‘rganamiz?`} description="Tavsiyalar testlaringizdagi xatolar, takrorlash vaqti kelgan so‘zlar va o‘quv yo‘lingizga qarab tanlanadi. Bitta savoldan boshlaymiz, javobingizga qarab davom etamiz." aside={<span className="learning-orbit" aria-hidden="true"><IconTutor className="size-10" /></span>} /> : <div className="flex items-center justify-between gap-3"><p className="text-sm text-mist-400">Shaxsiy mashg‘ulot · <span className="text-brand-300">{summary.state.data.level}</span></p><Link to="/grammar" className="text-xs text-brand-300">Grammar studio →</Link></div>}</div>
 
       {/* --- Suhbat --- */}
-      <div className="space-y-5">
-        {chat.turns.length === 0 && (
-          <Panel className="p-6">
-            <h2 className="text-lg font-semibold tracking-tight text-mist-50">
-              Salom, {summary.state.data.student_name}!
-            </h2>
-            <p className="mt-1 text-sm text-mist-400">
-              Nimanidir so'rang — tushuntiraman, misollar keltiraman va
-              bilimingizni darhol tekshiraman.
-            </p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {SUGGESTIONS.map((suggestion) => (
-                <button
-                  key={suggestion}
-                  type="button"
-                  onClick={() => {
-                    setDraft(suggestion)
-                    requestAnimationFrame(() => {
-                      autoGrow()
-                      inputRef.current?.focus()
-                    })
-                  }}
-                  className="rounded-xl border border-line/10 px-3 py-2 text-left text-sm
-                    text-mist-300 transition hover:border-brand-400/40 hover:bg-mist-50/5"
-                >
-                  {suggestion}
-                </button>
-              ))}
-            </div>
-          </Panel>
-        )}
+      <div className="order-3 space-y-5">
+        {chat.turns.length === 0 && <section className="space-y-4" aria-label="Shaxsiy savol tavsiyalari"><div className="flex items-center justify-between gap-3"><h3 className="text-sm font-semibold text-mist-200">Siz uchun keyingi qadamlar</h3><Button variant="ghost" onClick={() => setRotation(value => (value + 1) % 100000)} disabled={chat.busy}><IconRefresh className="size-3.5" />Boshqa tavsiyalar</Button></div>
+          {suggestions.state.kind === 'loading' && <Loading label="Natijalaringizga mos savollar tanlanmoqda…" />}
+          {suggestions.state.kind === 'error' && <ErrorBox message={suggestions.state.message} onRetry={suggestions.reload} />}
+          {suggestions.state.kind === 'ready' && <div className="grid gap-3 sm:grid-cols-2">{suggestions.state.data.suggestions.map(suggestion => <button type="button" className="suggestion-card" key={suggestion.id} onClick={() => { setDraft(''); void chat.send(suggestion.prompt) }}><span className="eyebrow text-brand-300">{suggestion.skill}</span><h3>{suggestion.title}</h3><p>{suggestion.reason}</p><span className="mt-4 flex items-center gap-2 text-xs font-medium text-brand-300">Shundan boshlaymiz<IconArrowRight className="size-3.5" /></span></button>)}</div>}
+        </section>}
 
         {chat.turns.map((turn) => (
           <Turn
@@ -152,17 +116,19 @@ export function TutorPage() {
         ))}
 
         <div ref={bottomRef} />
+        {chat.turns.length > 0 && !chat.busy && suggestions.state.kind === 'ready' && <Panel className="p-4"><div className="mb-3 flex items-center justify-between"><p className="text-xs text-mist-500">Davom etish uchun</p><button type="button" onClick={() => setRotation(value => (value + 1) % 100000)} className="text-xs text-brand-300">Yangilash</button></div><div className="flex flex-wrap gap-2">{suggestions.state.data.suggestions.slice(0, 3).map(item => <button type="button" key={item.id} onClick={() => fillDraft(item.prompt)} className="rounded-xl border border-line/10 px-3 py-2 text-left text-xs text-mist-300 hover:border-brand-400">{item.title} →</button>)}</div></Panel>}
       </div>
 
       {/* --- Kiritish maydoni --- */}
-      <div className="sticky bottom-0 z-20 -mx-4 border-t border-line/10 bg-ink-950/85 px-4 py-4 backdrop-blur-md lg:-mx-8 lg:px-8">
+      <div className={chat.turns.length === 0 ? "order-2 rounded-2xl border border-line/10 bg-ink-900 p-4" : "sticky bottom-0 z-20 order-4 -mx-4 border-t border-line/10 bg-ink-950/95 px-4 py-4 backdrop-blur-md lg:-mx-8 lg:px-8"}>
         <div className="mx-auto flex max-w-4xl items-end gap-2">
           <textarea
             ref={inputRef}
             value={draft}
             rows={1}
             spellCheck={false}
-            placeholder="Savolingizni yozing… (Enter — yuborish, Shift+Enter — yangi qator)"
+            aria-label="Repetitorga savol"
+            placeholder="Savolingizni yozing…"
             onChange={(event) => {
               setDraft(event.target.value)
               autoGrow()

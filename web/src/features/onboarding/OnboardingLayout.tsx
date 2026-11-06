@@ -11,9 +11,14 @@
  * yangilang.
  */
 
-import type { ReactNode } from 'react'
+import { createContext, useContext, type ReactNode } from 'react'
 
 import { Brand } from '../../components/Brand.tsx'
+
+const EmbeddedContext = createContext(false)
+export function EmbeddedOnboarding({ children }: { children: ReactNode }) {
+  return <EmbeddedContext.Provider value={true}>{children}</EmbeddedContext.Provider>
+}
 
 export const STEPS = [
   { key: 'profile', label: 'Tanishuv' },
@@ -86,16 +91,18 @@ export function OnboardingLayout({
   children: ReactNode
   footer?: ReactNode
 }) {
+  const embedded = useContext(EmbeddedContext)
+  const Content = embedded ? 'section' : 'main'
   return (
-    <div className="relative z-10 flex min-h-screen flex-col">
-      <header className="px-6 pt-10 pb-6">
+    <div className={`relative z-10 flex flex-col ${embedded ? '' : 'min-h-screen'}`}>
+      <header className={embedded ? 'pb-6' : 'px-6 pt-10 pb-6'}>
         <div className="mx-auto flex max-w-4xl flex-col items-center gap-6">
-          <Brand />
+          {!embedded && <Brand />}
           <StepIndicator current={current} />
         </div>
       </header>
 
-      <main className="flex-1 px-6 pb-10">
+      <Content className={`flex-1 pb-10 ${embedded ? '' : 'px-6'}`}>
         <div className="mx-auto w-full max-w-4xl">
           <div className="animate-rise text-center">
             <h1 className="text-2xl font-semibold tracking-tight text-mist-50 sm:text-3xl">
@@ -110,10 +117,10 @@ export function OnboardingLayout({
 
           <div className="animate-rise mt-8">{children}</div>
         </div>
-      </main>
+      </Content>
 
       {footer !== undefined && (
-        <footer className="panel sticky bottom-0 border-x-0 border-b-0 px-6 py-4">
+        <footer className="panel border-x-0 border-b-0 px-5 py-4 sm:sticky sm:bottom-0">
           <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-4">
             {footer}
           </div>

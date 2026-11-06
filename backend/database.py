@@ -108,6 +108,7 @@ def _upgrade_schema():
             differences = compare_metadata(MigrationContext.configure(connection), ModelsBase.metadata)
             allowed_tables = {'daily_vocabulary', 'learning_attempts', 'grammar_progress', 'auth_sessions'}
             allowed_columns = {('users', 'goal_type'), ('users', 'goal_days'), ('users', 'target_level'),
+                               ('daily_vocabulary', 'replaced_card_ids'),
                                ('study_plan', 'tasks'), ('listening_tests', 'transcript_segments'),
                                ('users', 'username'), ('users', 'password_hash')}
             for difference in differences:

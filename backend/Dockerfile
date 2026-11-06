@@ -7,13 +7,8 @@ FROM node:22-alpine AS web-builder
 WORKDIR /web
 
 # Avval faqat manifest — kod o'zgarganda npm qatlami keshda qoladi.
-COPY web/package.json ./
-
-# package-lock.json hali commit qilinmagan bo'lsa `npm ci` ishlamaydi
-# (u qulf faylini talab qiladi). Shuning uchun shartli: qulf paydo
-# bo'lgach avtomatik ravishda takrorlanadigan `npm ci` ga o'tadi.
-COPY web/package-lock.json* ./
-RUN if [ -f package-lock.json ]; then npm ci; else npm install; fi
+COPY web/package.json web/package-lock.json ./
+RUN npm ci
 
 COPY web/ ./
 RUN npm run build

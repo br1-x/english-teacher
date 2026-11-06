@@ -38,7 +38,7 @@ from database import get_session
 from deps import get_current_user
 from models import User, Vocabulary
 from crud import schedule_next_review
-from schemas import DailyVocabularyComplete, DailyVocabularyExtend, VocabularySentenceRequest
+from schemas import DailyVocabularyComplete, DailyVocabularyExtend, DailyVocabularyReroll, VocabularySentenceRequest
 from services.daily_vocabulary import assignments, lesson_day, prepare_daily, user_lock, GOAL, daily_plan, DailyVocabularyUnavailable
 from schemas import (
     LearningStatistics,
@@ -69,6 +69,7 @@ def _serialize_vocab(card: Vocabulary) -> VocabularyCard:
     return VocabularyCard(
         id=card.id,
         word=card.word,
+        level=card.level,
         definition_en=card.definition_en,
         translation_uz=card.translation_uz,
         example_en=card.example_en,
@@ -295,6 +296,30 @@ async def daily_extend(body: DailyVocabularyExtend, user: User = Depends(get_cur
             if len(rows) < target:
                 raise HTTPException(409, 'Qo‘shimcha dars tayyorlanmoqda. Holatni yangilang.') from exc
         return _daily_payload(rows, day, goal)
+
+
+@router.post('/vocabulary/daily/{card_id}/reroll', summary='Istalmagan kunlik so‘zni almashtirish')
+async def daily_reroll(card_id: int, body: DailyVocabularyReroll,
+                       user: User = Depends(get_current_user), session: AsyncSession = Depends(get_session)):
+    async with user_lock(user.id):
+        if body.day != lesson_day():
+            raise HTTPException(409, 'Yangi kun boshlandi. Kunlik darsni yangilang.')
+        goal, _ = await daily_plan(session, user)
+        rows = await assignments(session, user.id, body.day)
+        # The original card ID is the retry key, including after several rerolls.
+        if any(card_id in (row.replaced_card_ids or []) for row, _ in rows):
+            return _daily_payload(rows, body.day, goal)
+        match = next((row for row, card in rows if card.id == card_id), None)
+        if match is None:
+            raise HTTPException(404, 'Bu so‘z bugungi darsingizda topilmadi.')
+        if match.completed:
+            raise HTTPException(409, 'Bajarilgan so‘z mashqini almashtirib bo‘lmaydi.')
+        try:
+            rows = await prepare_daily(session, user, body.day, new_only=True, replacement=match)
+        except DailyVocabularyUnavailable as exc:
+            await session.rollback()
+            raise HTTPException(503, 'Yangi so‘z tayyorlanmadi. Hozirgi so‘z saqlangan, qayta urinib ko‘ring.') from exc
+        return _daily_payload(rows, body.day, goal)
 
 
 @router.post("/vocabulary/daily/{card_id}/complete", summary="Kunlik so'z mashqini yakunlash")

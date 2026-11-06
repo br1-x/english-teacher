@@ -30,6 +30,14 @@ def build_vocabulary_prompt(context: str, mode: str, difficulty: str, count: int
         "Also include phonetic (IPA) and image_query (a short concrete English search query for a photograph illustrating the meaning). "
         "Examples must relate to the provided context. Avoid duplicates."
     )
+    if mode != 'lookup' and difficulty in ('B1', 'B2', 'C1'):
+        system += (
+            f' This is a {difficulty} learning exercise, not a beginner object-word list. '
+            'Do not return isolated elementary words such as apple, table, cat, book or water. '
+            'Select useful words in the target sense and natural collocations that stretch a learner at this level. '
+            'For B1 use practical everyday problem-solving; for B2 use reasoned discussion and topic-specific '
+            'collocations; for C1 use nuance, precision and abstract argument. Avoid obscure words chosen merely to look difficult.'
+        )
     return system, f"Study context:\n<context>\n{context}\n</context>"
 
 

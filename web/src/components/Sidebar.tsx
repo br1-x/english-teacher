@@ -35,10 +35,10 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
         <Brand tagline />
       </NavLink>
       <nav className="flex-1 space-y-1 overflow-y-auto px-4" aria-label="Asosiy menyu">
-        {NAV_ITEMS.map((item, index) => {
+        {['/today', '/tutor', '/grammar', '/vocabulary', '/listening', '/reading', '/writing', '/statistics', '/profile'].map(path => NAV_ITEMS.find(item => item.path === path)!).map(item => {
           const Icon = item.icon
           return <div key={item.path}>
-            {(index === 0 || index === 2) && <p className="eyebrow px-3 pb-3 pt-5 text-mist-600">{index === 0 ? 'Shaxsiy maydon' : 'Mashq qilish'}</p>}
+            {['/today', '/grammar', '/listening', '/statistics'].includes(item.path) && <p className="eyebrow px-3 pb-3 pt-5 text-mist-600">{{ '/today': 'Shaxsiy maydon', '/grammar': 'Til asoslari', '/listening': 'Ko‘nikmalar', '/statistics': 'Natijalar' }[item.path]}</p>}
             <NavLink to={item.path} onClick={onNavigate} className={({ isActive }) => `flex items-center gap-3 rounded-xl px-3 py-3 text-[13px] transition ${isActive ? 'bg-brand-500/10 font-semibold text-brand-200' : 'text-mist-400 hover:bg-mist-50/5 hover:text-mist-50'}`}>
               {({ isActive }) => <><Icon className="size-[18px] shrink-0" /><span className="flex-1">{item.label}</span>{isActive && <span className="size-1.5 rounded-full bg-brand-400" />}</>}
             </NavLink>

@@ -124,6 +124,8 @@ export interface DiagnosticSectionResult {
   percent: number
   band: number
   weak: boolean
+  level?: string | null
+  level_evidence?: Record<string, { correct: number; total: number }>
 }
 
 export interface PlanDay {
@@ -159,6 +161,7 @@ export interface OnboardingResult {
   daily_study_minutes: number
   estimated_band: number
   level: string
+  level_evidence?: Record<string, { correct: number; total: number }>
   sections: DiagnosticSectionResult[]
   weak_skills: string[]
   correct: number
@@ -508,6 +511,7 @@ export interface MistakeOut {
 export interface VocabularyCard {
   id: number
   word: string
+  level?: Difficulty | null
   definition_en: string | null
   translation_uz: string | null
   example_en: string | null
@@ -539,6 +543,24 @@ export interface GrammarCurriculum {
 export interface GrammarLesson {
   attempt_id: string; topic_id: string; title: string; level: Difficulty
   rule_uz: string; examples: string[]; questions: DiagnosticQuestion[]
+  teaching?: {
+    objective_uz: string; formula: string; usage_uz: string
+    examples: { en: string; uz: string; note_uz: string }[]
+    mistakes: { wrong: string; right: string; why_uz: string }[]
+    discovery: { context_uz: string; examples: { en: string; uz: string }[]; question: DiagnosticQuestion }
+    guided: (DiagnosticQuestion & { hint_uz: string })[]
+    production: { prompt_uz: string; context_uz: string; starter: string }
+  } | null
+  teaching_version?: number
+  progress: GrammarPracticeProgress
+  practice_feedback: Record<string, GrammarPracticeFeedback>
+  application_feedback?: GrammarApplicationFeedback | null
+}
+export interface GrammarPracticeProgress { discovery: boolean; guided: Record<string, boolean>; application: boolean }
+export interface GrammarPracticeFeedback { correct: boolean; given: string; answer: string; explanation_uz: string; progress?: GrammarPracticeProgress }
+export interface GrammarApplicationFeedback { correct: boolean; sentence: string; feedback_uz: string; improved_sentence: string; progress?: GrammarPracticeProgress }
+export interface TutorSuggestion {
+  id: string; skill: string; title: string; reason: string; prompt: string
 }
 export interface GrammarGrade {
   correct: number; total: number; percent: number; completed: boolean; next_topic_id: string | null
@@ -682,6 +704,8 @@ export const api = {
   ),
 
   grammar: {
+    practice: (topicId: string, body: { attempt_id: string; stage: 'discovery' | 'guided'; question_id: number; answer: string }) => post<GrammarPracticeFeedback & { progress: GrammarPracticeProgress }>(`/api/grammar/${topicId}/practice`, body),
+    apply: (topicId: string, body: { attempt_id: string; sentence: string }) => post<GrammarApplicationFeedback & { progress: GrammarPracticeProgress }>(`/api/grammar/${topicId}/apply`, body),
     curriculum: () => get<GrammarCurriculum>('/api/grammar/curriculum'),
     lesson: (topicId: string, refresh = false) => post<GrammarLesson>(`/api/grammar/${topicId}/lesson`, { refresh }),
     grade: (topicId: string, attemptId: string, answers: Record<string, string>) => post<GrammarGrade>(
@@ -771,6 +795,9 @@ export const api = {
       get<VocabularyCard[]>(`/api/progress/vocabulary/due?limit=${limit}`),
 
     dailyVocabulary: () => post<DailyVocabularyLesson>('/api/progress/vocabulary/daily', {}),
+
+    rerollDailyVocabulary: (cardId: number, day: string) =>
+      post<DailyVocabularyLesson>(`/api/progress/vocabulary/daily/${cardId}/reroll`, { day }),
 
     extendDailyVocabulary: (day: string, expectedTotal: number, count: 5 | 10 | null) =>
       post<DailyVocabularyLesson>('/api/progress/vocabulary/daily/extend', {
@@ -894,6 +921,7 @@ export const api = {
    * ======================================================================== */
 
   coach: {
+    suggestions: (rotation = 0) => request<{ level: string; suggestions: TutorSuggestion[] }>(`/api/coach/suggestions?rotation=${rotation}`),
     /**
      * Bitta savol bo'yicha yo'l ko'rsatadi — JAVOBNI AYTM AYDI.
      *

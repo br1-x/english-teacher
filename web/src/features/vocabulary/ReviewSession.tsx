@@ -6,6 +6,7 @@ import { IconCheck, IconSpeaker, IconRefresh } from '../../components/icons.tsx'
 import { formatDue } from '../../lib/date.ts'
 import { useTts } from '../tts/useTts.ts'
 import { WordPicture } from './WordPicture.tsx'
+import { StepRail } from '../../components/LearningUI.tsx'
 
 type Stage = 'recall' | 'sentence' | 'reinforce'
 type Feedback = { correct: boolean; feedback_uz: string; improved_sentence: string }
@@ -54,7 +55,7 @@ export function ReviewSession({ cards, onFinished }: { cards: VocabularyCard[]; 
   if (!card) return <Panel className="space-y-5 p-6">
     <IconCheck className="size-8 text-brand-300" />
     <h2 className="text-xl font-semibold text-mist-50">{log.length ? `${log.length} ta so‘z mashq qilindi!` : 'Takrorlash navbati bo‘sh'}</h2>
-    <p className="text-sm leading-relaxed text-mist-500">{log.length ? 'Eslash, gap tuzish va talaffuz mashqi yakunlandi.' : '“Yangi so‘zlar” bo‘limida AI’dan so‘z oling yoki “Bank” orqali yangi so‘z qo‘shing. Saqlangan so‘z darhol shu navbatga tushadi.'}</p>
+    <p className="text-sm leading-relaxed text-mist-500">{log.length ? 'Eslash, gap tuzish va talaffuz mashqi yakunlandi.' : '“Bugungi dars” bo‘limida yangi so‘zlarni o‘rganing yoki “So‘zlarim” orqali so‘z qo‘shing. Takrorlash vaqti kelganda ular shu yerda ko‘rinadi.'}</p>
     {log.length > 0 && <ul className="divide-y divide-line/10">{log.map((entry, i) => <li key={i} className="flex flex-wrap justify-between gap-2 py-3 text-sm"><span className="text-mist-100">{entry.word}</span><span className="text-xs text-mist-500">{entry.quality < 3 ? 'Qayta mashq: ' : 'Keyingi takrorlash: '}{formatDue(entry.dueAt)}</span></li>)}</ul>}
     <Button variant="outline" onClick={onFinished}><IconRefresh className="size-4" />Navbatni yangilash</Button>
   </Panel>
@@ -63,7 +64,7 @@ export function ReviewSession({ cards, onFinished }: { cards: VocabularyCard[]; 
   return <Panel className="overflow-hidden">
     <div className="space-y-4 border-b border-line/10 bg-brand-500/8 p-5">
       <div className="flex justify-between text-sm"><h2 className="font-semibold text-mist-100">So‘zni faol yodlash</h2><span className="text-mist-500">{index + 1} / {cards.length}</span></div>
-      <ol className="flex flex-wrap gap-2">{['1. Yozib eslash', '2. Gap tuzish', '3. Rasm va talaffuz'].map((label, i) => <li key={label} aria-current={stage === steps[i] ? 'step' : undefined} className={`rounded-full px-3 py-1.5 text-xs ${stage === steps[i] ? 'bg-brand-600 text-white' : 'bg-mist-50/5 text-mist-500'}`}>{label}</li>)}</ol>
+      <StepRail steps={['Yozib eslash', 'Gap tuzish', 'Mustahkamlash']} current={steps.indexOf(stage)} />
     </div>
     <div className="space-y-5 p-5 sm:p-7">
       {stage === 'recall' && <>

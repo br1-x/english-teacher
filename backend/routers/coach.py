@@ -32,7 +32,9 @@ from __future__ import annotations
 
 import logging
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
+from sqlalchemy.ext.asyncio import AsyncSession
+from database import get_session
 
 from config import settings
 from deps import get_current_user
@@ -47,6 +49,14 @@ router = APIRouter(prefix="/api/coach", tags=["coach"])
 # Tahliliy vazifa: past harorat barqarorroq va aniqroq javob beradi.
 # Suhbat uchun 0.6 ishlatiladi, bu yerda esa "ijodkorlik" zarar.
 HINT_TEMPERATURE = 0.3
+
+
+@router.get('/suggestions', summary='Natijalarga mos repetitor savollari')
+async def tutor_suggestions(rotation: int = Query(0, ge=0, le=100000),
+                            user: User = Depends(get_current_user),
+                            session: AsyncSession = Depends(get_session)):
+    from services.tutor_suggestions import suggestions
+    return await suggestions(session, user, rotation)
 
 
 @router.post("/hint", response_model=HintResponse, summary="Test paytida yordam")

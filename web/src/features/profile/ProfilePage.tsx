@@ -5,6 +5,7 @@ import { Button, ErrorBox, Loading, Panel, SectionTitle } from '../../components
 import { useAsync } from '../../hooks/useAsync.ts'
 import { ProfileStep, type Profile } from '../onboarding/ProfileStep.tsx'
 import { OnboardingFlow } from '../onboarding/OnboardingFlow.tsx'
+import { EmbeddedOnboarding } from '../onboarding/OnboardingLayout.tsx'
 
 export function ProfilePage() {
   const profile = useAsync(() => api.onboarding.status(), [])
@@ -27,8 +28,8 @@ export function ProfilePage() {
     finally { setSaving(false) }
   }
   if (editing) return <div>{error && <ErrorBox message={error} />}<ProfileStep initial={initial} onSubmit={next => void save(next)} loading={saving} submitLabel="Maqsad va rejani saqlash" title="Maqsad va muddatni belgilang" /><Button variant="ghost" onClick={() => setEditing(false)} disabled={saving}>Profilga qaytish</Button></div>
-  if (testing) return <OnboardingFlow initialProfile={initial} initialLevel={data.level as Difficulty}
-    onComplete={() => { setTesting(false); profile.reload() }} />
+  if (testing) return <EmbeddedOnboarding><OnboardingFlow initialProfile={initial} initialLevel={data.level as Difficulty}
+    onComplete={() => { setTesting(false); profile.reload() }} /></EmbeddedOnboarding>
   return <Panel className="space-y-6 p-6"><SectionTitle title="O‘quvchi profili" subtitle="Bu o‘rnatishdagi profil va natijalar kompyuteringizda saqlanadi." /><dl className="grid gap-5 sm:grid-cols-2">{[
     ['Ism', data.name], [data.goal_type === 'english' ? 'Maqsad daraja' : 'Maqsad IELTS balli', data.goal_type === 'english' ? data.target_level : data.target_band.toFixed(1)],
     ['Kunlik vaqt', `${data.daily_study_minutes} daqiqa`], ['Taxminiy daraja', data.level],

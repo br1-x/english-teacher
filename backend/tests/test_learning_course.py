@@ -16,10 +16,22 @@ from test_daily_vocabulary import database_scenario
 
 
 def exercise(skill='grammar', count=5, level='A1'):
-    return dict(skill=skill, difficulty=level, title='Learning English', material='A useful English passage. ' * 10,
+    from test_grammar_pedagogy import active_teaching
+    return dict(teaching_version=2, teaching=ai_exercises.validate_teaching(active_teaching()), skill=skill, difficulty=level, title='Learning English', material='A useful English passage. ' * 10,
         examples=['I am a student. — Men o‘quvchiman.'] * 3,
         questions=[dict(id=i + 1, kind='multiple_choice', prompt=f'Question {i + 1}: I ___ a student.',
             options=['am', 'is', 'are', 'be'], answer='am', explanation_uz='I bilan am ishlatiladi.') for i in range(count)])
+
+
+async def finish_active_lesson(session, user, lesson):
+    payload = (await session.get(LearningAttempt, lesson['attempt_id'])).payload
+    for stage, questions in [('discovery', [payload['teaching']['discovery']['question']]),
+                              ('guided', payload['teaching']['guided'])]:
+        for question in questions:
+            await grammar.practice('a1-be', grammar.PracticeRequest(attempt_id=lesson['attempt_id'],
+                stage=stage, question_id=question['id'], answer=question['answer']), user, session)
+    await grammar.apply_sentence('a1-be', grammar.ApplyRequest(attempt_id=lesson['attempt_id'],
+        sentence='I am ready to learn.'), user, session)
 
 
 def test_curriculum_has_every_level_and_all_twelve_tenses():
@@ -61,18 +73,23 @@ def test_generation_repairs_invalid_output_and_respects_level(monkeypatch):
 
 def test_grammar_requires_a_real_passing_attempt_and_persists_mastery(monkeypatch):
     calls = []
-    async def generate(*args):
+    async def generate(*args, **kwargs):
         calls.append(args)
         return exercise()
     monkeypatch.setattr(grammar, 'generate_exercise', generate)
+    async def evaluate(*args, **kwargs):
+        return json.dumps({'correct': True, 'feedback_uz': 'To‘g‘ri tuzdingiz.', 'improved_sentence': 'I am ready to learn.'})
+    monkeypatch.setattr(grammar.ollama, 'chat', evaluate)
     async def scenario(session, user):
         first = await grammar.lesson('a1-be', grammar.LessonRequest(), user, session)
         again = await grammar.lesson('a1-be', grammar.LessonRequest(), user, session)
         assert first['attempt_id'] == again['attempt_id'] and len(calls) == 1
         assert 'answer' not in json.dumps(first)
+        await finish_active_lesson(session, user, first)
         with pytest.raises(HTTPException) as exc:
             await grammar.grade('a1-be', grammar.GradeRequest(attempt_id=first['attempt_id'], answers={}), user, session)
         assert exc.value.status_code == 422
+        await finish_active_lesson(session, user, first)
         answers = {str(i): 'am' if i < 4 else 'is' for i in range(1, 6)}
         fail = await grammar.grade('a1-be', grammar.GradeRequest(attempt_id=first['attempt_id'], answers=answers), user, session)
         assert fail['percent'] == 60 and not fail['completed']
@@ -81,6 +98,7 @@ def test_grammar_requires_a_real_passing_attempt_and_persists_mastery(monkeypatc
         same = await grammar.grade('a1-be', grammar.GradeRequest(attempt_id=first['attempt_id'], answers=all_correct), user, session)
         assert same['percent'] == 60
         second = await grammar.lesson('a1-be', grammar.LessonRequest(refresh=True), user, session)
+        await finish_active_lesson(session, user, second)
         passed = await grammar.grade('a1-be', grammar.GradeRequest(attempt_id=second['attempt_id'], answers=all_correct), user, session)
         assert passed['completed'] and passed['percent'] == 100
         course = await grammar.curriculum(user, session)

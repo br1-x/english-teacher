@@ -17,6 +17,7 @@ import pytest
 
 from crud import schedule_next_review
 from models import Vocabulary
+from services.study_clock import study_day
 
 # SM-2 standart boshlang'ich qiymati.
 DEFAULT_EASE = 2.5
@@ -68,7 +69,7 @@ def test_failure_schedules_for_tomorrow() -> None:
 
     schedule_next_review(card, 1)
 
-    assert card.due_at == dt.date.today() + dt.timedelta(days=1)
+    assert card.due_at == study_day() + dt.timedelta(days=1)
 
 
 def test_failure_lowers_ease() -> None:
@@ -237,4 +238,4 @@ def test_due_at_matches_new_interval() -> None:
 
     schedule_next_review(card, 4)  # interval -> 6
 
-    assert card.due_at == dt.date.today() + dt.timedelta(days=6)
+    assert card.due_at == study_day() + dt.timedelta(days=6)

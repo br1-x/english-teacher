@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import asyncio
 import datetime as dt
-from zoneinfo import ZoneInfo
+from services.study_clock import study_day
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -14,6 +14,7 @@ from services.ollama_client import ollama, OllamaError
 from services.vocabulary import build_vocabulary_prompt, parse_vocabulary
 from services.vocabulary_images import remember_query
 from services import wisdom
+from services.vocabulary_levels import starter_items
 
 GOAL = 20
 # Deterministic starter lesson also works when the model is unavailable.
@@ -52,7 +53,7 @@ STARTER = [
 
 
 def lesson_day() -> dt.date:
-    return dt.datetime.now(ZoneInfo('Asia/Tashkent')).date()
+    return study_day()
 
 
 # Single application process: serialize simultaneous lesson creation/completion.
@@ -86,16 +87,19 @@ async def daily_plan(session: AsyncSession, user: User) -> tuple[int, str]:
 
 
 async def prepare_daily(session: AsyncSession, user: User, day: dt.date, *, target: int | None = None,
-                        new_only: bool = False):
+                        new_only: bool = False, replacement: DailyVocabulary | None = None):
     planned_goal, topic = await daily_plan(session, user)
     goal = target if target is not None else planned_goal
     rows = await assignments(session, user.id, day)
+    selected = {row.card_id for row, _ in rows}
+    if replacement is not None:
+        goal = len(rows)
+        rows = [(row, card) for row, card in rows if row.id != replacement.id]
     if len(rows) >= goal:
         return rows
     bank = list((await session.scalars(select(Vocabulary).where(Vocabulary.user_id == user.id))).all())
-    selected = {row.card_id for row, _ in rows}
-    # Unseen words first, then words whose review date has arrived.
-    eligible = sorted((c for c in bank if c.id not in selected and c.example_en and c.translation_uz
+    # Unknown or lower-level legacy words stay in the bank/review, not new lessons.
+    eligible = sorted((c for c in bank if c.id not in selected and c.level == user.level and c.status != 'skipped' and c.example_en and c.translation_uz
                        and (c.times_seen == 0 or (not new_only and c.due_at <= day))),
                       key=lambda c: (c.times_seen != 0, c.due_at, c.id))
     chosen = eligible[:goal - len(rows)]
@@ -105,18 +109,26 @@ async def prepare_daily(session: AsyncSession, user: User, day: dt.date, *, targ
         previous_lesson = await session.scalar(select(DailyVocabulary.id).where(
             DailyVocabulary.user_id == user.id, DailyVocabulary.day < day
         ).limit(1))
-        starters = [dict(word=w, translation_uz=t, phonetic=p, example_en=e) for w, t, p, e in STARTER]
+        starters = starter_items(user.level, STARTER)
+        elementary = {word for word, *_ in STARTER} if user.level in ('B1', 'B2', 'C1') else set()
 
         async def add_items(items):
             nonlocal missing
             for item in items:
                 word = item['word'].strip().lower()
-                if word in known:
+                if word in known or word in elementary:
                     continue
+                context_fields = {key: item[key] for key in ('translation_uz', 'example_en', 'definition_en')
+                                  if item.get(key)}
                 item = wisdom.enrich(item, await wisdom.lookup(word))
+                if user.level != 'A1':
+                    # Dictionary defaults can describe an easier/different sense.
+                    # Keep the teaching context; still use dictionary pronunciation.
+                    item.update(context_fields)
                 card = Vocabulary(user_id=user.id, word=word, translation_uz=item['translation_uz'],
                                   example_en=item['example_en'], phonetic=item.get('phonetic', '')[:120],
                                   definition_en=item.get('definition_en'), source='daily', topic=topic[:60], due_at=day)
+                card.level = user.level
                 session.add(card)
                 await session.flush()
                 remember_query(word, item.get('image_query', word))
@@ -127,7 +139,7 @@ async def prepare_daily(session: AsyncSession, user: User, day: dt.date, *, targ
                     break
 
         # Keep the existing first lesson usable without a model.
-        if previous_lesson is None and not rows:
+        if previous_lesson is None and (not rows or replacement is not None):
             await add_items(starters)
         # More words can be generated repeatedly, including on the first day.
         for _ in range((missing + 29) // 30 + 2 if missing else 0):
@@ -148,11 +160,17 @@ async def prepare_daily(session: AsyncSession, user: User, day: dt.date, *, targ
         # If generation fails, keep the daily goal usable with existing words.
         if missing and not new_only:
             used = selected | {c.id for c in chosen}
-            chosen += sorted((c for c in bank if c.id not in used and c.example_en and c.translation_uz),
+            chosen += sorted((c for c in bank if c.id not in used and c.level == user.level and c.status != 'skipped' and c.example_en and c.translation_uz),
                              key=lambda c: (c.due_at, c.id))[:missing]
     if len(rows) + len(chosen) < goal:
-        raise DailyVocabularyUnavailable('Qo‘shimcha so‘zlar to‘liq tayyorlanmadi. Qayta urinib ko‘ring.')
-    for card in chosen:
-        session.add(DailyVocabulary(user_id=user.id, day=day, card_id=card.id, completed=False))
+        raise DailyVocabularyUnavailable('Darajangizga mos so‘zlar to‘liq tayyorlanmadi. Qayta urinib ko‘ring.')
+    if replacement is not None:
+        old_card = next(card for card in bank if card.id == replacement.card_id)
+        old_card.status = 'skipped'
+        replacement.replaced_card_ids = [*(replacement.replaced_card_ids or []), old_card.id]
+        replacement.card_id = chosen[0].id
+    else:
+        for card in chosen:
+            session.add(DailyVocabulary(user_id=user.id, day=day, card_id=card.id, completed=False))
     await session.commit()
     return await assignments(session, user.id, day)

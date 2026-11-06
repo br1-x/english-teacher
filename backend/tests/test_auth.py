@@ -86,7 +86,7 @@ def test_accounts_sessions_and_isolation(tmp_path):
     asyncio.run(run())
 
 
-@pytest.mark.parametrize('path', ['/api/progress/vocabulary', '/api/grammar/curriculum',
+@pytest.mark.parametrize('path', ['/api/progress/vocabulary', '/api/grammar/curriculum', '/api/coach/suggestions',
     '/api/writing/submissions', '/api/content/articles', '/api/voice/voices', '/api/ai/models'])
 def test_anonymous_api_requests_are_denied(tmp_path, path):
     async def run():

@@ -41,59 +41,13 @@ function examLine(days: number | null): string {
   return `Maqsadgacha ${days - 1} kun qoldi`
 }
 
-/** Foizga qarab rang: yashil = yaxshi, sariq = o'rtacha, qizil = zaif. */
-function toneForBand(band: number): string {
-  if (band >= 6.5) return 'text-ok-400'
-  if (band >= 5.5) return 'text-warn-400'
-  return 'text-danger-400'
-}
-
-function barForBand(band: number): string {
-  if (band >= 6.5) return 'bg-linear-to-r from-ok-500 to-ok-400'
-  if (band >= 5.5) return 'bg-linear-to-r from-warn-500 to-warn-400'
-  return 'bg-linear-to-r from-danger-500 to-danger-400'
-}
-
-/** Bitta ko'nikma natijasi (nishon + chiziq). */
-function SectionResult({
-  section,
-}: {
-  section: OnboardingResult['sections'][number]
-}) {
-  // IELTS shkalasi 0-9, shuning uchun chiziq uzunligi band/9.
-  const width = Math.max(4, Math.min(100, (section.band / 9) * 100))
-
-  return (
-    <div>
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <span className="text-sm text-mist-100">{section.title_uz}</span>
-          {section.weak && (
-            <span className="rounded-full bg-warn-500/15 px-2 py-0.5 text-xs text-warn-400">
-              zaif
-            </span>
-          )}
-        </div>
-        <span className="text-xs text-mist-500">
-          {section.correct}/{section.total} to'g'ri
-        </span>
-      </div>
-
-      <div className="mt-2 flex items-center gap-3">
-        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-mist-50/10">
-          <div
-            className={`h-full rounded-full ${barForBand(section.band)}`}
-            style={{ width: `${width}%` }}
-          />
-        </div>
-        <span
-          className={`w-8 text-right text-sm font-semibold ${toneForBand(section.band)}`}
-        >
-          {section.band.toFixed(1)}
-        </span>
-      </div>
-    </div>
-  )
+/** Evidence from each skill, with CEFR separate from a rough band estimate. */
+function SectionResult({ section }: { section: OnboardingResult['sections'][number] }) {
+  return <div className="rounded-xl border border-line/10 p-4">
+    <div className="flex flex-wrap items-center justify-between gap-3"><div className="flex items-center gap-2"><span className="text-sm font-medium text-mist-100">{section.title_uz}</span>{section.weak && <span className="rounded-full bg-warn-500/10 px-2 py-1 text-[10px] text-warn-400">Mashq qilamiz</span>}</div><span className="text-lg font-semibold text-brand-200">{section.level || `${section.band.toFixed(1)} taxmin`}</span></div>
+    <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-mist-50/10"><div className={`h-full rounded-full ${section.percent >= 75 ? 'bg-ok-500' : 'bg-warn-500'}`} style={{ width: `${Math.max(0, Math.min(100, section.percent))}%` }} /></div>
+    <p className="mt-2 text-xs text-mist-500">{section.correct}/{section.total} to‘g‘ri · {Math.round(section.percent)}%</p>
+  </div>
 }
 
 /** Bitta reja kuni (bosqich guruhi ichida). */
@@ -163,7 +117,7 @@ export function ResultStep({
     <OnboardingLayout
       current="result"
       title="Rejangiz tayyor!"
-      subtitle={`${result.total} ta savoldan ${result.correct} tasiga to'g'ri javob berdingiz. Quyida o'lchangan daraja va imtihon sanasigacha qurilgan reja.`}
+      subtitle={`${result.total} ta savoldan ${result.correct} tasiga to'g'ri javob berdingiz. Quyida boshlang‘ich daraja taxmini va maqsadingizga mos reja.`}
       footer={
         <>
           <p className="text-xs text-mist-500">
@@ -220,12 +174,13 @@ export function ResultStep({
           </div>
         </Panel>
 
+        <Panel className="space-y-4 p-5 sm:p-6"><h3 className="text-sm font-semibold text-mist-100">Nega shu daraja?</h3><p className="text-sm leading-7 text-mist-400">Natija faqat tanlagan darajangizga emas, javoblaringizga tayangan. Yuqori daraja uchun quyi asoslar ham yetarli bo‘lishi kerak. Bu qisqa diagnostika — rasmiy CEFR sertifikati yoki to‘liq IELTS bahosi emas; Writing alohida mashqlarda tekshiriladi.</p>{result.level_evidence && <div className="grid grid-cols-5 gap-2">{Object.entries(result.level_evidence).map(([level, sample]) => <div className="rounded-xl bg-ink-950/30 p-3 text-center" key={level}><strong className="text-sm text-brand-200">{level}</strong><p className="mt-2 text-xs text-mist-500">{sample.correct}/{sample.total}</p></div>)}</div>}</Panel>
         <div className="grid gap-5 lg:grid-cols-2">
           {/* --- Ko'nikmalar --- */}
           <Panel className="p-6">
             <SectionTitle
               title="Ko'nikmalar bo'yicha"
-              subtitle="Har bir bo'lim vaznli baholandi: qiyin savollar qimmatroq."
+              subtitle="Har bir ko‘nikma alohida baholandi. Daraja uchun quyi asoslar va yuqoriroq savollardagi natijalar birga tekshirildi."
             />
             <div className="mt-5 space-y-5">
               {result.sections.map((section) => (

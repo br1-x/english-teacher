@@ -201,8 +201,17 @@ async def unhandled_exception_handler(request: Request, exc: Exception) -> JSONR
     logger.exception("Ishlanmagan xato: %s %s", request.method, request.url.path)
     return JSONResponse(
         status_code=500,
-        content={"detail": f"Ichki xato: {type(exc).__name__}: {exc}"},
+        content={"detail": "Ichki server xatosi. Keyinroq qayta urinib ko‘ring."},
+        headers={**_security_headers(), 'Cache-Control': 'no-store'},
     )
+
+
+def _security_headers() -> dict[str, str]:
+    return {
+        'X-Content-Type-Options': 'nosniff',
+        'X-Frame-Options': 'DENY',
+        'Referrer-Policy': 'strict-origin-when-cross-origin',
+    }
 
 
 @app.middleware("http")
@@ -210,8 +219,12 @@ async def auth_request_guard(request: Request, call_next):
     # A custom header requires a CORS preflight: cross-site forms cannot forge it.
     if request.url.path.startswith('/api/') and request.method not in {'GET', 'HEAD', 'OPTIONS'}:
         if request.headers.get('X-SelfENG-Request') != '1':
-            return JSONResponse(status_code=403, content={'detail': 'So‘rov tasdiqlanmadi.'})
-    response = await call_next(request)
+            response = JSONResponse(status_code=403, content={'detail': 'So‘rov tasdiqlanmadi.'})
+        else:
+            response = await call_next(request)
+    else:
+        response = await call_next(request)
+    response.headers.update(_security_headers())
     if request.url.path.startswith('/api/'):
         response.headers['Cache-Control'] = 'no-store'
     return response
@@ -238,7 +251,19 @@ app.include_router(grammar_router.router, dependencies=[Depends(get_current_user
 # =============================================================================
 
 
-@app.get("/api/health", tags=["system"], summary="Tizim holati")
+@app.get('/api/live', tags=['system'], summary='Application and database readiness')
+async def live() -> JSONResponse:
+    # Container probes must not consume AI quota or wait for external providers.
+    try:
+        async with SessionLocal() as session:
+            await session.execute(text('SELECT 1'))
+    except Exception:
+        logger.exception('Readiness database check failed')
+        return JSONResponse(status_code=503, content={'status': 'unavailable'})
+    return JSONResponse(content={'status': 'ok'})
+
+
+@app.get("/api/health", tags=["system"], summary="Tizim holati", dependencies=[Depends(get_current_user)])
 async def health() -> dict[str, Any]:
     """
     Butun tizim holatini bitta so'rovda ko'rsatadi.
@@ -254,8 +279,9 @@ async def health() -> dict[str, Any]:
         async with SessionLocal() as session:
             await session.execute(text("SELECT 1"))
         db_ok = True
-    except Exception as exc:  # noqa: BLE001
-        db_error = f"{type(exc).__name__}: {exc}"
+    except Exception:  # noqa: BLE001
+        logger.exception('Health database check failed')
+        db_error = 'Database unavailable'
 
     # Ollama ishlamasa yoki model yo'q bo'lsa — "degraded".
     healthy = ollama_health["reachable"] and ollama_health["model_available"]

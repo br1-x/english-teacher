@@ -13,13 +13,13 @@ from services.content.generate import save_listening_audio
 TITLES = {'grammar': 'Grammatika', 'reading': 'O‘qish', 'listening': 'Tinglash'}
 
 
-CALIBRATION_VERSION = 2
+CALIBRATION_VERSION = 3
 GRAMMAR_DISTRIBUTION = {
     'A1': [('A1', 14), ('A2', 2), ('B1', 2), ('B2', 1), ('C1', 1)],
-    'A2': [('A2', 14), ('B1', 3), ('B2', 2), ('C1', 1)],
-    'B1': [('A2', 2), ('B1', 12), ('B2', 4), ('C1', 2)],
-    'B2': [('B1', 2), ('B2', 14), ('C1', 4)],
-    'C1': [('B2', 4), ('C1', 16)],
+    'A2': [('A1', 2), ('A2', 12), ('B1', 3), ('B2', 2), ('C1', 1)],
+    'B1': [('A1', 2), ('A2', 2), ('B1', 12), ('B2', 2), ('C1', 2)],
+    'B2': [('A1', 2), ('A2', 2), ('B1', 2), ('B2', 12), ('C1', 2)],
+    'C1': [('A1', 2), ('A2', 2), ('B1', 2), ('B2', 2), ('C1', 12)],
 }
 
 
@@ -43,7 +43,7 @@ def measured_level(stats, selected):
     observed = [value for value in LEVELS if stats.get(value, {}).get('total', 0) >= 2]
     if not observed:
         return selected
-    result = LEVELS[max(0, LEVELS.index(observed[0]) - 1)]
+    result = 'A1'
     for value in observed:
         sample = stats[value]
         accuracy = sample['correct'] / sample['total']
@@ -118,7 +118,8 @@ def grade(attempt, answers):
     for exercise in attempt.payload['exercises']:
         questions = exercise['questions']
         stats, correct = {}, 0
-        if any(not str(answers.get(str(q['id']), '')).strip() for q in questions):
+        if any(not isinstance(answers.get(str(q['id'])), str)
+               or not answers[str(q['id'])].strip() for q in questions):
             raise HTTPException(422, 'Diagnostikadagi barcha savollarga javob bering.')
         for question in questions:
             question_level = question['level']
@@ -132,7 +133,8 @@ def grade(attempt, answers):
         section_level = measured_level(stats, attempt.level)
         band = min(8, bands[section_level] + (.5 if percent >= 85 else 0))
         sections.append(dict(skill=exercise['skill'], title_uz=TITLES[exercise['skill']], correct=correct,
-                             total=len(questions), percent=percent, band=band, weak=percent < 75))
+                             total=len(questions), percent=percent, band=band, weak=percent < 75,
+                             level=section_level, level_evidence=stats))
     percent = round(sum(section['percent'] for section in sections) / len(sections), 1)
     level = measured_level(all_stats, attempt.level)
     return dict(sections=sections, correct=sum(s['correct'] for s in sections),

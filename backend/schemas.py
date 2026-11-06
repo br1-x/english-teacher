@@ -208,6 +208,7 @@ class VocabularyCard(BaseModel):
 
     id: int
     word: str
+    level: str | None = None
     definition_en: str | None = None
     translation_uz: str | None = None
     example_en: str | None = None
@@ -865,7 +866,7 @@ class DiagnosticSection(BaseModel):
 class DiagnosticTestResponse(BaseModel):
     """Aralash darajali AI diagnostikasi (javoblarsiz)."""
 
-    calibration_version: int = 2
+    calibration_version: int = 3
 
     sections: list[DiagnosticSection]
     attempt_id: str | None = None
@@ -886,8 +887,10 @@ class DiagnosticSectionResult(BaseModel):
     title_uz: str
     correct: int
     total: int
-    percent: float = Field(description="VAZNLANGAN foiz — savollar soni bo'yicha emas.")
+    percent: float = Field(description="Bo‘limdagi to‘g‘ri javoblar foizi.")
     band: float
+    level: str | None = None
+    level_evidence: dict[str, dict[str, int]] = Field(default_factory=dict)
     weak: bool = Field(description="Zaif hisoblanadimi (75% dan past).")
 
 
@@ -1001,6 +1004,7 @@ class OnboardingResponse(BaseModel):
     daily_study_minutes: int
     estimated_band: float
     level: str
+    level_evidence: dict[str, dict[str, int]] = Field(default_factory=dict)
     exam_date: str | None = Field(
         default=None, description="Imtihon sanasi (ISO). None -> belgilanmagan."
     )
@@ -1044,6 +1048,10 @@ class DailyVocabularyExtend(BaseModel):
     day: dt.date
     count: Literal[5, 10] | None = None
     expected_total: int = Field(ge=0)
+
+
+class DailyVocabularyReroll(BaseModel):
+    day: dt.date
 
 
 class DailyVocabularyComplete(BaseModel):

@@ -1,304 +1,52 @@
-/** AI diagnostikasi: Grammar → Reading → Listening. Kalit faqat serverda. */
-
-import { useMemo, useState } from 'react'
-
-import type { DiagnosticQuestion, DiagnosticTest } from '../../api/client.ts'
-import {
-  IconArrowLeft,
-  IconArrowRight,
-  IconCheck,
-} from '../../components/icons.tsx'
-import { Button, ErrorBox, Panel } from '../../components/ui.tsx'
+/** Server-graded placement, one question at a time with explicit uncertainty. */
+import { useState } from 'react'
+import type { DiagnosticTest } from '../../api/client.ts'
+import { Button, ErrorBox, FIELD_CLASS, Panel } from '../../components/ui.tsx'
+import { AnswerChoices, QuestionMap } from '../../components/LearningUI.tsx'
 import { OnboardingLayout } from './OnboardingLayout.tsx'
 import { AudioPlayer } from '../listening/AudioPlayer.tsx'
 
-/** Bitta savol varianti (tanlanadigan qator). */
-function OptionRow({
-  label,
-  selected,
-  onClick,
-}: {
-  label: string
-  selected: boolean
-  onClick: () => void
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-pressed={selected}
-      className={`flex w-full items-center gap-3 rounded-xl border px-4 py-3 text-left
-        text-sm transition ${
-          selected
-            ? 'border-brand-400/50 bg-brand-500/15 text-mist-50'
-            : 'border-line/10 text-mist-300 hover:border-line/20 hover:bg-mist-50/5'
-        }`}
-    >
-      <span
-        className={`grid size-5 shrink-0 place-items-center rounded-full border transition ${
-          selected
-            ? 'border-brand-400 bg-brand-400 text-ink-950'
-            : 'border-line/20 text-transparent'
-        }`}
-      >
-        <IconCheck className="size-3" />
-      </span>
-      <span className="min-w-0">{label}</span>
-    </button>
-  )
-}
+const UNKNOWN = '__unknown__'
 
-/** Bitta savol — turiga qarab mos kiritish maydoni chiziladi. */
-function QuestionCard({
-  question,
-  index,
-  value,
-  onChange,
-}: {
-  question: DiagnosticQuestion
-  index: number
-  value: string
-  onChange: (value: string) => void
-}) {
-  // `multiple_choice` va `true_false_not_given` — ikkalasi ham variantdan
-  // tanlash. Farqi faqat savol mazmunida, shuning uchun bitta shoxobcha.
-  const isChoice =
-    question.kind === 'multiple_choice' ||
-    question.kind === 'true_false_not_given'
-
-  return (
-    <Panel className="p-5">
-      <div className="flex items-start gap-3">
-        <span
-          className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-lg
-            bg-mist-50/5 text-xs font-semibold text-mist-400"
-        >
-          {index + 1}
-        </span>
-        <div className="min-w-0 flex-1">
-          <p className="text-sm leading-relaxed text-mist-100">
-            {question.prompt} <span className="ml-2 rounded bg-brand-500/10 px-2 py-0.5 text-xs text-brand-300">{question.level}</span>
-          </p>
-
-          {isChoice ? (
-            <div className="mt-4 space-y-2">
-              {question.options.map((option) => (
-                <OptionRow
-                  key={option}
-                  label={option}
-                  selected={value === option}
-                  onClick={() => onChange(option)}
-                />
-              ))}
-            </div>
-          ) : (
-            <input
-              type="text"
-              value={value}
-              onChange={(event) => onChange(event.target.value)}
-              placeholder={
-                question.kind === 'short_answer'
-                  ? 'Javobni yozing'
-                  : "Bo'sh joyni to'ldiring"
-              }
-              autoComplete="off"
-              autoCapitalize="off"
-              spellCheck={false}
-              className="mt-4 w-full rounded-xl border border-line/10 bg-ink-950/25 px-4 py-2.5
-                text-sm text-mist-50 placeholder:text-mist-600
-                focus:border-brand-400/50 focus:outline-none"
-            />
-          )}
-        </div>
-      </div>
-    </Panel>
-  )
-}
-
-export function DiagnosticStep({
-  test,
-  answers,
-  onAnswer,
-  onSubmit,
-  onBack,
-  submitting,
-  error,
-}: {
-  test: DiagnosticTest
-  answers: Record<string, string>
-  onAnswer: (questionId: number, value: string) => void
-  onSubmit: () => void
-  onBack: () => void
-  submitting: boolean
-  error: string | null
+export function DiagnosticStep({ test, answers, onAnswer, onSubmit, onBack, submitting, error }: {
+  test: DiagnosticTest; answers: Record<string, string>; onAnswer: (questionId: number, value: string) => void
+  onSubmit: () => void; onBack: () => void; submitting: boolean; error: string | null
 }) {
   const [sectionIndex, setSectionIndex] = useState(0)
-
+  const [questionIndex, setQuestionIndex] = useState(0)
   const section = test.sections[sectionIndex]
+  const question = section?.questions[questionIndex]
+  const all = test.sections.flatMap(item => item.questions)
+  const answered = all.filter(item => Boolean(answers[String(item.id)]?.trim())).length
+  const uncertain = all.filter(item => answers[String(item.id)] === UNKNOWN).length
   const isLast = sectionIndex === test.sections.length - 1
-
-  // Umumiy jarayon — BO'LIMLAR bo'yicha emas, SAVOLLAR bo'yicha
-  // hisoblanadi: bo'limlar teng emas, savollar soni bo'yicha
-  // ko'rsatilsa "90%" degan raqam yolg'on bo'lardi.
-  const { answered, total, percent } = useMemo(() => {
-    const all = test.sections.flatMap((item) => item.questions)
-    const filled = all.filter((question) => {
-      const value = answers[String(question.id)]
-      return value !== undefined && value.trim() !== ''
-    }).length
-    return {
-      answered: filled,
-      total: all.length,
-      percent: all.length === 0 ? 0 : (filled / all.length) * 100,
-    }
-  }, [test, answers])
-
-  // Faqat SHU bo'limdagi javobsiz savollar — "keyingisi" tugmasi
-  // oldidagi ogohlantirish uchun.
-  const missingHere =
-    section === undefined
-      ? 0
-      : section.questions.filter((question) => {
-          const value = answers[String(question.id)]
-          return value === undefined || value.trim() === ''
-        }).length
-
-  // Bo'limlar har doim kamida bitta bo'ladi (backend shunday qurilgan),
-  // lekin TypeScript buni bilmaydi — shuning uchun himoya.
-  if (section === undefined) {
-    return (
-      <OnboardingLayout current="diagnostic" title="Test yuklanmadi">
-        <ErrorBox message="Diagnostika bo'limlari bo'sh keldi." />
-      </OnboardingLayout>
-    )
+  function changeSection(index: number) { setSectionIndex(index); setQuestionIndex(0) }
+  function next() {
+    if (!section) return
+    if (questionIndex < section.questions.length - 1) setQuestionIndex(index => index + 1)
+    else if (!isLast) changeSection(sectionIndex + 1)
   }
-
-  const showPassage = section.skill === 'reading'
-
-  return (
-    <OnboardingLayout
-      current="diagnostic"
-      title={section.title_uz}
-      subtitle={section.intro_uz}
-      footer={
-        <>
-          <div className="min-w-0">
-            <p className="text-xs text-mist-400">
-              {answered}/{total} savol javoblandi
-            </p>
-            <div className="mt-2 h-1 w-40 overflow-hidden rounded-full bg-mist-50/10 sm:w-64">
-              <div
-                className="h-full rounded-full bg-linear-to-r from-brand-500 to-accent-400 transition-all"
-                style={{ width: `${percent}%` }}
-              />
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <Button
-              variant="outline"
-              onClick={() => {
-                if (sectionIndex === 0) onBack()
-                else setSectionIndex(sectionIndex - 1)
-              }}
-              disabled={submitting}
-            >
-              <IconArrowLeft className="size-4" />
-              {sectionIndex === 0 ? 'Orqaga' : 'Oldingi bo\'lim'}
-            </Button>
-
-            {isLast ? (
-              <Button onClick={onSubmit} loading={submitting} disabled={answered < total}>
-                Yakunlash va reja olish
-                <IconArrowRight className="size-4" />
-              </Button>
-            ) : (
-              <Button onClick={() => setSectionIndex(sectionIndex + 1)}>
-                Keyingi bo'lim
-                <IconArrowRight className="size-4" />
-              </Button>
-            )}
-          </div>
-        </>
-      }
-    >
-      <div className="space-y-4">
-        {/* --- Xatolik (masalan, 409 yoki tarmoq) --- */}
-        {error !== null && <ErrorBox message={error} />}
-        {section.skill === 'listening' && test.listening_audio_url && <AudioPlayer src={test.listening_audio_url} title="Diagnostika: audioni tinglang va savollarga javob bering" />}
-
-        {/* --- Bo'lim ko'rsatkichi --- */}
-        <div className="flex flex-wrap items-center justify-center gap-2">
-          {test.sections.map((item, index) => (
-            <button
-              key={item.skill}
-              type="button"
-              onClick={() => setSectionIndex(index)}
-              className={`rounded-full px-3 py-1.5 text-xs font-medium transition ${
-                index === sectionIndex
-                  ? 'bg-brand-500/20 text-brand-200'
-                  : 'bg-mist-50/5 text-mist-500 hover:bg-mist-50/10'
-              }`}
-            >
-              {item.title_uz}
-            </button>
-          ))}
-        </div>
-
-        <div
-          className={
-            showPassage
-              ? 'grid gap-5 lg:grid-cols-[minmax(0,1fr)_22rem]'
-              : 'space-y-4'
-          }
-        >
-          {/* --- Savollar --- */}
-          <div className="space-y-4">
-            {section.questions.map((question, index) => (
-              <QuestionCard
-                key={question.id}
-                question={question}
-                index={index}
-                value={answers[String(question.id)] ?? ''}
-                onChange={(value) => onAnswer(question.id, value)}
-              />
-            ))}
-          </div>
-
-          {/* --- O'qish matni (faqat Reading bo'limida) --- */}
-          {showPassage && (
-            <aside className="lg:sticky lg:top-6 lg:self-start">
-              <Panel className="p-5">
-                <p className="text-xs font-medium tracking-wide text-mist-500 uppercase">
-                  O'qish matni
-                </p>
-                <div className="mt-3 max-h-96 space-y-3 overflow-y-auto pr-1 text-sm leading-relaxed text-mist-300">
-                  {test.reading_passage
-                    .split('\n\n')
-                    .filter((paragraph) => paragraph.trim() !== '')
-                    .map((paragraph, index) => (
-                      <p key={index}>{paragraph}</p>
-                    ))}
-                </div>
-              </Panel>
-            </aside>
-          )}
-        </div>
-
-        {/* --- Javobsiz savollar ogohlantirishi (to'sqinlik qilmaydi) --- */}
-        {missingHere > 0 && (
-          <p className="text-center text-xs text-mist-500">
-            Bu bo'limda {missingHere} ta savol javobsiz. Javobsiz savol
-            noto'g'ri hisoblanadi — lekin keyingi bo'limga o'tish mumkin.
-          </p>
-        )}
-
-        {isLast && answered < total && (
-          <p className="text-center text-xs text-warn-400">
-            Diqqat: {total - answered} ta savol javobsiz qolmoqda.
-          </p>
-        )}
+  if (!section || !question) return <OnboardingLayout current="diagnostic" title="Test yuklanmadi"><ErrorBox message="Diagnostika savollari topilmadi." onRetry={onBack} retryLabel="Orqaga qaytish" /></OnboardingLayout>
+  const value = answers[String(question.id)] || ''
+  const remaining = section.questions.filter(item => !answers[String(item.id)]?.trim()).length
+  return <OnboardingLayout current="diagnostic" title="Haqiqiy darajangizdan boshlaymiz" subtitle="Bu imtihon emas. Oson va qiyin savollar aralash keladi. Bilmagan savolingizda «Bilmayman» ni tanlang — bu sizga mos dars topishga yordam beradi."
+    footer={<><div><p className="text-xs text-mist-400">{answered}/{all.length} savol ko‘rib chiqildi{uncertain > 0 && ` · ${uncertain} ta «Bilmayman»`}</p><div role="progressbar" aria-label="Diagnostika jarayoni" aria-valuemin={0} aria-valuemax={all.length} aria-valuenow={answered} className="mt-2 h-1.5 w-40 overflow-hidden rounded-full bg-mist-50/10 sm:w-64"><div className="h-full bg-brand-400 transition-all" style={{ width: `${all.length ? answered / all.length * 100 : 0}%` }} /></div></div><div className="flex flex-wrap gap-2"><Button variant="ghost" disabled={submitting} onClick={onBack}>Sozlamalarga qaytish</Button><Button disabled={answered < all.length} loading={submitting} onClick={onSubmit}>Natijamni ko‘rish →</Button></div></>}>
+    <div className="space-y-5">
+      {error && <ErrorBox message={error} />}
+      <nav className="diagnostic-tabs" aria-label="Diagnostika bo‘limlari">{test.sections.map((item, index) => {
+        const count = item.questions.filter(q => Boolean(answers[String(q.id)]?.trim())).length
+        return <button type="button" key={item.skill} disabled={submitting} aria-current={index === sectionIndex ? 'step' : undefined} onClick={() => changeSection(index)}><span className="eyebrow">0{index + 1}</span><strong>{item.title_uz}</strong><span>{count}/{item.questions.length} savol {count === item.questions.length ? '✓' : ''}</span></button>
+      })}</nav>
+      {section.skill === 'listening' && test.listening_audio_url && <AudioPlayer src={test.listening_audio_url} title="Avval audioni tinglang. Istalgan payt qayta tinglashingiz mumkin." />}
+      <div className={`grid items-start gap-5 ${section.skill === 'reading' ? 'lg:grid-cols-2' : ''}`}>
+        {section.skill === 'reading' && <Panel className="p-5 sm:p-7 lg:sticky lg:top-24"><p className="eyebrow text-brand-300">O‘qish matni</p><div className="reading-text mt-4 max-h-[50vh] space-y-4 overflow-y-auto pr-2 text-mist-200">{test.reading_passage.split('\n\n').filter(p => p.trim()).map((p, index) => <p key={index}>{p}</p>)}</div><p className="mt-4 text-xs text-mist-500">Javobni shu matndan izlang.</p></Panel>}
+        <Panel className="space-y-6 p-5 sm:p-8"><div className="flex items-center justify-between gap-3"><p className="eyebrow text-brand-300">{section.title_uz}</p><p className="text-xs text-mist-500">{questionIndex + 1} / {section.questions.length}-savol</p></div>
+          {question.options.length > 0 ? <AnswerChoices id={`diagnostic-${question.id}`} prompt={question.prompt} options={question.options} value={value} onChange={answer => onAnswer(question.id, answer)} disabled={submitting} /> : <label className="block space-y-4 text-lg text-mist-100"><span>{question.prompt}</span><input aria-label="Javobingiz" value={value === UNKNOWN ? '' : value} disabled={submitting} onChange={event => onAnswer(question.id, event.target.value)} autoComplete="off" spellCheck={false} placeholder="Javobni yozing…" className={FIELD_CLASS} /></label>}
+          <button type="button" disabled={submitting} aria-pressed={value === UNKNOWN} onClick={() => onAnswer(question.id, UNKNOWN)} className={`w-full rounded-xl border border-dashed px-4 py-3 text-left text-sm transition ${value === UNKNOWN ? 'border-warn-400 bg-warn-500/10 text-warn-400' : 'border-line/20 text-mist-500 hover:border-line/40'}`}>Bilmayman — buni o‘rganmoqchiman{value === UNKNOWN ? ' ✓' : ''}</button>
+          <div className="flex flex-wrap justify-between gap-3 border-t border-line/10 pt-5"><Button variant="ghost" disabled={submitting || (sectionIndex === 0 && questionIndex === 0)} onClick={() => { if (questionIndex > 0) setQuestionIndex(index => index - 1); else { setSectionIndex(index => index - 1); setQuestionIndex(test.sections[sectionIndex - 1]!.questions.length - 1) } }}>← Oldingi</Button>{questionIndex < section.questions.length - 1 || !isLast ? <Button disabled={submitting} onClick={next}>{questionIndex === section.questions.length - 1 ? 'Keyingi bo‘lim' : 'Keyingi savol'} →</Button> : <Button disabled={answered < all.length} loading={submitting} onClick={onSubmit}>Darajani aniqlash</Button>}</div>
+        </Panel>
       </div>
-    </OnboardingLayout>
-  )
+      <Panel className="space-y-4 p-5"><div className="flex flex-wrap items-center justify-between gap-3"><p className="text-sm font-medium text-mist-200">{section.title_uz}: savollar xaritasi</p><span className="text-xs text-mist-500">{remaining > 0 ? `${remaining} ta savol hali ko‘rib chiqilmagan` : 'Bu bo‘lim to‘liq ko‘rib chiqildi ✓'}</span></div><QuestionMap count={section.questions.length} current={questionIndex} answered={index => Boolean(answers[String(section.questions[index]!.id)]?.trim())} onSelect={index => { if (!submitting) setQuestionIndex(index) }} /><p className="text-xs leading-6 text-mist-500">Javoblar shu brauzer sessiyasida saqlanadi. Yakunlashdan oldin istalgan savolga qaytishingiz mumkin.</p></Panel>
+    </div>
+  </OnboardingLayout>
 }

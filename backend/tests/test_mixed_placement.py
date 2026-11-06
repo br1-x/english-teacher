@@ -22,7 +22,7 @@ def test_schedule_covers_base_and_challenge_levels(selected, listening_count):
 
 
 def test_a2_grammar_distribution():
-    assert Counter(placement.question_level_schedule('A2', 'grammar', 20)) == {'A2': 14, 'B1': 3, 'B2': 2, 'C1': 1}
+    assert Counter(placement.question_level_schedule('A2', 'grammar', 20)) == {'A1': 2, 'A2': 12, 'B1': 3, 'B2': 2, 'C1': 1}
 
 
 def attempt_for(selected):
@@ -34,7 +34,7 @@ def attempt_for(selected):
             number += 1
             question.update(id=number, level=level)
         sections.append(section)
-    return SimpleNamespace(level=selected, payload={'calibration_version': 2, 'exercises': sections})
+    return SimpleNamespace(level=selected, payload={'calibration_version': placement.CALIBRATION_VERSION, 'exercises': sections})
 
 
 @pytest.mark.parametrize('supported', ['A2', 'B1', 'B2', 'C1'])

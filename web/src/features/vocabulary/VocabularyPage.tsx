@@ -16,6 +16,7 @@
 import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { DailyLesson } from './DailyLesson.tsx'
+import { LearningHero } from '../../components/LearningUI.tsx'
 
 import { api, type VocabularyCard } from '../../api/client.ts'
 import {
@@ -49,6 +50,7 @@ const STATUS_STYLES: Record<string, { label: string; tone: 'brand' | 'warn' | 'a
   learning: { label: "o'rganilmoqda", tone: 'warn' },
   review: { label: 'takrorlashda', tone: 'accent' },
   mastered: { label: "o'zlashtirilgan", tone: 'ok' },
+  skipped: { label: 'almashtirilgan', tone: 'accent' },
 }
 
 const STATUS_FILTERS = [
@@ -57,6 +59,7 @@ const STATUS_FILTERS = [
   { value: 'learning', label: "O'rganilmoqda" },
   { value: 'review', label: 'Takrorlashda' },
   { value: 'mastered', label: "O'zlashtirilgan" },
+  { value: 'skipped', label: 'Almashtirilgan' },
 ] as const
 
 type StatusFilter = (typeof STATUS_FILTERS)[number]['value']
@@ -233,18 +236,21 @@ export function VocabularyPage() {
 
   return (
     <div className="animate-rise space-y-5">
+      <LearningHero eyebrow="Vocabulary lab" title="So‘zni bilishdan — uni ishlatishgacha." description="Ma’noni tushuning, talaffuzni tinglang va o‘z gapingizni tuzing. Takrorlash vaqti kelganda esa xotirangizni yana sinaymiz." aside={<span className="learning-orbit" aria-hidden="true"><IconVocabulary className="size-10" /></span>}>
+        <div className="flex flex-wrap gap-3 text-xs text-mist-400"><span className="rounded-full border border-line/15 px-3 py-2">01 · Yangi so‘z</span><span className="rounded-full border border-line/15 px-3 py-2">02 · Faol mashq</span><span className="rounded-full border border-line/15 px-3 py-2">03 · Oraliq takrorlash</span>{due.state.kind === 'ready' && <button type="button" onClick={() => setTab('review')} className="rounded-full bg-brand-500/15 px-3 py-2 text-brand-200">{due.state.data.length === 20 ? '20+' : due.state.data.length} ta so‘z takrorlashda →</button>}</div>
+      </LearningHero>
       <Segmented
         value={tab}
         onChange={setTab}
         options={[
-          { value: 'learn', label: 'Kunlik so‘zlar' },
-          { value: 'review', label: 'Takrorlash' },
-          { value: 'bank', label: 'Bank' },
+          { value: 'learn', label: 'Bugungi dars' },
+          { value: 'review', label: 'Xotirani sinash' },
+          { value: 'bank', label: 'So‘zlarim' },
         ]}
       />
 
       {tab === 'learn' ? (
-        <DailyLesson />
+        <DailyLesson onCompleted={() => setDueKey(key => key + 1)} />
       ) : tab === 'review' ? (
         <>
           {due.state.kind === 'loading' && <Loading label="Navbat yuklanmoqda…" />}

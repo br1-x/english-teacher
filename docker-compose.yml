@@ -42,7 +42,7 @@ services:
       OLLAMA_BASE_URL: http://ollama:11434
       DATABASE_URL: sqlite+aiosqlite:////app/data/tutor.db
     healthcheck:
-      test: ["CMD", "curl", "-fsS", "http://localhost:8000/api/health"]
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/api/live"]
       interval: 15s
       timeout: 5s
       retries: 5

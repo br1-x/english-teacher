@@ -1,0 +1,44 @@
+# Standalone production configuration; do not merge with docker-compose.yml.
+name: selfeng-production
+
+services:
+  backend:
+    image: selfeng:${SELFENG_RELEASE:-production}
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    init: true
+    user: "${SELFENG_UID:-1000}:${SELFENG_GID:-1000}"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs:
+      - /tmp:size=256m,mode=1777
+    ports:
+      - "127.0.0.1:${SELFENG_PORT:-8000}:8000"
+    volumes:
+      - ./data:/app/data
+    env_file: [.env]
+    environment:
+      DATABASE_URL: sqlite+aiosqlite:////app/data/tutor.db
+      AUTH_COOKIE_SECURE: "true"
+      HOME: /app/data
+      HF_HOME: /app/data/huggingface
+      XDG_CACHE_HOME: /app/data/cache
+    # One process preserves the in-process per-user locks and retry guarantees.
+    # A host reverse proxy is trusted only through Docker's loopback publication.
+    # Never publish this port on a public interface with forwarded IP trust.
+    command: [uvicorn, main:app, --host, 0.0.0.0, --port, "8000", --workers, "1", --proxy-headers, --forwarded-allow-ips, "*"]
+    stop_grace_period: 45s
+    healthcheck:
+      test: [CMD, curl, -fsS, http://localhost:8000/api/live]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"

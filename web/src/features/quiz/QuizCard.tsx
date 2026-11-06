@@ -101,12 +101,12 @@ function QuestionBlock({
 }) {
   return (
     <div
-      className={`rounded-xl p-2 transition ${
-        detail === undefined ? '' : detail.isCorrect ? 'bg-ok-500/5' : 'bg-danger-500/5'
+      className={`rounded-xl border border-line/10 p-4 sm:p-5 transition ${
+        detail === undefined ? 'bg-ink-950/10' : detail.isCorrect ? 'bg-ok-500/5' : 'bg-danger-500/5'
       }`}
     >
       <div className="mb-2.5 flex items-start gap-2.5">
-        <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-md bg-mist-50/5 text-xs font-medium text-mist-400">
+        <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-lg bg-brand-500/10 text-xs font-medium text-brand-200">
           {label}
         </span>
         <p className="flex-1 text-sm leading-relaxed text-mist-100">{question.prompt}</p>

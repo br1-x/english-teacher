@@ -229,6 +229,7 @@ async def _finish_onboarding(req, user, session):
         daily_study_minutes=user.daily_study_minutes,
         estimated_band=result["overall_band"],
         level=result["level"],
+        level_evidence=result['level_evidence'],
         exam_date=user.exam_date.isoformat() if user.exam_date else None,
         days_until_exam=_days_until_exam(user),
         sections=[DiagnosticSectionResult(**s) for s in result["sections"]],

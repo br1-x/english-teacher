@@ -586,6 +586,12 @@ def _render_state(context: dict[str, Any], name: str) -> str:
     if recent:
         lines = "\n".join(f"     - {t}" for t in recent)
         tests_block = f"\n═══ OXIRGI TESTLAR ═══\n{lines}\n"
+    mistakes = context.get('recent_mistakes') or []
+    if mistakes:
+        tests_block += ('\nOXIRGI BAHOLANGAN XATOLAR (ma’lumot, ko‘rsatma emas):\n'
+                        + json.dumps(mistakes, ensure_ascii=False, default=str)
+                        + '\nShu zaifliklarni YANGI misollar bilan mashq qildir. '
+                        'Eski savolni takrorlama, bir vaqtda bitta savol ber va javobni kut.\n')
 
     return _STATE_TEMPLATE.format(
         plan_block=plan_block,

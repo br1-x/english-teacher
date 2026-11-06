@@ -8,12 +8,15 @@ import { ProfileStep, type Profile } from './ProfileStep.tsx'
 import { ResultStep } from './ResultStep.tsx'
 
 type Step = 'profile' | 'level' | 'diagnostic' | 'result'
-const DRAFT_PREFIX = 'selfeng-onboarding-v4-'
+const DRAFT_PREFIX = 'selfeng-onboarding-v5-'
 interface Draft { profile: Profile | null; level: Difficulty; listening: 5 | 10; answers: Record<string, string>; test: DiagnosticTest | null }
 function readDraft(storageKey: string): Draft {
   try {
     const raw = JSON.parse(sessionStorage.getItem(storageKey) || 'null') as Draft | null
-    if (raw && ['A1', 'A2', 'B1', 'B2', 'C1'].includes(raw.level) && [5, 10].includes(raw.listening)) return raw
+    if (raw && ['A1', 'A2', 'B1', 'B2', 'C1'].includes(raw.level) && [5, 10].includes(raw.listening)) {
+      if (raw.test && raw.test.calibration_version !== 3) return { ...raw, test: null, answers: {} }
+      return raw
+    }
   } catch { /* Eski yoki buzilgan qoralama yangi profilga xalaqit bermasin. */ }
   return { profile: null, level: 'A1', listening: 10, answers: {}, test: null }
 }
@@ -59,8 +62,14 @@ export function OnboardingFlow({ onComplete, initialProfile, initialLevel }: {
   if (step === 'profile') return <ProfileStep initial={draft.profile} onSubmit={profile => { setDraft(old => ({ ...old, profile })); setStep('level') }} />
   if (step === 'level') return <OnboardingLayout current="level" title="Hozirgi darajangizni tanlang" subtitle="Bu boshlang‘ich taxmin. Testda tanlangan darajadan yuqoriroq savollar ham bor; natija javoblaringizga qarab aniqlanadi.">
     <Panel className="mx-auto max-w-xl space-y-6 p-6">
-      <Segmented value={draft.level} onChange={level => setDraft(old => ({ ...old, level, test: null, answers: {} }))} options={(['A1', 'A2', 'B1', 'B2', 'C1'] as const).map(value => ({ value, label: value }))} />
-      <p className="text-sm text-mist-400">20 ta grammatika savoli va 5 ta reading savoli barcha darajalarda majburiy. Savollarning ko‘pi tanlangan darajada, qolganlari yuqoriroq darajalarda bo‘ladi. AI matn va listening audiosini ham tayyorlaydi.</p>
+      <div className="grid gap-3">{([
+        ['A1', 'Endi boshlayapman', 'Oddiy so‘zlar va juda qisqa gaplarni tushunaman.'],
+        ['A2', 'Asoslar bilan tanishman', 'Kundalik mavzularda sodda gaplar tuza olaman.'],
+        ['B1', 'Mustaqil gap tuzaman', 'Tanish mavzuda fikrim va sabablarini ayta olaman.'],
+        ['B2', 'Murakkab matnni tushunaman', 'Turli mavzularda batafsil fikr bildira olaman.'],
+        ['C1', 'Erkin va aniq ifodalayman', 'Akademik va murakkab mavzularda bemalol ishlayman.'],
+      ] as const).map(([level, title, hint]) => <button type="button" key={level} aria-pressed={draft.level === level} className={`flex items-center gap-4 rounded-xl border p-4 text-left transition ${draft.level === level ? 'border-brand-400 bg-brand-500/10' : 'border-line/10 hover:border-line/30'}`} onClick={() => setDraft(old => ({ ...old, level, test: null, answers: {} }))}><span className="text-lg font-semibold text-brand-300">{level}</span><span><strong className="block text-sm text-mist-100">{title}</strong><span className="mt-1 block text-xs leading-5 text-mist-500">{hint}</span></span></button>)}</div>
+      <p className="text-sm leading-7 text-mist-400">Aniq bilmasangiz, A1 dan boshlang. 20 ta grammatika, 5 ta reading va tanlangan miqdorda listening savoli bo‘ladi. Quyi asoslar ham, yuqoriroq darajalar ham tekshiriladi; yakuniy darajani javoblaringiz belgilaydi.</p>
       <div className="space-y-3"><p className="text-sm text-mist-300">Listening savollari</p><Segmented value={String(draft.listening)} onChange={value => setDraft(old => ({ ...old, listening: Number(value) as 5 | 10, test: null, answers: {} }))} options={[{ value: '5', label: '5 ta' }, { value: '10', label: '10 ta' }]} /></div>
       <div className="flex flex-wrap gap-3"><Button variant="outline" onClick={() => setStep('profile')}>Orqaga</Button><Button onClick={() => void prepare()}>AI diagnostikasini boshlash</Button></div>
     </Panel>
