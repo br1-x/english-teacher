@@ -9,13 +9,13 @@ from config import Settings
 from services import ollama_client as module
 from services.ollama_client import OllamaClient, OllamaError
 
-REMOTE_PROVIDERS = ['mistral', 'groq', 'openrouter', 'dahl']
-PROVIDER_LABELS = [('mistral', 'Mistral'), ('groq', 'Groq'), ('openrouter', 'OpenRouter'), ('dahl', 'Dahl')]
+REMOTE_PROVIDERS = ['mistral', 'groq', 'openrouter', 'dahl', 'intern']
+PROVIDER_LABELS = [('mistral', 'Mistral'), ('groq', 'Groq'), ('openrouter', 'OpenRouter'), ('dahl', 'Dahl'), ('intern', 'Intern InkStone')]
 
 
 def configure(monkeypatch, provider="mistral", key="test-key"):
     settings = Settings(_env_file=None, llm_provider=provider,
-                        mistral_api_key=key, groq_api_key=key, openrouter_api_key=key, dahl_api_key=key,
+                        mistral_api_key=key, groq_api_key=key, openrouter_api_key=key, dahl_api_key=key, intern_api_key=key,
                         mistral_model="mistral-large-2512")
     monkeypatch.setattr(module, "settings", settings)
     return settings
@@ -32,7 +32,7 @@ def answer(request, content):
     return httpx.Response(200, json={'choices': [{'message': {'content': content}}]})
 
 
-@pytest.mark.parametrize("provider,host", [("mistral", "api.mistral.ai"), ("groq", "api.groq.com"), ('openrouter', 'openrouter.ai'), ('dahl', 'inference.dahl.global')])
+@pytest.mark.parametrize("provider,host", [("mistral", "api.mistral.ai"), ("groq", "api.groq.com"), ('openrouter', 'openrouter.ai'), ('dahl', 'inference.dahl.global'), ('intern', 'discovery-api.intern-ai.org.cn')])
 def test_chat_uses_selected_api(monkeypatch, provider, host):
     settings = configure(monkeypatch, provider)
     def respond(request):
@@ -66,6 +66,34 @@ def test_streaming_sse(monkeypatch, provider):
     async def collect():
         return [piece async for piece in OllamaClient().chat_stream([{"role": "user", "content": "Hi"}])]
     assert asyncio.run(collect()) == ["Sa", "lom"]
+
+
+@pytest.mark.parametrize('streaming', [False, True])
+@pytest.mark.parametrize('thinking', [False, True])
+def test_intern_deepseek_thinking_setting(monkeypatch, streaming, thinking):
+    settings = configure(monkeypatch, 'intern')
+    settings.intern_thinking_enabled = thinking
+    def respond(request):
+        body = json.loads(request.content)
+        assert body['thinking'] == {'type': 'enabled' if thinking else 'disabled'}
+        return answer(request, 'Answer')
+    transport(monkeypatch, respond)
+    async def run():
+        client = OllamaClient()
+        if streaming:
+            return ''.join([part async for part in client.chat_stream([])])
+        return await client.chat([])
+    assert asyncio.run(run()) == 'Answer'
+
+
+def test_intern_other_models_omit_deepseek_options(monkeypatch):
+    settings = configure(monkeypatch, 'intern')
+    settings.intern_model = 'intern-s2'
+    def respond(request):
+        assert 'thinking' not in json.loads(request.content)
+        return answer(request, 'Answer')
+    transport(monkeypatch, respond)
+    assert asyncio.run(OllamaClient().chat([])) == 'Answer'
 
 
 @pytest.mark.parametrize('provider', REMOTE_PROVIDERS)

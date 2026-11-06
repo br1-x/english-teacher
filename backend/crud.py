@@ -386,6 +386,12 @@ async def save_test_result(
     difficulty = str(payload.get("difficulty", user.level))[:4]
     title = str(payload.get("title", "Test"))[:300]
 
+    if conversation_id is not None:
+        from fastapi import HTTPException
+        owned = await session.scalar(select(Conversation.id).where(
+            Conversation.id == conversation_id, Conversation.user_id == user.id))
+        if owned is None:
+            raise HTTPException(status_code=404, detail="Suhbat topilmadi.")
     result = TestResult(
         user_id=user.id,
         conversation_id=conversation_id,

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useAccount } from '../auth/AuthGate.tsx'
 import { api, type DiagnosticTest, type Difficulty, type OnboardingResult } from '../../api/client.ts'
 import { Button, ErrorBox, Loading, Panel, Segmented } from '../../components/ui.tsx'
 import { DiagnosticStep } from './DiagnosticStep.tsx'
@@ -7,11 +8,11 @@ import { ProfileStep, type Profile } from './ProfileStep.tsx'
 import { ResultStep } from './ResultStep.tsx'
 
 type Step = 'profile' | 'level' | 'diagnostic' | 'result'
-const STORAGE_KEY = 'selfeng-onboarding-v3'
+const DRAFT_PREFIX = 'selfeng-onboarding-v4-'
 interface Draft { profile: Profile | null; level: Difficulty; listening: 5 | 10; answers: Record<string, string>; test: DiagnosticTest | null }
-function readDraft(): Draft {
+function readDraft(storageKey: string): Draft {
   try {
-    const raw = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || 'null') as Draft | null
+    const raw = JSON.parse(sessionStorage.getItem(storageKey) || 'null') as Draft | null
     if (raw && ['A1', 'A2', 'B1', 'B2', 'C1'].includes(raw.level) && [5, 10].includes(raw.listening)) return raw
   } catch { /* Eski yoki buzilgan qoralama yangi profilga xalaqit bermasin. */ }
   return { profile: null, level: 'A1', listening: 10, answers: {}, test: null }
@@ -20,15 +21,17 @@ function readDraft(): Draft {
 export function OnboardingFlow({ onComplete, initialProfile, initialLevel }: {
   onComplete: () => void; initialProfile?: Profile; initialLevel?: Difficulty
 }) {
+  const account = useAccount()
+  const STORAGE_KEY = DRAFT_PREFIX + account.id
   const [draft, setDraft] = useState<Draft>(() => {
-    const saved = readDraft()
+    const saved = readDraft(STORAGE_KEY)
     return saved.profile ? saved : { ...saved, profile: initialProfile || null, level: initialLevel || saved.level }
   })
   const [step, setStep] = useState<Step>(() => draft.test ? 'diagnostic' : initialProfile ? 'profile' : draft.profile ? 'level' : 'profile')
   const [result, setResult] = useState<OnboardingResult | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  useEffect(() => { try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(draft)) } catch { /* Xotira band bo‘lsa joriy sessiyada davom etiladi. */ } }, [draft])
+  useEffect(() => { try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(draft)) } catch { /* Xotira band bo‘lsa joriy sessiyada davom etiladi. */ } }, [draft, STORAGE_KEY])
 
   async function prepare() {
     setBusy(true); setError(null); setStep('diagnostic')

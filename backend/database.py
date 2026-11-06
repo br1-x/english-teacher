@@ -106,19 +106,20 @@ def _upgrade_schema():
         if 'users' in tables and not version:
             # Faqat ma’lum create_all sxemasini taniymiz; noma’lum sxema jim o‘zgartirilmaydi.
             differences = compare_metadata(MigrationContext.configure(connection), ModelsBase.metadata)
-            allowed_tables = {'daily_vocabulary', 'learning_attempts', 'grammar_progress'}
+            allowed_tables = {'daily_vocabulary', 'learning_attempts', 'grammar_progress', 'auth_sessions'}
             allowed_columns = {('users', 'goal_type'), ('users', 'goal_days'), ('users', 'target_level'),
-                               ('study_plan', 'tasks'), ('listening_tests', 'transcript_segments')}
+                               ('study_plan', 'tasks'), ('listening_tests', 'transcript_segments'),
+                               ('users', 'username'), ('users', 'password_hash')}
             for difference in differences:
                 if not isinstance(difference, tuple):
                     raise RuntimeError('Baza sxemasi aniqlanmadi. Alembic migratsiyasini tekshiring.')
                 kind = difference[0]
                 allowed = (kind == 'add_table' and difference[1].name in allowed_tables
-                    or kind == 'add_index' and difference[1].table.name in allowed_tables
+                    or kind in {'add_index', 'remove_index'} and (difference[1].table.name in allowed_tables or difference[1].name in {'ix_users_name', 'ix_users_username'})
                     or kind == 'add_column' and (difference[2], difference[3].name) in allowed_columns)
                 if not allowed:
                     raise RuntimeError('Eski baza sxemasi kutilgan tuzilishga mos emas. Migratsiya talab qilinadi.')
-            stamp = '0008' if allowed_tables <= tables else '0006'
+            stamp = '0010' if 'auth_sessions' in tables else '0008' if {'daily_vocabulary', 'learning_attempts', 'grammar_progress'} <= tables else '0006'
     sync.dispose()
     if stamp:
         command.stamp(config, stamp)

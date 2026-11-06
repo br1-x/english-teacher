@@ -189,6 +189,24 @@ The app's system status checks the authenticated key balance and shows remaining
 tokens. A zero balance requires allocation from the pool or a top-up.
 Inference needs the API key only; do not put the account fingerprint in app config.
 
+### Intern InkStone
+
+Create an API key in your [Intern InkStone account](https://discovery.intern-ai.org.cn/token-plan/home)
+and copy the exact model ID from its model list. Configure:
+
+```dotenv
+LLM_PROVIDER=intern
+INTERN_API_KEY=replace_with_your_key
+INTERN_MODEL=deepseek-v4.1-flash-1017
+INTERN_BASE_URL=https://discovery-api.intern-ai.org.cn/v1
+INTERN_THINKING_ENABLED=false
+```
+
+DeepSeek reasoning is disabled by default for faster replies. Set
+`INTERN_THINKING_ENABLED=true` to enable it for DeepSeek models.
+All keys share the account's request, token and credit limits. Recreate the
+backend after changing `.env`: `docker compose up -d backend`.
+
 ### Ollama: local LLM
 
 Set the following in `.env`:
@@ -265,8 +283,44 @@ directory to a safe location, then start it again. Copying while stopped also
 preserves a consistent SQLite database. To restore, stop the backend and replace
 `data/` with your backup before starting it.
 
-The app is for one learner per installation and has no shared-account login.
-The default Compose configuration publishes it only on `127.0.0.1`.
+## Accounts and existing profiles
+
+One installation supports multiple accounts. Open `/app/register` to choose a
+unique login (3–32 letters, digits or underscores), a display name and a password
+of at least 10 characters. Display names can repeat. Every learner completes
+their own onboarding and has separate vocabulary, conversations and results.
+The top account bar provides logout, including during onboarding.
+
+Upgrades preserve existing learner IDs and all progress. Old profiles without
+credentials are locked until the computer owner assigns a login locally. Public
+registration always creates a new learner and cannot claim old progress.
+List existing profiles, then set credentials for the desired ID:
+
+```sh
+docker compose exec backend python -m account_setup --list
+docker compose exec backend python -m account_setup --user-id 1 --username doniyor
+```
+
+The second command securely prompts for the password twice. It also works as a
+local password reset; existing sessions for that learner are revoked. Use the
+actual learner ID from the list. Passwords should never be passed as shell
+arguments. There is no email verification or email password reset service.
+
+Sessions expire after seven days by default (`AUTH_SESSION_DAYS`). Passwords use
+salted PBKDF2-SHA256 with 600,000 iterations; only hashes of random session tokens
+are stored in SQLite. The browser receives an HttpOnly, SameSite cookie. See the
+[OWASP session guidance](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html).
+API mutations require `X-SelfENG-Request: 1`, including manual API clients.
+Frontend JSON, streaming and TTS requests set it automatically.
+
+The default Compose configuration publishes only on `127.0.0.1`. When hosting
+through HTTPS, set `AUTH_COOKIE_SECURE=true`. Cloud AI credentials and shared
+content/model caches belong to the installation; provider usage is shared across
+learners. The application rate-limits login/registration to 10 attempts per
+minute per connecting IP in each backend process. For multi-worker hosting, add
+shared rate limiting at your reverse proxy. Configure explicit trusted origins
+in `CORS_ORIGINS` only when using a separate frontend origin; wildcard origins
+are ignored, and the bundled frontend uses the same origin as the API.
 
 ## Update SelfENG
 

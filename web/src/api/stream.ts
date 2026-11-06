@@ -1,3 +1,4 @@
+import { authFetch } from './auth-fetch.ts'
 /**
  * Chat oqimi (NDJSON) — `POST /api/ai/chat/stream` bilan ishlash.
  *
@@ -197,7 +198,7 @@ async function postNdjson(
   body: unknown,
   signal?: AbortSignal,
 ): Promise<Response> {
-  return fetch(url, {
+  return authFetch(url, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',

@@ -1,3 +1,4 @@
+import { authFetch } from '../../api/auth-fetch.ts'
 /**
  * Matnni ovozga aylantirish (TTS) — ikki qatlamli kesh bilan.
  *
@@ -136,7 +137,7 @@ export function useTts(): UseTtsResult {
 
       setLoadingKey(key)
       try {
-        const response = await fetch('/api/voice/tts', {
+        const response = await authFetch('/api/voice/tts', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ text: clean, lang: detectLanguage(clean) }),

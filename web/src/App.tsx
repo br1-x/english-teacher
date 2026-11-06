@@ -12,7 +12,7 @@
  *      marshrutlar).
  *
  * Qaror SERVERDAN olinadi (`GET /api/onboarding/status`), `localStorage`
- * dan emas: holat shu kompyuterdagi bitta o'quvchiga tegishli va u
+ * dan emas: holat joriy hisobdagi o‘quvchiga tegishli va u
  * backendda (`users.onboarding_completed_at`) saqlanadi. Brauzer
  * keshini tozalash onboardingni qaytadan boshlamaydi.
  *
@@ -40,6 +40,7 @@ import { VocabularyPage } from './features/vocabulary/VocabularyPage.tsx'
 import { WritingPage } from './features/writing/WritingPage.tsx'
 import { StatisticsPage } from './features/progress/StatisticsPage.tsx'
 import { useAsync } from './hooks/useAsync.ts'
+import { AuthGate } from './features/auth/AuthGate.tsx'
 
 /** Ishlab chiqishda `/`, build'da `/app/`. */
 const BASENAME = import.meta.env.BASE_URL.replace(/\/$/, '') || '/'
@@ -124,7 +125,7 @@ function AppRoutes() {
   )
 }
 
-export default function App() {
+function LearnerApp() {
   const status = useAsync(() => api.onboarding.status(), [])
   const { state } = status
 
@@ -149,7 +150,7 @@ export default function App() {
   }
 
   return (
-    <BrowserRouter basename={BASENAME}>
+    <>
       {state.data.completed ? (
         <AppRoutes />
       ) : (
@@ -157,6 +158,10 @@ export default function App() {
         // ko'rinadi, ya'ni reja serverda haqiqatan yozilgan bo'ladi.
         <OnboardingFlow onComplete={status.reload} />
       )}
-    </BrowserRouter>
+    </>
   )
+}
+
+export default function App() {
+  return <BrowserRouter basename={BASENAME}><AuthGate><LearnerApp /></AuthGate></BrowserRouter>
 }

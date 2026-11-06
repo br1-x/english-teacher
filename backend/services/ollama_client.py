@@ -67,7 +67,7 @@ class _ThinkFilter:
 
 
 class OllamaClient:
-    """Ollama, Groq, Mistral, OpenRouter va Dahl uchun yagona klient."""
+    """Ollama, Groq, Mistral, OpenRouter, Dahl va Intern uchun yagona klient."""
 
     def __init__(self, base_url: str | None = None, timeout: float | None = None) -> None:
         self.base_url = (base_url or settings.ollama_base_url).rstrip("/")
@@ -80,14 +80,16 @@ class OllamaClient:
     @property
     def is_remote(self) -> bool:
         """API kaliti yo'q bo'lsa ham tanlangan provayder o'zgarmaydi."""
-        return settings.llm_provider.lower() in {"groq", "mistral", "openrouter", 'dahl'}
+        return settings.llm_provider.lower() in {"groq", "mistral", "openrouter", 'dahl', 'intern'}
 
     @property
     def provider_label(self) -> str:
-        return {'mistral': 'Mistral', 'groq': 'Groq', 'openrouter': 'OpenRouter', 'dahl': 'Dahl'}.get(settings.llm_provider.lower(), 'Ollama')
+        return {'mistral': 'Mistral', 'groq': 'Groq', 'openrouter': 'OpenRouter', 'dahl': 'Dahl', 'intern': 'Intern InkStone'}.get(settings.llm_provider.lower(), 'Ollama')
 
     @property
     def api_base_url(self) -> str:
+        if settings.llm_provider.lower() == 'intern':
+            return settings.intern_base_url.rstrip('/')
         if settings.llm_provider.lower() == 'dahl':
             return settings.dahl_base_url.rstrip('/')
         if settings.llm_provider.lower() == 'openrouter':
@@ -105,6 +107,11 @@ class OllamaClient:
         if provider == 'openrouter':
             headers['X-OpenRouter-Title'] = 'SelfENG'
         return headers
+
+    def _model_options(self) -> dict[str, Any]:
+        if settings.llm_provider.lower() == 'intern' and settings.active_model.lower().startswith('deepseek-'):
+            return {'thinking': {'type': 'enabled' if settings.intern_thinking_enabled else 'disabled'}}
+        return {}
 
     def _api_error(self, response: httpx.Response, body: str) -> str:
         if settings.llm_provider.lower() == 'dahl' and response.status_code == 402:
@@ -288,6 +295,7 @@ class OllamaClient:
                 "messages": messages,
                 "stream": True,
                 "temperature": temperature if temperature is not None else settings.ollama_temperature,
+                **self._model_options(),
             }
             if num_predict is not None:
                 payload["max_tokens"] = num_predict
@@ -396,6 +404,7 @@ class OllamaClient:
                 "messages": messages,
                 "stream": False,
                 "temperature": temperature if temperature is not None else settings.ollama_temperature,
+                **self._model_options(),
             }
             if num_predict is not None:
                 payload["max_tokens"] = num_predict

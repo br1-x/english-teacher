@@ -1,7 +1,8 @@
 # Repository guidance
 
-SelfENG is a personal English and IELTS tutor. Each learner runs a separate
-local installation; SQLite stores the profile, study plan, attempts and progress.
+SelfENG is a personal English and IELTS tutor. Multiple learners share one installation through login accounts. SQLite stores
+credentials, revocable sessions and each learner’s separate profile and progress.
+Require get_current_user on learning APIs and scope private records by user.id.
 
 ## Structure
 

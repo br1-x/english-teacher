@@ -53,14 +53,15 @@ from database import Base
 
 class User(Base):
     """
-    O'quvchi. Hozircha bitta (Doniyor), lekin sxema ko'p foydalanuvchini
-    qo'llab-quvvatlaydi — kelajakda oila a'zolari uchun foydali.
+    O‘quvchi profili va login ma’lumotlari. Eski profillarda login hali yo‘q.
     """
 
     __tablename__ = "users"
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    name: Mapped[str] = mapped_column(String(64), unique=True, index=True)
+    name: Mapped[str] = mapped_column(String(64), index=True)
+    username: Mapped[str | None] = mapped_column(String(32), unique=True, index=True, nullable=True)
+    password_hash: Mapped[str | None] = mapped_column(String(256), nullable=True)
 
     # --- Daraja ---
     # B1: Doniyor grammatikani o'rgangan, lekin Band 7+ murakkab
@@ -763,3 +764,10 @@ class WritingSubmission(Base):
 
     def __repr__(self) -> str:
         return f"<WritingSubmission {self.task_type} {self.word_count}w>"
+
+
+class AuthSession(Base):
+    __tablename__ = "auth_sessions"
+    token_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    expires_at: Mapped[dt.datetime] = mapped_column(DateTime, index=True)

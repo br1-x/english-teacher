@@ -45,6 +45,9 @@ from routers import progress as progress_router
 from routers import voice as voice_router
 from routers import writing as writing_router
 from routers import grammar as grammar_router
+from routers import auth as auth_router
+from deps import get_current_user
+from fastapi import Depends
 from services import stt
 from services.ollama_client import ollama
 
@@ -183,7 +186,7 @@ app = FastAPI(
 # Lokal ishlatishda "*" qulay. Internetga chiqarsangiz — aniq domen yozing.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.cors_origin_list,
+    allow_origins=[origin for origin in settings.cors_origin_list if origin != '*'],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -202,19 +205,32 @@ async def unhandled_exception_handler(request: Request, exc: Exception) -> JSONR
     )
 
 
+@app.middleware("http")
+async def auth_request_guard(request: Request, call_next):
+    # A custom header requires a CORS preflight: cross-site forms cannot forge it.
+    if request.url.path.startswith('/api/') and request.method not in {'GET', 'HEAD', 'OPTIONS'}:
+        if request.headers.get('X-SelfENG-Request') != '1':
+            return JSONResponse(status_code=403, content={'detail': 'So‘rov tasdiqlanmadi.'})
+    response = await call_next(request)
+    if request.url.path.startswith('/api/'):
+        response.headers['Cache-Control'] = 'no-store'
+    return response
+
+
 # --- Routerlar ---
-app.include_router(ai_router.router)
-app.include_router(voice_router.router)
-app.include_router(progress_router.router)
+app.include_router(auth_router.router)
+app.include_router(ai_router.router, dependencies=[Depends(get_current_user)])
+app.include_router(voice_router.router, dependencies=[Depends(get_current_user)])
+app.include_router(progress_router.router, dependencies=[Depends(get_current_user)])
 # Test paytida yordam (hint) — Reading/Listening uchun.
-app.include_router(coach_router.router)
+app.include_router(coach_router.router, dependencies=[Depends(get_current_user)])
 # Kontent (scraper + Reading/Listening generatsiyasi) — Phase 2.
-app.include_router(content_router.router)
+app.include_router(content_router.router, dependencies=[Depends(get_current_user)])
 # Writing (vazifa matni + yozma ish tahlili) — Phase 3.1.
-app.include_router(writing_router.router)
+app.include_router(writing_router.router, dependencies=[Depends(get_current_user)])
 # Onboarding + diagnostika (birinchi ishga tushirish) — Phase 3.3.
-app.include_router(onboarding_router.router)
-app.include_router(grammar_router.router)
+app.include_router(onboarding_router.router, dependencies=[Depends(get_current_user)])
+app.include_router(grammar_router.router, dependencies=[Depends(get_current_user)])
 
 
 # =============================================================================

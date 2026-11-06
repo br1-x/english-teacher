@@ -38,7 +38,7 @@ class Settings(BaseSettings):
     vocabulary_image_min_similarity: float = 0.23
 
     # ------------------------------------------------------------- LLM Provayder
-    # "groq", "mistral", "openrouter", "dahl" yoki "ollama".
+    # "groq", "mistral", "openrouter", "dahl", "intern" yoki "ollama".
     llm_provider: str = "groq"
     groq_api_key: str = ""
     groq_model: str = "qwen/qwen3.8-27b"
@@ -52,6 +52,10 @@ class Settings(BaseSettings):
     dahl_api_key: str = ""
     dahl_model: str = "MiniMaxAI/MiniMax-M2.7"
     dahl_base_url: str = "https://inference.dahl.global/v1"
+    intern_api_key: str = ""
+    intern_model: str = "deepseek-v4.1-flash-1017"
+    intern_base_url: str = "https://discovery-api.intern-ai.org.cn/v1"
+    intern_thinking_enabled: bool = False
 
     # ----------------------------------------------------------------- Ollama
     ollama_base_url: str = "http://ollama:11434"
@@ -70,6 +74,8 @@ class Settings(BaseSettings):
     @property
     def active_model(self) -> str:
         """Hozirgi faol model nomi (provayderga qarab)."""
+        if self.llm_provider.lower() == "intern":
+            return self.intern_model
         if self.llm_provider.lower() == "dahl":
             return self.dahl_model
         if self.llm_provider.lower() == "openrouter":
@@ -133,7 +139,9 @@ class Settings(BaseSettings):
 
     # ------------------------------------------------------------------- CORS
     # Vergul bilan ajratilgan ro'yxat. "*" — hammasi (lokal ishlatish uchun OK).
-    cors_origins: str = "*"
+    cors_origins: str = ""
+    auth_cookie_secure: bool = False  # Set true behind HTTPS.
+    auth_session_days: int = 7
 
     # ====================================================================
     #  Hisoblanadigan (computed) maydonlar

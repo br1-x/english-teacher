@@ -11,6 +11,10 @@
  */
 
 import type { QuizQuestion, TestPayload } from './stream.ts'
+import { authFetch } from './auth-fetch.ts'
+
+export interface Account { id: number; username: string; name: string }
+export class ApiError extends Error { constructor(message: string, public status: number) { super(message) } }
 
 /* =============================================================================
  *  Turlar (backend sxemalariga mos — `backend/schemas.py`)
@@ -23,7 +27,7 @@ export interface HealthResponse {
   version: string
   student_name: string
   ollama: {
-    provider?: 'ollama' | 'groq' | 'mistral' | 'openrouter' | 'dahl'
+    provider?: 'ollama' | 'groq' | 'mistral' | 'openrouter' | 'dahl' | 'intern'
     available_tokens?: number
     reachable: boolean
     model: string
@@ -602,13 +606,13 @@ async function readError(response: Response): Promise<string> {
 }
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(path, {
+  const response = await authFetch(path, {
     headers: { Accept: 'application/json' },
     ...init,
   })
 
   if (!response.ok) {
-    throw new Error(await readError(response))
+    throw new ApiError(await readError(response), response.status)
   }
 
   return (await response.json()) as T
@@ -646,6 +650,12 @@ function postEmpty<T>(path: string): Promise<T> {
  * ========================================================================== */
 
 export const api = {
+  auth: {
+    me: () => get<Account>('/api/auth/me'),
+    login: (username: string, password: string) => post<Account>('/api/auth/login', { username, password }),
+    register: (name: string, username: string, password: string) => post<Account>('/api/auth/register', { name, username, password }),
+    logout: () => post<{ ok: boolean }>('/api/auth/logout', {}),
+  },
   readingVocabulary: (passage: string, difficulty: Difficulty, signal?: AbortSignal) =>
     post<{ items: VocabularySuggestion[]; model: string }>('/api/ai/reading/vocabulary', { passage, difficulty }, signal),
   vocabularySentence: (word: string, sentence: string) => post<{

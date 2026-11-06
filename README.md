@@ -69,7 +69,7 @@ your computer separately.
    ```
 
 4. Set an AI provider and your own API key in `.env`. The default provider is
-   Groq; Mistral, OpenRouter, Dahl and local Ollama are also supported. See
+   Groq; Mistral, OpenRouter, Dahl, Intern InkStone and local Ollama are also supported. See
    [provider configuration](docs/SETUP.md#choose-an-ai-provider).
 5. Start the tutor:
 
@@ -77,11 +77,12 @@ your computer separately.
    docker compose up -d --build backend
    ```
 
-6. Open **[http://localhost:8000/app/](http://localhost:8000/app/)** and complete
-   your profile and placement assessment.
+6. Open **[http://localhost:8000/app/](http://localhost:8000/app/)** and register
+   an account, then complete your profile and placement assessment.
 
-The first build and first model downloads take longer. Each learner should run
-their own installation. No account registration service is required.
+The first build and first model downloads take longer. One installation supports multiple learners. Register an account, then complete
+your own profile and assessment. Each account has separate learning progress.
+For an existing installation, see [linking your saved profile](docs/SETUP.md#accounts-and-existing-profiles).
 
 **Full instructions:** [Windows, Linux, native development, package installation,
 updates and troubleshooting](docs/SETUP.md).
@@ -112,7 +113,7 @@ from Git and Docker build contexts.
 
 ## AI and internet access
 
-Choose Groq, Mistral, OpenRouter, Dahl or Ollama for the tutor and generated exercises. Provider
+Choose Groq, Mistral, OpenRouter, Dahl, Intern InkStone or Ollama for the tutor and generated exercises. Provider
 model access, API pricing and rate limits depend on your account. Available model
 IDs can change; check your provider's model list when configuring `.env`.
 
