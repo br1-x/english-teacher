@@ -143,6 +143,19 @@ class Settings(BaseSettings):
     auth_cookie_secure: bool = False  # Set true behind HTTPS.
     auth_session_days: int = 7
 
+    # ------------------------------------------------------------------ Admin
+    # Vergul bilan ajratilgan email ro'yxati. Bu email bilan tizimga kirgan
+    # foydalanuvchilar is_admin=True bilan avtomatik belgilanmaydi —
+    # admin belgisi ADMIN_EMAILS ro'yxati YOKI is_admin=True ustuniga qarab
+    # tekshiriladi. ADMIN_EMAILS faqat is_admin ustunisiz ishlash uchun
+    # zaxira variant (masalan: birinchi ishga tushirishda).
+    admin_emails: str = ""
+
+    @property
+    def admin_email_list(self) -> list[str]:
+        """Kichik harflarga o'girilgan admin email ro'yxati."""
+        return [e.strip().lower() for e in self.admin_emails.split(",") if e.strip()]
+
     # ====================================================================
     #  Hisoblanadigan (computed) maydonlar
     # ====================================================================

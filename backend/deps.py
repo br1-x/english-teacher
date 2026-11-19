@@ -19,3 +19,12 @@ async def get_current_user(request: Request, session: AsyncSession = Depends(get
         if user is not None and user.password_hash:
             return user
     raise HTTPException(status_code=401, detail='Davom etish uchun hisobingizga kiring.')
+
+
+async def require_admin(user: User = Depends(get_current_user)) -> User:
+    """Admin huquqini tekshiradi: is_admin=True yoki ADMIN_EMAILS ro'yxatida."""
+    from config import settings
+    email = (user.username or '').lower()
+    if user.is_admin or email in settings.admin_email_list:
+        return user
+    raise HTTPException(status_code=403, detail='Admin huquqi talab qilinadi.')

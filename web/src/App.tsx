@@ -37,6 +37,9 @@ import { ProfilePage } from './features/profile/ProfilePage.tsx'
 import { VocabularyPage } from './features/vocabulary/VocabularyPage.tsx'
 import { WritingPage } from './features/writing/WritingPage.tsx'
 import { StatisticsPage } from './features/progress/StatisticsPage.tsx'
+import { LearnHubPage } from './features/learn/LearnHubPage.tsx'
+import { PractiseHubPage } from './features/practise/PractiseHubPage.tsx'
+import { AdminPage } from './features/admin/AdminPage.tsx'
 import { useAsync } from './hooks/useAsync.ts'
 import { AuthGate } from './features/auth/AuthGate.tsx'
 
@@ -114,6 +117,9 @@ function AppRoutes() {
             />
           )
         })}
+        <Route path="/learn" element={<LearnHubPage />} />
+        <Route path="/practise" element={<PractiseHubPage />} />
+        <Route path="/admin" element={<AdminPage />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

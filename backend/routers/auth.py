@@ -50,6 +50,7 @@ class Account(BaseModel):
     id: int
     username: str
     name: str
+    is_admin: bool = False
 
 
 def hash_password(password: str, salt: str | None = None) -> str:
@@ -101,7 +102,8 @@ async def issue_session(session: AsyncSession, user: User, request: Request, res
     response.set_cookie(COOKIE_NAME, token, httponly=True, samesite='lax',
                         secure=is_secure,
                         max_age=settings.auth_session_days * 86400, path='/')
-    return Account(id=user.id, username=user.username, name=user.name)
+    return Account(id=user.id, username=user.username, name=user.name,
+                   is_admin=bool(user.is_admin))
 
 
 @router.post('/register', response_model=Account, status_code=201)
@@ -135,7 +137,8 @@ async def login(body: Credentials, request: Request, response: Response,
 
 @router.get('/me', response_model=Account)
 async def me(user: User = Depends(get_current_user)):
-    return Account(id=user.id, username=user.username, name=user.name)
+    return Account(id=user.id, username=user.username, name=user.name,
+                   is_admin=bool(user.is_admin))
 
 
 @router.post('/logout')

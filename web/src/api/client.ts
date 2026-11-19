@@ -13,7 +13,7 @@
 import type { QuizQuestion, TestPayload } from './stream.ts'
 import { authFetch } from './auth-fetch.ts'
 
-export interface Account { id: number; username: string; name: string }
+export interface Account { id: number; username: string; name: string; is_admin?: boolean }
 export class ApiError extends Error { constructor(message: string, public status: number) { super(message) } }
 
 /* =============================================================================
@@ -981,6 +981,16 @@ export const api = {
   voice: {
     /** Tanlanadigan ovozlar ro'yxati (o'zbek va ingliz). */
     voices: () => get<VoiceOption[]>('/api/voice/voices'),
+  },
 
+  /* ===========================================================================
+   *  Admin panel
+   * ======================================================================== */
+
+  admin: {
+    overview: () => get<Record<string, unknown>>('/api/admin/overview'),
+    users: (page = 1, perPage = 20) =>
+      get<Record<string, unknown>>(`/api/admin/users?page=${page}&per_page=${perPage}`),
+    analytics: () => get<Record<string, unknown>>('/api/admin/analytics'),
   },
 }

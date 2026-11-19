@@ -56,21 +56,11 @@ export function AuthGate({ children }: { children: ReactNode }) {
       setError(caught instanceof ApiError && caught.status === 422 ? 'Login va parol talablarini tekshiring.' : caught instanceof Error ? caught.message : 'Qayta urinib ko‘ring.')
     } finally { setBusy(false) }
   }
-  async function logout() {
-    setBusy(true); setError(null)
-    try { await api.auth.logout(); setAccount(null) }
-    catch (caught) { setError(caught instanceof Error ? caught.message : 'Chiqib bo‘lmadi.') }
-    finally { setBusy(false) }
-  }
 
   if (loading) return <div className="grid min-h-screen place-items-center"><Loading label="Hisob tekshirilmoqda…" /></div>
   if (account) {
     if (authPage) return <Navigate to="/today" replace />
     return <AccountContext.Provider value={account}>
-      <div className="flex items-center justify-end gap-3 border-b border-line/10 bg-ink-900 px-5 py-2 text-xs text-mist-400">
-        <span>{account.name} <span className="text-mist-600">@{account.username}</span></span>
-        <button type="button" disabled={busy} onClick={() => void logout()} className="rounded-lg border border-line/15 px-3 py-1.5 hover:text-mist-100">Chiqish</button>
-      </div>
       {error && <ErrorBox message={error} />}
       <div key={account.id}>{children}</div>
     </AccountContext.Provider>

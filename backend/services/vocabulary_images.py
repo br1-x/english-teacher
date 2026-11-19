@@ -115,68 +115,15 @@ def select_yandex_image(markup: str) -> dict:
 
 
 async def find_image(word: str, meaning: str = '') -> dict:
+    """Wisdom lug'ati rasmini qaytaradi. Rasm yo'q bo'lsa — unavailable."""
     from services.wisdom import lookup
     entry = await lookup(word)
     if entry and entry.get('image_url'):
-        return dict(url=entry['image_url'], source_url=entry['source_url'],
-                    author='Wisdom', provider='Wisdom', license=None)
-    import asyncio
-    from services import semantic_images as semantic
-    key = hashlib.sha256((word.strip().casefold() + '|' + meaning.strip().casefold()).encode()).hexdigest()
-    cache_path = semantic.image_dir() / (key + '.json')
-    try:
-        cached = json.loads(cache_path.read_text())
-        if time.time() - cached['saved_at'] < 7 * 86400:
-            image_name = cached['result']['url'].rsplit('/', 1)[-1]
-            if (semantic.image_dir() / image_name).is_file():
-                return cached['result']
-    except (OSError, ValueError, KeyError):
-        pass
-    if not semantic.ready():
-        return {'status': 'error' if semantic.failed() else 'loading', 'provider': 'CLIP semantic search'}
-    query = word.strip()
-    if meaning.strip():
-        query += ' ' + meaning.strip()[:180]
-    else:
-        try:
-            query = json.loads(_query_path(word).read_text(encoding='utf-8'))['query']
-        except (OSError, ValueError, KeyError):
-            query = {'apple': 'apple fruit', 'orange': 'orange fruit', 'bank': 'bank building'}.get(word.casefold(), query)
-    candidates = []
-    try:
-        async with httpx.AsyncClient(timeout=15, follow_redirects=True) as client:
-            response = await client.get('https://yandex.com/images/search',
-                params={'text': query + ' photo', 'family': 'yes'}, headers={'User-Agent': 'Mozilla/5.0'})
-            response.raise_for_status()
-            candidates = yandex_candidates(response.text)
-    except (httpx.HTTPError, ValueError):
-        logger.warning('Rasm nomzodlarini qidirib bo‘lmadi: %s', word)
-    async def download(candidate):
-        try:
-            async with httpx.AsyncClient(timeout=12, follow_redirects=False) as client:
-                async with client.stream('GET', candidate['url']) as response:
-                    response.raise_for_status()
-                    data = bytearray()
-                    async for chunk in response.aiter_bytes():
-                        data.extend(chunk)
-                        if len(data) > 5_000_000:
-                            return None
-            path = await asyncio.to_thread(semantic.save_image, bytes(data))
-            return {**candidate, 'path': path}
-        except (httpx.HTTPError, OSError, ValueError):
-            return None
-    downloaded = [item for item in await asyncio.gather(*(download(c) for c in candidates)) if item]
-    dataset = settings.data_dir / 'vocabulary_dataset'
-    if dataset.is_dir():
-        for path in list(dataset.iterdir())[:100]:
-            if path.suffix.lower() in ('.jpg', '.jpeg', '.png', '.webp') and path.is_file():
-                try:
-                    cached_path = await asyncio.to_thread(semantic.save_image, path.read_bytes())
-                    downloaded.append(dict(path=cached_path, source_url=None, author='Mahalliy rasmlar', license=None))
-                except (OSError, ValueError):
-                    continue
-    result = await semantic.rank_images('a photograph of ' + query, downloaded) if downloaded else {}
-    if result:
-        cache_path.write_text(json.dumps({'saved_at': time.time(), 'result': result}), encoding='utf-8')
-        return result
-    return {'status': 'unavailable', 'provider': 'CLIP semantic search'}
+        return dict(
+            url=entry['image_url'],
+            source_url='https://wisdomlugati.uz/',
+            author='Wisdom',
+            provider='Wisdom',
+            license=None,
+        )
+    return {'status': 'unavailable', 'provider': 'Wisdom', 'url': None}

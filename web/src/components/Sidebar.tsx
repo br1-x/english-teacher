@@ -2,9 +2,13 @@ import { NavLink } from 'react-router-dom'
 import { NAV_ITEMS } from '../app/nav.ts'
 import { IconArrowRight } from './icons.tsx'
 import { Brand } from './Brand.tsx'
+import { useAsync } from '../hooks/useAsync.ts'
+import { api } from '../api/client.ts'
 
 
 export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
+  const meState = useAsync(() => api.auth.me(), [])
+  const isAdmin = meState.state.kind === 'ready' && Boolean(meState.state.data.is_admin)
   return (
     <div className="flex h-full flex-col">
       <NavLink to="/today" onClick={onNavigate} className="flex items-center gap-3 px-6 py-8">
@@ -21,6 +25,14 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           </div>
         })}
       </nav>
+      {isAdmin && (
+        <div className="px-4 pb-1">
+          <NavLink to="/admin" onClick={onNavigate}
+            className={({ isActive }) => `flex items-center gap-2 rounded-xl px-3 py-2.5 text-[12px] transition ${isActive ? 'bg-brand-500/10 font-semibold text-brand-200' : 'text-mist-500 hover:bg-mist-50/5 hover:text-mist-300'}`}>
+            <span>Admin</span>
+          </NavLink>
+        </div>
+      )}
       <div className="space-y-4 px-5 pb-5 pt-6">
         <NavLink to="/tutor" onClick={onNavigate} className="block rounded-2xl bg-brand-500/8 p-4">
           <p className="text-xs font-semibold text-mist-100">Birga o‘rganamiz</p>

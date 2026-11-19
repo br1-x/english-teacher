@@ -367,6 +367,67 @@ export function IconLock(props: IconProps) {
   )
 }
 
+/** Foydalanuvchi profili — aylana inson. */
+export function IconPerson(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+    </Icon>
+  )
+}
+
+/** Chiqish — eshikdan o'q. */
+export function IconLogOut(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+      <path d="M10 17l5-5-5-5" />
+      <path d="M15 12H3" />
+    </Icon>
+  )
+}
+
+/** Quyosh — yorug' tema. */
+export function IconSun(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+    </Icon>
+  )
+}
+
+/** Oy — qorong'i tema. */
+export function IconMoon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M20.5 14a8.5 8.5 0 0 1-10.5-10.5A8.5 8.5 0 1 0 20.5 14Z" />
+    </Icon>
+  )
+}
+
+/** Tahrirlash — qalam uchburchak. */
+export function IconEdit(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+      <path d="M18.5 2.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4Z" />
+    </Icon>
+  )
+}
+
+/** Nishon — maqsad/goal. */
+export function IconGoal(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M12 2v4m0 12v4M2 12h4m12 0h4" />
+      <circle cx="12" cy="12" r="6" />
+      <circle cx="12" cy="12" r="2" fill="currentColor" />
+    </Icon>
+  )
+}
+
 /** Ogohlantirish doirasi — uchburchakdan farqli, "e'tibor bering" ohangi. */
 export function IconAlertCircle(props: IconProps) {
   return (

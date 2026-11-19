@@ -117,6 +117,9 @@ class User(Base):
     goal_days: Mapped[int] = mapped_column(Integer, default=0, server_default='0')
     target_level: Mapped[str] = mapped_column(String(4), default='B2', server_default='B2')
 
+    # --- Admin belgisi ---
+    is_admin: Mapped[bool] = mapped_column(Boolean, server_default="0", nullable=False)
+
     created_at: Mapped[dt.datetime] = mapped_column(
         DateTime, server_default=func.now(), nullable=False
     )
@@ -774,3 +777,14 @@ class AuthSession(Base):
     token_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
     expires_at: Mapped[dt.datetime] = mapped_column(DateTime, index=True)
+
+
+class GrammarSharedLesson(Base):
+    """Barcha foydalanuvchilar uchun umumiy AI-generated dars (kesh)."""
+    __tablename__ = "grammar_shared_lessons"
+
+    topic_id: Mapped[str] = mapped_column(String(80), primary_key=True)
+    payload: Mapped[dict] = mapped_column(JSON, nullable=False)
+    generated_at: Mapped[dt.datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )

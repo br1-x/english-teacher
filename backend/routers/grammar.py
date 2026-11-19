@@ -14,7 +14,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from crud import check_answer, save_test_result
 from database import get_session
 from deps import get_current_user
-from models import GrammarProgress, LearningAttempt, User, StudyPlanDay
+from models import GrammarProgress, GrammarSharedLesson, LearningAttempt, User, StudyPlanDay
 from services.ai_exercises import generate_exercise, public_questions
 from services.daily_vocabulary import user_lock
 from services.grammar_course import TOPICS, BY_ID
@@ -116,12 +116,22 @@ async def lesson(topic_id: str, req: LessonRequest, user: User = Depends(get_cur
             existing = next((item for item in candidates if current_lesson(item.payload)), None)
             if existing:
                 return public_lesson(existing)
-        recent = (await session.scalars(select(LearningAttempt).where(
-            LearningAttempt.user_id == user.id, LearningAttempt.kind == 'grammar',
-            LearningAttempt.topic_id == topic_id
-        ).order_by(LearningAttempt.created_at.desc()).limit(5))).all()
-        previous = [q['prompt'] for old in recent for q in old.payload.get('questions', [])]
-        payload = await generate_exercise('grammar', topic['level'], 5, topic['title'], avoid_prompts=previous)
+        # Umumiy keshdan foydalanish: AI chaqiruvini tejaydi
+        shared = await session.get(GrammarSharedLesson, topic_id)
+        if shared and not req.refresh:
+            payload = deepcopy(shared.payload)
+        else:
+            recent = (await session.scalars(select(LearningAttempt).where(
+                LearningAttempt.user_id == user.id, LearningAttempt.kind == 'grammar',
+                LearningAttempt.topic_id == topic_id
+            ).order_by(LearningAttempt.created_at.desc()).limit(5))).all()
+            previous = [q['prompt'] for old in recent for q in old.payload.get('questions', [])]
+            payload = await generate_exercise('grammar', topic['level'], 5, topic['title'], avoid_prompts=previous)
+            # Umumiy keshga saqlash
+            if shared is None:
+                session.add(GrammarSharedLesson(topic_id=topic_id, payload=payload))
+            else:
+                shared.payload = payload
         attempt = LearningAttempt(id=uuid.uuid4().hex, user_id=user.id, kind='grammar',
                                   topic_id=topic_id, level=topic['level'], payload=payload)
         session.add(attempt)
