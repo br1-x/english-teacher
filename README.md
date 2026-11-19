@@ -77,7 +77,7 @@ your computer separately.
    docker compose up -d --build backend
    ```
 
-6. Open **[http://localhost:8000/app/](http://localhost:8000/app/)** and register
+6. Open **[http://localhost:8000/](http://localhost:8000/)** and register
    an account, then complete your profile and placement assessment.
 
 The first build and first model downloads take longer. One installation supports multiple learners. Register an account, then complete

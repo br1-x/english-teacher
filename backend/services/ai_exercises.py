@@ -4,12 +4,15 @@ from __future__ import annotations
 import json
 import asyncio
 import re
+import logging
+import httpx
 from fastapi import HTTPException
 from prompts import load_json_object
 from services.ollama_client import ollama, OllamaError
 
 LEVELS = ('A1', 'A2', 'B1', 'B2', 'C1')
 TEACHING_VERSION = 2
+logger = logging.getLogger(__name__)
 
 
 def validate_teaching(value: dict) -> dict:
@@ -204,6 +207,17 @@ async def generate_exercise(skill: str, level: str, count: int, topic: str = '',
                 ], temperature=0.3, num_predict=4200 + count * 180 if structured_lesson else 1000 + count * 150)
                 break
             except OllamaError as exc:
+                cause = exc.__cause__
+                # Log only request metadata, never learner text or credentials.
+                logger.warning('Exercise request failed: provider=%s skill=%s level=%s count=%s retry=%s cause=%s',
+                               ollama.provider_label, skill, level, count, retry,
+                               type(cause).__name__ if cause else type(exc).__name__)
+                if isinstance(cause, httpx.TransportError):
+                    if retry < 1:
+                        await asyncio.sleep(1)
+                        continue
+                    if isinstance(cause, httpx.TimeoutException):
+                        raise HTTPException(503, 'AI javobini kutish vaqti tugadi. Tayyor bo‘limlar saqlangan — qayta urinib ko‘ring.') from exc
                 if '429' in str(exc):
                     if retry < 2:
                         wait = re.search(r'(\d+)\s+soniya', str(exc))

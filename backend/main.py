@@ -6,7 +6,7 @@ FastAPI ilovasining kirish nuqtasi.
 
 Vazifalari:
   1. API routerlarini ulash (/api/ai, /api/voice)
-  2. React ilovasini /app/ manzilida tarqatish
+  2. React ilovasini / manzilida tarqatish
   3. Ollama va Whisper'ni ishga tushirishda tayyorlash (warm-up)
   4. Health-check — tizim holatini bitta joyda ko'rsatish
 
@@ -302,10 +302,9 @@ async def health() -> dict[str, Any]:
 
 
 # =============================================================================
-#  React SPA (Phase 0.4) — /app ostida
+#  React SPA — asosiy / manzilida
 # =============================================================================
-#  Eski UI ("/") bilan YONMA-YON ishlaydi. Phase 4'da modullar birma-bir
-#  ko'chiriladi va eski UI o'chiriladi. Hech qachon "big-bang" almashtirish.
+#  API marshrutlari yuqorida ro‘yxatdan o‘tadi; qolgan sahifalarni React ochadi.
 
 _web_dist = settings.web_dist_dir
 _web_root = _web_dist.resolve()
@@ -317,7 +316,7 @@ def _serve_spa(path: str) -> Response:
     """
     Statik faylni yoki (topilmasa) index.html'ni qaytaradi.
 
-    Ikkinchi holat React Router uchun shart: /app/reading kabi klient
+    Ikkinchi holat React Router uchun shart: /reading kabi klient
     marshrutlari serverda fayl emas, lekin yangilanganda (F5) 404
     bo'lmasligi kerak.
     """
@@ -341,7 +340,9 @@ def _serve_spa(path: str) -> Response:
         candidate = (_web_root / path).resolve()
         # Yo'l chetlanishidan himoya: "../../etc/passwd" kabi so'rovlar
         # web_dist ichidan chiqib ketmasligi shart.
-        if candidate.is_relative_to(_web_root) and candidate.is_file():
+        if not candidate.is_relative_to(_web_root):
+            return JSONResponse(status_code=404, content={"detail": "Not Found"})
+        if candidate.is_file():
             # Vite fayl nomlariga hash qo'yadi (app-a1b2c3.js) — ularni
             # abadiy keshlash xavfsiz. Qolganlari (favicon va h.k.) yo'q.
             cache = (
@@ -350,40 +351,48 @@ def _serve_spa(path: str) -> Response:
                 else "no-cache"
             )
             return FileResponse(candidate, headers={"Cache-Control": cache})
+        if path.startswith('assets/') or candidate.suffix in {'.js', '.css', '.svg', '.png', '.ico', '.map'}:
+            return JSONResponse(status_code=404, content={"detail": "Not Found"})
 
     # index.html keshlanmasin — aks holda yangi build ko'rinmay qoladi.
     return FileResponse(_web_index, headers={"Cache-Control": "no-cache"})
 
 
-# Ikkita alohida yo'l: bitta umumiy funksiyada `path` ni standart qiymat
-# bilan qoldirsak, FastAPI uni /app uchun *query parametri* deb hisoblab,
-# `?path=...` orqali chaqirishga yo'l qo'yardi.
-#
-# Yo'llar HAR DOIM ro'yxatga olinadi — SPA yig'ilmagan bo'lsa ham. Shunda
-# xato tushunarli 503 bo'ladi, sirli 404 emas.
+def _legacy_spa_redirect(request: Request, path: str = '') -> RedirectResponse:
+    from urllib.parse import quote
+    target = '/' + quote(path.lstrip('/'), safe='/')
+    if request.url.query:
+        target += '?' + request.url.query
+    return RedirectResponse(target, status_code=308)
+
+
+@app.get("/app", include_in_schema=False)
 @app.get("/app/", include_in_schema=False)
-async def spa_root() -> Response:
-    return _serve_spa("")
+async def legacy_spa_root(request: Request) -> RedirectResponse:
+    return _legacy_spa_redirect(request)
 
 
 @app.get("/app/{path:path}", include_in_schema=False)
+async def legacy_spa_path(request: Request, path: str) -> RedirectResponse:
+    return _legacy_spa_redirect(request, path)
+
+
+@app.get("/", include_in_schema=False)
+async def home() -> Response:
+    return _serve_spa("")
+
+
+@app.get("/{path:path}", include_in_schema=False)
 async def spa_path(path: str) -> Response:
+    if path.split('/', 1)[0] == 'api':
+        return JSONResponse(status_code=404, content={"detail": "Not Found"})
     return _serve_spa(path)
 
-
-# /app (oxirgi slashsiz) -> 307 -> /app/  (Starlette redirect_slashes)
-
 if _web_ready:
-    logger.info("React SPA ulandi: %s -> /app", _web_dist)
+    logger.info("React SPA ulandi: %s -> /", _web_dist)
 else:
     logger.error(
-        "SPA topilmadi: %s mavjud emas — /app 503 qaytaradi. "
+        "SPA topilmadi: %s mavjud emas — sahifalar 503 qaytaradi. "
         "Dockerfile uni /web_dist ga ko'chirishi kerak edi.",
         _web_index,
     )
-
-
-# Barcha tashriflar yangi, profil va diagnostikali SelfENG ilovasiga boradi.
-@app.get("/", include_in_schema=False)
-async def home() -> RedirectResponse:
-    return RedirectResponse("/app/", status_code=307)

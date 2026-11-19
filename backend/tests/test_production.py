@@ -61,7 +61,7 @@ def test_unhandled_error_and_csrf_response_headers(monkeypatch):
     async def run():
         transport = httpx.ASGITransport(app=main.app, raise_app_exceptions=False)
         async with httpx.AsyncClient(transport=transport, base_url='http://test') as client:
-            response = await client.get('/app/')
+            response = await client.get('/')
             assert response.status_code == 500
             assert 'private-api-key' not in response.text
             assert 'RuntimeError' not in response.text

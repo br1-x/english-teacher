@@ -2,17 +2,11 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
-// Ikkita rejim bor va ularning `base`i boshqacha:
-//
-//   - Ishlab chiqish (dev):  Vite o'z serverida (:5173) `/` dan xizmat
-//     qiladi va /api ni FastAPI'ga proksilaydi. Shu tarzda hot-reload
-//     ishlaydi — har o'zgarishda image qayta qurilmaydi.
-//
-//   - Build: SPA FastAPI ichidan `/app` ostida tarqatiladi (`/` shu yerga yo‘naltiradi).
-export default defineConfig(({ command }) => ({
+// Dev va production bir xil `/` manzildan ishlaydi; dev /api ni proksilaydi.
+export default defineConfig({
   plugins: [react(), tailwindcss()],
 
-  base: command === 'build' ? '/app/' : '/',
+  base: '/',
 
   build: {
     outDir: 'dist',
@@ -31,4 +25,4 @@ export default defineConfig(({ command }) => ({
       },
     },
   },
-}))
+})

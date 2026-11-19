@@ -227,3 +227,54 @@ def test_placement_resumes_after_partial_generation_failure(monkeypatch):
         assert len(resumed.payload['exercises']) == 3
         assert calls == ['grammar', 'reading', 'reading', 'listening']
     asyncio.run(database_scenario(scenario))
+
+
+@pytest.mark.parametrize('failure', ['timeout','disconnect'])
+def test_transient_provider_failure_retries_without_losing_generation(monkeypatch,failure,caplog):
+    import httpx
+    calls,waits=[],[]
+    async def chat(*args,**kwargs):
+        calls.append(kwargs)
+        if len(calls)==1:
+            try:
+                if failure=='timeout':
+                    raise httpx.ReadTimeout('')
+                raise httpx.RemoteProtocolError('connection interrupted')
+            except httpx.TransportError as cause:
+                raise ai_exercises.OllamaError('provider transport failure') from cause
+        return json.dumps(exercise('reading'))
+    async def sleep(seconds):waits.append(seconds)
+    monkeypatch.setattr(ai_exercises.ollama,'chat',chat)
+    monkeypatch.setattr(ai_exercises.asyncio,'sleep',sleep)
+    result=asyncio.run(ai_exercises.generate_exercise('reading','B2',5,'PRIVATE_LEARNER_TEXT'))
+    assert len(result['questions'])==5 and len(calls)==2 and waits==[1]
+    assert 'PRIVATE_LEARNER_TEXT' not in caplog.text
+    assert 'Exercise request failed' in caplog.text
+
+
+def test_repeated_provider_timeout_is_bounded_and_explained(monkeypatch):
+    import httpx
+    calls=[]
+    async def chat(*args,**kwargs):
+        calls.append(1)
+        try:raise httpx.ReadTimeout('')
+        except httpx.ReadTimeout as cause:
+            raise ai_exercises.OllamaError('timeout') from cause
+    async def sleep(seconds):pass
+    monkeypatch.setattr(ai_exercises.ollama,'chat',chat)
+    monkeypatch.setattr(ai_exercises.asyncio,'sleep',sleep)
+    with pytest.raises(HTTPException) as caught:
+        asyncio.run(ai_exercises.generate_exercise('reading','B2',5))
+    assert caught.value.status_code==503 and len(calls)==2
+    assert 'kutish vaqti tugadi' in caught.value.detail
+
+
+def test_invalid_provider_credentials_are_not_retried(monkeypatch):
+    calls=[]
+    async def chat(*args,**kwargs):
+        calls.append(1)
+        raise ai_exercises.OllamaError('Intern API 401: Invalid key')
+    monkeypatch.setattr(ai_exercises.ollama,'chat',chat)
+    with pytest.raises(HTTPException) as caught:
+        asyncio.run(ai_exercises.generate_exercise('reading','B2',5))
+    assert caught.value.status_code==503 and len(calls)==1

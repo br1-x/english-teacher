@@ -27,7 +27,7 @@ docker compose logs -f backend
 
 Copy `.env.example` to `.env` and configure an AI provider before starting.
 Ollama is optional and requires `--profile ollama`; Groq and Mistral use API keys.
-The app is at `/app/`; `/` redirects there. There is no legacy frontend or
+The app is at `/`; legacy `/app/...` URLs redirect to root routes. There is no legacy frontend or
 Speaking module. Keep shared TTS and Listening transcription services.
 
 ## Change rules

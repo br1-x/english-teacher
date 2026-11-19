@@ -304,7 +304,7 @@ class OllamaClient:
 
             reasoning_filter = _ThinkFilter() if settings.llm_provider.lower() == 'dahl' else None
             try:
-                timeout = httpx.Timeout(connect=10.0, read=self.timeout if settings.llm_provider.lower() == 'dahl' else 90.0, write=15.0, pool=10.0)
+                timeout = httpx.Timeout(connect=10.0, read=self.timeout if settings.llm_provider.lower() in {'dahl', 'intern'} else 90.0, write=15.0, pool=10.0)
                 async with httpx.AsyncClient(timeout=timeout) as client:
                     async with client.stream(
                         "POST",
@@ -340,7 +340,7 @@ class OllamaClient:
                             if remaining:
                                 yield remaining
             except httpx.RequestError as exc:
-                raise OllamaError(f"{self.provider_label} API bilan aloqa uzildi: {exc}") from exc
+                raise OllamaError(f"{self.provider_label} API bilan aloqa uzildi ({type(exc).__name__}): {exc}") from exc
             return
 
         payload = {
@@ -393,7 +393,7 @@ class OllamaClient:
         Test generatsiyasi va javoblarni tekshirish uchun ishlatiladi:
         u yerda JSON butun bo'lishi shart, bo'lak-bo'lak kerak emas.
         """
-        if settings.llm_provider.lower() == 'dahl':
+        if settings.llm_provider.lower() in {'dahl', 'intern'}:
             # Use the gateway's SSE transport even for JSON callers. It keeps
             # the connection active while a reasoning model prepares a reply.
             return ''.join([piece async for piece in self.chat_stream(
@@ -430,7 +430,7 @@ class OllamaClient:
                     content = choices[0].get("message", {}).get("content", "") or ''
                     return content
             except httpx.RequestError as exc:
-                raise OllamaError(f"{self.provider_label} API ga ulanib bo'lmadi: {exc}") from exc
+                raise OllamaError(f"{self.provider_label} API ga ulanib bo'lmadi ({type(exc).__name__}): {exc}") from exc
 
         payload = {
             "model": settings.ollama_model,

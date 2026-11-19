@@ -56,7 +56,7 @@ needed for installation, model downloads, cloud AI, TTS and external content.
    docker compose ps
    ```
 
-Open [http://localhost:8000/app/](http://localhost:8000/app/).
+Open [http://localhost:8000/](http://localhost:8000/).
 If you use WSL's Linux terminal instead of PowerShell, follow the Linux shell
 commands below. Keep the checkout in WSL's Linux filesystem for that workflow.
 
@@ -111,7 +111,7 @@ commands below. Keep the checkout in WSL's Linux filesystem for that workflow.
    docker compose ps
    ```
 
-Open [http://localhost:8000/app/](http://localhost:8000/app/).
+Open [http://localhost:8000/](http://localhost:8000/).
 
 ## Choose an AI provider
 
@@ -295,7 +295,7 @@ preserves a consistent SQLite database. To restore, stop the backend and replace
 
 ## Accounts and existing profiles
 
-One installation supports multiple accounts. Open `/app/register` to choose a
+One installation supports multiple accounts. Open `/register` to choose a
 unique login (3–32 letters, digits or underscores), a display name and a password
 of at least 10 characters. Display names can repeat. Every learner completes
 their own onboarding and has separate vocabulary, conversations and results.
@@ -424,7 +424,7 @@ Set-Location backend
 ..\.venv\Scripts\python.exe -m uvicorn main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
-Open [http://localhost:8000/app/](http://localhost:8000/app/) for the built app.
+Open [http://localhost:8000/](http://localhost:8000/) for the built app.
 The backend loads the root `.env` through `../.env`.
 
 For frontend development, open a second terminal in the repository root:

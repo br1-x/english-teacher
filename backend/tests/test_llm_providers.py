@@ -47,7 +47,7 @@ def test_chat_uses_selected_api(monkeypatch, provider, host):
             assert 'X-OpenRouter-Title' not in request.headers
         body = json.loads(request.content)
         assert body["model"] == settings.active_model
-        assert body["max_tokens"] == 200 and body["stream"] is (provider == 'dahl')
+        assert body["max_tokens"] == 200 and body["stream"] is (provider in {'dahl', 'intern'})
         assert body["stop"] == ["END"]
         return answer(request, 'Salom!')
     transport(monkeypatch, respond)
@@ -310,3 +310,29 @@ def test_ollama_keeps_native_request(monkeypatch):
         return httpx.Response(200, json={"message": {"content": "Local"}})
     transport(monkeypatch, respond)
     assert asyncio.run(OllamaClient().chat([])) == "Local"
+
+
+def test_intern_large_generation_uses_stream_and_configured_timeout(monkeypatch):
+    configure(monkeypatch, 'intern')
+    def respond(request):
+        body=json.loads(request.content)
+        assert body['stream'] is True
+        assert body['max_tokens']==4000
+        assert body['thinking']=={'type':'disabled'}
+        assert request.extensions['timeout']['read']==240
+        frames=['{"questions":', '[{"prompt":"complete"}', ']}']
+        return httpx.Response(200,text=''.join('data: '+json.dumps({'choices':[{'delta':{'content':frame}}]})+'\n\n' for frame in frames)+'data: [DONE]\n\n')
+    transport(monkeypatch,respond)
+    result=asyncio.run(OllamaClient(timeout=240).chat([],num_predict=4000))
+    assert json.loads(result)=={'questions':[{'prompt':'complete'}]}
+
+
+def test_intern_partial_stream_timeout_is_not_returned_as_complete_json(monkeypatch):
+    configure(monkeypatch,'intern')
+    class Interrupted(httpx.AsyncByteStream):
+        async def __aiter__(self):
+            yield b'data: {"choices":[{"delta":{"content":"{\\\"questions\\\":"}}]}\n\n'
+            raise httpx.ReadTimeout('')
+    transport(monkeypatch,lambda request:httpx.Response(200,stream=Interrupted()))
+    with pytest.raises(OllamaError,match='ReadTimeout'):
+        asyncio.run(OllamaClient().chat([]))

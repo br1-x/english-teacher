@@ -16,10 +16,8 @@
  * backendda (`users.onboarding_completed_at`) saqlanadi. Brauzer
  * keshini tozalash onboardingni qaytadan boshlamaydi.
  *
- * `basename` — SPA `/app` ostida tarqatiladi (`vite.config.ts` dagi
- * `base`), shuning uchun marshrutlar shunga bog'lanadi. Oxiridagi
- * qiyshiq chiziq olib tashlanadi: React Router `/app/` ni ham
- * tushunadi, lekin `/app` aniqroq.
+ * Dev va production bir xil `/` manzildan ishlaydi. Eski `/app/...`
+ * manzillarni backend asosiy marshrutga yo‘naltiradi.
  */
 
 import type { ComponentType, ReactNode } from 'react'
@@ -41,9 +39,6 @@ import { WritingPage } from './features/writing/WritingPage.tsx'
 import { StatisticsPage } from './features/progress/StatisticsPage.tsx'
 import { useAsync } from './hooks/useAsync.ts'
 import { AuthGate } from './features/auth/AuthGate.tsx'
-
-/** Ishlab chiqishda `/`, build'da `/app/`. */
-const BASENAME = import.meta.env.BASE_URL.replace(/\/$/, '') || '/'
 
 /**
  * Yo'l -> sahifa.
@@ -163,5 +158,5 @@ function LearnerApp() {
 }
 
 export default function App() {
-  return <BrowserRouter basename={BASENAME}><AuthGate><LearnerApp /></AuthGate></BrowserRouter>
+  return <BrowserRouter><AuthGate><LearnerApp /></AuthGate></BrowserRouter>
 }
