@@ -23,18 +23,16 @@
  * o'z natijasini yuborib, `skill_stats` da to'rtta "sessiya" bo'lardi.
  */
 
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 
 import {
   api,
   type ListeningGenerateResponse,
   type ListeningMaterialOut,
-  type ListeningSyncEvent,
 } from '../../api/client.ts'
-import { streamListeningSync } from '../../api/stream.ts'
+
 import {
   IconSparkle,
-  IconWarning,
 } from '../../components/icons.tsx'
 import {
   Button,
@@ -120,104 +118,6 @@ function TestButton({
  *  Sinxronizatsiya (hammasini oldindan yuklash)
  * ========================================================================== */
 
-/**
- * Sinxronizatsiya holati.
- *
- * `attempted` — backend qaytargan `index` (urinilgan testlar soni),
- * `saved` — muvaffaqiyatli saqlanganlar. Ikkalasi ATAYLAB alohida:
- * muvaffaqiyatsiz test ham "urinilgan" hisoblanadi, va jarayon
- * chizig'i urinishlar bo'yicha to'lishi kerak — aks holda bitta
- * yiqilgan testda chiziq abadiy 90% da qotib qolardi.
- */
-interface SyncState {
-  running: boolean
-  total: number
-  attempted: number
-  saved: number
-  skipped: number
-  message: string
-}
-
-const IDLE_SYNC: SyncState = {
-  running: false,
-  total: 0,
-  attempted: 0,
-  saved: 0,
-  skipped: 0,
-  message: '',
-}
-
-function SyncPanel({
-  state,
-  catalogSize,
-  selectedBook,
-  onStart,
-  onStop,
-}: {
-  state: SyncState
-  /** Katalogdagi testlar soni — tugma matni shundan yasaladi. */
-  catalogSize: number
-  /** Tanlangan kitob — "faqat shuni yuklash" tugmasi uchun. */
-  selectedBook: number
-  onStart: (book: number | null) => void
-  onStop: () => void
-}) {
-  const percent =
-    state.total > 0 ? Math.round((state.attempted / state.total) * 100) : 0
-
-  return (
-    <Panel className="p-5">
-      <SectionTitle
-        title="Oldindan yuklash"
-        subtitle="Testlarni oldindan yuklab qo'ying — keyin internet kerak bo'lmaydi."
-      />
-
-      <div className="mt-4 space-y-3">
-        {state.running ? (
-          <>
-            <div className="h-1.5 w-full overflow-hidden rounded-full bg-mist-50/10">
-              <div
-                className="h-full rounded-full bg-accent-400/70 transition-all"
-                style={{ width: `${percent}%` }}
-              />
-            </div>
-            <p className="text-xs text-mist-400">
-              {state.attempted} / {state.total} · {state.message}
-            </p>
-            <Button variant="outline" onClick={onStop}>
-              <IconWarning className="size-4" />
-              To'xtatish
-            </Button>
-          </>
-        ) : (
-          <>
-            <p className="text-xs leading-relaxed text-mist-500">
-              Bitta test ~30 MB audio yuklaydi, shuning uchun butun katalog bir
-              necha daqiqa oladi. Transkript bu yerda yozilmaydi — u har bir
-              testni ochganda alohida tayyorlanadi.
-            </p>
-            <div className="flex flex-wrap gap-2">
-              <Button onClick={() => onStart(selectedBook)}>
-                Cambridge {selectedBook} ni yuklash
-              </Button>
-              {catalogSize > 0 && (
-                <Button variant="outline" onClick={() => onStart(null)}>
-                  Hammasini yuklash ({catalogSize} test)
-                </Button>
-              )}
-            </div>
-            {state.total > 0 && (
-              <p className="text-xs text-ok-400">
-                Oxirgi yuklashda {state.saved} ta test saqlandi
-                {state.skipped > 0 ? `, ${state.skipped} tasi o'tkazib yuborildi` : ''}.
-              </p>
-            )}
-          </>
-        )}
-      </div>
-    </Panel>
-  )
-}
 
 /* =============================================================================
  *  Tanlash ekrani
@@ -272,28 +172,22 @@ function SetupPanel({
             label="Kitob"
             hint={`Katalogda ${materials.length} ta test`}
           >
-            {loading ? (
-              <div className="rounded-xl border border-line/10 bg-mist-50/5 px-4 py-3 text-sm text-mist-400">
-                Katalog yuklanmoqda…
-              </div>
-            ) : (
-              <select
-                value={String(book)}
-                disabled={busy}
-                onChange={(event) => onBook(Number(event.target.value))}
-                className={FIELD_CLASS}
-              >
-                {BOOKS.map((value) => {
-                  const tests = materials.filter((item) => item.book === value)
-                  return (
-                    <option key={value} value={value}>
-                      {bookLabel(value)}
-                      {tests.length > 0 ? ` (${tests.length} test)` : ''}
-                    </option>
-                  )
-                })}
-              </select>
-            )}
+            <select
+              value={String(book)}
+              disabled={busy || loading}
+              onChange={(event) => onBook(Number(event.target.value))}
+              className={FIELD_CLASS}
+            >
+              {BOOKS.map((value) => {
+                const tests = materials.filter((item) => item.book === value)
+                return (
+                  <option key={value} value={value}>
+                    {bookLabel(value)}
+                    {tests.length > 0 ? ` (${tests.length} test)` : ''}
+                  </option>
+                )
+              })}
+            </select>
           </Field>
 
           {/*
@@ -306,7 +200,7 @@ function SetupPanel({
             <span className="mb-1.5 block text-xs font-medium text-mist-400">
               Test
             </span>
-            {bookTests.length === 0 ? (
+            {!loading && bookTests.length === 0 ? (
               <div className="rounded-xl border border-line/10 bg-mist-50/5 px-4 py-3 text-sm text-mist-400">
                 Bu kitob uchun test topilmadi
               </div>
@@ -336,13 +230,13 @@ function SetupPanel({
           )}
 
           <Button
-            loading={busy}
-            disabled={selected === undefined}
+            loading={busy && !selected?.cached}
+            disabled={selected === undefined || busy}
             onClick={onStart}
             className="w-full sm:w-auto"
           >
             {!busy && <IconSparkle className="size-4" />}
-            {busy ? busyLabel : 'Mashqni boshlash'}
+            {busy ? (selected?.cached ? 'Ochilmoqda…' : busyLabel) : 'Mashqni boshlash'}
           </Button>
 
           {selected !== undefined && selected.cached && !busy && (
@@ -371,15 +265,6 @@ export function ListeningPage() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  // --- Sinxronizatsiya ---
-  const [sync, setSync] = useState<SyncState>(IDLE_SYNC)
-  const syncAbort = useRef<AbortController | null>(null)
-
-  // Sahifa yopilsa — ketayotgan yuklashni to'xtatamiz.
-  useEffect(() => {
-    return () => syncAbort.current?.abort()
-  }, [])
-
   async function start() {
     const material = materials.state.kind === 'ready'
       ? materials.state.data.find((item) => item.url === selectedUrl)
@@ -407,41 +292,6 @@ export function ListeningPage() {
     }
   }
 
-  async function runSync(targetBook: number | null) {
-    const controller = new AbortController()
-    syncAbort.current = controller
-
-    setSync({ ...IDLE_SYNC, running: true, message: 'Boshlanmoqda…' })
-
-    try {
-      const stream = streamListeningSync({
-        // `limit: 4` — bitta kitob. `null` (hammasi) uchun 0 yuboramiz:
-        // backendda `limit > 0` tekshiruvi bor, ya'ni 0 "cheksiz".
-        limit: targetBook === null ? 0 : 4,
-        book: targetBook,
-        signal: controller.signal,
-      })
-
-      for await (const event of stream) {
-        setSync((previous) => applySyncEvent(previous, event))
-      }
-    } catch (caught) {
-      if (!controller.signal.aborted) {
-        setSync((previous) => ({
-          ...previous,
-          running: false,
-          message: caught instanceof Error ? caught.message : String(caught),
-        }))
-      } else {
-        setSync((previous) => ({ ...previous, running: false, message: 'To\'xtatildi' }))
-      }
-    } finally {
-      syncAbort.current = null
-      // Yangi yuklangan testlar ro'yxatda "yuklangan" bo'lib ko'rinishi
-      // uchun katalogni yangilaymiz.
-      materials.reload()
-    }
-  }
 
   // ---------------------------------------------------------------------------
   //  Tanlash ekrani
@@ -468,18 +318,7 @@ export function ListeningPage() {
       />
     )
 
-    return (
-      <div className="space-y-5">
-        {setup}
-        <SyncPanel
-          state={sync}
-          catalogSize={materials.state.kind === 'ready' ? materials.state.data.length : 0}
-          selectedBook={book}
-          onStart={(target) => void runSync(target)}
-          onStop={() => syncAbort.current?.abort()}
-        />
-      </div>
-    )
+    return setup
   }
 
   // ---------------------------------------------------------------------------
@@ -488,49 +327,4 @@ export function ListeningPage() {
 
   return <ListeningWorkspace key={exercise.attempt_id || exercise.test_id} exercise={exercise} onClose={() => { setExercise(null); setError(null) }} />
 
-}
-
-/* =============================================================================
- *  Sinxronizatsiya hodisalari
- * ========================================================================== */
-
-function applySyncEvent(previous: SyncState, event: ListeningSyncEvent): SyncState {
-  switch (event.status) {
-    case 'start':
-      return {
-        ...previous,
-        running: true,
-        total: event.total ?? 0,
-        attempted: 0,
-        saved: 0,
-        skipped: 0,
-        message: 'Yuklanmoqda…',
-      }
-    case 'progress':
-      return {
-        ...previous,
-        attempted: event.index ?? previous.attempted,
-        saved: previous.saved + 1,
-        message: `Cambridge ${event.book ?? '?'} · Test ${event.test ?? '?'} saqlandi`,
-      }
-    case 'skip':
-      return {
-        ...previous,
-        attempted: event.index ?? previous.attempted,
-        skipped: previous.skipped + 1,
-        message: `Cambridge ${event.book ?? '?'} · Test ${event.test ?? '?'} o'tkazildi`,
-      }
-    case 'done':
-      return {
-        ...previous,
-        running: false,
-        attempted: previous.total,
-        saved: event.saved ?? previous.saved,
-        message: 'Tugadi',
-      }
-    case 'error':
-      return { ...previous, running: false, message: event.message ?? 'Xato' }
-    default:
-      return previous
-  }
 }

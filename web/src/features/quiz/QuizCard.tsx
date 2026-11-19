@@ -14,7 +14,7 @@
  * yo'qotish o'quvchi uchun eng yomon variant.
  */
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import { api, type SavedTestResult } from '../../api/client.ts'
 import type { QuizQuestion, TestPayload } from '../../api/stream.ts'
@@ -260,6 +260,21 @@ export function QuizCard({
     )
   }
 
+  // Ctrl+Enter submits when at least one answer is given.
+  useEffect(() => {
+    function handle(e: KeyboardEvent) {
+      if (!e.ctrlKey && !e.metaKey) return
+      if (e.key !== 'Enter') return
+      if (submitted || answeredCount === 0) return
+      e.preventDefault()
+      void handleCheck()
+    }
+    document.addEventListener('keydown', handle)
+    return () => document.removeEventListener('keydown', handle)
+    // handleCheck reads answers/submitted via closure; deps cover the conditions.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [submitted, answeredCount])
+
   const correctCount = details?.filter((detail) => detail.isCorrect).length ?? 0
   const total = details?.length ?? questions.length
   const percent = total > 0 ? Math.round((correctCount / total) * 1000) / 10 : 0
@@ -388,7 +403,7 @@ export function QuizCard({
       <div className="flex flex-wrap items-center gap-2 border-t border-line/10 px-4 py-3">
         {!submitted ? (
           <>
-            <Button onClick={() => void handleCheck()} disabled={answeredCount === 0}>
+            <Button onClick={() => void handleCheck()} disabled={answeredCount === 0} title="Ctrl+Enter">
               Tekshirish
             </Button>
             <span className="text-xs text-mist-600">

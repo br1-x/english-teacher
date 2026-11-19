@@ -265,3 +265,53 @@ fieldset:disabled .answer-choice { cursor: default; }
   .diagnostic-tabs button { padding: 12px; gap: 6px; }
   .diagnostic-tabs strong { font-size: 12px; }
 }
+
+/* IELTS dark-mode: re-map hard-coded paper whites to app dark tokens.
+   Light theme intentionally keeps the printed-paper aesthetic. */
+:root:not([data-theme='light']) {
+  .exam-toolbar button, .exam-tab { background: var(--color-ink-850); border-color: var(--surface-border); color: var(--color-mist-300); }
+  .exam-tab[aria-selected=true] { color: #fff; background: var(--color-brand-600); border-color: var(--color-brand-600); }
+  .exam-paper { background: var(--color-ink-900); border-color: var(--surface-border); box-shadow: none; }
+  .exam-section-heading { background: var(--color-ink-850); color: var(--color-mist-100); }
+  .exam-topic { color: var(--color-mist-100); border-bottom-color: var(--surface-border); }
+  .exam-instruction { color: var(--color-mist-300); }
+  .exam-question { color: var(--color-mist-200); border-bottom-color: var(--surface-border); }
+  .exam-question-number { background: var(--color-ink-850); color: var(--color-mist-500); }
+  .exam-answer-input { background: var(--color-ink-850); border-color: var(--surface-border); color: var(--color-mist-100); }
+  .exam-answer-input:disabled { background: var(--color-ink-800); opacity: 0.85; }
+  .exam-answer-input:focus { border-color: var(--color-brand-400); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-brand-400) 18%, transparent); }
+  .exam-question.correct .exam-answer-input { border-color: var(--color-ok-400); background: color-mix(in srgb, var(--color-ok-500) 12%, transparent); }
+  .exam-question.incorrect .exam-answer-input { border-color: var(--color-danger-400); background: color-mix(in srgb, var(--color-danger-500) 10%, transparent); }
+  .exam-choice label { background: var(--color-ink-850); border-color: var(--surface-border); color: var(--color-mist-200); }
+  .exam-choice label:has(input:checked) { background: color-mix(in srgb, var(--color-brand-500) 12%, transparent); border-color: color-mix(in srgb, var(--color-brand-400) 50%, transparent); }
+  .exam-choice span, .exam-choice p, .exam-choice select, .exam-choice button { color: var(--color-mist-200); }
+  .exam-answer-feedback { background: var(--color-ink-850); color: var(--color-mist-300); }
+  .exam-answer-feedback button { color: var(--color-brand-300); }
+  .exam-result { background: color-mix(in srgb, var(--color-brand-500) 10%, transparent); border-color: color-mix(in srgb, var(--color-brand-400) 30%, transparent); }
+  .exam-result strong { color: var(--color-mist-50); }
+  .exam-result p { color: var(--color-mist-400); }
+  .exam-navigation { background: var(--color-ink-900); border-color: var(--surface-border); box-shadow: 0 -4px 12px #00000030; }
+  .exam-number { background: var(--color-ink-850); color: var(--color-mist-400); border-color: transparent; }
+  .exam-number.answered { background: color-mix(in srgb, var(--color-brand-500) 15%, transparent); color: var(--color-brand-200); border-color: color-mix(in srgb, var(--color-brand-400) 40%, transparent); }
+  .exam-number.correct { background: color-mix(in srgb, var(--color-ok-500) 15%, transparent); border-color: var(--color-ok-400); color: var(--color-ok-400); }
+  .exam-number.incorrect { background: color-mix(in srgb, var(--color-danger-500) 12%, transparent); border-color: var(--color-danger-400); color: var(--color-danger-400); }
+  .exam-finish { background: var(--color-brand-600); }
+  .transcript-sidebar { background: var(--color-ink-900); border-color: var(--surface-border); }
+  .transcript-sidebar header { background: var(--color-ink-850); border-bottom-color: var(--surface-border); }
+  .transcript-sidebar h3 { color: var(--color-mist-100); }
+  .transcript-sidebar header p { color: var(--color-mist-500); }
+  .transcript-line { color: var(--color-mist-300); }
+  .transcript-line time { color: var(--color-brand-300); }
+  .transcript-line:hover { background: color-mix(in srgb, var(--color-mist-50) 4%, transparent); }
+  .transcript-line.active { background: color-mix(in srgb, var(--color-brand-500) 12%, transparent); box-shadow: inset 3px 0 var(--color-brand-400); }
+  .transcript-status { color: var(--color-mist-500); }
+  .transcript-status button { color: var(--color-brand-300); }
+  .listening-player { background: var(--color-ink-900); border-color: var(--surface-border); color: var(--color-mist-300); }
+  .listening-player-title strong { color: var(--color-mist-100); }
+  .listening-player-title > span:last-child { color: var(--color-mist-500); }
+  .listening-player-controls button { background: var(--color-ink-850); color: var(--color-mist-300); }
+  .listening-player-controls .listening-play { background: var(--color-brand-600); color: #fff; }
+  .listening-player-controls select { background: var(--color-ink-850); color: var(--color-mist-300); border: 1px solid var(--surface-border); }
+  .listening-time { color: var(--color-mist-500); }
+  .listening-audio-error { color: var(--color-danger-400); }
+}

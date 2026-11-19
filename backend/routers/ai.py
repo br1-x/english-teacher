@@ -59,6 +59,7 @@ from schemas import (
     ChatRequest, ChatResponse, VocabularySuggestRequest, VocabularySuggestResponse, VocabularySuggestion,
     VocabularySentenceRequest, VocabularySentenceResponse, VocabularyImageResponse, ReadingVocabularyRequest,
 )
+from services.ai_rate_limit import throttle_ai
 from services.vocabulary_images import find_image, remember_query
 from services.vocabulary import build_vocabulary_prompt, parse_vocabulary
 from services import wisdom
@@ -467,6 +468,7 @@ async def vocabulary_suggest(
     user: User = Depends(get_current_user),
 ) -> VocabularySuggestResponse:
     """Tavsiyalar holatsiz; faqat o'quvchi tanlagan so'zlar bankka yoziladi."""
+    throttle_ai(getattr(user, "id", None))
     if req.mode == 'lookup':
         entry = await wisdom.lookup(req.context)
         if entry and entry['translation_uz']:
@@ -493,6 +495,7 @@ async def vocabulary_suggest(
 
 @router.post('/reading/vocabulary', response_model=VocabularySuggestResponse, summary='Reading matnidagi foydali so‘zlar')
 async def reading_vocabulary(req: ReadingVocabularyRequest, user: User = Depends(get_current_user)):
+    throttle_ai(getattr(user, "id", None))
     from services.reading_vocabulary import build_reading_vocabulary_prompt, parse_reading_vocabulary
     system, prompt = build_reading_vocabulary_prompt(req.passage, req.difficulty)
     try:
@@ -535,6 +538,7 @@ async def vocabulary_sentence(
     req: VocabularySentenceRequest,
     user: User = Depends(get_current_user),
 ) -> VocabularySentenceResponse:
+    throttle_ai(getattr(user, "id", None))
     from prompts import load_json_object
 
     system = (

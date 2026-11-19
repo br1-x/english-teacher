@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import type { ReactNode } from 'react'
 
 export function LearningHero({ eyebrow, title, description, aside, children }: {
@@ -28,6 +29,22 @@ export function AnswerChoices({ id, prompt, options, value, onChange, disabled =
   id: string; prompt: string; options: string[]; value: string; onChange: (value: string) => void
   disabled?: boolean; correctAnswer?: string
 }) {
+  // Keyboard shortcuts: A/B/C/D or 1/2/3/4 select options while this question is active.
+  useEffect(() => {
+    if (disabled) return
+    function handle(e: KeyboardEvent) {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLSelectElement) return
+      if (e.ctrlKey || e.metaKey || e.altKey) return
+      const upper = e.key.toUpperCase()
+      const byLetter = upper >= 'A' && upper <= 'Z' ? upper.charCodeAt(0) - 65 : -1
+      const byDigit = e.key >= '1' && e.key <= '9' ? parseInt(e.key) - 1 : -1
+      const index = byLetter >= 0 && byLetter < options.length ? byLetter : byDigit >= 0 && byDigit < options.length ? byDigit : -1
+      if (index >= 0) { e.preventDefault(); onChange(options[index]!) }
+    }
+    document.addEventListener('keydown', handle)
+    return () => document.removeEventListener('keydown', handle)
+  }, [disabled, options, onChange])
+
   return <fieldset disabled={disabled} className="min-w-0">
     <legend className="mb-6 w-full text-xl font-medium leading-relaxed text-mist-50 sm:text-2xl">{prompt}</legend>
     <div className="grid gap-3">{options.map((option, index) =>

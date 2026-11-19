@@ -15,6 +15,7 @@ Streaming formati:
 
 from __future__ import annotations
 
+import asyncio
 import json
 import logging
 from urllib.parse import urljoin
@@ -26,6 +27,9 @@ import httpx
 from config import settings
 
 logger = logging.getLogger(__name__)
+
+_RETRYABLE_HTTP_STATUS = {502, 503, 529}
+_RETRY_DELAY = 1.5
 
 
 class OllamaError(RuntimeError):
@@ -411,26 +415,37 @@ class OllamaClient:
             if stop:
                 payload["stop"] = stop
 
-            try:
-                timeout = httpx.Timeout(connect=10.0, read=90.0, write=15.0, pool=10.0)
-                async with httpx.AsyncClient(timeout=timeout) as client:
-                    resp = await client.post(
-                        f"{self.api_base_url}/chat/completions",
-                        json=payload,
-                        headers=self._api_headers(),
-                    )
-                    if resp.status_code >= 400:
-                        raise OllamaError(self._api_error(resp, resp.text))
-                    data = resp.json()
-                    if data.get('error'):
-                        raise OllamaError(f"{self.provider_label} API xatosi: {str(data['error'])[:400]}")
-                    choices = data.get("choices", [])
-                    if not choices:
-                        return ""
-                    content = choices[0].get("message", {}).get("content", "") or ''
-                    return content
-            except httpx.RequestError as exc:
-                raise OllamaError(f"{self.provider_label} API ga ulanib bo'lmadi ({type(exc).__name__}): {exc}") from exc
+            timeout = httpx.Timeout(connect=10.0, read=90.0, write=15.0, pool=10.0)
+            last_exc: Exception | None = None
+            for _attempt in range(2):
+                try:
+                    async with httpx.AsyncClient(timeout=timeout) as client:
+                        resp = await client.post(
+                            f"{self.api_base_url}/chat/completions",
+                            json=payload,
+                            headers=self._api_headers(),
+                        )
+                        if resp.status_code >= 400:
+                            if resp.status_code in _RETRYABLE_HTTP_STATUS and _attempt == 0:
+                                logger.warning("%s %s, %.1fs dan so'ng qayta urinilmoqda", self.provider_label, resp.status_code, _RETRY_DELAY)
+                                await asyncio.sleep(_RETRY_DELAY)
+                                continue
+                            raise OllamaError(self._api_error(resp, resp.text))
+                        data = resp.json()
+                        if data.get('error'):
+                            raise OllamaError(f"{self.provider_label} API xatosi: {str(data['error'])[:400]}")
+                        choices = data.get("choices", [])
+                        if not choices:
+                            return ""
+                        return choices[0].get("message", {}).get("content", "") or ''
+                except httpx.RequestError as exc:
+                    last_exc = exc
+                    if _attempt == 0:
+                        logger.warning("%s tarmoq xatosi, %.1fs dan so'ng qayta urinilmoqda: %s", self.provider_label, _RETRY_DELAY, exc)
+                        await asyncio.sleep(_RETRY_DELAY)
+                    else:
+                        raise OllamaError(f"{self.provider_label} API ga ulanib bo'lmadi ({type(exc).__name__}): {exc}") from exc
+            raise OllamaError(f"{self.provider_label} API ga ulanib bo'lmadi: {last_exc}")
 
         payload = {
             "model": settings.ollama_model,
@@ -441,19 +456,29 @@ class OllamaClient:
                 temperature=temperature, num_predict=num_predict, stop=stop
             ),
         }
-        try:
-            async with httpx.AsyncClient(timeout=self._timeout()) as client:
-                resp = await client.post(f"{self.base_url}/api/chat", json=payload)
-                if resp.status_code >= 400:
-                    raise OllamaError(f"Ollama {resp.status_code}: {resp.text[:400]}")
-                data = resp.json()
-                if err := data.get("error"):
-                    raise OllamaError(str(err))
-                return data.get("message", {}).get("content", "")
-        except httpx.RequestError as exc:
-            raise OllamaError(
-                f"Ollama serveriga ulanib bo'lmadi ({self.base_url}): {exc}"
-            ) from exc
+        last_exc = None
+        for _attempt in range(2):
+            try:
+                async with httpx.AsyncClient(timeout=self._timeout()) as client:
+                    resp = await client.post(f"{self.base_url}/api/chat", json=payload)
+                    if resp.status_code >= 400:
+                        if resp.status_code in _RETRYABLE_HTTP_STATUS and _attempt == 0:
+                            logger.warning("Ollama %s, %.1fs dan so'ng qayta urinilmoqda", resp.status_code, _RETRY_DELAY)
+                            await asyncio.sleep(_RETRY_DELAY)
+                            continue
+                        raise OllamaError(f"Ollama {resp.status_code}: {resp.text[:400]}")
+                    data = resp.json()
+                    if err := data.get("error"):
+                        raise OllamaError(str(err))
+                    return data.get("message", {}).get("content", "")
+            except httpx.RequestError as exc:
+                last_exc = exc
+                if _attempt == 0:
+                    logger.warning("Ollama tarmoq xatosi, qayta urinilmoqda: %s", exc)
+                    await asyncio.sleep(_RETRY_DELAY)
+                else:
+                    raise OllamaError(f"Ollama serveriga ulanib bo'lmadi ({self.base_url}): {exc}") from exc
+        raise OllamaError(f"Ollama serveriga ulanib bo'lmadi: {last_exc}")
 
     # ----------------------------------------------------------- Generate API
     async def generate(

@@ -1,32 +1,8 @@
 import { NavLink } from 'react-router-dom'
-import { api } from '../api/client.ts'
 import { NAV_ITEMS } from '../app/nav.ts'
-import { useAsync } from '../hooks/useAsync.ts'
 import { IconArrowRight } from './icons.tsx'
 import { Brand } from './Brand.tsx'
-import { StatusDot } from './ui.tsx'
 
-function SystemStatus() {
-  const { state } = useAsync(() => api.health(), [])
-  const ready = state.kind === 'ready' && state.data.status === 'ok'
-  return (
-    <details className="rounded-xl border border-line/10 bg-ink-850 px-3 py-3 text-xs">
-      <summary className="flex items-center gap-2 text-mist-400">
-        <StatusDot state={ready ? 'ok' : state.kind === 'loading' ? 'warn' : 'off'} />
-        <span className="flex-1">{state.kind === 'loading' ? 'Tizim tekshirilmoqda' : ready ? 'Tizim tayyor' : 'Tizimni tekshirish'}</span>
-        <span className="text-mist-600">⌄</span>
-      </summary>
-      <div className="mt-3 space-y-2 border-t border-line/10 pt-3 leading-relaxed text-mist-500">
-        {state.kind === 'ready' ? <>
-          <p>AI ({state.data.ollama.provider === 'intern' ? 'Intern InkStone' : state.data.ollama.provider === 'dahl' ? 'Dahl' : state.data.ollama.provider === 'openrouter' ? 'OpenRouter' : state.data.ollama.provider === 'mistral' ? 'Mistral' : state.data.ollama.provider === 'groq' ? 'Groq' : 'Ollama'}): {state.data.ollama.reachable && state.data.ollama.model_available ? 'tayyor' : 'hozircha mavjud emas'}</p>
-          {state.data.ollama.provider === 'dahl' && state.data.ollama.available_tokens !== undefined && <p>Qolgan tokenlar: {state.data.ollama.available_tokens.toLocaleString('uz-UZ')}</p>}
-          <p>Ovoz tanish: {state.data.whisper.loaded ? 'tayyor' : 'yuklanmoqda'}</p>
-          <p>Ma’lumotlar bazasi: {state.data.database.connected ? 'ulangan' : 'ulanmagan'}</p>
-        </> : <p>{state.kind === 'error' ? 'Serverga ulanib bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.' : 'Holat yuklanmoqda…'}</p>}
-      </div>
-    </details>
-  )
-}
 
 export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   return (
@@ -51,7 +27,6 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           <p className="mt-1.5 text-xs leading-relaxed text-mist-500">Savolingiz bormi? Repetitoringiz yordamga tayyor.</p>
           <span className="mt-3 flex items-center gap-2 text-xs font-semibold text-brand-200">Suhbatni ochish <IconArrowRight className="size-3.5" /></span>
         </NavLink>
-        <SystemStatus />
       </div>
     </div>
   )

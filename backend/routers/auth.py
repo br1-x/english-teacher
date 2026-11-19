@@ -93,8 +93,13 @@ async def issue_session(session: AsyncSession, user: User, request: Request, res
     session.add(AuthSession(token_hash=hashlib.sha256(token.encode()).hexdigest(), user_id=user.id,
                             expires_at=now + dt.timedelta(days=settings.auth_session_days)))
     await session.commit()
+    is_secure = (
+        settings.auth_cookie_secure
+        or request.url.scheme == 'https'
+        or request.headers.get('x-forwarded-proto', '').lower() == 'https'
+    )
     response.set_cookie(COOKIE_NAME, token, httponly=True, samesite='lax',
-                        secure=settings.auth_cookie_secure or request.url.scheme == 'https',
+                        secure=is_secure,
                         max_age=settings.auth_session_days * 86400, path='/')
     return Account(id=user.id, username=user.username, name=user.name)
 

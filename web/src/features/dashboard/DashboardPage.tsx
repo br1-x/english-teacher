@@ -2,10 +2,32 @@ import { Link } from 'react-router-dom'
 import { api } from '../../api/client.ts'
 import { NAV_ITEMS } from '../../app/nav.ts'
 import { IconArrowRight, IconBook, IconCheck, IconClock, IconFlame, IconTarget, IconVocabulary } from '../../components/icons.tsx'
-import { ErrorBox, Loading, Panel, SectionTitle } from '../../components/ui.tsx'
+import { EmptyState, ErrorBox, Loading, Panel, SectionTitle, Skeleton } from '../../components/ui.tsx'
 import { useAsync } from '../../hooks/useAsync.ts'
 import { StudyPlanPanel } from '../progress/StudyPlanPanel.tsx'
 import { ProgressOverview } from '../progress/ProgressOverview.tsx'
+
+function DashboardSkeleton() {
+  return (
+    <div className="space-y-8 animate-rise">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div className="space-y-2">
+          <Skeleton className="h-3 w-28" />
+          <Skeleton className="h-9 w-72" />
+          <Skeleton className="h-4 w-56" />
+        </div>
+        <Skeleton className="h-8 w-32 rounded-full" />
+      </div>
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1.85fr)_minmax(260px,1fr)]">
+        <Skeleton className="min-h-64 rounded-[1.5rem]" />
+        <Skeleton className="h-48 rounded-panel" />
+      </div>
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
+        {[1, 2, 3, 4].map((i) => <Skeleton key={i} className="h-28 rounded-panel" />)}
+      </div>
+    </div>
+  )
+}
 
 const NAMES: Record<string, string> = { grammar: 'Grammar', vocabulary: 'Vocabulary', reading: 'Reading', listening: 'Listening', writing: 'Writing' }
 const PATHS: Record<string, string> = { grammar: '/grammar', vocabulary: '/vocabulary', reading: '/reading', listening: '/listening', writing: '/writing', sentence_structure: '/grammar' }
@@ -25,7 +47,7 @@ export function DashboardPage() {
   const plan = useAsync(() => api.progress.plan(), [])
   const skills = useAsync(() => api.progress.skills(), [])
   const tests = useAsync(() => api.progress.tests(4), [])
-  if (summary.state.kind === 'loading') return <Loading label="Shaxsiy maydoningiz tayyorlanmoqda…" />
+  if (summary.state.kind === 'loading') return <DashboardSkeleton />
   if (summary.state.kind === 'error') return <ErrorBox message={summary.state.message} onRetry={summary.reload} />
   const data = summary.state.data
   const current = plan.state.kind === 'ready' ? plan.state.data.find(day => day.is_current) : undefined
@@ -76,14 +98,14 @@ export function DashboardPage() {
         <Panel className="p-5 sm:p-6"><SectionTitle title="Oxirgi natijalar" subtitle="Har bir mashq — o‘sishingizning bir qismi." />
           {tests.state.kind === 'loading' && <Loading label="Natijalar yuklanmoqda…" />}
           {tests.state.kind === 'error' && <div className="mt-4"><ErrorBox message={tests.state.message} onRetry={tests.reload} /></div>}
-          {tests.state.kind === 'ready' && (tests.state.data.length === 0 ? <p className="py-8 text-sm text-mist-500">Hali test topshirilmagan. Birinchi natijangiz shu yerda ko‘rinadi.</p> : <ul className="mt-4 divide-y divide-line/10">{tests.state.data.map(test => <li key={test.id} className="flex items-center gap-3 py-3.5"><span className="grid size-9 shrink-0 place-items-center rounded-xl bg-brand-500/8 text-brand-300"><IconBook className="size-4" /></span><div className="min-w-0 flex-1"><p className="truncate text-sm text-mist-100">{test.title}</p><p className="mt-1 text-[10px] text-mist-500">{NAMES[test.skill] ?? test.skill} · {test.difficulty} · {test.correct_count}/{test.total_questions} to‘g‘ri</p></div><span className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold ${test.score_percent >= 75 ? 'bg-ok-500/10 text-ok-400' : 'bg-warn-500/10 text-warn-400'}`}>{test.score_percent.toFixed(0)}%</span></li>)}</ul>)}
+          {tests.state.kind === 'ready' && (tests.state.data.length === 0 ? <EmptyState icon={<IconBook className="size-5" />} title="Hali test topshirilmagan" hint="Birinchi natijangiz shu yerda ko’rinadi." /> : <ul className="mt-4 divide-y divide-line/10">{tests.state.data.map(test => <li key={test.id} className="flex items-center gap-3 py-3.5"><span className="grid size-9 shrink-0 place-items-center rounded-xl bg-brand-500/8 text-brand-300"><IconBook className="size-4" /></span><div className="min-w-0 flex-1"><p className="truncate text-sm text-mist-100">{test.title}</p><p className="mt-1 text-[10px] text-mist-500">{NAMES[test.skill] ?? test.skill} · {test.difficulty} · {test.correct_count}/{test.total_questions} to’g’ri</p></div><span className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold ${test.score_percent >= 75 ? 'bg-ok-500/10 text-ok-400' : 'bg-warn-500/10 text-warn-400'}`}>{test.score_percent.toFixed(0)}%</span></li>)}</ul>)}
         </Panel>
       </div>
       <div className="min-w-0 space-y-5">
         <Panel className="p-6"><SectionTitle title="Ko‘nikmalar xaritasi" subtitle="Mashqlardagi javob aniqligi" />
           {skills.state.kind === 'loading' && <Loading />}
           {skills.state.kind === 'error' && <div className="mt-4"><ErrorBox message={skills.state.message} onRetry={skills.reload} /></div>}
-          {skills.state.kind === 'ready' && <div className="mt-6 space-y-5">{skillList.map(skill => <Link key={skill.skill} to={PATHS[skill.skill] ?? '/tutor'} className="block"><div className="mb-2 flex justify-between text-xs"><span className="text-mist-300">{NAMES[skill.skill]}</span><span className="text-mist-500">{skill.attempts ? `${Math.round(skill.accuracy)}%` : 'Hali mashq yo‘q'}</span></div><div className="h-1.5 overflow-hidden rounded-full bg-mist-50/6"><div className="h-full rounded-full bg-brand-400" style={{ width: `${skill.attempts ? Math.min(100, Math.max(0, skill.accuracy)) : 0}%` }} /></div></Link>)}{skillList.length === 0 && <p className="text-xs text-mist-500">Mashqdan so‘ng ko‘nikmalaringiz shu yerda ko‘rinadi.</p>}</div>}
+          {skills.state.kind === 'ready' && <div className="mt-6 space-y-5">{skillList.map(skill => <Link key={skill.skill} to={PATHS[skill.skill] ?? '/tutor'} className="block"><div className="mb-2 flex justify-between text-xs"><span className="text-mist-300">{NAMES[skill.skill]}</span><span className="text-mist-500">{skill.attempts ? `${Math.round(skill.accuracy)}%` : "Hali mashq yo'q"}</span></div><div className="h-1.5 overflow-hidden rounded-full bg-mist-50/6"><div className="h-full rounded-full bg-brand-400" style={{ width: `${skill.attempts ? Math.min(100, Math.max(0, skill.accuracy)) : 0}%` }} /></div></Link>)}{skillList.length === 0 && <EmptyState title="Ko’nikmalar hali to’planmagan" hint="Mashqdan so’ng natijalar shu yerda ko’rinadi." />}</div>}
         </Panel>
         <Link to={data.vocabulary_due_today > 0 ? "/vocabulary?tab=review" : "/vocabulary"} className="block rounded-panel border border-brand-400/20 bg-brand-500/8 p-6"><IconVocabulary className="mb-4 size-6 text-brand-300" /><h3 className="text-base font-semibold text-mist-100">{data.vocabulary_due_today > 0 ? `${data.vocabulary_due_today} ta so‘z sizni kutmoqda` : 'Kunlik so‘zlarni o‘rganing'}</h3><p className="mt-2 text-xs leading-relaxed text-mist-500">{data.vocabulary_due_today > 0 ? 'Takrorlash vaqti kelgan so‘zlarni eslab, xotirangizni mustahkamlang.' : 'So‘zlar avtomatik tayyorlanadi: rasm, talaffuz, yozish va gap tuzish.'}</p><span className="mt-5 flex items-center gap-2 text-xs font-semibold text-brand-200">{data.vocabulary_due_today > 0 ? 'Takrorlashni boshlash' : 'Kunlik darsni boshlash'}<IconArrowRight className="size-3.5" /></span></Link>
       </div>

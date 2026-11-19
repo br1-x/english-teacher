@@ -206,27 +206,58 @@ async def unhandled_exception_handler(request: Request, exc: Exception) -> JSONR
     )
 
 
-def _security_headers() -> dict[str, str]:
-    return {
-        'X-Content-Type-Options': 'nosniff',
-        'X-Frame-Options': 'DENY',
-        'Referrer-Policy': 'strict-origin-when-cross-origin',
+# SHA-256 of the inline theme-detection script in web/index.html.
+# Update this hash if you change that script.
+_THEME_SCRIPT_HASH = "sha256-OAahpwdlW66/4E1AZxtzqVb1zlz5zxc2wUZbEncb0Y0="
+
+
+def _security_headers(*, is_secure: bool = False) -> dict[str, str]:
+    headers: dict[str, str] = {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Content-Security-Policy": (
+            "default-src 'self'; "
+            "script-src 'self' 'sha256-OAahpwdlW66/4E1AZxtzqVb1zlz5zxc2wUZbEncb0Y0='; "
+            "style-src 'self' 'unsafe-inline'; "
+            "img-src 'self' data: blob: https://upload.wikimedia.org https://thumb.wikimedia.org; "
+            "media-src 'self' blob: https://new-api.wisdomedu.uz; "
+            "connect-src 'self'; "
+            "font-src 'self'; "
+            "worker-src blob:; "
+            "object-src 'none'; "
+            "frame-ancestors 'none'; "
+            "base-uri 'self'; "
+            "form-action 'self'"
+        ),
+        "Permissions-Policy": "camera=(), geolocation=(), payment=(), microphone=(self)",
     }
+    if is_secure:
+        headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
+    return headers
+
+
+def _request_is_secure(request: Request) -> bool:
+    return (
+        settings.auth_cookie_secure
+        or request.url.scheme == "https"
+        or request.headers.get("x-forwarded-proto", "").lower() == "https"
+    )
 
 
 @app.middleware("http")
 async def auth_request_guard(request: Request, call_next):
     # A custom header requires a CORS preflight: cross-site forms cannot forge it.
-    if request.url.path.startswith('/api/') and request.method not in {'GET', 'HEAD', 'OPTIONS'}:
-        if request.headers.get('X-SelfENG-Request') != '1':
-            response = JSONResponse(status_code=403, content={'detail': 'So‘rov tasdiqlanmadi.'})
+    if request.url.path.startswith("/api/") and request.method not in {"GET", "HEAD", "OPTIONS"}:
+        if request.headers.get("X-SelfENG-Request") != "1":
+            response = JSONResponse(status_code=403, content={"detail": "So‘rov tasdiqlanmadi."})
         else:
             response = await call_next(request)
     else:
         response = await call_next(request)
-    response.headers.update(_security_headers())
-    if request.url.path.startswith('/api/'):
-        response.headers['Cache-Control'] = 'no-store'
+    response.headers.update(_security_headers(is_secure=_request_is_secure(request)))
+    if request.url.path.startswith("/api/"):
+        response.headers["Cache-Control"] = "no-store"
     return response
 
 

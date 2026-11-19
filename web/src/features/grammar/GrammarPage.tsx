@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { api, type Difficulty, type GrammarCurriculum, type GrammarGrade, type GrammarLesson, type GrammarTopic } from '../../api/client.ts'
-import { Button, Chip, ErrorBox, FIELD_CLASS, Loading, Panel, Segmented } from '../../components/ui.tsx'
+import { Button, Chip, EmptyState, ErrorBox, FIELD_CLASS, Loading, Panel, Segmented } from '../../components/ui.tsx'
 import { AnswerChoices, LearningHero, QuestionMap, StepRail } from '../../components/LearningUI.tsx'
 import { IconArrowLeft, IconArrowRight, IconGrammar } from '../../components/icons.tsx'
 import { useAsync } from '../../hooks/useAsync.ts'
@@ -142,7 +142,7 @@ function Course({ initial }: { initial: GrammarCurriculum }) {
       <div className="flex flex-wrap items-center justify-between gap-3"><Segmented value={status} onChange={setStatus} options={[{ value: 'all', label: 'Barcha darslar' }, { value: 'pending', label: 'O‘rganiladigan' }, { value: 'completed', label: 'O‘zlashtirilgan' }]} /><input aria-label="Grammatika mavzusini qidirish" type="search" placeholder="Mavzuni qidirish…" value={query} onChange={event => setQuery(event.target.value)} className={`${FIELD_CLASS} sm:max-w-64`} /></div>
       <div className="grid gap-3 md:grid-cols-2">{filtered.map(topic => <button type="button" key={topic.id} onClick={() => open(topic)} className="course-card group" data-completed={topic.completed}>
         <span className="course-number">{topic.completed ? '✓' : String(levelTopics.indexOf(topic) + 1).padStart(2, '0')}</span><span className="min-w-0 flex-1"><span className="block text-base font-medium text-mist-100">{topic.title}</span><span className="mt-2 block text-xs text-mist-500">{topic.completed ? `O‘zlashtirilgan · ${topic.best_score}%` : topic.best_score > 0 ? `Qayta mashq · ${topic.best_score}%` : 'Farqni topish · mashq · o‘z gapingiz · sinov'}{next?.id === topic.id && ' · Tavsiya etiladi'}</span></span><IconArrowRight className="size-4 shrink-0 text-mist-500 transition group-hover:text-brand-300" /></button>)}</div>
-      {filtered.length === 0 && <Panel className="p-8 text-center text-sm text-mist-400">Mos mavzu topilmadi. Qidiruv yoki filtrni o‘zgartiring.</Panel>}
+      {filtered.length === 0 && <Panel><EmptyState icon={<IconGrammar className="size-5" />} title="Mos mavzu topilmadi" hint="Qidiruv matnini o’zgartiring yoki boshqa filtr tanlang." /></Panel>}
     </section>
   </div>
 }

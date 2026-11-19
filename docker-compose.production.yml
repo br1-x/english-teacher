@@ -23,6 +23,7 @@ services:
     environment:
       DATABASE_URL: sqlite+aiosqlite:////app/data/tutor.db
       AUTH_COOKIE_SECURE: "true"
+      SELFENG_ENV: production
       HOME: /app/data
       HF_HOME: /app/data/huggingface
       XDG_CACHE_HOME: /app/data/cache

@@ -1,3 +1,7 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
 # Repository guidance
 
 SelfENG is a personal English and IELTS tutor. Multiple learners share one installation through login accounts. SQLite stores
@@ -25,10 +29,36 @@ npm --prefix web run build
 docker compose logs -f backend
 ```
 
+Run a single backend test file:
+```sh
+docker compose exec -T backend pytest -q tests/test_grading.py
+```
+
+Run reading vocabulary matching tests (requires Node.js 22.18+):
+```sh
+node --experimental-strip-types --test web/tests/reading-vocabulary.test.ts
+```
+
 Copy `.env.example` to `.env` and configure an AI provider before starting.
 Ollama is optional and requires `--profile ollama`; Groq and Mistral use API keys.
 The app is at `/`; legacy `/app/...` URLs redirect to root routes. There is no legacy frontend or
 Speaking module. Keep shared TTS and Listening transcription services.
+
+For native (non-Docker) development see `docs/SETUP.md#native-development-without-docker`.
+API docs are at `http://localhost:8000/docs` when the backend is running.
+
+## Architecture
+
+**Backend** (`backend/`) is FastAPI with async SQLAlchemy over SQLite (WAL mode). `main.py` mounts all routers, serves the built React app from `backend/frontend/` (populated by `npm run build`), and applies Alembic migrations at startup.
+
+- `routers/` — thin HTTP layer; each router delegates to `services/` and `crud.py`.
+- `services/` — business logic (placement, vocabulary, grammar, writing, TTS, STT, reading vocabulary, statistics).
+- `crud.py` — all database reads/writes; `crud.check_answer` is the grading source of truth.
+- `deps.py` — `get_current_user` resolves the learner from a cookie-backed server-side session (SHA-256 token hash in `AuthSession`). All learning endpoints must depend on it and scope queries by `user.id`.
+- `config.py` — `Settings` (pydantic-settings); `LLM_PROVIDER` selects among groq/mistral/openrouter/dahl/intern/ollama.
+- `services/diagnostic.py` — legacy fixed assessment; kept for regression tests only. Live onboarding uses `services/placement.py`.
+
+**Frontend** (`web/`) is React + TypeScript + Vite + Tailwind. Features live under `web/src/features/` (auth, dashboard, vocabulary, grammar, reading, listening, writing, quiz, coach, etc.). `backend/frontend/` is the empty build output directory, not a source tree — the real source is `web/`.
 
 ## Change rules
 

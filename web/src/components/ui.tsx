@@ -360,6 +360,20 @@ export function Meter({ value, label }: { value: number; label?: string }) {
 }
 
 /* =============================================================================
+ *  Skelet yuklanish
+ * ========================================================================== */
+
+/** Pulsatsiyalanuvchi to'ldiruvchi — tarkib yuklanayotganda. */
+export function Skeleton({ className }: { className?: string }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={cn('animate-shimmer rounded-xl bg-mist-50/8', className)}
+    />
+  )
+}
+
+/* =============================================================================
  *  Bo'sh holat
  * ========================================================================== */
 

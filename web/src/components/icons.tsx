@@ -211,8 +211,8 @@ export function IconRefresh(props: IconProps) {
 export function IconSparkle(props: IconProps) {
   return (
     <Icon {...props}>
-      <path d="M12 3.5 13.9 9l5.6 2-5.6 2-1.9 5.5L10.1 13l-5.6-2 5.6-2Z" />
-      <path d="M19 4v3M17.5 5.5h3" />
+      <path d="M12 3L14 9.5 20.5 11 14 12.5 12 19 10 12.5 3.5 11 10 9.5Z" />
+      <path d="M19 4v2.5M17.75 5.25h2.5" />
     </Icon>
   )
 }
@@ -226,15 +226,26 @@ export function IconMenu(props: IconProps) {
   )
 }
 
-/** Diagramma — taraqqiyot ko'rsatkichlari. */
+/** Diagramma — taraqqiyot ko'rsatkichlari (ustunli + trend chizig'i). */
 export function IconChart(props: IconProps) {
   return (
     <Icon {...props}>
       <path d="M4 20V4" />
       <path d="M4 20h16" />
       <path d="M8 20v-6" />
-      <path d="M13 20V8" />
-      <path d="M18 20v-9" />
+      <path d="M13 20V9" />
+      <path d="M18 20v-7" />
+      <path d="M8 14l5-5 5 2" strokeDasharray="1.5 1.5" />
+    </Icon>
+  )
+}
+
+/** O'sish chizig'i — band dinamikasi. */
+export function IconTrendUp(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M4 18L9.5 11.5l4.5 3.5L20 7" />
+      <path d="M15.5 7H20v4.5" />
     </Icon>
   )
 }

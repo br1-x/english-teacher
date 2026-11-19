@@ -53,6 +53,7 @@ from schemas import (
     ReadingGenerateRequest,
     ReadingGenerateResponse,
 )
+from services.ai_rate_limit import throttle_ai
 from services.content import generate
 from services.content.ieltsextremes import (
     IELTSEXTREMES_HOST,
@@ -257,6 +258,7 @@ async def reading_generate(
     matn va izoh BARIBIR qaytariladi: kontent jimgina yo'qolmasligi kerak
     (CLAUDE.md tamoyili).
     """
+    throttle_ai(getattr(user, "id", None))
     if req.source == 'ai' and not req.url:
         exercise = await generate_exercise('reading', req.difficulty, req.num_questions, req.topic)
         return ReadingGenerateResponse(
@@ -411,6 +413,7 @@ async def listening_generate(
     `transcript_status` qaytadi, matnni `GET /listening/{id}/transcript`
     dan olinadi.
     """
+    throttle_ai(getattr(user, "id", None))
     if not listening_scraper.matches(req.url):
         raise HTTPException(
             status_code=400,
