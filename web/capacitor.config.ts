@@ -15,12 +15,13 @@ const config: CapacitorConfig = {
     },
   },
   plugins: {
-    // Cookie-based sessions mobil WebView uchun ham ishlaydi —
-    // CapacitorCookies.capGoNative = true ni backend'ga yuborilgan
-    // so'rovlarga qo'shing (Capacitor >=6 standart WebView cookie'larini
-    // saqlaydi, qo'shimcha plugin shart emas).
     CapacitorCookies: {
       enabled: true,
+    },
+    LocalNotifications: {
+      smallIcon: 'ic_stat_icon_config_sample',
+      iconColor: '#368656',
+      sound: 'default',
     },
   },
 }

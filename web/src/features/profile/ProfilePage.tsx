@@ -16,6 +16,7 @@ import { ActivityHeatmap } from '../../components/ui/activity-heatmap.tsx'
 import { useNotifications } from '../../hooks/useNotifications.ts'
 import { SkillsRadar } from '../../components/ui/skills-radar.tsx'
 import { AchievementsSection } from './AchievementsSection.tsx'
+import { NotificationSettings } from './NotificationSettings.tsx'
 import { calculateAchievements } from './achievements.ts'
 
 function AvatarUpload({ name, userId }: { name: string; userId: string }) {
@@ -336,6 +337,7 @@ export function ProfilePage() {
       {/* Settings */}
       <div className="space-y-2">
         <p className="px-1 text-xs font-medium uppercase tracking-wider text-mist-600">Sozlamalar</p>
+        <NotificationSettings />
 
         <button
           type="button"
