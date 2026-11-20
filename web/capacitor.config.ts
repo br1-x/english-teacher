@@ -1,27 +1,31 @@
 import type { CapacitorConfig } from '@capacitor/cli'
 
+// The APK bundles the web build (`npm run build:apk`) and talks to the backend
+// through VITE_API_BASE; there is deliberately no server.url.
 const config: CapacitorConfig = {
   appId: 'uz.selfeng.app',
   appName: 'SelfENG',
   webDir: 'dist',
-  // server.url — production backendni ko'rsating; localhost mobil qurilmada ishlamaydi
-  // .env yoki CI/CD da VITE_BACKEND_URL orqali boshqarish mumkin
-  // server.url removed: app loads bundled web assets from APK (native mode)
-  // API calls use VITE_API_BASE env variable pointing to backend
   android: {
-    buildOptions: {
-      keystorePath: 'release.keystore',
-      keystoreAlias: 'selfeng',
-    },
+    allowMixedContent: false,
   },
   plugins: {
-    CapacitorCookies: {
-      enabled: true,
+    CapacitorCookies: { enabled: true },
+    SplashScreen: {
+      launchShowDuration: 1500,
+      launchAutoHide: false,
+      backgroundColor: '#121b17',
+      showSpinner: false,
+      androidScaleType: 'CENTER_CROP',
+    },
+    StatusBar: {
+      style: 'DARK',
+      backgroundColor: '#121b17',
+      overlaysWebView: false,
     },
     LocalNotifications: {
-      smallIcon: 'ic_stat_icon_config_sample',
+      smallIcon: 'ic_stat_selfeng',
       iconColor: '#368656',
-      sound: 'default',
     },
   },
 }

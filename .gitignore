@@ -16,7 +16,8 @@ backend/data/
 # Android release signing — never commit keystore files
 *.keystore
 *.jks
-web/android/
+web/android/app/release.keystore
+web/android/local.properties
 
 # Python environments and generated files
 __pycache__/
