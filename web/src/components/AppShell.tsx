@@ -8,7 +8,7 @@ import { Sidebar } from './Sidebar.tsx'
 function backRoute(pathname: string): { path: string; label: string } | null {
   if (['/grammar', '/vocabulary', '/tutor'].some(p => pathname === p || pathname.startsWith(p + '/')))
     return { path: '/learn', label: 'O‘rganish' }
-  if (['/writing', '/listening', '/reading'].some(p => pathname === p || pathname.startsWith(p + '/')))
+  if (['/writing', '/listening', '/reading', '/grammar-test'].some(p => pathname === p || pathname.startsWith(p + '/')))
     return { path: '/practise', label: 'Mashqlar' }
   if (pathname === '/statistics' || pathname.startsWith('/statistics/'))
     return { path: '/profile', label: 'Profil' }

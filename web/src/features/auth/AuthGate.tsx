@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState, type FormEvent, type ReactNode } from 'react'
-import { Link, Navigate, useLocation } from 'react-router-dom'
+import { Navigate, useLocation } from 'react-router-dom'
 import { api, ApiError, type Account } from '../../api/client.ts'
 import { Brand } from '../../components/Brand.tsx'
 import { Button, ErrorBox, Loading } from '../../components/ui.tsx'
@@ -10,6 +10,12 @@ export function useAccount(): Account {
   if (!value) throw new Error('Account context is missing')
   return value
 }
+
+const FEATURES = [
+  { emoji: '🎓', label: 'AI Repetitor' },
+  { emoji: '📚', label: 'Smart Soʼz' },
+  { emoji: '✍️', label: 'IELTS Mashq' },
+]
 
 export function AuthGate({ children }: { children: ReactNode }) {
   const [account, setAccount] = useState<Account | null>(null)
@@ -26,13 +32,12 @@ export function AuthGate({ children }: { children: ReactNode }) {
     try { setAccount(await api.auth.me()) }
     catch (caught) {
       if (caught instanceof ApiError && caught.status === 401) setAccount(null)
-      else setError(caught instanceof Error ? caught.message : 'Serverga ulanib bo‘lmadi.')
+      else setError(caught instanceof Error ? caught.message : 'Serverga ulanib boʼlamadi.')
     } finally { setLoading(false) }
   }
   useEffect(() => {
     void check()
     const expired = () => { setAccount(null); setError(null) }
-    // Refresh on focus also catches logout or account switching in another tab.
     const focus = () => { void check(true) }
     window.addEventListener('selfeng-session-expired', expired)
     window.addEventListener('focus', focus)
@@ -49,39 +54,128 @@ export function AuthGate({ children }: { children: ReactNode }) {
       const username = String(form.get('username'))
       const password = String(form.get('password'))
       if (register && password !== String(form.get('confirm'))) {
-        setError('Parollar bir xil bo‘lishi kerak.'); return
+        setError('Parollar bir xil boʼlishi kerak.'); return
       }
-      setAccount(register ? await api.auth.register(String(form.get('name')), username, password) : await api.auth.login(username, password))
+      setAccount(register
+        ? await api.auth.register(String(form.get('name')), username, password)
+        : await api.auth.login(username, password))
     } catch (caught) {
-      setError(caught instanceof ApiError && caught.status === 422 ? 'Login va parol talablarini tekshiring.' : caught instanceof Error ? caught.message : 'Qayta urinib ko‘ring.')
+      setError(
+        caught instanceof ApiError && caught.status === 422
+          ? 'Login va parol talablarini tekshiring.'
+          : caught instanceof Error ? caught.message : 'Qayta urinib koʾring.'
+      )
     } finally { setBusy(false) }
   }
 
-  if (loading) return <div className="grid min-h-screen place-items-center"><Loading label="Hisob tekshirilmoqda…" /></div>
+  if (loading) return (
+    <div className="grid min-h-screen place-items-center bg-ink-950">
+      <Loading label="Hisob tekshirilmoqda…" />
+    </div>
+  )
+
   if (account) {
     if (authPage) return <Navigate to="/today" replace />
-    return <AccountContext.Provider value={account}>
-      {error && <ErrorBox message={error} />}
-      <div key={account.id}>{children}</div>
-    </AccountContext.Provider>
+    return (
+      <AccountContext.Provider value={account}>
+        {error && <ErrorBox message={error} />}
+        <div key={account.id}>{children}</div>
+      </AccountContext.Provider>
+    )
   }
+
   if (!authPage && !error) return <Navigate to="/login" replace />
-  const inputClass = 'mt-2 w-full rounded-xl border border-line/15 bg-ink-950 px-4 py-3 text-sm text-mist-100 outline-none focus:border-brand-400'
-  return <main className="relative z-10 mx-auto flex min-h-screen max-w-md flex-col justify-center px-6 py-12">
-    <div className="mb-9"><Brand tagline /></div>
-    <div className="rounded-3xl border border-line/10 bg-ink-900 p-7 shadow-xl">
-      <p className="eyebrow text-brand-300">Shaxsiy o‘quv maydoningiz</p>
-      <h1 className="mt-3 text-2xl font-semibold text-mist-50">{register ? 'Hisob yarating' : 'Xush kelibsiz'}</h1>
-      <p className="mt-2 text-sm leading-relaxed text-mist-400">{register ? 'O‘z rejangiz, mashqlaringiz va natijalaringiz bir joyda.' : 'O‘rganishni davom ettirish uchun hisobingizga kiring.'}</p>
-      <form key={register ? 'register' : 'login'} onSubmit={event => void submit(event)} className="mt-7 space-y-4">
-        {register && <label className="block text-sm text-mist-300">Ismingiz<input name="name" required maxLength={64} autoComplete="name" className={inputClass} /></label>}
-        <label className="block text-sm text-mist-300">Login<input name="username" required minLength={3} maxLength={32} pattern="[a-zA-Z0-9_]+" autoComplete="username" autoCapitalize="none" spellCheck={false} className={inputClass} />{register && <span className="mt-1 block text-xs text-mist-500">3–32 ta lotin harfi, raqam yoki pastki chiziq.</span>}</label>
-        <label className="block text-sm text-mist-300">Parol<input name="password" type="password" required minLength={10} maxLength={128} autoComplete={register ? 'new-password' : 'current-password'} className={inputClass} />{register && <span className="mt-1 block text-xs text-mist-500">Kamida 10 ta belgi.</span>}</label>
-        {register && <label className="block text-sm text-mist-300">Parolni takrorlang<input name="confirm" type="password" required minLength={10} maxLength={128} autoComplete="new-password" className={inputClass} /></label>}
-        {error && <ErrorBox message={error} onRetry={!authPage ? () => void check() : undefined} />}
-        <Button type="submit" disabled={busy || !authPage} className="w-full">{busy ? 'Kutilmoqda…' : register ? 'Ro‘yxatdan o‘tish' : 'Kirish'}</Button>
-      </form>
-      <p className="mt-6 text-center text-sm text-mist-400">{register ? 'Hisobingiz bormi? ' : 'Hali hisobingiz yo‘qmi? '}<Link onClick={() => setError(null)} to={register ? '/login' : '/register'} className="font-medium text-brand-300 hover:underline">{register ? 'Kirish' : 'Ro‘yxatdan o‘tish'}</Link></p>
+
+  const inputClass = 'mt-2 w-full rounded-xl border border-line/15 bg-ink-950 px-4 py-3 text-sm text-mist-100 outline-none focus:border-brand-400 transition'
+
+  function switchTab(tab: 'login' | 'register') {
+    const path = tab === 'login' ? '/login' : '/register'
+    window.history.replaceState(null, '', path)
+    window.dispatchEvent(new PopStateEvent('popstate'))
+    setError(null)
+  }
+
+  return (
+    <div className="min-h-screen bg-ink-950 flex flex-col">
+      {/* Hero */}
+      <div
+        className="flex flex-col items-center justify-center px-6 pt-14 pb-10 text-center"
+        style={{ background: 'radial-gradient(ellipse 80% 60% at 50% 0%, rgba(54,134,86,0.18) 0%, transparent 70%)' }}
+      >
+        <Brand tagline />
+        <h1 className="mt-5 text-2xl font-bold leading-tight tracking-tight text-mist-50 sm:text-3xl">
+          Ingliz tilini AI bilan oʼrgan
+        </h1>
+        <p className="mt-3 max-w-xs text-sm leading-relaxed text-mist-400">
+          IELTS, Grammar, Vocabulary — hammasi bir joyda.
+        </p>
+        <div className="mt-6 flex flex-wrap justify-center gap-2">
+          {FEATURES.map(f => (
+            <span key={f.label}
+              className="flex items-center gap-1.5 rounded-full border border-brand-500/25 bg-brand-500/10 px-3.5 py-1.5 text-xs font-medium text-brand-200">
+              <span aria-hidden="true">{f.emoji}</span>
+              {f.label}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* Auth card */}
+      <div className="flex flex-1 flex-col items-center px-5 pb-10">
+        <div className="w-full max-w-sm overflow-hidden rounded-3xl border border-line/10 bg-ink-900 shadow-2xl">
+          {/* Tabs */}
+          <div className="flex border-b border-line/10">
+            {(['login', 'register'] as const).map(tab => (
+              <button key={tab} type="button" onClick={() => switchTab(tab)}
+                className={[
+                  'flex-1 py-4 text-sm font-semibold transition',
+                  (tab === 'register') === register
+                    ? 'text-brand-300 border-b-2 border-brand-400 -mb-px'
+                    : 'text-mist-500 hover:text-mist-300',
+                ].join(' ')}
+              >
+                {tab === 'login' ? 'Kirish' : 'Roʼyxat'}
+              </button>
+            ))}
+          </div>
+          <div className="p-6">
+            <form key={register ? 'register' : 'login'} onSubmit={event => void submit(event)} className="space-y-4">
+              {register && (
+                <label className="block text-sm text-mist-300">
+                  Ismingiz
+                  <input name="name" required maxLength={64} autoComplete="name" className={inputClass} />
+                </label>
+              )}
+              <label className="block text-sm text-mist-300">
+                Login
+                <input name="username" required minLength={3} maxLength={32} pattern="[a-zA-Z0-9_]+"
+                  autoComplete="username" autoCapitalize="none" spellCheck={false} className={inputClass} />
+                {register && <span className="mt-1 block text-xs text-mist-500">3–32 ta lotin harfi, raqam yoki pastki chiziq.</span>}
+              </label>
+              <label className="block text-sm text-mist-300">
+                Parol
+                <input name="password" type="password" required minLength={10} maxLength={128}
+                  autoComplete={register ? 'new-password' : 'current-password'} className={inputClass} />
+                {register && <span className="mt-1 block text-xs text-mist-500">Kamida 10 ta belgi.</span>}
+              </label>
+              {register && (
+                <label className="block text-sm text-mist-300">
+                  Parolni takrorlang
+                  <input name="confirm" type="password" required minLength={10} maxLength={128}
+                    autoComplete="new-password" className={inputClass} />
+                </label>
+              )}
+              {error && <ErrorBox message={error} onRetry={!authPage ? () => void check() : undefined} />}
+              <Button type="submit" disabled={busy || !authPage} className="w-full mt-2">
+                {busy ? 'Kutilmoqda…' : register ? 'Roʼyxatdan oʼtish' : 'Kirish'}
+              </Button>
+            </form>
+          </div>
+        </div>
+        <p className="mt-6 text-center text-xs text-mist-600">
+          SelfENG · Shaxsiy IELTS maydoni
+        </p>
+      </div>
     </div>
-  </main>
+  )
 }

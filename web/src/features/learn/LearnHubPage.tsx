@@ -1,6 +1,6 @@
-import { useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import type { ComponentType, SVGProps } from 'react'
-import { IconGrammar, IconTutor, IconVocabulary } from '../../components/icons.tsx'
+import { IconGrammar, IconTutor, IconVocabulary, IconArrowRight } from '../../components/icons.tsx'
 
 interface HubItem {
   path: string
@@ -9,58 +9,63 @@ interface HubItem {
   Icon: ComponentType<SVGProps<SVGSVGElement>>
   accent: string
   glow: string
+  iconBg: string
 }
 
 const ITEMS: HubItem[] = [
   {
     path: '/tutor',
     label: 'Repetitor',
-    hint: 'AI bilan suhbat va tushuntirish',
+    hint: 'AI bilan inglizcha suhbat qiling, savollar bering, tushuntirish soʼraning',
     Icon: IconTutor,
     accent: 'text-brand-300',
-    glow: 'bg-brand-500/8',
+    glow: 'bg-brand-500/8 hover:bg-brand-500/14',
+    iconBg: 'bg-brand-500/15',
   },
   {
     path: '/grammar',
     label: 'Grammar',
-    hint: 'Zamonlar, qoidalar va gap tuzilishi',
+    hint: 'Present, Past, Future zamonlar, artikl, preposition va koʼp qoidalar',
     Icon: IconGrammar,
     accent: 'text-emerald-300',
-    glow: 'bg-emerald-500/8',
+    glow: 'bg-emerald-500/8 hover:bg-emerald-500/14',
+    iconBg: 'bg-emerald-500/15',
   },
   {
     path: '/vocabulary',
     label: 'Vocabulary',
-    hint: 'Kunlik so‘zlar va takrorlash',
+    hint: 'Kunlik yangi soʼz, rasm orqali yodlash, spaced repetition takrorlash',
     Icon: IconVocabulary,
     accent: 'text-violet-300',
-    glow: 'bg-violet-500/8',
+    glow: 'bg-violet-500/8 hover:bg-violet-500/14',
+    iconBg: 'bg-violet-500/15',
   },
 ]
 
 export function LearnHubPage() {
-  const navigate = useNavigate()
-
   return (
-    <div className="animate-rise space-y-5">
+    <div className="animate-rise space-y-6">
       <div>
-        <p className="eyebrow text-mist-600">O‘rganish maydoni</p>
-        <h1 className="mt-1 text-xl font-semibold text-mist-50">O‘rganish</h1>
+        <p className="eyebrow text-mist-600">Oʼz surʼatingizda</p>
+        <h1 className="mt-1 text-2xl font-bold text-mist-50">Oʼrganish</h1>
+        <p className="mt-1 text-sm text-mist-500">Bilim — har kuni bir qadam</p>
       </div>
       <div className="grid gap-3 sm:grid-cols-3">
-        {ITEMS.map(({ path, label, hint, Icon, accent, glow }) => (
-          <button
+        {ITEMS.map(({ path, label, hint, Icon, accent, glow, iconBg }) => (
+          <Link
             key={path}
-            type="button"
-            onClick={() => navigate(path)}
-            className={`flex flex-col gap-4 rounded-2xl border border-line/10 ${glow} p-5 text-left transition hover:border-line/20 active:scale-[0.98]`}
+            to={path}
+            className={`flex items-start gap-4 rounded-2xl border border-line/10 ${glow} p-5 transition active:scale-[0.97]`}
           >
-            <Icon className={`size-7 ${accent}`} />
-            <div>
-              <p className="font-semibold text-mist-100">{label}</p>
-              <p className="mt-1 text-xs leading-relaxed text-mist-400">{hint}</p>
-            </div>
-          </button>
+            <span className={`mt-0.5 grid size-11 shrink-0 place-items-center rounded-xl ${iconBg}`}>
+              <Icon className={`size-6 ${accent}`} />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block font-semibold text-mist-100">{label}</span>
+              <span className="mt-1 block text-xs leading-relaxed text-mist-400">{hint}</span>
+            </span>
+            <IconArrowRight className="mt-1 size-4 shrink-0 text-mist-600" />
+          </Link>
         ))}
       </div>
     </div>

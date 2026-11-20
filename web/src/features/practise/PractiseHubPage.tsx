@@ -1,6 +1,6 @@
-import { useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import type { ComponentType, SVGProps } from 'react'
-import { IconListening, IconReading, IconWriting, IconGrammar } from '../../components/icons.tsx'
+import { IconListening, IconReading, IconWriting, IconGrammar, IconArrowRight } from '../../components/icons.tsx'
 
 interface HubItem {
   path: string
@@ -9,66 +9,72 @@ interface HubItem {
   Icon: ComponentType<SVGProps<SVGSVGElement>>
   accent: string
   glow: string
+  iconBg: string
 }
 
 const ITEMS: HubItem[] = [
   {
     path: '/writing',
     label: 'Writing',
-    hint: 'Task 1 / Task 2 va mezonlar tahlili',
+    hint: 'Task 1 grafik tahlili, Task 2 esse yozish va AI baholash',
     Icon: IconWriting,
     accent: 'text-sky-300',
-    glow: 'bg-sky-500/8',
+    glow: 'bg-sky-500/8 hover:bg-sky-500/14',
+    iconBg: 'bg-sky-500/15',
   },
   {
     path: '/listening',
     label: 'Listening',
-    hint: 'Tinglab tushunish, audio bilan mashq',
+    hint: 'Audio eshitib savollarga javob bering, soʼz va iboralarni oʼrganish',
     Icon: IconListening,
     accent: 'text-amber-300',
-    glow: 'bg-amber-500/8',
+    glow: 'bg-amber-500/8 hover:bg-amber-500/14',
+    iconBg: 'bg-amber-500/15',
   },
   {
     path: '/reading',
     label: 'Reading',
-    hint: 'Matn ustida ishlash va tushunish',
+    hint: 'Matn oʼqib tushunish, soʼz maʼnosi, True/False/Not Given',
     Icon: IconReading,
     accent: 'text-accent-300',
-    glow: 'bg-accent-500/8',
+    glow: 'bg-accent-500/8 hover:bg-accent-500/14',
+    iconBg: 'bg-accent-500/15',
   },
   {
     path: '/grammar-test',
     label: 'Grammar Test',
-    hint: "AI darajangizga mos savollar tuzadi",
+    hint: 'Darajangizga mos savollar, AI tuzadi, natijalari saqlanadi',
     Icon: IconGrammar,
     accent: 'text-emerald-300',
-    glow: 'bg-emerald-500/8',
+    glow: 'bg-emerald-500/8 hover:bg-emerald-500/14',
+    iconBg: 'bg-emerald-500/15',
   },
 ]
 
 export function PractiseHubPage() {
-  const navigate = useNavigate()
-
   return (
-    <div className="animate-rise space-y-5">
+    <div className="animate-rise space-y-6">
       <div>
         <p className="eyebrow text-mist-600">Amaliyot maydoni</p>
-        <h1 className="mt-1 text-xl font-semibold text-mist-50">Mashqlar</h1>
+        <h1 className="mt-1 text-2xl font-bold text-mist-50">Mashqlar</h1>
+        <p className="mt-1 text-sm text-mist-500">Koʼnikma — muntazam mashq bilan shakllanadi</p>
       </div>
-      <div className="grid gap-3 sm:grid-cols-3">
-        {ITEMS.map(({ path, label, hint, Icon, accent, glow }) => (
-          <button
+      <div className="grid gap-3 sm:grid-cols-2">
+        {ITEMS.map(({ path, label, hint, Icon, accent, glow, iconBg }) => (
+          <Link
             key={path}
-            type="button"
-            onClick={() => navigate(path)}
-            className={`flex flex-col gap-4 rounded-2xl border border-line/10 ${glow} p-5 text-left transition hover:border-line/20 active:scale-[0.98]`}
+            to={path}
+            className={`flex items-start gap-4 rounded-2xl border border-line/10 ${glow} p-5 transition active:scale-[0.97]`}
           >
-            <Icon className={`size-7 ${accent}`} />
-            <div>
-              <p className="font-semibold text-mist-100">{label}</p>
-              <p className="mt-1 text-xs leading-relaxed text-mist-400">{hint}</p>
-            </div>
-          </button>
+            <span className={`mt-0.5 grid size-11 shrink-0 place-items-center rounded-xl ${iconBg}`}>
+              <Icon className={`size-6 ${accent}`} />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block font-semibold text-mist-100">{label}</span>
+              <span className="mt-1 block text-xs leading-relaxed text-mist-400">{hint}</span>
+            </span>
+            <IconArrowRight className="mt-1 size-4 shrink-0 text-mist-600" />
+          </Link>
         ))}
       </div>
     </div>

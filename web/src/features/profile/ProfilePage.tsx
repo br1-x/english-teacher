@@ -268,9 +268,9 @@ export function ProfilePage() {
           className="flex w-full items-center gap-3 rounded-2xl border border-line/10 bg-ink-900 px-5 py-4 text-left text-sm font-medium text-mist-100 transition hover:bg-ink-800"
         >
           {theme === 'light' ? <IconMoon className="size-5 shrink-0 text-mist-500" /> : <IconSun className="size-5 shrink-0 text-mist-500" />}
-          <span className="flex-1">{theme === 'light' ? "Qoron‘i rejim" : 'Yorug’ rejim'}</span>
+          <span className="flex-1">{theme === 'light' ? 'Qoronʼgʼ rejim' : 'Yorugʼ rejim'}</span>
           <span className="text-xs text-mist-500 rounded-full border border-line/15 px-2 py-0.5">
-            {theme === 'light' ? 'Yoqish' : 'Yoqish'}
+            Yoqish
           </span>
         </button>
 
