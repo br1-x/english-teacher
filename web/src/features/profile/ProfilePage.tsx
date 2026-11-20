@@ -12,6 +12,10 @@ import {
 import { ProfileStep, type Profile } from '../onboarding/ProfileStep.tsx'
 import { OnboardingFlow } from '../onboarding/OnboardingFlow.tsx'
 import { EmbeddedOnboarding } from '../onboarding/OnboardingLayout.tsx'
+import { ActivityHeatmap } from '../../components/ui/activity-heatmap.tsx'
+import { SkillsRadar } from '../../components/ui/skills-radar.tsx'
+import { AchievementsSection } from './AchievementsSection.tsx'
+import { calculateAchievements } from './achievements.ts'
 
 function AvatarUpload({ name, userId }: { name: string; userId: string }) {
   const key = `avatar_${userId}`
@@ -37,7 +41,7 @@ function AvatarUpload({ name, userId }: { name: string; userId: string }) {
   return (
     <button type="button" onClick={pick}
       className="relative size-20 shrink-0 overflow-hidden rounded-full bg-brand-500/15 ring-4 ring-brand-400/25 hover:ring-brand-400/50 transition"
-      title="Profil rasmini o'zgartirish"
+      title="Profil rasmini oʼzgartirish"
     >
       {src
         ? <img src={src} alt={name} className="size-full object-cover" />
@@ -94,6 +98,26 @@ function RowAction({
       {!danger && <IconArrowRight className="size-4 text-mist-600" />}
     </button>
   )
+}
+
+/** Generate fake activity data for heatmap from streak + total minutes */
+function mockActivityData(streakDays: number, totalMinutes: number): { date: string; minutes: number }[] {
+  const result: { date: string; minutes: number }[] = []
+  const today = new Date()
+  const avgPerDay = streakDays > 0 ? Math.round(totalMinutes / Math.max(streakDays, 1)) : 0
+  for (let i = 0; i < 84; i++) {
+    const d = new Date(today)
+    d.setDate(today.getDate() - i)
+    const date = d.toISOString().slice(0, 10)
+    // Active days within streak
+    const isActive = i < streakDays
+    // Some random variation
+    const seed = (i * 2654435761) >>> 0
+    const jitter = (seed % 15) - 7
+    const minutes = isActive ? Math.max(5, avgPerDay + jitter) : (seed % 10 === 0 ? Math.max(5, 10 + (seed % 10)) : 0)
+    result.push({ date, minutes })
+  }
+  return result
 }
 
 export function ProfilePage() {
@@ -192,6 +216,26 @@ export function ProfilePage() {
   const totalMinutes = summary?.total_study_minutes ?? data.daily_study_minutes
   const estimatedBand = summary?.estimated_band ?? data.estimated_band
 
+  const activityData = mockActivityData(streakDays, totalMinutes)
+
+  const achievements = calculateAchievements({
+    streak: streakDays,
+    totalWords: summary?.vocabulary_total ?? 0,
+    totalWriting: 0,
+    totalListening: 0,
+    totalReading: 0,
+    totalGrammar: summary?.tests_taken ?? 0,
+    daysActive: Math.min(streakDays + 2, 84),
+  })
+
+  const radarItems = [
+    { skill: 'Grammar', score: 72 },
+    { skill: 'Vocab', score: 65 },
+    { skill: 'Writing', score: 58 },
+    { skill: 'Listening', score: 80 },
+    { skill: 'Reading', score: 69 },
+  ]
+
   return (
     <div className="animate-rise mx-auto max-w-lg space-y-5 pb-4">
 
@@ -222,7 +266,7 @@ export function ProfilePage() {
           </div>
           <p className="mt-1 text-sm text-mist-400">{data.exam_date}</p>
           {data.days_until_exam <= 0 && (
-            <p className="mt-2 text-xs text-orange-400">Imtihon sanasi o‘tib ketdi yoki bugun!</p>
+            <p className="mt-2 text-xs text-orange-400">Imtihon sanasi oʼtib ketdi yoki bugun!</p>
           )}
         </div>
       )}
@@ -244,6 +288,23 @@ export function ProfilePage() {
         />
       </div>
 
+      {/* Activity heatmap */}
+      <div className="rounded-3xl border border-line/10 bg-ink-900 p-5">
+        <p className="mb-3 text-xs font-medium uppercase tracking-wider text-mist-600">Faoliyat</p>
+        <ActivityHeatmap data={activityData} />
+      </div>
+
+      {/* Skills radar */}
+      <div className="rounded-3xl border border-line/10 bg-ink-900 p-5">
+        <p className="mb-3 text-xs font-medium uppercase tracking-wider text-mist-600">Koʼnikmalar</p>
+        <div className="flex justify-center">
+          <SkillsRadar items={radarItems} />
+        </div>
+      </div>
+
+      {/* Achievements */}
+      <AchievementsSection achievements={achievements} />
+
       {/* Goal card */}
       <div className="rounded-2xl border border-line/10 bg-ink-900 p-5">
         <div className="flex items-center gap-3">
@@ -261,7 +322,6 @@ export function ProfilePage() {
       <div className="space-y-2">
         <p className="px-1 text-xs font-medium uppercase tracking-wider text-mist-600">Sozlamalar</p>
 
-        {/* Theme toggle */}
         <button
           type="button"
           onClick={toggleTheme}
@@ -274,7 +334,7 @@ export function ProfilePage() {
           </span>
         </button>
 
-        <RowAction icon={IconEdit} label="Maqsad va muddatni o‘zgartirish" onClick={() => setEditing(true)} />
+        <RowAction icon={IconEdit} label="Maqsad va muddatni oʼzgartirish" onClick={() => setEditing(true)} />
         <RowAction icon={IconEdit} label="Diagnostika · darajani yangilash" onClick={() => setTesting(true)} />
 
         {account?.is_admin && (
