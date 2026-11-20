@@ -710,6 +710,10 @@ export const api = {
     lesson: (topicId: string, refresh = false) => post<GrammarLesson>(`/api/grammar/${topicId}/lesson`, { refresh }),
     grade: (topicId: string, attemptId: string, answers: Record<string, string>) => post<GrammarGrade>(
       `/api/grammar/${topicId}/grade`, { attempt_id: attemptId, answers }),
+    quickTest: (count: number) => post<{ attempt_id: string; level: string; questions: Array<{ id: number; prompt: string; options: string[]; kind: string }>; total: number }>(
+      '/api/grammar/quick-test', { count }),
+    quickTestSubmit: (attemptId: string, answers: Record<string, string>) => post<{ correct: number; total: number; percent: number; details: Array<{ id: number; prompt: string; options: string[]; answer: string; given: string; correct: boolean }> }>(
+      `/api/grammar/quick-test/${attemptId}/submit`, { answers }),
   },
 
   health: () => get<HealthResponse>('/api/health'),

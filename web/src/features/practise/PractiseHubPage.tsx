@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 import type { ComponentType, SVGProps } from 'react'
-import { IconListening, IconReading, IconWriting } from '../../components/icons.tsx'
+import { IconListening, IconReading, IconWriting, IconGrammar } from '../../components/icons.tsx'
 
 interface HubItem {
   path: string
@@ -35,6 +35,14 @@ const ITEMS: HubItem[] = [
     Icon: IconReading,
     accent: 'text-accent-300',
     glow: 'bg-accent-500/8',
+  },
+  {
+    path: '/grammar-test',
+    label: 'Grammar Test',
+    hint: "AI darajangizga mos savollar tuzadi",
+    Icon: IconGrammar,
+    accent: 'text-emerald-300',
+    glow: 'bg-emerald-500/8',
   },
 ]
 

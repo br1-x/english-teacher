@@ -30,6 +30,7 @@ import { ErrorBox, Loading } from './components/ui.tsx'
 import { DashboardPage } from './features/dashboard/DashboardPage.tsx'
 import { TutorPage } from './features/chat/TutorPage.tsx'
 import { GrammarPage } from './features/grammar/GrammarPage.tsx'
+import { GrammarTestPage } from './features/grammar/GrammarTestPage.tsx'
 import { ListeningPage } from './features/listening/ListeningPage.tsx'
 import { OnboardingFlow } from './features/onboarding/OnboardingFlow.tsx'
 import { ReadingPage } from './features/reading/ReadingPage.tsx'
@@ -60,6 +61,7 @@ const PAGES: Record<string, ComponentType> = {
   '/listening': ListeningPage,
   '/reading': ReadingPage,
   '/grammar': GrammarPage,
+  '/grammar-test': GrammarTestPage,
   '/vocabulary': VocabularyPage,
   '/writing': WritingPage,
 }

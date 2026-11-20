@@ -263,3 +263,80 @@ async def grade(topic_id: str, req: GradeRequest, user: User = Depends(get_curre
         await save_test_result(session, user, payload={**attempt.payload, 'title': BY_ID[topic_id]['title']}, user_answers=req.answers)
         await session.commit()
         return result
+
+
+# ── Grammar Quick Test ──────────────────────────────────────────────────────
+
+class QuickTestRequest(BaseModel):
+    count: int = Field(10, ge=5, le=20)
+
+class QuickTestSubmit(BaseModel):
+    answers: dict[str, str]
+
+@router.post('/quick-test', summary='Darajaga mos tez grammatika testi')
+async def grammar_quick_test(
+    req: QuickTestRequest,
+    user: User = Depends(get_current_user),
+    session: AsyncSession = Depends(get_session),
+):
+    async with user_lock(user.id):
+        from routers.ai import throttle_ai
+        throttle_ai(user.id)
+        try:
+            exercise = await generate_exercise(
+                'grammar', user.level, req.count,
+                topic='Mixed grammar quick test: varied tenses and structures',
+            )
+        except OllamaError as exc:
+            raise HTTPException(503, str(exc)) from exc
+        attempt_id = str(__import__('uuid').uuid4())
+        attempt = LearningAttempt(
+            id=attempt_id, user_id=user.id, kind='grammar_quiz',
+            level=user.level, payload=exercise,
+        )
+        session.add(attempt)
+        await session.commit()
+        return {
+            'attempt_id': attempt_id,
+            'level': user.level,
+            'questions': public_questions(exercise['questions']),
+            'total': req.count,
+        }
+
+
+@router.post('/quick-test/{attempt_id}/submit', summary='Grammar testini yuborish')
+async def grammar_quick_test_submit(
+    attempt_id: str,
+    req: QuickTestSubmit,
+    user: User = Depends(get_current_user),
+    session: AsyncSession = Depends(get_session),
+):
+    attempt = await session.scalar(
+        select(LearningAttempt).where(
+            LearningAttempt.id == attempt_id,
+            LearningAttempt.user_id == user.id,
+            LearningAttempt.kind == 'grammar_quiz',
+        )
+    )
+    if not attempt:
+        raise HTTPException(404, 'Test topilmadi.')
+    if attempt.result:
+        return attempt.result
+    questions = attempt.payload['questions']
+    details = [
+        {
+            'id': q['id'],
+            'prompt': q['prompt'],
+            'options': q.get('options', []),
+            'answer': q['answer'],
+            'given': req.answers.get(str(q['id']), ''),
+            'correct': check_answer(q.get('kind', 'multiple_choice'), req.answers.get(str(q['id']), ''), q['answer']),
+        }
+        for q in questions
+    ]
+    correct = sum(d['correct'] for d in details)
+    total = len(questions)
+    result = dict(correct=correct, total=total, percent=round(correct / total * 100, 1), details=details)
+    attempt.result = result
+    await session.commit()
+    return result

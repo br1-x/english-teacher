@@ -7,7 +7,7 @@ const config: CapacitorConfig = {
   // server.url — production backendni ko'rsating; localhost mobil qurilmada ishlamaydi
   // .env yoki CI/CD da VITE_BACKEND_URL orqali boshqarish mumkin
   server: {
-    url: process.env.CAPACITOR_SERVER_URL ?? 'https://selfeng.example.com',
+    url: process.env.CAPACITOR_SERVER_URL ?? 'https://selfeng.duckdns.org',
     cleartext: false,
   },
   android: {

@@ -1,3 +1,4 @@
+import * as React from 'react'
 import { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { api } from '../../api/client.ts'
@@ -12,15 +13,38 @@ import { ProfileStep, type Profile } from '../onboarding/ProfileStep.tsx'
 import { OnboardingFlow } from '../onboarding/OnboardingFlow.tsx'
 import { EmbeddedOnboarding } from '../onboarding/OnboardingLayout.tsx'
 
-function Avatar({ name, size = 'lg' }: { name: string; size?: 'lg' | 'sm' }) {
+function AvatarUpload({ name, userId }: { name: string; userId: string }) {
+  const key = `avatar_${userId}`
+  let saved = ''
+  try { saved = localStorage.getItem(key) ?? '' } catch { /* */ }
+  const [src, setSrc] = React.useState(saved)
+  function pick() {
+    const inp = document.createElement('input')
+    inp.type = 'file'; inp.accept = 'image/*'
+    inp.onchange = () => {
+      const file = inp.files?.[0]; if (!file) return
+      const reader = new FileReader()
+      reader.onload = () => {
+        const url = reader.result as string
+        setSrc(url)
+        try { localStorage.setItem(key, url) } catch { /* */ }
+      }
+      reader.readAsDataURL(file)
+    }
+    inp.click()
+  }
   const initials = name.trim().split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase() || '?'
-  const cls = size === 'lg'
-    ? 'size-20 text-2xl ring-4'
-    : 'size-10 text-sm ring-2'
   return (
-    <div className={`grid shrink-0 place-items-center rounded-full bg-brand-500/15 font-bold text-brand-200 ring-brand-400/25 ${cls}`}>
-      {initials}
-    </div>
+    <button type="button" onClick={pick}
+      className="relative size-20 shrink-0 overflow-hidden rounded-full bg-brand-500/15 ring-4 ring-brand-400/25 hover:ring-brand-400/50 transition"
+      title="Profil rasmini o'zgartirish"
+    >
+      {src
+        ? <img src={src} alt={name} className="size-full object-cover" />
+        : <span className="flex size-full items-center justify-center text-2xl font-bold text-brand-200">{initials}</span>
+      }
+      <span className="absolute inset-x-0 bottom-0 bg-black/40 py-1 text-[9px] text-center text-white/70">Tahrirlash</span>
+    </button>
   )
 }
 
@@ -173,9 +197,10 @@ export function ProfilePage() {
 
       {/* Hero */}
       <div className="flex items-center gap-4 rounded-3xl border border-line/10 bg-ink-900 p-5">
-        <Avatar name={data.name} />
+        <AvatarUpload name={data.name} userId={account?.username ?? 'user'} />
         <div className="min-w-0 flex-1">
-          <p className="mt-1 text-xs text-mist-500">{data.level} · {goalLabel}</p>
+          <h2 className="truncate text-lg font-bold text-mist-50">{data.name}</h2>
+          <p className="mt-0.5 text-xs text-mist-500">{data.level} · {goalLabel}</p>
         </div>
       </div>
 
