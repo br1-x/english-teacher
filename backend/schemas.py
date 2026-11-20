@@ -220,6 +220,8 @@ class VocabularyCard(BaseModel):
     times_correct: int
     due_at: str
     accuracy: float
+    # Set only by POST /vocabulary: False means the word was already saved.
+    created: bool | None = None
 
 
 class VocabularyCreate(BaseModel):

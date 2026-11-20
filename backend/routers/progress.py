@@ -397,7 +397,7 @@ async def vocabulary_add(
     session: AsyncSession = Depends(get_session),
 ) -> VocabularyCard:
     """Yangi so'zni lug'at bankiga qo'shadi (yoki mavjudini to'ldiradi)."""
-    card, _created = await upsert_vocabulary(
+    card, created = await upsert_vocabulary(
         session,
         user.id,
         word=body.word,
@@ -409,7 +409,7 @@ async def vocabulary_add(
         topic=body.topic,
         source=body.source,
     )
-    return _serialize_vocab(card)
+    return _serialize_vocab(card).model_copy(update={'created': created})
 
 
 @router.post(
