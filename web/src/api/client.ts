@@ -851,6 +851,17 @@ export const api = {
       get<ConversationOut[]>(`/api/progress/conversations?limit=${limit}`),
   },
 
+  achievements: {
+    /** 84 kunlik faoliyat heatmap + umumiy statistika (yutuqlar uchun). */
+    summary: () => get<{
+      heatmap: { date: string; minutes: number }[]
+      total_tests: number
+      total_words: number
+      total_writing: number
+      days_active: number
+    }>('/api/achievements/summary'),
+  },
+
   /* ===========================================================================
    *  Kontent — Reading va Listening
    * ======================================================================== */

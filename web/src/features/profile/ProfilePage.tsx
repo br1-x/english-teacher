@@ -13,6 +13,7 @@ import { ProfileStep, type Profile } from '../onboarding/ProfileStep.tsx'
 import { OnboardingFlow } from '../onboarding/OnboardingFlow.tsx'
 import { EmbeddedOnboarding } from '../onboarding/OnboardingLayout.tsx'
 import { ActivityHeatmap } from '../../components/ui/activity-heatmap.tsx'
+import { useNotifications } from '../../hooks/useNotifications.ts'
 import { SkillsRadar } from '../../components/ui/skills-radar.tsx'
 import { AchievementsSection } from './AchievementsSection.tsx'
 import { calculateAchievements } from './achievements.ts'
@@ -128,10 +129,14 @@ export function ProfilePage() {
   const [loggingOut, setLoggingOut] = useState(false)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [notifScheduled, setNotifScheduled] = useState(false)
+  const notifications = useNotifications()
 
   const me = useAsync(() => api.auth.me(), [])
   const statusReq = useAsync(() => api.onboarding.status(), [])
   const summaryReq = useAsync(() => api.progress.summary(), [])
+  const achievementsReq = useAsync(() => api.achievements.summary(), [])
+  const skillsReq = useAsync(() => api.progress.skills(), [])
 
   async function handleLogout() {
     setLoggingOut(true)
@@ -216,25 +221,35 @@ export function ProfilePage() {
   const totalMinutes = summary?.total_study_minutes ?? data.daily_study_minutes
   const estimatedBand = summary?.estimated_band ?? data.estimated_band
 
-  const activityData = mockActivityData(streakDays, totalMinutes)
+  const achData = achievementsReq.state.kind === 'ready' ? achievementsReq.state.data : null
+  const activityData = achData?.heatmap ?? mockActivityData(streakDays, totalMinutes)
 
   const achievements = calculateAchievements({
     streak: streakDays,
     totalWords: summary?.vocabulary_total ?? 0,
-    totalWriting: 0,
+    totalWriting: achData?.total_writing ?? 0,
     totalListening: 0,
     totalReading: 0,
-    totalGrammar: summary?.tests_taken ?? 0,
-    daysActive: Math.min(streakDays + 2, 84),
+    totalGrammar: achData?.total_tests ?? summary?.tests_taken ?? 0,
+    daysActive: achData?.days_active ?? Math.min(streakDays + 2, 84),
   })
 
-  const radarItems = [
-    { skill: 'Grammar', score: 72 },
-    { skill: 'Vocab', score: 65 },
-    { skill: 'Writing', score: 58 },
-    { skill: 'Listening', score: 80 },
-    { skill: 'Reading', score: 69 },
-  ]
+  const SKILL_LABELS: Record<string, string> = {
+    grammar: 'Grammar', vocabulary: 'Vocabulary', writing: 'Writing',
+    listening: 'Listening', reading: 'Reading',
+  }
+  const rawSkills = skillsReq.state.kind === 'ready' ? skillsReq.state.data : []
+  const radarItems = rawSkills.length > 0
+    ? rawSkills
+        .filter(s => SKILL_LABELS[s.skill])
+        .map(s => ({ skill: SKILL_LABELS[s.skill]!, score: Math.round(s.accuracy) }))
+    : [
+        { skill: 'Grammar', score: 50 },
+        { skill: 'Vocabulary', score: 50 },
+        { skill: 'Writing', score: 50 },
+        { skill: 'Listening', score: 50 },
+        { skill: 'Reading', score: 50 },
+      ]
 
   return (
     <div className="animate-rise mx-auto max-w-lg space-y-5 pb-4">
@@ -348,6 +363,25 @@ export function ProfilePage() {
           </Link>
         )}
 
+        <button
+          type="button"
+          onClick={async () => {
+            if (notifScheduled) {
+              await notifications.cancel()
+              setNotifScheduled(false)
+            } else {
+              const ok = await notifications.scheduleDaily(9, 0)
+              if (ok) setNotifScheduled(true)
+            }
+          }}
+          className="flex w-full items-center gap-3 rounded-2xl border border-line/10 bg-ink-900 px-5 py-4 text-left text-sm font-medium text-mist-100 transition hover:bg-ink-800"
+        >
+          <span className="size-5 shrink-0 text-lg leading-none">🔔</span>
+          <span className="flex-1">Kunlik eslatma (09:00)</span>
+          <span className={`text-xs rounded-full border px-2 py-0.5 ${notifScheduled ? 'border-brand-500/40 text-brand-300' : 'border-line/15 text-mist-500'}`}>
+            {notifScheduled ? 'Yoqilgan' : 'Yoqish'}
+          </span>
+        </button>
         <RowAction
           icon={IconLogOut}
           label={loggingOut ? 'Chiqilmoqda…' : 'Hisobdan chiqish'}
