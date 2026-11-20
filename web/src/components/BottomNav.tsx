@@ -16,7 +16,7 @@ function resolveIdx(pathname: string): number {
       ['/grammar', '/vocabulary', '/tutor'].some(p => pathname === p || pathname.startsWith(p + '/')))
     return 1
   if (pathname === '/practise' || pathname.startsWith('/practise/') ||
-      ['/writing', '/listening', '/reading', '/grammar-test'].some(p => pathname === p || pathname.startsWith(p + '/')))
+      ['/writing', '/listening', '/reading', '/grammar-test', '/mistakes', '/game'].some(p => pathname === p || pathname.startsWith(p + '/')))
     return 2
   if (pathname === '/statistics' || pathname === '/profile' || pathname.startsWith('/profile/'))
     return 3

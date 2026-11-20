@@ -1,4 +1,5 @@
 import type { Achievement } from '../../api/client.ts'
+import { ShareButton } from '../share/ShareButton.tsx'
 
 function LockIcon() {
   return (
@@ -9,7 +10,7 @@ function LockIcon() {
   )
 }
 
-function AchievementBadge({ achievement }: { achievement: Achievement }) {
+function AchievementBadge({ achievement, name }: { achievement: Achievement; name: string }) {
   const { unlocked, icon, title, description, progress, total } = achievement
   const pct = total ? Math.round((progress / total) * 100) : 0
 
@@ -36,9 +37,9 @@ function AchievementBadge({ achievement }: { achievement: Achievement }) {
         <span className={`text-2xl ${unlocked ? '' : 'grayscale opacity-40'}`}>{icon}</span>
         {!unlocked && <LockIcon />}
         {unlocked && (
-          <span className="rounded-full bg-brand-500/20 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-brand-300">
-            ✓
-          </span>
+          <ShareButton className="relative -m-1 p-1 text-brand-300 hover:text-brand-200"
+            card={{ emoji: icon, headline: title, title: 'yutugʼi qoʼlga kiritildi', subtitle: description, name, accent: 'gold' }}
+            message={`SelfENG’da “${title}” yutugʼini oldim: ${description}!`}>{' '}</ShareButton>
         )}
       </div>
 
@@ -65,7 +66,7 @@ function AchievementBadge({ achievement }: { achievement: Achievement }) {
   )
 }
 
-export function AchievementsSection({ achievements }: { achievements: Achievement[] }) {
+export function AchievementsSection({ achievements, name }: { achievements: Achievement[]; name: string }) {
   const unlocked = achievements.filter(a => a.unlocked).length
 
   return (
@@ -78,7 +79,7 @@ export function AchievementsSection({ achievements }: { achievements: Achievemen
       </div>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         {achievements.map(a => (
-          <AchievementBadge key={a.id} achievement={a} />
+          <AchievementBadge key={a.id} achievement={a} name={name} />
         ))}
       </div>
     </div>

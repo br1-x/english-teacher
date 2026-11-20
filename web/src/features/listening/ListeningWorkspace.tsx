@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { MarkableArea, MarkableWords } from '../../components/word-lookup.tsx'
+import { celebrate, notifyProgress } from '../../components/feedback.tsx'
 import { api, type ListeningGenerateResponse, type ListeningGrade, type ListeningTranscriptResponse } from '../../api/client.ts'
 import type { QuizQuestion } from '../../api/stream.ts'
 import { QuestionView, formatAnswer } from '../quiz/QuestionView.tsx'
@@ -61,6 +62,8 @@ export function ListeningWorkspace({ exercise, onClose }: { exercise: ListeningG
       const saved = await api.content.listeningSubmit(exercise.test_id, { attempt_id: exercise.attempt_id,
         answers, duration_seconds: Math.min(86400, Math.round((Date.now() - startedAt.current) / 1000)) })
       setResult(saved); setShowTranscript(true)
+      notifyProgress()
+      celebrate(saved.percent >= 60 ? 'complete' : 'wrong')
     } catch (caught) { setError(caught instanceof Error ? caught.message : String(caught)) }
     finally { setBusy(false) }
   }

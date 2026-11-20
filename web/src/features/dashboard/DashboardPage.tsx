@@ -7,6 +7,7 @@ import { useAsync } from '../../hooks/useAsync.ts'
 import { StudyPlanPanel } from '../progress/StudyPlanPanel.tsx'
 import { ProgressOverview } from '../progress/ProgressOverview.tsx'
 import { TodayGoal } from './TodayGoal.tsx'
+import { LeagueCard, QuestsCard, XpBar, useProgressRefresh } from '../gamification/widgets.tsx'
 
 function DashboardSkeleton() {
   return (
@@ -49,6 +50,9 @@ export function DashboardPage() {
   const skills = useAsync(() => api.progress.skills(), [])
   const tests = useAsync(() => api.progress.tests(4), [])
   const activity = useAsync(() => api.achievements.summary(), [])
+  const xp = useAsync(() => api.xp.summary(), [])
+  useProgressRefresh(xp.reload)
+  useProgressRefresh(activity.reload)
   if (summary.state.kind === 'loading') return <DashboardSkeleton />
   if (summary.state.kind === 'error') return <ErrorBox message={summary.state.message} onRetry={summary.reload} />
   const data = summary.state.data
@@ -84,6 +88,13 @@ export function DashboardPage() {
       </Panel>
     </div>
     <TodayGoal state={activity.state} nextPath={data.vocabulary_due_today > 0 ? '/vocabulary?tab=review' : startPath} />
+    <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1.85fr)_minmax(260px,1fr)]">
+      <QuestsCard />
+      <div className="space-y-5">
+        <Panel className="p-5"><p className="eyebrow mb-3 text-mist-500">Tajriba (XP)</p><XpBar data={xp.state.kind === 'ready' ? xp.state.data : null} /></Panel>
+        <LeagueCard />
+      </div>
+    </div>
     <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
       {[
         { label: 'Faol kunlar', value: `${activity.state.kind === 'ready' ? activity.state.data.days_active : '—'}`, unit: 'kun', icon: IconFlame, hint: 'Oxirgi 12 haftada' },

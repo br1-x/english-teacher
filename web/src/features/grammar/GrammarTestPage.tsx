@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { api } from '../../api/client.ts'
+import { notifyProgress } from '../../components/feedback.tsx'
 import { Button, ErrorBox, Loading, Panel } from '../../components/ui.tsx'
 import { AnswerChoices, QuestionMap } from '../../components/LearningUI.tsx'
 import { IconCheck } from '../../components/icons.tsx'
@@ -40,6 +41,7 @@ export function GrammarTestPage() {
     try {
       const res = await api.grammar.quickTestSubmit(state.attempt_id, state.answers)
       setState({ phase: 'done', ...res })
+      notifyProgress()
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e))
       setState({ phase: 'answering', attempt_id: state.attempt_id, level: state.level, questions: state.questions, answers: state.answers })

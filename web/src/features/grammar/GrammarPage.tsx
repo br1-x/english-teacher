@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
+import { celebrate, notifyProgress } from '../../components/feedback.tsx'
 import { api, type Difficulty, type GrammarCurriculum, type GrammarGrade, type GrammarLesson, type GrammarTopic } from '../../api/client.ts'
 import { Button, Chip, EmptyState, ErrorBox, FIELD_CLASS, Loading, Panel, Segmented } from '../../components/ui.tsx'
 import { AnswerChoices, LearningHero, QuestionMap, StepRail } from '../../components/LearningUI.tsx'
@@ -88,6 +89,8 @@ function Course({ initial }: { initial: GrammarCurriculum }) {
       const feedback = await api.grammar.grade(selected.id, lesson.attempt_id, answers)
       if (id !== requestId.current) return
       setResult(feedback)
+      notifyProgress()
+      celebrate(feedback.completed ? 'complete' : feedback.percent >= 60 ? 'correct' : 'wrong')
       setCourse(old => {
         const topics = old.topics.map(topic => topic.id === selected.id ? { ...topic,
           completed: topic.completed || feedback.completed, best_score: Math.max(topic.best_score, feedback.percent) } : topic)

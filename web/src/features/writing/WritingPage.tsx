@@ -23,6 +23,7 @@
  * o'z vaqtini o'zi boshqarishni o'rganishi kerak.
  */
 
+import { celebrate, notifyProgress } from '../../components/feedback.tsx'
 import { useEffect, useRef, useState } from 'react'
 
 import {
@@ -170,6 +171,8 @@ function ComposeTab({ onSaved }: { onSaved: () => void }) {
       })
       setResult(graded)
       onSaved()
+      notifyProgress()
+      celebrate('complete')
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : String(caught))
     } finally {

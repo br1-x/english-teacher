@@ -20,6 +20,8 @@ import { SkillsRadar } from '../../components/ui/skills-radar.tsx'
 import { AchievementsSection } from './AchievementsSection.tsx'
 import { NotificationSettings } from './NotificationSettings.tsx'
 import { useHaptics } from '../../hooks/useHaptics.ts'
+import { XpBar, useProgressRefresh } from '../gamification/widgets.tsx'
+import { ShareButton } from '../share/ShareButton.tsx'
 
 type IconType = React.ComponentType<React.SVGProps<SVGSVGElement>>
 
@@ -129,6 +131,8 @@ export function ProfilePage() {
   const summaryReq = useAsync(() => api.progress.summary(), [])
   const activityReq = useAsync(() => api.achievements.summary(), [])
   const skillsReq = useAsync(() => api.progress.skills(), [])
+  const xpReq = useAsync(() => api.xp.summary(), [])
+  useProgressRefresh(xpReq.reload)
 
   async function handleLogout() {
     setLoggingOut(true)
@@ -221,9 +225,18 @@ export function ProfilePage() {
               <span className="rounded-full bg-brand-500/15 px-2.5 py-1 text-[11px] font-semibold text-brand-200">{data.level}</span>
               {streak > 0 && <span className="rounded-full bg-orange-500/15 px-2.5 py-1 text-[11px] font-semibold text-orange-300">🔥 {streak} kun</span>}
               {unlocked > 0 && <span className="rounded-full bg-amber-500/15 px-2.5 py-1 text-[11px] font-semibold text-amber-300">🏆 {unlocked}</span>}
+              {activity && <span title="Haftasiga bitta oʼtkazib yuborilgan kun seriyani buzmaydi"
+                className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${activity.freeze_available ? 'bg-sky-500/15 text-sky-300' : 'bg-mist-50/6 text-mist-500'}`}>
+                ❄️ {activity.freeze_available ? 'muzlatish tayyor' : 'muzlatish ishlatildi'}</span>}
             </div>
           </div>
         </div>
+        <XpBar data={xpReq.state.kind === 'ready' ? xpReq.state.data : null} className="relative mt-5" />
+        {streak >= 2 && <div className="relative mt-4 flex justify-end">
+          <ShareButton className="bg-orange-500/15 px-3 py-2 text-orange-200 hover:bg-orange-500/25"
+            card={{ emoji: '🔥', headline: `${streak} kun`, title: 'ketma-ket ingliz tili', subtitle: `Eng uzun seriya: ${activity?.best_streak ?? streak} kun`, name: data.name, accent: 'fire' }}
+            message={`SelfENG’da ${streak} kun ketma-ket ingliz tilini oʼrganyapman!`}>Seriyani ulashish</ShareButton>
+        </div>}
       </section>
 
       {data.days_until_exam !== null && data.exam_date && (
@@ -257,7 +270,7 @@ export function ProfilePage() {
           : <p className="py-6 text-center text-sm text-mist-500">Mashqlarni bajaring — koʼnikmalar xaritasi shu yerda paydo boʼladi.</p>}
       </Card>
 
-      {activity && <AchievementsSection achievements={activity.achievements} />}
+      {activity && <AchievementsSection achievements={activity.achievements} name={data.name} />}
 
       <section className="flex items-center gap-3 rounded-2xl border border-line/10 bg-ink-900 p-5">
         <IconGoal className="size-5 shrink-0 text-brand-300" />

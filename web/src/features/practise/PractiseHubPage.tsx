@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import type { ComponentType, SVGProps } from 'react'
-import { IconListening, IconReading, IconWriting, IconGrammar, IconArrowRight } from '../../components/icons.tsx'
+import { IconListening, IconReading, IconWriting, IconGrammar, IconArrowRight, IconRefresh, IconClock } from '../../components/icons.tsx'
 
 interface HubItem {
   path: string
@@ -48,6 +48,24 @@ const ITEMS: HubItem[] = [
     accent: 'text-emerald-300',
     glow: 'bg-emerald-500/8 hover:bg-emerald-500/14',
     iconBg: 'bg-emerald-500/15',
+  },
+  {
+    path: '/mistakes',
+    label: 'Xatolar daftari',
+    hint: 'Xato qilgan savollaringizni qayta yeching — 2 marta toʼgʼri javobdan soʼng daftardan chiqadi',
+    Icon: IconRefresh,
+    accent: 'text-rose-300',
+    glow: 'bg-rose-500/8 hover:bg-rose-500/14',
+    iconBg: 'bg-rose-500/15',
+  },
+  {
+    path: '/game',
+    label: '60 soniya',
+    hint: 'Oʼz soʼzlaringiz bilan tezkor oʼyin: combo, rekord va XP',
+    Icon: IconClock,
+    accent: 'text-orange-300',
+    glow: 'bg-orange-500/8 hover:bg-orange-500/14',
+    iconBg: 'bg-orange-500/15',
   },
 ]
 

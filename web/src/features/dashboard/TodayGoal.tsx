@@ -60,13 +60,17 @@ export function TodayGoal({ state, nextPath }: { state: AsyncState<ActivitySumma
         <ol className="mt-4 grid grid-cols-7 gap-1.5" aria-label="Shu hafta">
           {data.week.map((day, index) => (
             <li key={day.date} className="flex flex-col items-center gap-1.5">
-              <span className={`grid size-8 place-items-center rounded-full text-xs ${day.active ? 'bg-orange-500/20 text-orange-300' : 'bg-mist-50/5 text-mist-600'} ${index === data.week.length - 1 ? 'ring-2 ring-brand-400/50' : ''}`}>
-                {day.active ? '🔥' : '·'}
+              <span title={day.frozen ? 'Muzlatish bu kunni saqlab qoldi' : undefined}
+                className={`grid size-8 place-items-center rounded-full text-xs ${day.active ? 'bg-orange-500/20 text-orange-300' : day.frozen ? 'bg-sky-500/20 text-sky-300' : 'bg-mist-50/5 text-mist-600'} ${index === data.week.length - 1 ? 'ring-2 ring-brand-400/50' : ''}`}>
+                {day.active ? '🔥' : day.frozen ? '❄️' : '·'}
               </span>
               <span className="text-[10px] text-mist-500">{weekday(day.date)}</span>
             </li>
           ))}
         </ol>
+        <p className="mt-3 text-[11px] text-mist-500">
+          {data.freeze_available ? '❄️ Muzlatish tayyor: bu hafta bitta oʼtkazib yuborilgan kun seriyani buzmaydi.' : '❄️ Bu haftalik muzlatish ishlatildi — keyingi dushanba yangilanadi.'}
+        </p>
       </div>
     </Panel>
   )

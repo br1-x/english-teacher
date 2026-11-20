@@ -10,8 +10,9 @@ import { MilestoneWatcher } from './MilestoneWatcher.tsx'
 function backRoute(pathname: string): { path: string; label: string } | null {
   if (['/grammar', '/vocabulary', '/tutor'].some(p => pathname === p || pathname.startsWith(p + '/')))
     return { path: '/learn', label: 'O‘rganish' }
-  if (['/writing', '/listening', '/reading', '/grammar-test'].some(p => pathname === p || pathname.startsWith(p + '/')))
+  if (['/writing', '/listening', '/reading', '/grammar-test', '/mistakes', '/game'].some(p => pathname === p || pathname.startsWith(p + '/')))
     return { path: '/practise', label: 'Mashqlar' }
+  if (pathname === '/league') return { path: '/today', label: 'Bugun' }
   if (pathname === '/statistics' || pathname.startsWith('/statistics/'))
     return { path: '/profile', label: 'Profil' }
   return null
@@ -26,7 +27,10 @@ export function AppShell() {
   const back = backRoute(location.pathname)
   const pageTitle = current?.label ??
     (location.pathname === '/learn' ? 'O‘rganish' :
-     location.pathname === '/practise' ? 'Mashqlar' : 'SelfENG')
+     location.pathname === '/practise' ? 'Mashqlar' :
+     location.pathname === '/league' ? 'Haftalik liga' :
+     location.pathname === '/mistakes' ? 'Xatolar daftari' :
+     location.pathname === '/game' ? '60 soniya' : 'SelfENG')
 
   useEffect(() => { setFocused(false) }, [location.pathname])
 

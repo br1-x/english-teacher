@@ -20,7 +20,7 @@
  * manzillarni backend asosiy marshrutga yo‘naltiradi.
  */
 
-import type { ComponentType, ReactNode } from 'react'
+import { lazy, Suspense, type ComponentType, type ReactNode } from 'react'
 import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom'
 
 import { api } from './api/client.ts'
@@ -45,6 +45,10 @@ import { useAsync } from './hooks/useAsync.ts'
 import { AuthGate, useAccount } from './features/auth/AuthGate.tsx'
 import { ConnectivityBanner } from './components/ConnectivityBanner.tsx'
 import { NetworkError } from './api/auth-fetch.ts'
+
+const LeaguePage = lazy(() => import('./features/gamification/LeaguePage.tsx').then(m => ({ default: m.LeaguePage })))
+const MistakesPage = lazy(() => import('./features/gamification/MistakesPage.tsx').then(m => ({ default: m.MistakesPage })))
+const SixtyGame = lazy(() => import('./features/gamification/SixtyGame.tsx').then(m => ({ default: m.SixtyGame })))
 
 /**
  * Yo'l -> sahifa.
@@ -124,6 +128,9 @@ function AppRoutes() {
         <Route path="/learn" element={<LearnHubPage />} />
         <Route path="/practise" element={<PractiseHubPage />} />
         <Route path="/admin" element={<AdminPage />} />
+        <Route path="/league" element={<Suspense fallback={<Loading />}><LeaguePage /></Suspense>} />
+        <Route path="/mistakes" element={<Suspense fallback={<Loading />}><MistakesPage /></Suspense>} />
+        <Route path="/game" element={<Suspense fallback={<Loading />}><SixtyGame /></Suspense>} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

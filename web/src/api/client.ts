@@ -541,13 +541,16 @@ export interface Achievement {
 /** `GET /api/achievements/summary` — real activity, streaks and badges. */
 export interface ActivitySummary {
   heatmap: { date: string; minutes: number }[]
-  week: { date: string; active: boolean }[]
+  week: { date: string; active: boolean; frozen: boolean }[]
   today_minutes: number
   daily_goal_minutes: number
   streak_days: number
   best_streak: number
   days_active: number
   level: string
+  /** One missed day per week is forgiven automatically. */
+  freeze_available: boolean
+  frozen_days: string[]
   stats: {
     tests_total: number
     reading_tests: number
@@ -561,6 +564,55 @@ export interface ActivitySummary {
   }
   achievements: Achievement[]
 }
+
+export interface XpSummary {
+  total_xp: number
+  weekly_xp: number
+  today_xp: number
+  level: number
+  xp_in_level: number
+  xp_for_next: number
+  recent: { label: string; amount: number; date: string }[]
+}
+
+export interface LeagueRow { rank: number; name: string; level: number; weekly_xp: number; is_me: boolean }
+export interface League {
+  week_start: string
+  week_end: string
+  days_left: number
+  participants: number
+  me: LeagueRow
+  rows: LeagueRow[]
+}
+
+export interface DailyQuest {
+  id: number
+  kind: string
+  title: string
+  icon: string
+  path: string
+  target: number
+  progress: number
+  reward_xp: number
+  completed: boolean
+  just_completed: boolean
+}
+
+export interface MistakeItem {
+  id: number
+  source: string
+  /** The question without its answer key. */
+  question: QuizQuestion
+  times_wrong: number
+  correct_streak: number
+  needed: number
+  resolved: boolean
+  created_at: string | null
+}
+export interface MistakeNotebook { items: MistakeItem[]; open: number; resolved: number; by_source: Record<string, number> }
+export interface MistakeResult extends MistakeItem { correct: boolean; answer: unknown; explanation_uz: string | null }
+
+export interface GameStats { best_score: number; games_played: number }
 
 export interface DailyVocabularyLesson {
   day: string
@@ -885,6 +937,24 @@ export const api = {
 
     conversations: (limit = 30) =>
       get<ConversationOut[]>(`/api/progress/conversations?limit=${limit}`),
+  },
+
+  xp: {
+    summary: () => get<XpSummary>('/api/xp/summary'),
+    league: () => get<League>('/api/xp/league'),
+    quests: () => get<{ day: string; quests: DailyQuest[]; all_completed: boolean }>('/api/xp/quests'),
+  },
+
+  mistakes: {
+    list: () => get<MistakeNotebook>('/api/mistakes'),
+    answer: (id: number, answer: unknown, attempt: string) =>
+      post<MistakeResult>(`/api/mistakes/${id}/answer`, { answer, attempt }),
+  },
+
+  games: {
+    sixtyStats: () => get<GameStats>('/api/games/sixty'),
+    sixtySave: (body: { session: string; score: number; correct: number; wrong: number; best_combo: number }) =>
+      post<GameStats & { xp_awarded: number; record: boolean; previous_best: number }>('/api/games/sixty', body),
   },
 
   achievements: {
