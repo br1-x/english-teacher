@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="daily_lesson"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_lesson"
+        android:shortcutShortLabel="@string/shortcut_lesson">
+        <intent android:action="android.intent.action.VIEW" android:data="selfeng://lesson"
+            android:targetPackage="uz.selfeng.app" android:targetClass="uz.selfeng.app.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="review"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_review"
+        android:shortcutShortLabel="@string/shortcut_review">
+        <intent android:action="android.intent.action.VIEW" android:data="selfeng://review"
+            android:targetPackage="uz.selfeng.app" android:targetClass="uz.selfeng.app.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="sixty_game"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_game"
+        android:shortcutShortLabel="@string/shortcut_game">
+        <intent android:action="android.intent.action.VIEW" android:data="selfeng://game"
+            android:targetPackage="uz.selfeng.app" android:targetClass="uz.selfeng.app.MainActivity" />
+    </shortcut>
+</shortcuts>

@@ -1,4 +1,9 @@
 import { Capacitor } from '@capacitor/core'
+import comboSound from './assets/sounds/combo.wav'
+import correctSound from './assets/sounds/correct.wav'
+import levelupSound from './assets/sounds/levelup.wav'
+import wrongSound from './assets/sounds/wrong.wav'
+import { authFetch } from './api/auth-fetch.ts'
 
 export const isNative = Capacitor.isNativePlatform()
 
@@ -43,6 +48,17 @@ async function initNative() {
     import('@capacitor/network'),
   ])
 
+  await App.addListener('appUrlOpen', ({ url }) => { openDeepLink(url) })
+  const launch = await App.getLaunchUrl()
+  if (launch?.url) openDeepLink(launch.url)
+  await App.addListener('resume', () => { void refreshSmartReminder() })
+
+  const { LocalNotifications } = await import('@capacitor/local-notifications')
+  await LocalNotifications.addListener('localNotificationActionPerformed', ({ notification }) => {
+    const route = (notification.extra as { route?: string } | undefined)?.route
+    openDeepLink(route ?? '/today')
+  })
+
   await App.addListener('backButton', ({ canGoBack }) => {
     const path = window.location.pathname
     const isRoot = ['/', '/today', '/login', '/register'].includes(path)
@@ -65,6 +81,7 @@ async function initNative() {
   await Network.addListener('networkStatusChange', s => setOnline(s.connected))
 
   await SplashScreen.hide({ fadeOutDuration: 250 })
+  void refreshSmartReminder()
 }
 
 function registerServiceWorker() {
@@ -79,4 +96,197 @@ export function bootPlatform() {
   window.addEventListener('offline', () => setOnline(false))
   if (isNative) void initNative().catch(() => { /* plugins missing in a stale build */ })
   else registerServiceWorker()
+}
+
+/* ------------------------------------------------------------------ */
+/* Deep links: selfeng://lesson, https://selfeng.duckdns.org/review … */
+
+const DEEP_LINKS: Record<string, string> = {
+  lesson: '/vocabulary', review: '/vocabulary?view=review', game: '/game', today: '/today',
+}
+
+/** Maps an incoming app URL to an in-app route and navigates without a reload. */
+export function openDeepLink(url: string) {
+  let path: string
+  if (url.startsWith('/')) path = url
+  else try {
+    const parsed = new URL(url)
+    path = parsed.protocol === 'https:' || parsed.protocol === 'http:'
+      ? parsed.pathname + parsed.search
+      : '/' + (parsed.host + parsed.pathname).replace(/^\/+|\/+$/g, '')
+  } catch { return }
+  const key = path.replace(/^\//, '').split(/[/?]/)[0] ?? ''
+  const target = DEEP_LINKS[key] ?? (path.startsWith('/') ? path : '/today')
+  if (window.location.pathname + window.location.search === target) return
+  window.history.pushState({}, '', target)
+  window.dispatchEvent(new PopStateEvent('popstate'))
+}
+
+/* ------------------------------------------------------------------ */
+/* External links: Telegram opens its app, other sites a custom tab.   */
+
+const APP_HANDLED_HOSTS = ['t.me', 'telegram.me', 'www.t.me']
+
+export async function openExternal(url: string) {
+  if (!isNative) {
+    window.open(url, '_blank', 'noopener,noreferrer')
+    return
+  }
+  let host = ''
+  try { host = new URL(url).hostname } catch { /* tg:// and other schemes */ }
+  try {
+    if (!host || APP_HANDLED_HOSTS.includes(host)) {
+      // ACTION_VIEW lets the installed Telegram app claim t.me links; without it the browser opens.
+      const { AppLauncher } = await import('@capacitor/app-launcher')
+      await AppLauncher.openUrl({ url })
+      return
+    }
+    const { Browser } = await import('@capacitor/browser')
+    await Browser.open({ url, presentationStyle: 'popover', toolbarColor: '#121b17' })
+  } catch {
+    window.open(url, '_system')
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Share an image (streak / achievement cards).                       */
+
+function blobToBase64(blob: Blob): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onload = () => resolve(String(reader.result).split(',')[1] ?? '')
+    reader.onerror = () => reject(reader.error)
+    reader.readAsDataURL(blob)
+  })
+}
+
+export type ShareResult = 'shared' | 'downloaded' | 'cancelled'
+
+export async function shareImage(blob: Blob, text: string, fileName = 'selfeng.png'): Promise<ShareResult> {
+  if (isNative) {
+    const [{ Filesystem, Directory }, { Share }] = await Promise.all([
+      import('@capacitor/filesystem'), import('@capacitor/share'),
+    ])
+    const written = await Filesystem.writeFile({
+      path: `share/${Date.now()}-${fileName}`, data: await blobToBase64(blob),
+      directory: Directory.Cache, recursive: true,
+    })
+    try {
+      await Share.share({ text, files: [written.uri], dialogTitle: 'Ulashish' })
+      return 'shared'
+    } catch (caught) {
+      if (String(caught).toLowerCase().includes('cancel')) return 'cancelled'
+      throw caught
+    }
+  }
+  const file = new File([blob], fileName, { type: blob.type || 'image/png' })
+  if (navigator.canShare?.({ files: [file] })) {
+    try {
+      await navigator.share({ files: [file], text })
+      return 'shared'
+    } catch (caught) {
+      if (caught instanceof DOMException && caught.name === 'AbortError') return 'cancelled'
+    }
+  }
+  const href = URL.createObjectURL(blob)
+  const link = document.createElement('a')
+  link.href = href
+  link.download = fileName
+  document.body.appendChild(link)
+  link.click()
+  link.remove()
+  setTimeout(() => URL.revokeObjectURL(href), 2000)
+  return 'downloaded'
+}
+
+/* ------------------------------------------------------------------ */
+/* Sound effects with a persisted on/off switch.                      */
+
+export type SoundName = 'correct' | 'wrong' | 'levelup' | 'combo'
+const SOUND_URLS: Record<SoundName, string> = {
+  correct: correctSound, wrong: wrongSound, levelup: levelupSound, combo: comboSound,
+}
+const SOUND_KEY = 'selfeng-sound'
+const SOUND_EVENT = 'selfeng-sound-change'
+const soundCache = new Map<SoundName, HTMLAudioElement>()
+
+export function isSoundEnabled() {
+  try { return localStorage.getItem(SOUND_KEY) !== 'off' } catch { return true }
+}
+
+export function setSoundEnabled(enabled: boolean) {
+  try { localStorage.setItem(SOUND_KEY, enabled ? 'on' : 'off') } catch { /* session-only */ }
+  window.dispatchEvent(new Event(SOUND_EVENT))
+}
+
+export function onSoundSettingChange(fn: (enabled: boolean) => void) {
+  const handler = () => fn(isSoundEnabled())
+  window.addEventListener(SOUND_EVENT, handler)
+  return () => window.removeEventListener(SOUND_EVENT, handler)
+}
+
+// Safari/iOS: an ambient session mixes with other audio and obeys the ring/silent switch.
+const audioSession = (navigator as Navigator & { audioSession?: { type: string } }).audioSession
+if (audioSession) { try { audioSession.type = 'ambient' } catch { /* unsupported */ } }
+
+export function playSound(name: SoundName) {
+  if (!isSoundEnabled() || document.hidden) return
+  let audio = soundCache.get(name)
+  if (!audio) {
+    audio = new Audio(SOUND_URLS[name])
+    audio.preload = 'auto'
+    audio.volume = 0.55
+    soundCache.set(name, audio)
+  }
+  const instance = audio.paused ? audio : (audio.cloneNode() as HTMLAudioElement)
+  instance.currentTime = 0
+  void instance.play().catch(() => { /* autoplay policy or no output device */ })
+}
+
+/* ------------------------------------------------------------------ */
+/* Smart daily reminder: same time the learner chose, live content.   */
+
+const REMINDER_ID = 1001
+
+interface ReminderStats { streak_days: number; vocabulary_due_today: number }
+
+export function reminderText(stats: ReminderStats) {
+  const due = stats.vocabulary_due_today
+  const streak = stats.streak_days
+  if (streak >= 2 && due > 0) {
+    return { title: `🔥 Seriya ${streak} kun — uzmang!`, body: `${due} ta soʼz takrorlashni kutyapti. 5 daqiqa yetarli.` }
+  }
+  if (streak >= 2) {
+    return { title: `🔥 Seriya ${streak} kun — uzmang!`, body: 'Bugungi kichik darsni bajaring va seriyani saqlang.' }
+  }
+  if (due > 0) {
+    return { title: 'SelfENG — takrorlash vaqti 📚', body: `${due} ta soʼz takrorlashni kutyapti.` }
+  }
+  return { title: 'SelfENG — oʼqish vaqti 📚', body: 'Bugungi darsni bajaring va yangi seriyani boshlang!' }
+}
+
+/** Re-schedules the learner's reminder (if enabled) with current streak and due-review counts. */
+export async function refreshSmartReminder() {
+  if (!isNative) return
+  try {
+    const { LocalNotifications } = await import('@capacitor/local-notifications')
+    const pending = await LocalNotifications.getPending()
+    const current = pending.notifications.find(n => n.id === REMINDER_ID)
+    const on = current?.schedule?.on
+    if (!current || on?.hour === undefined) return
+    const response = await authFetch('/api/progress/summary')
+    if (!response.ok) return
+    const stats = await response.json() as ReminderStats
+    const { title, body } = reminderText(stats)
+    if (current.title === title && current.body === body) return
+    await LocalNotifications.cancel({ notifications: [{ id: REMINDER_ID }] })
+    await LocalNotifications.schedule({
+      notifications: [{
+        id: REMINDER_ID, title, body,
+        smallIcon: 'ic_stat_selfeng', iconColor: '#368656',
+        schedule: { on: { hour: on.hour, minute: on.minute ?? 0 }, allowWhileIdle: true },
+        extra: { route: stats.vocabulary_due_today > 0 ? '/vocabulary' : '/today' },
+      }],
+    })
+  } catch { /* offline or permission revoked: keep the existing reminder */ }
 }

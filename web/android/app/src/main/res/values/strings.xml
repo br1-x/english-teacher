@@ -4,4 +4,7 @@
     <string name="title_activity_main">SelfENG</string>
     <string name="package_name">uz.selfeng.app</string>
     <string name="custom_url_scheme">uz.selfeng.app</string>
+    <string name="shortcut_lesson">Kunlik dars</string>
+    <string name="shortcut_review">Takrorlash</string>
+    <string name="shortcut_game">60 soniya o\'yin</string>
 </resources>
