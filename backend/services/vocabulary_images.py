@@ -115,15 +115,25 @@ def select_yandex_image(markup: str) -> dict:
 
 
 async def find_image(word: str, meaning: str = '') -> dict:
-    """Wisdom lug'ati rasmini qaytaradi. Rasm yo'q bo'lsa — unavailable."""
+    """Wisdom first, then simple Yandex fallback."""
     from services.wisdom import lookup
     entry = await lookup(word)
     if entry and entry.get('image_url'):
-        return dict(
-            url=entry['image_url'],
-            source_url='https://wisdomlugati.uz/',
-            author='Wisdom',
-            provider='Wisdom',
-            license=None,
-        )
-    return {'status': 'unavailable', 'provider': 'Wisdom', 'url': None}
+        return dict(url=entry['image_url'], source_url='https://wisdomlugati.uz/',
+                    author='Wisdom', provider='Wisdom', license=None)
+    query = word.strip()
+    if meaning.strip():
+        query += ' ' + meaning.strip()[:100]
+    try:
+        async with httpx.AsyncClient(timeout=12, follow_redirects=True) as client:
+            response = await client.get(
+                'https://yandex.com/images/search',
+                params={'text': query + ' photo', 'family': 'yes'},
+                headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'})
+            response.raise_for_status()
+            candidates = yandex_candidates(response.text, limit=3)
+            if candidates:
+                return candidates[0]
+    except Exception:
+        logger.warning('Yandex fallback failed: %s', word)
+    return {'status': 'unavailable', 'provider': 'Wisdom+Yandex', 'url': None}

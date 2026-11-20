@@ -11,7 +11,7 @@ import { StepRail } from '../../components/LearningUI.tsx'
 type Stage = 'recall' | 'sentence' | 'reinforce'
 type Feedback = { correct: boolean; feedback_uz: string; improved_sentence: string }
 interface Log { word: string; quality: number; dueAt: string }
-const normalize = (value: string) => value.trim().toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, ' ')
+const normalize = (value: string) => value.trim().toLowerCase().replace(/[.,;:!?]/g, '').replace(/['\u2018\u2019]/g, "'").replace(/\s+/g, ' ')
 
 export function ReviewSession({ cards, onFinished }: { cards: VocabularyCard[]; onFinished: () => void }) {
   const [index, setIndex] = useState(0)
