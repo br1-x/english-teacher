@@ -22,6 +22,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
+  const [offline, setOffline] = useState(false)
   const location = useLocation()
   const navigate = useNavigate()
   const register = location.pathname === '/register'
@@ -30,10 +31,20 @@ export function AuthGate({ children }: { children: ReactNode }) {
   async function check(silent = false) {
     if (!silent) setLoading(true)
     setError(null)
-    try { setAccount(await api.auth.me()) }
-    catch (caught) {
-      if (caught instanceof ApiError && caught.status === 401) setAccount(null)
-      else setError(caught instanceof Error ? caught.message : 'Serverga ulanib boʼlamadi.')
+    try {
+      const acc = await api.auth.me()
+      setAccount(acc); setOffline(false)
+      try { localStorage.setItem('_selfeng_acc', JSON.stringify(acc)) } catch { /* */ }
+    } catch (caught) {
+      if (caught instanceof ApiError && caught.status === 401) {
+        setAccount(null)
+        try { localStorage.removeItem('_selfeng_acc') } catch { /* */ }
+      } else {
+        let cached: Account | null = null
+        try { const s = localStorage.getItem('_selfeng_acc'); if (s) cached = JSON.parse(s) as Account } catch { /* */ }
+        if (cached) { setAccount(cached); setOffline(true) }
+        else setError(caught instanceof Error ? caught.message : 'Serverga ulanib boʼlamadi.')
+      }
     } finally { setLoading(false) }
   }
   useEffect(() => {
@@ -79,6 +90,12 @@ export function AuthGate({ children }: { children: ReactNode }) {
     if (authPage) return <Navigate to="/today" replace />
     return (
       <AccountContext.Provider value={account}>
+        {offline && (
+          <div className="sticky top-0 z-50 flex items-center justify-center gap-2 bg-amber-500/90 px-4 py-2 text-xs font-medium text-amber-950 backdrop-blur-sm">
+            <span>⚠️</span> Offlayn rejim — baʼzi xizmatlar ishlamaydi
+            <button type="button" onClick={() => void check(true)} className="ml-2 underline">Qayta ulash</button>
+          </div>
+        )}
         {error && <ErrorBox message={error} />}
         <div key={account.id}>{children}</div>
       </AccountContext.Provider>

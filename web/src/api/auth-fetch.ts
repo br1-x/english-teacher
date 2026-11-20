@@ -7,10 +7,17 @@ export async function authFetch(input: RequestInfo | URL, init: RequestInit = {}
   const url = typeof input === 'string' && input.startsWith('/') && API_BASE
     ? API_BASE + input
     : input
-  const response = await fetch(url, { ...init, headers, credentials: API_BASE ? 'include' : 'same-origin' })
-  const urlStr = String(input)
-  if (response.status === 401 && !urlStr.startsWith('/api/auth/')) {
-    window.dispatchEvent(new Event('selfeng-session-expired'))
+  try {
+    const response = await fetch(url, { ...init, headers, credentials: API_BASE ? 'include' : 'same-origin' })
+    const urlStr = String(input)
+    if (response.status === 401 && !urlStr.startsWith('/api/auth/')) {
+      window.dispatchEvent(new Event('selfeng-session-expired'))
+    }
+    return response
+  } catch (err) {
+    if (err instanceof TypeError) {
+      throw new Error('Internetga ulanib boʼlmadi. Tarmoqni tekshiring.')
+    }
+    throw err
   }
-  return response
 }
