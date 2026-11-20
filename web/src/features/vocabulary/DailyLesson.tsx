@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
-import { api, type DailyVocabularyLesson, type VocabularyCard } from '../../api/client.ts'
+import { api, ApiError, type DailyVocabularyLesson, type VocabularyCard } from '../../api/client.ts'
+import { celebrate, notifyProgress, toast } from '../../components/feedback.tsx'
+import { useHaptics } from '../../hooks/useHaptics.ts'
 import { Button, ErrorBox, FIELD_CLASS, Loading, Panel } from '../../components/ui.tsx'
 import { IconCheck, IconRefresh, IconSpeaker } from '../../components/icons.tsx'
 import { useAsync } from '../../hooks/useAsync.ts'
@@ -40,7 +42,7 @@ function LessonQueue({ initial, onReload, onCompleted }: { initial: DailyVocabul
       <p className="text-sm text-mist-400">Kunlik reja: {Math.min(lesson.completed, lesson.planned_goal)} / {lesson.planned_goal}{lesson.goal > lesson.planned_goal && ` · qo‘shimcha mashqlar: ${Math.max(0, lesson.completed - lesson.planned_goal)} / ${lesson.goal - lesson.planned_goal}`}</p>
       <p className="text-xs text-mist-500">{lesson.day} · Kun Toshkent vaqti bilan yangilanadi. Natijangiz avtomatik saqlanadi.</p>
     </Panel>
-    {card ? <WordLesson key={card.id} card={card} day={lesson.day} onNext={next => { setLesson(next); onCompleted?.() }} onReload={onReload} /> : <Panel className="space-y-5 p-7">
+    {card ? <WordLesson key={card.id} card={card} day={lesson.day} onNext={next => { setLesson(next); onCompleted?.(); if (next.completed > lesson.completed) notifyProgress(); if (lesson.cards.length > 0 && next.cards.length === 0) { celebrate('complete'); toast(`Bugungi ${next.completed} ta so‘z bajarildi!`, 'success', '🎉') } }} onReload={onReload} /> : <Panel className="space-y-5 p-7">
       <IconCheck className="size-9 text-ok-400" />
       <h3 className="text-xl font-semibold text-mist-50">Bugungi {lesson.completed} ta so‘z mashqi bajarildi!</h3>
       <p className="text-sm leading-relaxed text-mist-500">Davom etishingiz mumkin. Yana 5 yoki 10 ta, yoki kunlik rejangizdagi {lesson.planned_goal} ta so‘z miqdorida yangi so‘zlar qo‘shing. Har safar yangi to‘plamni tugatgach, yana davom etasiz.</p>
@@ -67,8 +69,11 @@ function WordLesson({ card, day, onNext, onReload }: {
   const [busy, setBusy] = useState(false)
   const [rerolling, setRerolling] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [errorStatus, setErrorStatus] = useState<number | null>(null)
+  const [lastAction, setLastAction] = useState<'reroll' | 'submit' | null>(null)
   const [result, setResult] = useState<Result | null>(null)
   const tts = useTts()
+  const haptics = useHaptics()
   const dictionary = useAsync(() => api.vocabularyDictionary(card.word), [card.word])
   const entry = dictionary.state.kind === 'ready' ? dictionary.state.data : null
   useEffect(() => { if (tts.completedKey === 'pronunciation') setHeard(true) }, [tts.completedKey])
@@ -77,20 +82,32 @@ function WordLesson({ card, day, onNext, onReload }: {
   function advance() { tts.stop(); setStep(v => { const n = v + 1; return n === 3 && !target ? 4 : n }) }
   async function reroll() {
     if (busy || result?.correct) return
-    tts.stop(); setBusy(true); setRerolling(true); setError(null)
+    tts.stop(); setBusy(true); setRerolling(true); setError(null); setLastAction('reroll')
     try {
-      onNext(await api.progress.rerollDailyVocabulary(card.id, day))
-    } catch (caught) { setError(caught instanceof Error ? caught.message : String(caught)) }
+      const next = await api.progress.rerollDailyVocabulary(card.id, day)
+      haptics.tap()
+      toast('Yangi so‘z tanlandi', 'info', '🔄')
+      onNext(next)
+    } catch (caught) { fail(caught) }
     finally { setBusy(false); setRerolling(false) }
+  }
+  function fail(caught: unknown) {
+    setErrorStatus(caught instanceof ApiError ? caught.status : null)
+    setError(caught instanceof ApiError && caught.status === 503
+      ? 'Yangi so‘z hozir tayyorlanmadi — xizmat band. Joriy so‘z saqlangan, birozdan so‘ng qayta urinib ko‘ring.'
+      : caught instanceof Error ? caught.message : String(caught))
+    haptics.wrong()
   }
   async function submit() {
     if (busy || !heard) return
-    setBusy(true); setError(null); setResult(null)
+    setBusy(true); setError(null); setResult(null); setLastAction('submit')
     try {
-      setResult(await api.progress.completeDailyVocabulary(card.id, {
+      const checked = await api.progress.completeDailyVocabulary(card.id, {
         day, typed_word: word, typed_example: example, sentence: sentence.trim(), heard: true,
-      }))
-    } catch (caught) { setError(caught instanceof Error ? caught.message : String(caught)) }
+      })
+      setResult(checked)
+      if (checked.correct) { haptics.correct(); celebrate('correct') } else haptics.wrong()
+    } catch (caught) { fail(caught) }
     finally { setBusy(false) }
   }
   return <Panel className="overflow-hidden">
@@ -104,7 +121,7 @@ function WordLesson({ card, day, onNext, onReload }: {
       {step === 2 && <><TypingPractice target={card.word} value={word} onChange={setWord} onFinished={advance} /><Button disabled={!word.trim() || norm(word) !== norm(card.word)} onClick={advance}>Namunaviy gapga o‘tish</Button></>}
       {step === 3 && <><p className="text-sm text-mist-500">Endi namunaviy gapni Monkeytype kabi harfma-harf yozing.</p><Button variant="ghost" onClick={() => void tts.speak(target, 'example')}><IconSpeaker className="size-4" />Gapni eshitish</Button><TypingPractice key="example" target={target} value={example} onChange={setExample} onFinished={advance} /><Button disabled={!target || norm(example) !== norm(target)} onClick={advance}>O‘zim gap tuzaman</Button></>}
       {step === 4 && <form className="space-y-4" onSubmit={event => { event.preventDefault(); void submit() }}><label className="block space-y-2 text-sm text-mist-400"><span>“{card.word}” bilan o‘zingizga oid yangi inglizcha gap tuzing.</span><textarea autoFocus value={sentence} disabled={busy || result?.correct} maxLength={1500} rows={3} className={FIELD_CLASS} placeholder="Namunani ko‘chirmang — o‘z fikringizni yozing…" onChange={event => { setSentence(event.target.value); setResult(null) }} /></label>{!result?.correct && <Button type="submit" loading={busy} disabled={sentence.trim().length < 3}>Gapni tekshirish va saqlash</Button>}{result && <div role="status" className={`space-y-3 rounded-xl p-4 ${result.correct ? 'bg-ok-500/10' : 'bg-warn-500/10'}`}><p className="text-sm text-mist-200">{result.feedback_uz}</p><p className="text-sm text-mist-300">{result.improved_sentence}</p>{result.correct && <Button type="button" onClick={() => { tts.stop(); onNext(result) }}><IconCheck className="size-4" />Saqlandi — keyingi so‘z</Button>}</div>}</form>}
-      {(error || tts.error) && <div role="alert" className="space-y-2 text-sm text-danger-400"><p>{error || `Talaffuz yuklanmadi: ${tts.error}`}</p>{error && <button className="underline" onClick={onReload}>Kunlik holatni qayta yuklash</button>}</div>}
+      {(error || tts.error) && <div role="alert" className="space-y-2 text-sm text-danger-400"><p>{error || `Talaffuz yuklanmadi: ${tts.error}`}</p>{error && <div className="flex flex-wrap gap-4">{errorStatus !== 409 && lastAction && <button type="button" className="font-medium underline" onClick={() => void (lastAction === 'reroll' ? reroll() : submit())}>Qayta urinish</button>}<button type="button" className="underline" onClick={onReload}>Kunlik holatni qayta yuklash</button></div>}</div>}
     </div>
   </Panel>
 }

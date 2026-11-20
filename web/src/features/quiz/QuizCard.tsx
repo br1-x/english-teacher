@@ -20,7 +20,7 @@ import { api, type SavedTestResult } from '../../api/client.ts'
 import type { QuizQuestion, TestPayload } from '../../api/stream.ts'
 import { IconRefresh, IconSparkle } from '../../components/icons.tsx'
 import { Button, Panel } from '../../components/ui.tsx'
-import { CelebrationOverlay } from '../../components/ui/celebration-overlay.tsx'
+import { celebrate, notifyProgress } from '../../components/feedback.tsx'
 import { useHaptics } from '../../hooks/useHaptics.ts'
 import { HintButton, type HintContext } from '../coach/HintButton.tsx'
 import { checkAnswer } from './grade.ts'
@@ -176,7 +176,6 @@ export function QuizCard({
   const [saving, setSaving] = useState(false)
   const [saveError, setSaveError] = useState<string | null>(null)
   const [saved, setSaved] = useState<SavedTestResult | null>(null)
-  const [celebration, setCelebration] = useState<'correct' | 'wrong' | 'achievement' | null>(null)
   const haptics = useHaptics()
 
   // Sarflangan vaqt — kartochka chizilgan paytdan boshlab.
@@ -218,16 +217,12 @@ export function QuizCard({
     setSaveError(null)
     onGraded?.({ correct, total, percent })
 
-    // Haptic + Lottie feedback
-    if (percent >= 90) {
+    if (percent >= 60) {
       haptics.correct()
-      setCelebration('achievement')
-    } else if (percent >= 60) {
-      haptics.correct()
-      setCelebration('correct')
+      celebrate(percent >= 90 ? 'complete' : 'correct')
     } else {
       haptics.wrong()
-      setCelebration('wrong')
+      celebrate('wrong')
     }
 
     // --- Serverga saqlash ---
@@ -240,6 +235,7 @@ export function QuizCard({
         duration_seconds: Math.round((Date.now() - startedAt.current) / 1000),
       })
       setSaved(result)
+      notifyProgress()
     } catch (caught) {
       // Xato KO'RSATILADI, lekin natijani bekor qilmaydi: o'quvchi
       // javoblarini allaqachon ko'rgan va ularni yashirish yordam bermaydi.
@@ -298,7 +294,6 @@ export function QuizCard({
 
   return (
     <Panel raised className="overflow-hidden">
-      <CelebrationOverlay type={celebration} onDone={() => setCelebration(null)} />
       {/* --- Sarlavha --- */}
       <div className="flex flex-wrap items-center gap-2 border-b border-line/10 bg-brand-500/10 px-4 py-3">
         <span className="text-base">📝</span>

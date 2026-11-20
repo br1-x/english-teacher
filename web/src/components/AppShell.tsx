@@ -4,6 +4,8 @@ import { findNavItem } from '../app/nav.ts'
 import { IconArrowLeft, IconEye, IconTarget } from './icons.tsx'
 import { BottomNav } from './BottomNav.tsx'
 import { Sidebar } from './Sidebar.tsx'
+import { FeedbackHost } from './feedback.tsx'
+import { MilestoneWatcher } from './MilestoneWatcher.tsx'
 
 function backRoute(pathname: string): { path: string; label: string } | null {
   if (['/grammar', '/vocabulary', '/tutor'].some(p => pathname === p || pathname.startsWith(p + '/')))
@@ -68,7 +70,7 @@ export function AppShell() {
             </Link>
           </header>
           <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-[1440px] px-5 pt-7 pb-24 outline-none lg:px-10 lg:pt-9 lg:pb-9">
-            <Outlet />
+            <div key={location.pathname} className="animate-rise motion-reduce:animate-none"><Outlet /></div>
           </main>
           <footer className="mx-5 mb-20 hidden flex-wrap justify-between gap-2 border-t border-line/10 py-5 text-[10px] text-mist-600 lg:mb-0 lg:mx-10 lg:flex">
             <span>SelfENG · IELTS uchun shaxsiy maydon</span>
@@ -77,6 +79,8 @@ export function AppShell() {
         </div>
       </div>
       {!focused && <BottomNav />}
+      <FeedbackHost />
+      <MilestoneWatcher />
     </>
   )
 }
