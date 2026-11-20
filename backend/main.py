@@ -224,7 +224,7 @@ def _security_headers(*, is_secure: bool = False) -> dict[str, str]:
             "default-src 'self'; "
             "script-src 'self' 'sha256-OAahpwdlW66/4E1AZxtzqVb1zlz5zxc2wUZbEncb0Y0='; "
             "style-src 'self' 'unsafe-inline'; "
-            "img-src 'self' data: blob: https://upload.wikimedia.org https://thumb.wikimedia.org; "
+            "img-src 'self' data: blob: https://upload.wikimedia.org https://thumb.wikimedia.org https://new-api.wisdomedu.uz; "
             "media-src 'self' blob: https://new-api.wisdomedu.uz; "
             "connect-src 'self'; "
             "font-src 'self'; "

@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState, type FormEvent, type ReactNode } from 'react'
-import { Navigate, useLocation } from 'react-router-dom'
+import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { api, ApiError, type Account } from '../../api/client.ts'
 import { Brand } from '../../components/Brand.tsx'
 import { Button, ErrorBox, Loading } from '../../components/ui.tsx'
@@ -23,6 +23,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const location = useLocation()
+  const navigate = useNavigate()
   const register = location.pathname === '/register'
   const authPage = register || location.pathname === '/login'
 
@@ -89,9 +90,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
   const inputClass = 'mt-2 w-full rounded-xl border border-line/15 bg-ink-950 px-4 py-3 text-sm text-mist-100 outline-none focus:border-brand-400 transition'
 
   function switchTab(tab: 'login' | 'register') {
-    const path = tab === 'login' ? '/login' : '/register'
-    window.history.replaceState(null, '', path)
-    window.dispatchEvent(new PopStateEvent('popstate'))
+    navigate(tab === 'login' ? '/login' : '/register', { replace: true })
     setError(null)
   }
 
