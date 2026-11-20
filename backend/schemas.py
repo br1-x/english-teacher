@@ -1057,6 +1057,6 @@ class DailyVocabularyReroll(BaseModel):
 class DailyVocabularyComplete(BaseModel):
     day: dt.date
     typed_word: str = Field(min_length=1, max_length=120)
-    typed_example: str = Field(min_length=1, max_length=1500)
+    typed_example: str = Field(default="", max_length=1500)
     sentence: str = Field(min_length=3, max_length=1500)
     heard: Literal[True]

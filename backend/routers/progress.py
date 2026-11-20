@@ -340,8 +340,11 @@ async def daily_complete(
         if row.completed:
             return {**_daily_payload(rows, body.day, planned_goal), "correct": True,
                     "feedback_uz": "Bu so‘z mashqi allaqachon saqlangan.", "improved_sentence": row.sentence}
-        if body.typed_word != card.word or body.typed_example != card.example_en:
-            raise HTTPException(422, "So‘z va namunaviy gapni xatosiz yozib tugating.")
+        def _chk(s): return ' '.join((s or '').strip().casefold().split()).rstrip('.,;:!?')
+        if _chk(body.typed_word) != _chk(card.word):
+            raise HTTPException(422, "So‘zni xatosiz yozib tugating.")
+        if card.example_en and _chk(body.typed_example) != _chk(card.example_en):
+            raise HTTPException(422, "Namunaviy gapni xatosiz yozib tugating.")
         normalize = lambda text: ' '.join(text.casefold().split()).rstrip('.!?')
         if normalize(body.sentence) == normalize(card.example_en or ''):
             raise HTTPException(422, "Namunadan boshqa, o‘zingizga oid gap tuzing.")
