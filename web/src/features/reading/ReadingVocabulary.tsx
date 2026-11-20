@@ -5,6 +5,8 @@ import { IconCheck, IconClose, IconPlus, IconSpeaker } from '../../components/ic
 import { Button } from '../../components/ui.tsx'
 import { useAsync } from '../../hooks/useAsync.ts'
 import { useTts } from '../tts/useTts.ts'
+import { localImageFor } from '../vocabulary/local-images.ts'
+import { toast } from '../../components/feedback.tsx'
 
 // Reopening the same passage does not require another analysis in this session.
 const cache = new Map<string, VocabularySuggestion[]>()
@@ -89,6 +91,7 @@ export function WordPopover({ selected, title, saved, onSaved, onClose }: {
       await api.progress.addVocabulary({ word: item.word, translation_uz: item.translation_uz,
         definition_en: item.definition_en, example_en: item.example_en, phonetic: entry?.phonetic || item.phonetic || null,
         part_of_speech: entry?.word_class || null, topic: title.slice(0, 60), source: 'reading' })
+        .then(card => toast(card.created === false ? `“${card.word}” lug‘atingizda allaqachon bor` : `“${card.word}” lug‘atga qo‘shildi`, card.created === false ? 'info' : 'success', '📚'))
       onSaved()
     } catch (caught) { setError(caught instanceof Error ? caught.message : String(caught)) }
     finally { setSaving(false) }
@@ -96,6 +99,7 @@ export function WordPopover({ selected, title, saved, onSaved, onClose }: {
 
   return createPortal(<div ref={popup} role="dialog" aria-label={`${item.word} ma’nosi`} style={{ ...position, maxHeight: 'min(28rem, calc(100dvh - 24px))' }} className="fixed z-50 space-y-3 overflow-y-auto rounded-2xl border border-line/15 bg-ink-900 p-4 text-sm shadow-2xl">
     <div className="flex items-start gap-2"><div className="min-w-0 flex-1"><p className="break-words text-lg font-semibold text-mist-50">{item.word}</p>{(entry?.phonetic || item.phonetic) && <p className="mt-1 text-xs text-mist-500">{entry?.phonetic || item.phonetic}</p>}</div><button type="button" aria-label="So‘zni tinglash" onClick={() => void tts.speak(item.word, item.word)} className="rounded-lg p-2 text-brand-300"><IconSpeaker className="size-4" /></button><button ref={close} type="button" aria-label="Ma’no oynasini yopish" onClick={() => onClose(true)} className="rounded-lg p-2 text-mist-500"><IconClose className="size-4" /></button></div>
+    {localImageFor(item.word) && <img src={localImageFor(item.word)!} alt="" className="h-28 w-full rounded-xl object-cover" onError={event => { event.currentTarget.hidden = true }} />}
     <div><p className="text-[10px] text-mist-500">Matndagi ma’nosi</p><p className="mt-1 font-medium text-brand-200">{item.translation_uz}</p></div>
     <p className="text-xs leading-relaxed text-mist-400">{item.definition_en}</p>
     <p className="rounded-lg bg-mist-50/5 p-3 text-xs leading-relaxed text-mist-300">{item.example_en}</p>

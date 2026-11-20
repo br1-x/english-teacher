@@ -20,6 +20,7 @@ import type { Difficulty, VocabularySuggestion } from '../../api/client.ts'
 import { IconArrowRight, IconRefresh, IconSpeaker, IconSpinner } from '../../components/icons.tsx'
 import { Button, Chip, FIELD_CLASS, Panel } from '../../components/ui.tsx'
 import { cn } from '../../lib/cn.ts'
+import { MarkableArea, MarkableWords } from '../../components/word-lookup.tsx'
 import { Turn } from '../chat/Turn.tsx'
 import { useChat } from '../chat/useChat.ts'
 import { useTts } from '../tts/useTts.ts'
@@ -60,7 +61,7 @@ function Paragraph({ text, index, items, prefix, selectedId, onSelect }: {
       <p className="reading-text min-w-0 flex-1 text-mist-200">{parts.map(part => {
         const item = part.itemIndex === null ? undefined : items[part.itemIndex]
         const id = `${prefix}-${index}-${part.offset}`
-        return item ? <button key={part.offset} id={id} type="button" aria-haspopup="dialog" aria-expanded={selectedId === id} aria-label={`${part.text} ma’nosi`} onClick={event => onSelect(item, event.currentTarget)} className="inline rounded bg-brand-500/10 px-0.5 text-brand-200 underline decoration-brand-400/50 decoration-dotted underline-offset-4 transition hover:bg-brand-500/25 focus-visible:outline-2 focus-visible:outline-brand-400">{part.text}</button> : part.text
+        return item ? <button key={part.offset} id={id} type="button" aria-haspopup="dialog" aria-expanded={selectedId === id} aria-label={`${part.text} ma’nosi`} onClick={event => onSelect(item, event.currentTarget)} className="inline rounded bg-brand-500/10 px-0.5 text-brand-200 underline decoration-brand-400/50 decoration-dotted underline-offset-4 transition hover:bg-brand-500/25 focus-visible:outline-2 focus-visible:outline-brand-400">{part.text}</button> : <MarkableWords key={part.offset} text={part.text} offset={index * 1000000 + part.offset} />
       })}</p>
     </div>
   )
@@ -137,10 +138,13 @@ export function PassagePane({
       </div>
 
       {/* --- Matn --- */}
-      <div style={{ '--reading-size': largeText ? '1.25rem' : '1.075rem' } as CSSProperties} className="min-h-0 flex-1 space-y-5 overflow-y-auto px-5 py-6 lg:max-h-[55vh]">
-        {paragraphs.map((paragraph, index) => (
-          <Paragraph key={index} text={paragraph} index={index} items={vocabulary.items} prefix={prefix} selectedId={selected?.trigger.id} onSelect={(item, trigger) => setSelected(current => current?.trigger === trigger ? null : { item, trigger })} />
-        ))}
+      <div style={{ '--reading-size': largeText ? '1.25rem' : '1.075rem' } as CSSProperties} className="min-h-0 flex-1 overflow-y-auto px-5 py-6 lg:max-h-[55vh]">
+        <MarkableArea storageKey={`reading-${title}-${passage.length}`} source="reading" topic={title} className="space-y-5">
+          {paragraphs.map((paragraph, index) => (
+            <Paragraph key={index} text={paragraph} index={index} items={vocabulary.items} prefix={prefix} selectedId={selected?.trigger.id} onSelect={(item, trigger) => setSelected(current => current?.trigger === trigger ? null : { item, trigger })} />
+          ))}
+        </MarkableArea>
+        <p className="mt-6 text-[11px] text-mist-600">Istalgan so‘zni bosing — ma’nosi chiqadi. Bosib turib suring — matn sariq bilan belgilanadi.</p>
       </div>
       {selected && <WordPopover key={selected.item.word} selected={selected} title={title} saved={saved.has(selected.item.word)} onClose={closePopover} onSaved={() => setSaved(previous => new Set(previous).add(selected.item.word))} />}
 

@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { LiquidNavbar } from './ui/liquid-glass-navbar.tsx'
 import { IconTarget, IconTutor, IconWriting, IconPerson } from './icons.tsx'
+import { useHaptics } from '../hooks/useHaptics.ts'
 
 const TABS = [
   { path: '/today',    label: 'Bugun',    icon: <IconTarget   className="size-[20px]" />, fx: 'glow'  as const },
@@ -26,10 +27,15 @@ export function BottomNav() {
   const location = useLocation()
   const navigate  = useNavigate()
   const activeIdx = resolveIdx(location.pathname)
+  const haptics = useHaptics()
 
   useEffect(() => {
     let sx = 0, sy = 0
-    const onStart = (e: TouchEvent) => { sx = e.touches[0]!.clientX; sy = e.touches[0]!.clientY }
+    const onStart = (e: TouchEvent) => {
+      sx = e.touches[0]!.clientX; sy = e.touches[0]!.clientY
+      // Highlighting text, sliders and fields use horizontal drags of their own.
+      if ((e.target as Element | null)?.closest?.('.markable-text, input, textarea, [data-no-swipe]')) sx = -1
+    }
     const onEnd   = (e: TouchEvent) => {
       if (sx < 32 || sx > window.innerWidth - 32) return
       const dx = e.changedTouches[0]!.clientX - sx
@@ -52,7 +58,7 @@ export function BottomNav() {
         <LiquidNavbar
           items={TABS}
           active={activeIdx}
-          onChange={(i) => navigate(TABS[i]!.path)}
+          onChange={(i) => { haptics.tap(); navigate(TABS[i]!.path) }}
           tone="dark"
           sound={false}
         />
