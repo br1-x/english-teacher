@@ -76,7 +76,7 @@ export function VocabularySuggestions({ context, mode = 'vocabulary', difficulty
         <p className="text-xs leading-relaxed text-mist-500">{item.definition_en}</p>
         <p className="rounded-lg bg-ink-950/40 p-3 text-sm leading-relaxed text-mist-200">{item.example_en}</p>
         <p className="text-xs leading-relaxed text-mist-500">{item.usage_uz}</p>
-        <details className="text-xs text-mist-500"><summary>Rasm bilan eslab qolish</summary><div className="mt-2"><LazyPicture word={item.word} meaning={item.definition_en} /></div></details>
+        <details className="text-xs text-mist-500"><summary>Rasm bilan eslab qolish</summary><div className="mt-2"><LazyPicture word={item.word} meaning={item.definition_en} imageUrl={item.image_url ?? ''} /></div></details>
         <div className="flex flex-wrap gap-2 border-t border-line/10 pt-3">
           {onInsert && <Button variant="outline" onClick={() => onInsert(item.word)}>Matnga qo‘yish</Button>}
           <Button variant="ghost" disabled={saved.has(item.word) || saving !== null} loading={saving === item.word} onClick={() => void save(item)}>{saved.has(item.word) ? <IconCheck className="size-3.5" /> : <IconPlus className="size-3.5" />}{saved.has(item.word) ? 'Bankka saqlandi' : 'Bankka saqlash'}</Button>
@@ -87,7 +87,7 @@ export function VocabularySuggestions({ context, mode = 'vocabulary', difficulty
 }
 
 /** Yopiq details ichidagi rasmlar tarmoqni ortiqcha band qilmaydi. */
-function LazyPicture({ word, meaning }: { word: string; meaning: string }) {
+function LazyPicture({ word, meaning, imageUrl = '' }: { word: string; meaning: string; imageUrl?: string }) {
   const [visible, setVisible] = useState(false)
   const element = useRef<HTMLDivElement | null>(null)
   useEffect(() => {
@@ -97,5 +97,5 @@ function LazyPicture({ word, meaning }: { word: string; meaning: string }) {
     if (element.current) observer.observe(element.current)
     return () => observer.disconnect()
   }, [])
-  return <div ref={element}>{visible && <WordPicture word={word} meaning={meaning} />}</div>
+  return <div ref={element}>{visible && <WordPicture word={word} meaning={meaning} imageUrl={imageUrl} />}</div>
 }
