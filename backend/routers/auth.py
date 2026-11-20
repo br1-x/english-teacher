@@ -99,7 +99,12 @@ async def issue_session(session: AsyncSession, user: User, request: Request, res
         or request.url.scheme == 'https'
         or request.headers.get('x-forwarded-proto', '').lower() == 'https'
     )
-    response.set_cookie(COOKIE_NAME, token, httponly=True, samesite='lax',
+    origin = request.headers.get('origin', '')
+    # Capacitor APK sends requests from capacitor://localhost — SameSite=Lax blocks
+    # cross-origin cookies, so use None (requires Secure) for native app origins.
+    is_native = origin in ('capacitor://localhost', 'https://localhost')
+    samesite = 'none' if (is_native and is_secure) else 'lax'
+    response.set_cookie(COOKIE_NAME, token, httponly=True, samesite=samesite,
                         secure=is_secure,
                         max_age=settings.auth_session_days * 86400, path='/')
     return Account(id=user.id, username=user.username, name=user.name,
