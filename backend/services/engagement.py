@@ -123,6 +123,7 @@ async def activity_summary(session: AsyncSession, user: User, today: dt.date | N
         'daily_goal_minutes': user.daily_study_minutes or 0,
         'streak_days': current_streak,
         'best_streak': best_streak,
+        'level': user.level,
         'days_active': sum(1 for row in heatmap if row['minutes'] > 0),
         # Legacy keys kept for older clients.
         'total_tests': stats['tests_total'],

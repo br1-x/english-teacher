@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom'
 import { api } from '../../api/client.ts'
 import { NAV_ITEMS } from '../../app/nav.ts'
-import { IconArrowRight, IconBook, IconCheck, IconClock, IconFlame, IconTarget, IconVocabulary } from '../../components/icons.tsx'
-import { EmptyState, ErrorBox, Loading, Panel, SectionTitle, Skeleton } from '../../components/ui.tsx'
+import { IconArrowRight, IconBook, IconCheck, IconClock, IconFlame, IconSparkle, IconTarget, IconVocabulary } from '../../components/icons.tsx'
+import { EmptyState, ErrorBox, Panel, SectionTitle, Skeleton } from '../../components/ui.tsx'
 import { useAsync } from '../../hooks/useAsync.ts'
 import { StudyPlanPanel } from '../progress/StudyPlanPanel.tsx'
 import { ProgressOverview } from '../progress/ProgressOverview.tsx'
+import { TodayGoal } from './TodayGoal.tsx'
 
 function DashboardSkeleton() {
   return (
@@ -47,6 +48,7 @@ export function DashboardPage() {
   const plan = useAsync(() => api.progress.plan(), [])
   const skills = useAsync(() => api.progress.skills(), [])
   const tests = useAsync(() => api.progress.tests(4), [])
+  const activity = useAsync(() => api.achievements.summary(), [])
   if (summary.state.kind === 'loading') return <DashboardSkeleton />
   if (summary.state.kind === 'error') return <ErrorBox message={summary.state.message} onRetry={summary.reload} />
   const data = summary.state.data
@@ -81,12 +83,13 @@ export function DashboardPage() {
         <div className="flex items-center gap-2 border-t border-line/10 pt-4 text-xs text-mist-500"><span className="rounded-md bg-brand-500/10 px-2 py-1 font-semibold text-brand-200">{data.level}</span><span>{data.days_until_exam === null ? 'O‘z sur’atingizda davom eting' : data.days_until_exam <= 0 ? 'Maqsad muddati yakunlangan' : data.days_until_exam === 1 ? 'Maqsad sanasi bugun' : `Maqsadgacha ${data.days_until_exam - 1} kun`}</span></div>
       </Panel>
     </div>
+    <TodayGoal state={activity.state} nextPath={data.vocabulary_due_today > 0 ? '/vocabulary?tab=review' : startPath} />
     <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
       {[
-        { label: 'Kunlik seriya', value: `${data.streak_days}`, unit: 'kun', icon: IconFlame, hint: 'Muntazamlik — kuchingiz' },
+        { label: 'Faol kunlar', value: `${activity.state.kind === 'ready' ? activity.state.data.days_active : '—'}`, unit: 'kun', icon: IconFlame, hint: 'Oxirgi 12 haftada' },
         { label: 'Yechilgan testlar', value: `${data.tests_taken}`, unit: 'ta', icon: IconCheck, hint: data.tests_taken ? `O‘rtacha natija ${data.average_score.toFixed(1)}%` : 'Birinchi testingizni boshlang' },
         { label: 'So‘zlar banki', value: `${data.vocabulary_total}`, unit: 'so‘z', icon: IconVocabulary, hint: `${data.vocabulary_mastered} ta o‘zlashtirilgan` },
-        { label: 'O‘qishga ajratilgan', value: `${data.total_study_minutes}`, unit: 'daqiqa', icon: IconClock, hint: 'Qayd etilgan umumiy vaqt' },
+        { label: 'Yutuqlar', value: `${activity.state.kind === 'ready' ? activity.state.data.achievements.filter(a => a.unlocked).length : '—'}`, unit: `/ ${activity.state.kind === 'ready' ? activity.state.data.achievements.length : 12}`, icon: IconSparkle, hint: 'Profil sahifasida batafsil' },
       ].map(stat => <Panel key={stat.label} className="p-4 sm:p-5"><div className="flex items-center justify-between gap-2"><p className="text-[11px] text-mist-500">{stat.label}</p><stat.icon className="size-4 shrink-0 text-brand-300" /></div><p className="mt-4 text-3xl font-semibold tracking-tight text-mist-50">{stat.value} <span className="text-xs font-normal tracking-normal text-mist-500">{stat.unit}</span></p><p className="mt-2 text-[10px] text-mist-600">{stat.hint}</p></Panel>)}
     </div>
     <ProgressOverview />
@@ -96,14 +99,14 @@ export function DashboardPage() {
           {practice.map(item => { const Icon = item.icon; return <Link key={item.path} to={item.path} className="panel dashboard-card flex items-center gap-4 rounded-2xl p-4"><span className={`grid size-11 shrink-0 place-items-center rounded-xl bg-mist-50/4 ${item.accent}`}><Icon className="size-5" /></span><span className="min-w-0 flex-1"><span className="block text-sm font-semibold text-mist-100">{item.label}</span><span className="mt-1 block text-[11px] leading-relaxed text-mist-500">{item.hint}</span></span><IconArrowRight className="size-4 shrink-0 text-mist-600" /></Link> })}
         </div></section>
         <Panel className="p-5 sm:p-6"><SectionTitle title="Oxirgi natijalar" subtitle="Har bir mashq — o‘sishingizning bir qismi." />
-          {tests.state.kind === 'loading' && <Loading label="Natijalar yuklanmoqda…" />}
+          {tests.state.kind === 'loading' && <div className="mt-4 space-y-3">{[0, 1, 2].map(i => <Skeleton key={i} className="h-12" />)}</div>}
           {tests.state.kind === 'error' && <div className="mt-4"><ErrorBox message={tests.state.message} onRetry={tests.reload} /></div>}
           {tests.state.kind === 'ready' && (tests.state.data.length === 0 ? <EmptyState icon={<IconBook className="size-5" />} title="Hali test topshirilmagan" hint="Birinchi natijangiz shu yerda ko’rinadi." /> : <ul className="mt-4 divide-y divide-line/10">{tests.state.data.map(test => <li key={test.id} className="flex items-center gap-3 py-3.5"><span className="grid size-9 shrink-0 place-items-center rounded-xl bg-brand-500/8 text-brand-300"><IconBook className="size-4" /></span><div className="min-w-0 flex-1"><p className="truncate text-sm text-mist-100">{test.title}</p><p className="mt-1 text-[10px] text-mist-500">{NAMES[test.skill] ?? test.skill} · {test.difficulty} · {test.correct_count}/{test.total_questions} to’g’ri</p></div><span className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold ${test.score_percent >= 75 ? 'bg-ok-500/10 text-ok-400' : 'bg-warn-500/10 text-warn-400'}`}>{test.score_percent.toFixed(0)}%</span></li>)}</ul>)}
         </Panel>
       </div>
       <div className="min-w-0 space-y-5">
         <Panel className="p-6"><SectionTitle title="Ko‘nikmalar xaritasi" subtitle="Mashqlardagi javob aniqligi" />
-          {skills.state.kind === 'loading' && <Loading />}
+          {skills.state.kind === 'loading' && <div className="mt-6 space-y-5">{[0, 1, 2, 3, 4].map(i => <Skeleton key={i} className="h-7" />)}</div>}
           {skills.state.kind === 'error' && <div className="mt-4"><ErrorBox message={skills.state.message} onRetry={skills.reload} /></div>}
           {skills.state.kind === 'ready' && <div className="mt-6 space-y-5">{skillList.map(skill => <Link key={skill.skill} to={PATHS[skill.skill] ?? '/tutor'} className="block"><div className="mb-2 flex justify-between text-xs"><span className="text-mist-300">{NAMES[skill.skill]}</span><span className="text-mist-500">{skill.attempts ? `${Math.round(skill.accuracy)}%` : "Hali mashq yo'q"}</span></div><div className="h-1.5 overflow-hidden rounded-full bg-mist-50/6"><div className="h-full rounded-full bg-brand-400" style={{ width: `${skill.attempts ? Math.min(100, Math.max(0, skill.accuracy)) : 0}%` }} /></div></Link>)}{skillList.length === 0 && <EmptyState title="Ko’nikmalar hali to’planmagan" hint="Mashqdan so’ng natijalar shu yerda ko’rinadi." />}</div>}
         </Panel>

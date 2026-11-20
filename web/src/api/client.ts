@@ -524,6 +524,42 @@ export interface VocabularyCard {
   times_correct: number
   due_at: string
   accuracy: number
+  /** Only from `addVocabulary`: false means the word was already saved. */
+  created?: boolean | null
+}
+
+export interface Achievement {
+  id: string
+  title: string
+  description: string
+  icon: string
+  unlocked: boolean
+  progress: number
+  total: number
+}
+
+/** `GET /api/achievements/summary` — real activity, streaks and badges. */
+export interface ActivitySummary {
+  heatmap: { date: string; minutes: number }[]
+  week: { date: string; active: boolean }[]
+  today_minutes: number
+  daily_goal_minutes: number
+  streak_days: number
+  best_streak: number
+  days_active: number
+  level: string
+  stats: {
+    tests_total: number
+    reading_tests: number
+    listening_tests: number
+    writing_total: number
+    vocabulary_total: number
+    vocabulary_mastered: number
+    grammar_completed: number
+    active_days_total: number
+    best_streak: number
+  }
+  achievements: Achievement[]
 }
 
 export interface DailyVocabularyLesson {
@@ -853,13 +889,7 @@ export const api = {
 
   achievements: {
     /** 84 kunlik faoliyat heatmap + umumiy statistika (yutuqlar uchun). */
-    summary: () => get<{
-      heatmap: { date: string; minutes: number }[]
-      total_tests: number
-      total_words: number
-      total_writing: number
-      days_active: number
-    }>('/api/achievements/summary'),
+    summary: () => get<ActivitySummary>('/api/achievements/summary'),
   },
 
   /* ===========================================================================

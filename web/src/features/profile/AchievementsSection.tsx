@@ -1,8 +1,8 @@
-import type { Achievement } from './achievements.ts'
+import type { Achievement } from '../../api/client.ts'
 
 function LockIcon() {
   return (
-    <svg className="size-4 text-mist-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+    <svg className="size-4 text-mist-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
       <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
       <path d="M7 11V7a5 5 0 0 1 10 0v4" />
     </svg>
@@ -11,7 +11,7 @@ function LockIcon() {
 
 function AchievementBadge({ achievement }: { achievement: Achievement }) {
   const { unlocked, icon, title, description, progress, total } = achievement
-  const pct = total && progress !== undefined ? Math.round((progress / total) * 100) : 0
+  const pct = total ? Math.round((progress / total) * 100) : 0
 
   return (
     <div
@@ -19,7 +19,7 @@ function AchievementBadge({ achievement }: { achievement: Achievement }) {
         'relative flex flex-col gap-2 rounded-2xl border p-4 transition',
         unlocked
           ? 'border-brand-500/25 bg-brand-500/8'
-          : 'border-line/8 bg-ink-900/50',
+          : 'border-line/10 bg-ink-900',
       ].join(' ')}
     >
       {/* Shimmer on unlocked */}
@@ -43,17 +43,17 @@ function AchievementBadge({ achievement }: { achievement: Achievement }) {
       </div>
 
       <div>
-        <p className={`text-xs font-semibold ${unlocked ? 'text-mist-100' : 'text-mist-600'}`}>{title}</p>
-        <p className={`mt-0.5 text-[11px] leading-snug ${unlocked ? 'text-mist-400' : 'text-mist-700'}`}>{description}</p>
+        <p className={`text-xs font-semibold ${unlocked ? 'text-mist-100' : 'text-mist-400'}`}>{title}</p>
+        <p className={`mt-0.5 text-[11px] leading-snug ${unlocked ? 'text-mist-400' : 'text-mist-500'}`}>{description}</p>
       </div>
 
-      {total !== undefined && progress !== undefined && !unlocked && (
+      {!unlocked && (
         <div className="mt-auto space-y-1">
           <div className="flex justify-between text-[10px] text-mist-600">
             <span>{progress}/{total}</span>
             <span>{pct}%</span>
           </div>
-          <div className="h-1.5 w-full overflow-hidden rounded-full bg-ink-700">
+          <div className="h-1.5 w-full overflow-hidden rounded-full bg-mist-50/8">
             <div
               className="h-full rounded-full bg-brand-600 transition-all duration-500"
               style={{ width: `${pct}%` }}

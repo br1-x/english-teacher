@@ -3,6 +3,9 @@ import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { api, ApiError, type Account } from '../../api/client.ts'
 import { Brand } from '../../components/Brand.tsx'
 import { Button, ErrorBox, Loading } from '../../components/ui.tsx'
+import { ExternalLink } from '../../components/ExternalLink.tsx'
+import { IconTelegram } from '../../components/icons-brand.tsx'
+import { TELEGRAM_CHANNEL_URL } from '../../config/links.ts'
 
 const AccountContext = createContext<Account | null>(null)
 export function useAccount(): Account {
@@ -181,7 +184,11 @@ export function AuthGate({ children }: { children: ReactNode }) {
             </form>
           </div>
         </div>
-        <p className="mt-6 text-center text-xs text-mist-600">
+        <ExternalLink href={TELEGRAM_CHANNEL_URL}
+          className="mt-6 inline-flex items-center gap-2 rounded-full border border-sky-400/25 bg-sky-500/10 px-4 py-2 text-xs font-medium text-sky-300 transition hover:bg-sky-500/15">
+          <IconTelegram className="size-4" />Bizni Telegramda kuzating
+        </ExternalLink>
+        <p className="mt-4 text-center text-xs text-mist-600">
           SelfENG · Shaxsiy IELTS maydoni
         </p>
       </div>
