@@ -60,6 +60,9 @@
 }
 
 :root { color-scheme: dark; --surface-border: #ffffff12; --hero-bg: #263f31; --hero-text: #f4f7ed; }
+/* Activity heatmap scale: low activity stays close to the surface in both themes. */
+:root { --heat-0: #ffffff0f; --heat-1: #1d442f; --heat-2: #276c43; --heat-3: #368656; --heat-4: #75b58b; }
+:root[data-theme='light'] { --heat-0: #e4eadf; --heat-1: #c6e3cd; --heat-2: #8cc79e; --heat-3: #4d9f6a; --heat-4: #276c43; }
 :root[data-theme='light'] {
   color-scheme: light;
   --color-ink-950: #f5f5ef;

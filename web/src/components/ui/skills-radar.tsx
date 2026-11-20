@@ -1,4 +1,4 @@
-interface RadarItem { skill: string; score: number }
+interface RadarItem { skill: string; score: number | null }
 
 function polar(cx: number, cy: number, r: number, angleDeg: number) {
   const rad = ((angleDeg - 90) * Math.PI) / 180
@@ -17,19 +17,19 @@ export function SkillsRadar({ items }: { items: RadarItem[] }) {
   const gridPolygons = levels.map(lvl =>
     pointsStr(angles.map(a => polar(cx, cy, R * lvl, a)))
   )
-  const dataPoints = items.map((item, i) => polar(cx, cy, R * Math.max(0.04, item.score / 100), angles[i]!))
+  const dataPoints = items.map((item, i) => polar(cx, cy, R * Math.max(0.04, (item.score ?? 0) / 100), angles[i]!))
   const dataPolygon = pointsStr(dataPoints)
 
   return (
-    <svg viewBox="0 0 280 260" className="w-full max-w-[280px]" role="img" aria-label="Ko'nikmalar radari">
+    <svg viewBox="-36 0 352 260" className="w-full max-w-[340px] text-mist-300" role="img" aria-label="Ko'nikmalar radari">
       {/* Grid polygons */}
       {gridPolygons.map((pts, i) => (
-        <polygon key={i} points={pts} fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="1" />
+        <polygon key={i} points={pts} fill="none" stroke="currentColor" strokeOpacity="0.12" strokeWidth="1" />
       ))}
       {/* Grid spokes */}
       {angles.map((a, i) => {
         const outer = polar(cx, cy, R, a)
-        return <line key={i} x1={cx} y1={cy} x2={outer.x} y2={outer.y} stroke="rgba(255,255,255,0.08)" strokeWidth="1" />
+        return <line key={i} x1={cx} y1={cy} x2={outer.x} y2={outer.y} stroke="currentColor" strokeOpacity="0.12" strokeWidth="1" />
       })}
       {/* Data polygon */}
       <polygon
@@ -47,20 +47,21 @@ export function SkillsRadar({ items }: { items: RadarItem[] }) {
       {items.map((item, i) => {
         const a = angles[i]!
         const lpt = polar(cx, cy, R + 18, a)
+        const value = item.score === null ? '—' : `${item.score}%`
         const anchor = lpt.x < cx - 5 ? 'end' : lpt.x > cx + 5 ? 'start' : 'middle'
         return (
           <g key={i}>
-            <text x={lpt.x} y={lpt.y + 4} textAnchor={anchor} fontSize="10" fill="rgba(188,201,214,0.8)" fontFamily="system-ui">
+            <text x={lpt.x} y={lpt.y + 4} textAnchor={anchor} fontSize="10" fill="currentColor" fillOpacity="0.75">
               {item.skill}
             </text>
-            <text x={lpt.x} y={lpt.y + 15} textAnchor={anchor} fontSize="9" fill="rgba(54,134,86,0.9)" fontFamily="system-ui">
-              {item.score}%
+            <text x={lpt.x} y={lpt.y + 15} textAnchor={anchor} fontSize="9" fill="rgb(54,134,86)" fontWeight="600">
+              {value}
             </text>
           </g>
         )
       })}
       {/* Center dot */}
-      <circle cx={cx} cy={cy} r="2" fill="rgba(255,255,255,0.3)" />
+      <circle cx={cx} cy={cy} r="2" fill="currentColor" fillOpacity="0.3" />
     </svg>
   )
 }

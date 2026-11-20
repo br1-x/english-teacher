@@ -13,7 +13,7 @@ export function ConnectivityBanner() {
   return (
     <div
       role="status"
-      className="fixed inset-x-0 top-0 z-[60] flex items-center justify-center gap-2 bg-amber-400 px-4 pb-2 text-xs font-semibold text-amber-950 shadow-md"
+      className="sticky top-0 z-[60] flex items-center justify-center gap-2 bg-amber-400 px-4 pb-2 text-xs font-semibold text-amber-950 shadow-md"
       style={{ paddingTop: 'calc(env(safe-area-inset-top, 0px) + 0.5rem)' }}
     >
       <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4 shrink-0" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round">
