@@ -406,6 +406,7 @@ async def save_test_result(
     await session.flush()
 
     correct_count = 0
+    wrong: list[dict[str, Any]] = []
     for q in questions:
         qid = q.get("id")
         correct_answer = q.get("answer")
@@ -414,6 +415,8 @@ async def save_test_result(
         is_correct = check_answer(q.get("kind", ""), given, correct_answer)
         if is_correct:
             correct_count += 1
+        elif given not in (None, "", [], {}):
+            wrong.append(q)
 
         session.add(
             TestAnswer(
@@ -428,6 +431,10 @@ async def save_test_result(
                 error_category=None if is_correct else classify_error(q),
             )
         )
+
+    # Answered-but-wrong questions go to the learner's mistake notebook.
+    from services.mistakes import record_mistakes
+    await record_mistakes(session, user.id, skill, wrong)
 
     # --- Yakuniy hisob-kitob ---
     result.correct_count = correct_count

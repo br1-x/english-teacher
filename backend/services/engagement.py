@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import datetime as dt
+from datetime import date
 from collections import defaultdict
 from typing import Any
 
@@ -28,19 +29,75 @@ def _local_day(value: dt.datetime) -> dt.date:
     return value.astimezone(STUDY_TIMEZONE).date()
 
 
-def _streaks(active: set[dt.date], today: dt.date) -> tuple[int, int]:
-    """Current streak may end yesterday: today is not over until midnight."""
-    current, cursor = 0, today if today in active else today - dt.timedelta(days=1)
-    while cursor in active:
-        current += 1
+def week_start(day: dt.date) -> dt.date:
+    return day - dt.timedelta(days=day.weekday())
+
+
+def day_bounds(day: dt.date) -> tuple[dt.datetime, dt.datetime]:
+    """UTC-naive [start, end) of a Tashkent study day, matching stored timestamps."""
+    start = dt.datetime.combine(day, dt.time(), STUDY_TIMEZONE).astimezone(dt.timezone.utc).replace(tzinfo=None)
+    return start, start + dt.timedelta(days=1)
+
+
+def frozen_days(active: set[dt.date], today: dt.date) -> set[dt.date]:
+    """
+    Each week forgives one missed day automatically: a gap of exactly one day between
+    two active days (or between yesterday's activity and today) is bridged, once per week.
+    """
+    frozen: set[dt.date] = set()
+    used: set[dt.date] = set()
+    if not active:
+        return frozen
+    day = min(active) + dt.timedelta(days=1)
+    while day < today:
+        week = week_start(day)
+        bridged = (day - dt.timedelta(days=1)) in active and (day + dt.timedelta(days=1) in active or day + dt.timedelta(days=1) == today)
+        if day not in active and bridged and week not in used:
+            frozen.add(day)
+            used.add(week)
+        day += dt.timedelta(days=1)
+    return frozen
+
+
+def _streaks(active: set[dt.date], today: dt.date, freezes: bool = True) -> tuple[int, int]:
+    """Streaks count active days; frozen days keep a streak alive without adding to it."""
+    covered = active | (frozen_days(active, today) if freezes else set())
+    current, cursor = 0, today if today in covered else today - dt.timedelta(days=1)
+    while cursor in covered:
+        current += cursor in active
         cursor -= dt.timedelta(days=1)
     best = run = 0
     previous: dt.date | None = None
-    for day in sorted(active):
-        run = run + 1 if previous is not None and day - previous == dt.timedelta(days=1) else 1
+    for day in sorted(covered):
+        run = run + (day in active) if previous is not None and day - previous == dt.timedelta(days=1) else int(day in active)
         best = max(best, run)
         previous = day
     return current, best
+
+
+async def daily_minutes(session: AsyncSession, user_id: int, since: dt.date) -> dict[dt.date, int]:
+    """Estimated study minutes per Tashkent day from every kind of recorded practice."""
+    start = dt.datetime.combine(since - dt.timedelta(days=1), dt.time())
+    minutes: dict[dt.date, int] = defaultdict(int)
+    tests = await session.execute(select(TestResult.created_at, TestResult.duration_seconds)
+                                  .where(TestResult.user_id == user_id, TestResult.created_at >= start))
+    for created, seconds in tests:
+        measured = round(seconds / 60) if seconds else MINUTES['test']
+        minutes[_local_day(created)] += max(1, min(MAX_TEST_MINUTES, measured))
+    for model, key in ((WritingSubmission, 'writing'), (LearningAttempt, 'attempt')):
+        rows = await session.scalars(select(model.created_at).where(model.user_id == user_id, model.created_at >= start))
+        for created in rows:
+            minutes[_local_day(created)] += MINUTES[key]
+    words = await session.scalars(select(DailyVocabulary.day).where(
+        DailyVocabulary.user_id == user_id, DailyVocabulary.completed.is_(True), DailyVocabulary.day >= since))
+    for day in words:
+        minutes[day] += MINUTES['word']
+    messages = await session.scalars(
+        select(Message.created_at).join(Conversation, Message.conversation_id == Conversation.id)
+        .where(Conversation.user_id == user_id, Message.role == 'user', Message.created_at >= start))
+    for created in messages:
+        minutes[_local_day(created)] += MINUTES['message']
+    return {day: value for day, value in minutes.items() if day >= since}
 
 
 def _badge(id_: str, title: str, description: str, icon: str, value: int, total: int) -> dict[str, Any]:
@@ -71,33 +128,15 @@ async def _count(session: AsyncSession, query) -> int:
 
 async def activity_summary(session: AsyncSession, user: User, today: dt.date | None = None) -> dict[str, Any]:
     today = today or study_day()
-    since = dt.datetime.combine(today - dt.timedelta(days=HISTORY_DAYS + 1), dt.time())
-    minutes: dict[dt.date, int] = defaultdict(int)
-
-    tests = await session.execute(select(TestResult.created_at, TestResult.duration_seconds)
-                                  .where(TestResult.user_id == user.id, TestResult.created_at >= since))
-    for created, seconds in tests:
-        measured = round(seconds / 60) if seconds else MINUTES['test']
-        minutes[_local_day(created)] += max(1, min(MAX_TEST_MINUTES, measured))
-    for model, key in ((WritingSubmission, 'writing'), (LearningAttempt, 'attempt')):
-        rows = await session.scalars(select(model.created_at).where(model.user_id == user.id, model.created_at >= since))
-        for created in rows:
-            minutes[_local_day(created)] += MINUTES[key]
-    words = await session.scalars(select(DailyVocabulary.day).where(
-        DailyVocabulary.user_id == user.id, DailyVocabulary.completed.is_(True), DailyVocabulary.day >= since.date()))
-    for day in words:
-        minutes[day] += MINUTES['word']
-    messages = await session.scalars(
-        select(Message.created_at).join(Conversation, Message.conversation_id == Conversation.id)
-        .where(Conversation.user_id == user.id, Message.role == 'user', Message.created_at >= since))
-    for created in messages:
-        minutes[_local_day(created)] += MINUTES['message']
-
+    minutes = await daily_minutes(session, user.id, today - dt.timedelta(days=HISTORY_DAYS))
     active = {day for day, value in minutes.items() if value > 0 and day <= today}
     current_streak, best_streak = _streaks(active, today)
+    frozen = frozen_days(active, today)
     heatmap = [{'date': (day := today - dt.timedelta(days=offset)).isoformat(), 'minutes': minutes.get(day, 0)}
                for offset in range(HEATMAP_DAYS - 1, -1, -1)]
-    week = [{'date': row['date'], 'active': row['minutes'] > 0} for row in heatmap[-7:]]
+    week = [{'date': row['date'], 'active': row['minutes'] > 0, 'frozen': date.fromisoformat(row['date']) in frozen}
+            for row in heatmap[-7:]]
+    this_week = week_start(today)
 
     skill_counts = dict((await session.execute(
         select(TestResult.skill, func.count(TestResult.id)).where(TestResult.user_id == user.id)
@@ -124,6 +163,8 @@ async def activity_summary(session: AsyncSession, user: User, today: dt.date | N
         'streak_days': current_streak,
         'best_streak': best_streak,
         'level': user.level,
+        'freeze_available': not any(week_start(day) == this_week for day in frozen),
+        'frozen_days': sorted(day.isoformat() for day in frozen if day >= today - dt.timedelta(days=HEATMAP_DAYS)),
         'days_active': sum(1 for row in heatmap if row['minutes'] > 0),
         # Legacy keys kept for older clients.
         'total_tests': stats['tests_total'],

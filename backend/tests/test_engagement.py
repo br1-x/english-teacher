@@ -101,9 +101,39 @@ def test_evening_utc_activity_counts_on_the_tashkent_study_day():
     asyncio.run(scenario(check))
 
 
+def days(*offsets):
+    return {TODAY - dt.timedelta(days=d) for d in offsets}
+
+
 def test_broken_streak_keeps_best_streak():
-    assert engagement._streaks({TODAY - dt.timedelta(days=d) for d in (0, 1, 5, 6, 7, 8)}, TODAY) == (2, 4)
-    assert engagement._streaks({TODAY - dt.timedelta(days=2)}, TODAY) == (0, 1)
+    # A three-day gap is never bridged by the single weekly freeze.
+    assert engagement._streaks(days(0, 1, 5, 6, 7, 8), TODAY) == (2, 4)
+    assert engagement._streaks(days(3), TODAY) == (0, 1)
+
+
+def test_weekly_freeze_bridges_one_missed_day():
+    # TODAY is Friday 20 Nov. Active Wed, missed Thu, today not started yet: Thursday is frozen.
+    assert engagement._streaks(days(2), TODAY) == (1, 1)
+    assert engagement._streaks(days(2), TODAY, freezes=False) == (0, 1)
+    assert engagement.frozen_days(days(2), TODAY) == days(1)
+    # Mon, Tue active, Wed missed, Thu, Fri active: one freeze, streak of four active days.
+    assert engagement._streaks(days(4, 3, 1, 0), TODAY) == (4, 4)
+    # Two single-day gaps in the same week: only the first is forgiven.
+    assert engagement._streaks(days(4, 2, 0), TODAY) == (1, 2)
+    # Gaps in different weeks are each forgiven (Sat 14 Nov and Wed 18 Nov).
+    assert engagement.frozen_days(days(7, 5, 4, 3, 1, 0), TODAY) == days(6, 2)
+    assert engagement._streaks(days(7, 5, 4, 3, 1, 0), TODAY) == (6, 6)
+
+
+def test_summary_reports_freeze_availability():
+    async def check(session, user, _other):
+        session.add(TestResult(user_id=user.id, skill='grammar', created_at=at(TODAY - dt.timedelta(days=2))))
+        await session.commit()
+        result = await engagement.activity_summary(session, user, TODAY)
+        assert result['streak_days'] == 1 and result['freeze_available'] is False
+        assert result['frozen_days'] == [(TODAY - dt.timedelta(days=1)).isoformat()]
+        assert [day['frozen'] for day in result['week']][-2:] == [True, False]
+    asyncio.run(scenario(check))
 
 
 def test_endpoint_requires_login_and_returns_own_summary(tmp_path):

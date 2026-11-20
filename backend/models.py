@@ -788,3 +788,77 @@ class GrammarSharedLesson(Base):
     generated_at: Mapped[dt.datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
     )
+
+
+# =============================================================================
+#  GAMIFICATION — XP, daily quests, mistake notebook, mini-game scores
+# =============================================================================
+
+
+class XpEvent(Base):
+    """One XP award. (user, source, ref) is unique, so retries never double-award."""
+    __tablename__ = "xp_events"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    source: Mapped[str] = mapped_column(String(20))
+    ref: Mapped[str] = mapped_column(String(120))
+    amount: Mapped[int] = mapped_column(Integer)
+    # Tashkent study day the action happened on; drives the weekly league.
+    day: Mapped[dt.date] = mapped_column(Date)
+    created_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now(), nullable=False)
+    __table_args__ = (
+        UniqueConstraint("user_id", "source", "ref", name="uq_xp_event"),
+        Index("ix_xp_events_day_user", "day", "user_id"),
+    )
+
+
+class DailyQuest(Base):
+    """Three quests per learner per study day; progress is computed from real activity."""
+    __tablename__ = "daily_quests"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    day: Mapped[dt.date] = mapped_column(Date)
+    kind: Mapped[str] = mapped_column(String(20))
+    target: Mapped[int] = mapped_column(Integer)
+    reward_xp: Mapped[int] = mapped_column(Integer)
+    completed_at: Mapped[dt.datetime | None] = mapped_column(DateTime, nullable=True)
+    __table_args__ = (UniqueConstraint("user_id", "day", "kind", name="uq_daily_quest"),)
+
+
+class Mistake(Base):
+    """A wrongly answered question kept for re-practice; the answer never leaves the server."""
+    __tablename__ = "mistakes"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    source: Mapped[str] = mapped_column(String(20))
+    fingerprint: Mapped[str] = mapped_column(String(64))
+    question: Mapped[dict] = mapped_column(JSON)
+    times_wrong: Mapped[int] = mapped_column(Integer, default=1)
+    correct_streak: Mapped[int] = mapped_column(Integer, default=0)
+    last_attempt: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    last_correct: Mapped[bool | None] = mapped_column(Boolean, nullable=True)
+    resolved_at: Mapped[dt.datetime | None] = mapped_column(DateTime, nullable=True)
+    created_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now(), nullable=False)
+    updated_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now(), nullable=False)
+    __table_args__ = (
+        UniqueConstraint("user_id", "fingerprint", name="uq_mistake"),
+        Index("ix_mistakes_user_open", "user_id", "resolved_at"),
+    )
+
+
+class GameScore(Base):
+    """One finished mini-game round; `session` is the client's idempotency key."""
+    __tablename__ = "game_scores"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    game: Mapped[str] = mapped_column(String(20))
+    session: Mapped[str] = mapped_column(String(64))
+    score: Mapped[int] = mapped_column(Integer)
+    correct: Mapped[int] = mapped_column(Integer)
+    wrong: Mapped[int] = mapped_column(Integer)
+    best_combo: Mapped[int] = mapped_column(Integer)
+    created_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now(), nullable=False)
+    __table_args__ = (
+        UniqueConstraint("user_id", "session", name="uq_game_session"),
+        Index("ix_game_scores_user_game", "user_id", "game"),
+    )
