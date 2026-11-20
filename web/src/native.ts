@@ -54,8 +54,8 @@ async function initNative() {
   await App.addListener('resume', () => { void refreshSmartReminder() })
 
   const { LocalNotifications } = await import('@capacitor/local-notifications')
-  await LocalNotifications.addListener('localNotificationActionPerformed', ({ notification }) => {
-    const route = (notification.extra as { route?: string } | undefined)?.route
+  await LocalNotifications.addListener('localNotificationActionPerformed', action => {
+    const route = (action.notification.extra as { route?: string } | undefined)?.route
     openDeepLink(route ?? '/today')
   })
 
@@ -271,7 +271,9 @@ export async function refreshSmartReminder() {
   try {
     const { LocalNotifications } = await import('@capacitor/local-notifications')
     const pending = await LocalNotifications.getPending()
-    const current = pending.notifications.find(n => n.id === REMINDER_ID)
+    const current = pending.notifications.find(n => n.id === REMINDER_ID) as
+      | { schedule?: { on?: { hour?: number; minute?: number } }; title?: string; body?: string }
+      | undefined
     const on = current?.schedule?.on
     if (!current || on?.hour === undefined) return
     const response = await authFetch('/api/progress/summary')
@@ -283,7 +285,7 @@ export async function refreshSmartReminder() {
     await LocalNotifications.schedule({
       notifications: [{
         id: REMINDER_ID, title, body,
-        smallIcon: 'ic_stat_selfeng', iconColor: '#368656',
+        smallIcon: 'ic_stat_selfeng',
         schedule: { on: { hour: on.hour, minute: on.minute ?? 0 }, allowWhileIdle: true },
         extra: { route: stats.vocabulary_due_today > 0 ? '/vocabulary' : '/today' },
       }],
