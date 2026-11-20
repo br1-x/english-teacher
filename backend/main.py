@@ -23,6 +23,7 @@ import asyncio
 import logging
 from contextlib import asynccontextmanager
 from collections.abc import AsyncIterator
+from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, Request, Response
@@ -411,6 +412,18 @@ async def legacy_spa_root(request: Request) -> RedirectResponse:
 @app.get("/app/{path:path}", include_in_schema=False)
 async def legacy_spa_path(request: Request, path: str) -> RedirectResponse:
     return _legacy_spa_redirect(request, path)
+
+
+@app.get("/selfeng.apk", include_in_schema=False)
+async def download_apk() -> Response:
+    apk = Path("/app/frontend/selfeng.apk")
+    if not apk.is_file():
+        return JSONResponse(status_code=404, content={"detail": "APK not found"})
+    return FileResponse(
+        apk,
+        media_type="application/vnd.android.package-archive",
+        filename="selfeng.apk",
+    )
 
 
 @app.get("/", include_in_schema=False)
