@@ -26,7 +26,7 @@ export function WordPicture({ word, meaning = '', imageUrl = '' }: {
   const picture = result.state.data
   if (!picture.url) return <div className="py-3 text-xs text-mist-500"><p>Ma'noga yetarlicha mos rasm topilmadi.</p>{search}<button type="button" onClick={result.reload} className="ml-3 underline">Qayta qidirish</button></div>
   return <figure className="overflow-hidden rounded-xl border border-line/10 bg-ink-950/30">
-    <img src={picture.url} alt={`${word} ma'nosini eslab qolish uchun rasm`} onError={() => setFailed(true)} className="max-h-64 w-full object-contain" loading="lazy" referrerPolicy="no-referrer" />
+    <img src={picture.url} alt={`${word} ma'nosini eslab qolish uchun rasm`} onError={() => setFailed(true)} className="max-h-64 w-full object-contain" loading="lazy" />
     <figcaption className="px-3 py-2 text-[10px] leading-relaxed text-mist-500">
       {picture.author || 'Asl manba'} · <a href={picture.source_url ?? undefined} target="_blank" rel="noreferrer" className="underline">{picture.provider || 'Rasm manbasi'}</a>{picture.license ? ` · ${picture.license}` : ''}
     </figcaption>
