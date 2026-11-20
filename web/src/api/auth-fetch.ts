@@ -1,23 +1,40 @@
+import { reportServerReachable } from '../native.ts'
+
 const API_BASE = import.meta.env.VITE_API_BASE ?? ''
+
+export const OFFLINE_MESSAGE = 'Internetga ulanmagansiz. Ulanishni tekshirib, qayta urinib koʼring.'
+export const SERVER_DOWN_MESSAGE = 'Serverga ulanib boʼlmadi. Birozdan soʼng qayta urinib koʼring.'
+
+export class NetworkError extends Error {
+  readonly offline: boolean
+  constructor(offline: boolean) {
+    super(offline ? OFFLINE_MESSAGE : SERVER_DOWN_MESSAGE)
+    this.name = 'NetworkError'
+    this.offline = offline
+  }
+}
 
 export async function authFetch(input: RequestInfo | URL, init: RequestInit = {}): Promise<Response> {
   const headers = new Headers(init.headers)
   headers.set('X-SelfENG-Request', '1')
-  // In Capacitor native app, prepend absolute base URL for /api/* calls
-  const url = typeof input === 'string' && input.startsWith('/') && API_BASE
-    ? API_BASE + input
-    : input
+  // The native app bundles its assets, so API calls need the absolute backend origin.
+  const url = typeof input === 'string' && input.startsWith('/') && API_BASE ? API_BASE + input : input
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) throw new NetworkError(true)
+  let response: Response
   try {
-    const response = await fetch(url, { ...init, headers, credentials: API_BASE ? 'include' : 'same-origin' })
-    const urlStr = String(input)
-    if (response.status === 401 && !urlStr.startsWith('/api/auth/')) {
-      window.dispatchEvent(new Event('selfeng-session-expired'))
-    }
-    return response
+    response = await fetch(url, { ...init, headers, credentials: API_BASE ? 'include' : 'same-origin' })
   } catch (err) {
-    if (err instanceof TypeError) {
-      throw new Error('Internetga ulanib boʼlmadi. Tarmoqni tekshiring.')
-    }
-    throw err
+    if (err instanceof DOMException && err.name === 'AbortError') throw err
+    const offline = typeof navigator !== 'undefined' && navigator.onLine === false
+    reportServerReachable(false)
+    throw new NetworkError(offline)
   }
+  // nginx answers 502-504 with HTML when the backend container is down.
+  const gatewayDown = response.status >= 502 && response.status <= 504
+    && !response.headers.get('content-type')?.includes('json')
+  reportServerReachable(!gatewayDown)
+  if (response.status === 401 && !String(input).startsWith('/api/auth/')) {
+    window.dispatchEvent(new Event('selfeng-session-expired'))
+  }
+  return response
 }

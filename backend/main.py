@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import mimetypes
 from contextlib import asynccontextmanager
 from collections.abc import AsyncIterator
 from pathlib import Path
@@ -211,9 +212,12 @@ async def unhandled_exception_handler(request: Request, exc: Exception) -> JSONR
     )
 
 
-# SHA-256 of the inline theme-detection script in web/index.html.
-# Update this hash if you change that script.
-_THEME_SCRIPT_HASH = "sha256-OAahpwdlW66/4E1AZxtzqVb1zlz5zxc2wUZbEncb0Y0="
+# Theme detection runs from /theme-boot.js, so no inline script needs a CSP hash.
+mimetypes.add_type("application/manifest+json", ".webmanifest")
+mimetypes.add_type("font/woff2", ".woff2")
+
+# Unhashed but rarely-changing public files: cache for a week, revalidate after.
+_LONG_CACHE_DIRS = ("fonts/", "vocab-images/", "icons/")
 
 
 def _security_headers(*, is_secure: bool = False) -> dict[str, str]:
@@ -223,13 +227,14 @@ def _security_headers(*, is_secure: bool = False) -> dict[str, str]:
         "Referrer-Policy": "strict-origin-when-cross-origin",
         "Content-Security-Policy": (
             "default-src 'self'; "
-            "script-src 'self' 'sha256-OAahpwdlW66/4E1AZxtzqVb1zlz5zxc2wUZbEncb0Y0='; "
+            "script-src 'self'; "
             "style-src 'self' 'unsafe-inline'; "
             "img-src 'self' data: blob: https://upload.wikimedia.org https://thumb.wikimedia.org https://new-api.wisdomedu.uz; "
             "media-src 'self' blob: https://new-api.wisdomedu.uz; "
             "connect-src 'self'; "
             "font-src 'self'; "
-            "worker-src blob:; "
+            "worker-src 'self' blob:; "
+            "manifest-src 'self'; "
             "object-src 'none'; "
             "frame-ancestors 'none'; "
             "base-uri 'self'; "
@@ -384,13 +389,20 @@ def _serve_spa(path: str) -> Response:
         if candidate.is_file():
             # Vite fayl nomlariga hash qo'yadi (app-a1b2c3.js) — ularni
             # abadiy keshlash xavfsiz. Qolganlari (favicon va h.k.) yo'q.
-            cache = (
-                "public, max-age=31536000, immutable"
-                if path.startswith("assets/")
-                else "no-cache"
-            )
-            return FileResponse(candidate, headers={"Cache-Control": cache})
-        if path.startswith('assets/') or candidate.suffix in {'.js', '.css', '.svg', '.png', '.ico', '.map'}:
+            if path.startswith("assets/"):
+                cache = "public, max-age=31536000, immutable"
+            elif path.startswith(_LONG_CACHE_DIRS):
+                cache = "public, max-age=604800, stale-while-revalidate=86400"
+            else:
+                cache = "no-cache"
+            headers = {"Cache-Control": cache}
+            if path == "sw.js":
+                headers["Service-Worker-Allowed"] = "/"
+            return FileResponse(candidate, headers=headers)
+        if path.startswith(('assets/', *_LONG_CACHE_DIRS)) or candidate.suffix in {
+            '.js', '.css', '.svg', '.png', '.jpg', '.jpeg', '.webp', '.ico', '.map',
+            '.woff', '.woff2', '.json', '.webmanifest',
+        }:
             return JSONResponse(status_code=404, content={"detail": "Not Found"})
 
     # index.html keshlanmasin — aks holda yangi build ko'rinmay qoladi.

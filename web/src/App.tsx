@@ -42,7 +42,9 @@ import { LearnHubPage } from './features/learn/LearnHubPage.tsx'
 import { PractiseHubPage } from './features/practise/PractiseHubPage.tsx'
 import { AdminPage } from './features/admin/AdminPage.tsx'
 import { useAsync } from './hooks/useAsync.ts'
-import { AuthGate } from './features/auth/AuthGate.tsx'
+import { AuthGate, useAccount } from './features/auth/AuthGate.tsx'
+import { ConnectivityBanner } from './components/ConnectivityBanner.tsx'
+import { NetworkError } from './api/auth-fetch.ts'
 
 /**
  * Yo'l -> sahifa.
@@ -129,7 +131,21 @@ function AppRoutes() {
 }
 
 function LearnerApp() {
-  const status = useAsync(() => api.onboarding.status(), [])
+  const account = useAccount()
+  const onboardedKey = `_selfeng_onboarded_${account.id}`
+  const status = useAsync(async () => {
+    try {
+      const data = await api.onboarding.status()
+      try { localStorage.setItem(onboardedKey, data.completed ? '1' : '0') } catch { /* */ }
+      return data
+    } catch (caught) {
+      // Offline: a learner who already finished onboarding still gets the menu and hubs.
+      let cached: string | null = null
+      try { cached = localStorage.getItem(onboardedKey) } catch { /* */ }
+      if (caught instanceof NetworkError && cached === '1') return { completed: true } as Awaited<ReturnType<typeof api.onboarding.status>>
+      throw caught
+    }
+  }, [onboardedKey])
   const { state } = status
 
   if (state.kind === 'loading') {
@@ -166,5 +182,5 @@ function LearnerApp() {
 }
 
 export default function App() {
-  return <BrowserRouter><AuthGate><LearnerApp /></AuthGate></BrowserRouter>
+  return <BrowserRouter><ConnectivityBanner /><AuthGate><LearnerApp /></AuthGate></BrowserRouter>
 }

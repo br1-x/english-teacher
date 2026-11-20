@@ -3,23 +3,28 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "SelfENG \u2014 Personal English and IELTS tutor (React + Vite + TypeScript)",
+  "description": "SelfENG — Personal English and IELTS tutor (React + Vite + TypeScript)",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "build:apk": "tsc --noEmit && vite build --mode capacitor"
   },
   "dependencies": {
     "@capacitor/android": "^6.2.0",
+    "@capacitor/app": "^6.0.3",
     "@capacitor/cli": "^6.2.0",
     "@capacitor/core": "^6.2.0",
     "@capacitor/haptics": "^6.0.0",
+    "@capacitor/local-notifications": "^6.0.0",
+    "@capacitor/network": "^6.0.4",
+    "@capacitor/splash-screen": "^6.0.4",
+    "@capacitor/status-bar": "^6.0.3",
     "lottie-web": "^5.12.2",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "react-router-dom": "^7.9.0",
-    "@capacitor/local-notifications": "^6.0.0"
+    "react-router-dom": "^7.9.0"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.0",
