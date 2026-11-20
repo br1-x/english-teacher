@@ -7,6 +7,7 @@ import { formatDue } from '../../lib/date.ts'
 import { useTts } from '../tts/useTts.ts'
 import { WordPicture } from './WordPicture.tsx'
 import { StepRail } from '../../components/LearningUI.tsx'
+import { FlipCard } from '../../components/ui/flip-card.tsx'
 
 type Stage = 'recall' | 'sentence' | 'reinforce'
 type Feedback = { correct: boolean; feedback_uz: string; improved_sentence: string }
@@ -84,7 +85,35 @@ export function ReviewSession({ cards, onFinished }: { cards: VocabularyCard[]; 
         {!feedback && <Button variant="ghost" disabled={busy} onClick={() => setStage('reinforce')}>Hozircha gapni o‘tkazish</Button>}
       </>}
       {stage === 'reinforce' && <>
-        <div className="grid items-start gap-6 md:grid-cols-2"><div className="space-y-4"><h3 className="text-3xl font-semibold text-mist-50">{card.word}</h3>{card.phonetic && <p className="text-sm text-mist-500">{card.phonetic}</p>}<p className="text-lg text-brand-200">{card.translation_uz}</p><p className="text-sm text-mist-500">{card.definition_en}</p><p className="rounded-xl bg-ink-950/40 p-4 text-sm leading-relaxed text-mist-200">{card.example_en || feedback?.improved_sentence}</p><div className="flex flex-wrap gap-2"><Button variant="outline" loading={tts.loadingKey === 'word'} onClick={() => void tts.speak(card.word, 'word')}><IconSpeaker className="size-4" />So‘zni eshitish</Button>{card.example_en && <Button variant="ghost" onClick={() => void tts.speak(card.example_en!, 'example')}>Misolni eshitish</Button>}</div></div><WordPicture key={card.id} word={card.word} meaning={card.definition_en || card.example_en || ''} /></div>
+        <FlipCard
+          className="rounded-2xl overflow-hidden"
+          front={
+            <div className="rounded-2xl border border-line/10 bg-ink-900 p-6 flex flex-col items-center justify-center gap-4 min-h-[280px] text-center">
+              <p className="text-xs text-mist-500 uppercase tracking-wider">Bosib orqasini ko‘ring</p>
+              <h3 className="text-4xl font-bold text-mist-50">{card.word}</h3>
+              {card.phonetic && <p className="font-mono text-sm text-mist-400">{card.phonetic}</p>}
+              <p className="text-xl text-brand-200">{card.translation_uz}</p>
+            </div>
+          }
+          back={
+            <div className="rounded-2xl border border-line/10 bg-ink-900 p-5 flex flex-col gap-4 min-h-[280px]">
+              <p className="text-xs text-mist-500 uppercase tracking-wider">Ma‘no va misol</p>
+              <div className="flex gap-4 items-start">
+                <div className="shrink-0 w-24 h-24 rounded-xl overflow-hidden">
+                  <WordPicture key={card.id} word={card.word} meaning={card.definition_en || card.example_en || ''} />
+                </div>
+                <div className="flex-1 space-y-2 min-w-0">
+                  <p className="text-sm text-mist-300">{card.definition_en}</p>
+                  <p className="rounded-lg bg-ink-950/40 p-2.5 text-xs leading-relaxed text-mist-400">{card.example_en || feedback?.improved_sentence}</p>
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-2 mt-auto pt-2 border-t border-line/10">
+                <Button variant="outline" loading={tts.loadingKey === 'word'} onClick={e => { e.stopPropagation(); void tts.speak(card.word, 'word') }}><IconSpeaker className="size-4" />So‘zni eshitish</Button>
+                {card.example_en && <Button variant="ghost" onClick={e => { e.stopPropagation(); void tts.speak(card.example_en!, 'example') }}>Misolni eshitish</Button>}
+              </div>
+            </div>
+          }
+        />
         <div className="space-y-3 border-t border-line/10 pt-5"><p className="text-sm text-mist-400">{recalled && feedback?.correct ? 'Qanchalik oson esladingiz?' : 'Bu so‘zni ertaga yana mashq qilamiz.'}</p><div className="flex flex-wrap gap-2">{(recalled && feedback?.correct ? [{ q: 3, label: 'Qiyin esladim' }, { q: 4, label: 'Esladim' }, { q: 5, label: 'Oson' }] : [{ q: 1, label: 'Saqlash va keyingi so‘z' }]).map(option => <Button key={option.q} variant="outline" loading={busy} onClick={() => void grade(option.q)}>{option.label}</Button>)}</div></div>
       </>}
       {(error || tts.error) && <p role="alert" className="rounded-xl bg-danger-500/10 p-3 text-sm text-danger-400">{error || tts.error}</p>}
