@@ -430,7 +430,7 @@ async def legacy_spa_path(request: Request, path: str) -> RedirectResponse:
     return _legacy_spa_redirect(request, path)
 
 
-@app.get("/selfeng.apk", include_in_schema=False)
+@app.api_route("/selfeng.apk", methods=["GET", "HEAD"], include_in_schema=False)
 async def download_apk() -> Response:
     apk = Path("/app/frontend/selfeng.apk")
     if not apk.is_file():
@@ -442,12 +442,12 @@ async def download_apk() -> Response:
     )
 
 
-@app.get("/", include_in_schema=False)
+@app.api_route("/", methods=["GET", "HEAD"], include_in_schema=False)
 async def home() -> Response:
     return _serve_spa("")
 
 
-@app.get("/{path:path}", include_in_schema=False)
+@app.api_route("/{path:path}", methods=["GET", "HEAD"], include_in_schema=False)
 async def spa_path(path: str) -> Response:
     if path.split('/', 1)[0] == 'api':
         return JSONResponse(status_code=404, content={"detail": "Not Found"})
