@@ -48,7 +48,7 @@ export function BottomNav() {
       className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center lg:hidden"
       style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
     >
-      <div className="pointer-events-auto mb-3 mx-4 w-full max-w-sm">
+      <div className="pointer-events-auto mb-3 inline-flex">
         <LiquidNavbar
           items={TABS}
           active={activeIdx}
