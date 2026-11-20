@@ -2,7 +2,8 @@
 .git
 .env
 .tunnel
-.env.*
+**/.env
+**/.env.*
 !.env.example
 **/*.pem
 **/*.key
@@ -43,3 +44,10 @@ backend/data
 **/*.tmp
 **/*.bak
 **/*.swp
+
+# Native app sources, build outputs and signing material never enter the server image
+web/android
+**/*.apk
+**/*.aab
+**/*.keystore
+**/*.jks

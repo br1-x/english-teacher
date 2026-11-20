@@ -2,14 +2,15 @@
 <html lang="uz">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <script>
-      try { document.documentElement.dataset.theme = localStorage.getItem('ev-theme') === 'dark' ? 'dark' : 'light' }
-      catch { document.documentElement.dataset.theme = 'light' }
-    </script>
+    <meta name="theme-color" content="#121b17" />
+    <meta name="description" content="SelfENG — shaxsiy ingliz tili va IELTS repetitori: Vocabulary, Grammar, Reading, Listening, Writing." />
+    <script src="/theme-boot.js"></script>
     <title>SelfENG — Learn English, every day</title>
-    <link rel="icon" type="image/svg+xml" href="%BASE_URL%selfeng-mark.svg" />
+    <link rel="icon" type="image/svg+xml" href="/selfeng-mark.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
   </head>
   <body>
     <div id="root"></div>

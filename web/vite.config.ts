@@ -11,8 +11,7 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     emptyOutDir: true,
-    // Xatolar ishlab chiqarishda jimgina yutilmasin.
-    sourcemap: true,
+    sourcemap: false,
   },
 
   server: {
