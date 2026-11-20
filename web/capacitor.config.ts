@@ -6,10 +6,8 @@ const config: CapacitorConfig = {
   webDir: 'dist',
   // server.url — production backendni ko'rsating; localhost mobil qurilmada ishlamaydi
   // .env yoki CI/CD da VITE_BACKEND_URL orqali boshqarish mumkin
-  server: {
-    url: process.env.CAPACITOR_SERVER_URL ?? 'https://selfeng.duckdns.org',
-    cleartext: false,
-  },
+  // server.url removed: app loads bundled web assets from APK (native mode)
+  // API calls use VITE_API_BASE env variable pointing to backend
   android: {
     buildOptions: {
       keystorePath: 'release.keystore',
