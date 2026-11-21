@@ -4,6 +4,7 @@ import correctSound from './assets/sounds/correct.wav'
 import levelupSound from './assets/sounds/levelup.wav'
 import wrongSound from './assets/sounds/wrong.wav'
 import { apiUrl, authFetch } from './api/auth-fetch.ts'
+import { SECTION_BAR, SECTIONS, type Section } from './app/sections.ts'
 
 export const isNative = Capacitor.isNativePlatform()
 
@@ -88,14 +89,17 @@ async function initNative() {
   })
 
   const paintStatusBar = async () => {
-    const dark = document.documentElement.dataset.theme === 'dark'
+    const root = document.documentElement
+    const dark = root.dataset.theme === 'dark'
+    const section = (SECTIONS as readonly string[]).includes(root.dataset.section ?? '') ? root.dataset.section as Section : 'today'
     try {
       await StatusBar.setStyle({ style: dark ? Style.Dark : Style.Light })
-      await StatusBar.setBackgroundColor({ color: dark ? '#121b17' : '#f5f5ef' })
+      await StatusBar.setBackgroundColor({ color: SECTION_BAR[section][dark ? 'dark' : 'light'] })
     } catch { /* not supported on this device */ }
   }
   await paintStatusBar()
   window.addEventListener('selfeng-theme-change', () => { void paintStatusBar() })
+  window.addEventListener('selfeng-section-change', () => { void paintStatusBar() })
 
   await Network.addListener('networkStatusChange', () => { void probeConnectivity() })
 

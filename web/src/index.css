@@ -96,6 +96,57 @@
   --hero-text: #263e2c;
 }
 
+/* Section identity. Each main area remaps the brand scale, so headers, buttons, progress
+   bars and active states follow it; ok/warn/danger stay semantic. Set by AppShell on <html>. */
+/* The logo keeps the original green whatever section is active. */
+:root { --section-bar: #142019; --brand-fixed: #4d9f6a; }
+:root[data-theme='light'] { --section-bar: #eef2e8; --brand-fixed: #368653; }
+:root[data-section='learn'] {
+  --color-brand-50: #f3effb; --color-brand-100: #e6dff7; --color-brand-200: #c9b8ef; --color-brand-300: #a98fe2;
+  --color-brand-400: #8f6fd3; --color-brand-500: #7653bd; --color-brand-600: #61409f; --color-brand-700: #4f3483;
+  --color-brand-800: #3f2a67; --color-brand-900: #2f2150;
+  --section-bar: #19192a; --hero-bg: #2b2645;
+}
+:root[data-theme='light'][data-section='learn'] {
+  --color-brand-100: #3f2a67; --color-brand-200: #4f3483; --color-brand-300: #5b3c97; --color-brand-400: #6a47ad;
+  --section-bar: #f2eff8; --hero-bg: #ebe6f6; --hero-text: #2f2150;
+}
+:root[data-section='practise'] {
+  --color-brand-50: #eef6fb; --color-brand-100: #dceefa; --color-brand-200: #a9d3ef; --color-brand-300: #74b5e0;
+  --color-brand-400: #4c9acd; --color-brand-500: #2f7fb3; --color-brand-600: #236694; --color-brand-700: #1d5277;
+  --color-brand-800: #1a425f; --color-brand-900: #15344a;
+  --section-bar: #121e27; --hero-bg: #1c3344;
+}
+:root[data-theme='light'][data-section='practise'] {
+  --color-brand-100: #1a425f; --color-brand-200: #1d5277; --color-brand-300: #1f5c86; --color-brand-400: #236694;
+  --section-bar: #ebf2f7; --hero-bg: #e2eef6; --hero-text: #15344a;
+}
+:root[data-section='profile'] {
+  --color-brand-50: #fcf0f2; --color-brand-100: #f8e0e5; --color-brand-200: #efb3c0; --color-brand-300: #e2879b;
+  --color-brand-400: #d0647d; --color-brand-500: #b84863; --color-brand-600: #98384f; --color-brand-700: #7b2e41;
+  --color-brand-800: #622636; --color-brand-900: #4a1e2a;
+  --section-bar: #21171d; --hero-bg: #3d2430;
+  --heat-1: #4a1e2a; --heat-2: #7b2e41; --heat-3: #b84863; --heat-4: #e2879b;
+}
+:root[data-theme='light'][data-section='profile'] {
+  --color-brand-100: #622636; --color-brand-200: #7b2e41; --color-brand-300: #8a3248; --color-brand-400: #98384f;
+  --section-bar: #f8eef1; --hero-bg: #f6e4e9; --hero-text: #4a1e2a;
+  --heat-1: #f3d9df; --heat-2: #e7aab8; --heat-3: #c75d77; --heat-4: #98384f;
+}
+.section-header {
+  background: color-mix(in srgb, var(--section-bar) 94%, transparent);
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--color-brand-400) 22%, transparent);
+  transition: background-color .3s ease;
+}
+.section-hero {
+  position: relative; overflow: hidden; border-radius: 1.5rem; padding: 1.25rem 1.25rem 1.35rem;
+  border: 1px solid color-mix(in srgb, var(--color-brand-400) 22%, transparent);
+  background:
+    radial-gradient(120% 120% at 100% 0%, color-mix(in srgb, var(--color-brand-500) 26%, transparent), transparent 60%),
+    color-mix(in srgb, var(--color-brand-500) 7%, var(--color-ink-900));
+}
+.section-hero .eyebrow { color: var(--color-brand-300); }
+
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes shimmer { 0%,100% { opacity: .35; } 50% { opacity: .8; } }
@@ -108,7 +159,7 @@ body {
 }
 button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; }
 button:not(:disabled), summary { cursor: pointer; }
-::selection { background: #74a98255; }
+::selection { background: color-mix(in srgb, var(--color-brand-400) 33%, transparent); }
 * { scrollbar-width: thin; scrollbar-color: var(--color-ink-700) transparent; }
 :focus-visible { outline: 2px solid var(--color-brand-400); outline-offset: 4px; border-radius: 6px; }
 @utility panel { background: var(--color-ink-900); border: 1px solid var(--surface-border); }

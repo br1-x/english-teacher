@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { LiquidNavbar } from './ui/liquid-glass-navbar.tsx'
 import { IconTarget, IconTutor, IconWriting, IconPerson } from './icons.tsx'
 import { useHaptics } from '../hooks/useHaptics.ts'
+import { SECTION_ACCENT_RGB, sectionFor, type Section } from '../app/sections.ts'
 
 const TABS = [
   { path: '/today',    label: 'Bugun',    icon: <IconTarget   className="size-[20px]" />, fx: 'glow'  as const },
@@ -11,22 +12,13 @@ const TABS = [
   { path: '/profile',  label: 'Profil',   icon: <IconPerson   className="size-[20px]" />, fx: 'pop'   as const },
 ]
 
-function resolveIdx(pathname: string): number {
-  if (pathname === '/learn' || pathname.startsWith('/learn/') ||
-      ['/grammar', '/vocabulary', '/tutor'].some(p => pathname === p || pathname.startsWith(p + '/')))
-    return 1
-  if (pathname === '/practise' || pathname.startsWith('/practise/') ||
-      ['/writing', '/listening', '/reading', '/grammar-test', '/mistakes', '/game'].some(p => pathname === p || pathname.startsWith(p + '/')))
-    return 2
-  if (pathname === '/statistics' || pathname === '/profile' || pathname.startsWith('/profile/'))
-    return 3
-  return 0
-}
+const TAB_INDEX: Record<Section, number> = { today: 0, learn: 1, practise: 2, profile: 3 }
 
 export function BottomNav() {
   const location = useLocation()
   const navigate  = useNavigate()
-  const activeIdx = resolveIdx(location.pathname)
+  const section = sectionFor(location.pathname)
+  const activeIdx = TAB_INDEX[section]
   const haptics = useHaptics()
 
   useEffect(() => {
@@ -60,6 +52,7 @@ export function BottomNav() {
           active={activeIdx}
           onChange={(i) => { haptics.tap(); navigate(TABS[i]!.path) }}
           tone="dark"
+          accent={SECTION_ACCENT_RGB[section]}
           sound={false}
         />
       </div>

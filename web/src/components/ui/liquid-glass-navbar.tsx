@@ -17,11 +17,14 @@ export type LiquidNavbarProps = {
   tone?: "light" | "dark"
   compact?: boolean
   sound?: boolean
+  /** Active-drop and label tint as 0–1 RGB; defaults to the original sky blue. */
+  accent?: [number, number, number]
   className?: string
   style?: React.CSSProperties
 }
 
 const PAD = 14
+const DEFAULT_ACCENT: [number, number, number] = [0.55, 0.82, 1]
 
 const NIMBUS_CSS = `
 .nimbus-nav{--n-tint:rgba(255,255,255,.14);--n-fg:#0B132B;--n-fg-soft:rgba(11,19,43,.6);--n-rim:rgba(255,255,255,.7);
@@ -36,10 +39,11 @@ const NIMBUS_CSS = `
 .nimbus-drop{display:none;position:absolute;top:6px;bottom:6px;left:0;border-radius:999px;z-index:-1;pointer-events:none;will-change:transform,width;
   background:radial-gradient(120% 140% at 30% 0%,rgba(255,255,255,.22),rgba(255,255,255,0) 55%),rgba(255,255,255,.12);
   box-shadow:inset 0 1px 1px rgba(255,255,255,.45),inset 0 -2px 6px rgba(100,180,255,.2),inset 0 0 0 1px rgba(255,255,255,.25),0 6px 16px -6px rgba(0,70,140,.5)}
-.nimbus-nav[data-gl="off"] .nimbus-drop{display:block}
+.nimbus-nav[data-gl="off"] .nimbus-drop{display:block;background:radial-gradient(120% 140% at 30% 0%,rgba(255,255,255,.22),rgba(255,255,255,0) 55%),color-mix(in srgb,var(--n-accent,#8cd1ff) 26%,transparent)}
 .nimbus-item{position:relative;z-index:1;display:inline-flex;flex-direction:column;align-items:center;gap:3px;height:52px;padding:0 16px;border:0;border-radius:999px;background:none;color:var(--n-fg-soft);
   font-family:inherit;font-weight:500;font-size:10.5px;line-height:1;letter-spacing:.01em;text-decoration:none;cursor:pointer;transition:color .25s;-webkit-tap-highlight-color:transparent}
-.nimbus-item:hover,.nimbus-item[aria-current="page"]{color:var(--n-fg)}
+.nimbus-item:hover{color:var(--n-fg)}
+.nimbus-item[aria-current="page"]{color:color-mix(in srgb,var(--n-accent,var(--n-fg)) 55%,var(--n-fg))}
 .nimbus-item:focus-visible{outline:2px solid #60a5fa;outline-offset:2px}
 .nv-ico{position:relative;display:inline-flex;flex:none;margin-top:2px}
 .nv-ico svg{transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
@@ -72,7 +76,7 @@ const NIMBUS_CSS = `
 const VERT = `attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`
 const FRAG = `precision highp float;
 uniform vec2 uRes;uniform float uDpr;uniform float uTime;uniform vec4 uPill;
-uniform vec4 uBlob[6];uniform float uSy[6];uniform vec4 uRip[6];uniform vec3 uMouse;uniform float uDark;uniform float uAmb;
+uniform vec4 uBlob[6];uniform float uSy[6];uniform vec4 uRip[6];uniform vec3 uMouse;uniform float uDark;uniform float uAmb;uniform vec3 uAccent;
 float sdRB(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
 float sdCap(vec2 p,vec4 B,float sy){p-=B.xy;p.y/=sy;p.x=max(abs(p.x)-B.z,0.);return(length(p)-B.w)*min(1.,sy);}
 float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}
@@ -101,12 +105,12 @@ void main(){
  c=mix(vec3(1.),irid,.5*fres)*pa+c*(1.-pa);a=pa+a*(1.-pa);
  float th=lens(dd,11.);
  float cs=caus((p+n.xy*th*18.)*.085,uTime*.9);
- vec3 tint=mix(vec3(.80,.95,1.),vec3(.55,.82,1.),uDark);
+ vec3 tint=mix(mix(vec3(.80,.95,1.),vec3(.55,.82,1.),uDark),uAccent,.6);
  float rim=dm*(1.-smoothstep(0.,8.,-dd));
  float cres=dm*smoothstep(.12,.55,dot(n.xy,normalize(vec2(.55,.85))))*smoothstep(0.,3.,-dd);
  float body=.5+.5*clamp(-n.y*3.,-1.,1.);
  float da=dm*(.26+.14*body)*(1.-.35*uDark);vec3 dc=mix(tint,vec3(1.),body*.6);
- float la=rim*.22;vec3 lc=mix(vec3(0.,.42,.78),vec3(.1,.55,.95),uDark);dc=lc*la+dc*da*(1.-la);da=la+da*(1.-la);
+ float la=rim*.22;vec3 lc=uAccent*mix(.62,.8,uDark);dc=lc*la+dc*da*(1.-la);da=la+da*(1.-la);
  la=clamp(cres*.7+smoothstep(.6,1.,cs)*.28*th*dm,0.,1.);dc=vec3(1.)*la+dc*(1.-la);da=la+da*(1.-la);
  la=clamp(dm*(spec*1.2+spec2*.5),0.,1.);dc=vec3(1.)*la+dc*(1.-la);da=la+da*(1.-la);
  la=dm*smoothstep(-2.,0.,dd)*.4;dc=mix(vec3(1.),irid,.35)*la+dc*(1.-la);da=la+da*(1.-la);
@@ -167,7 +171,7 @@ function initGL(canvas: HTMLCanvasElement) {
   gl.enableVertexAttribArray(loc)
   gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0)
   const u: Record<string, WebGLUniformLocation | null> = {}
-  for (const n of ["uRes", "uDpr", "uTime", "uPill", "uBlob", "uSy", "uRip", "uMouse", "uDark", "uAmb"])
+  for (const n of ["uRes", "uDpr", "uTime", "uPill", "uBlob", "uSy", "uRip", "uMouse", "uDark", "uAmb", "uAccent"])
     u[n] = gl.getUniformLocation(p, n)
   return { gl, u }
 }
@@ -180,6 +184,7 @@ export function LiquidNavbar({
   tone = "light",
   compact,
   sound = false,
+  accent = DEFAULT_ACCENT,
   className,
   style,
 }: LiquidNavbarProps) {
@@ -197,6 +202,9 @@ export function LiquidNavbar({
   const dark = tone === "dark" ? 1 : 0
   const darkRef = React.useRef(dark)
   darkRef.current = dark
+  const accentRef = React.useRef(accent)
+  accentRef.current = accent
+  const accentCss = `rgb(${accent.map(v => Math.round(v * 255)).join(" ")})`
 
   const draw = React.useCallback(() => {
     const s = st.current; const T = s.t
@@ -224,6 +232,8 @@ export function LiquidNavbar({
       g.uniform4fv(uu.uRip, rips)
       g.uniform3f(uu.uMouse, s.mouse.x, s.mouse.y, s.mouse.s)
       g.uniform1f(uu.uDark, darkRef.current); g.uniform1f(uu.uAmb, s.reduce ? 0 : 1)
+      const [ar, ag, ab] = accentRef.current
+      g.uniform3f(uu.uAccent, ar, ag, ab)
       g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT); g.drawArrays(g.TRIANGLES, 0, 3)
     } else if (dropRef.current) {
       const left = Math.min(s.a.x, s.b.x) - s.q - r - PAD
@@ -336,7 +346,7 @@ export function LiquidNavbar({
     if (navRef.current) ro.observe(navRef.current)
     return () => ro.disconnect()
   }, [])
-  React.useEffect(() => { loop() }, [tone, loop])
+  React.useEffect(() => { loop() }, [tone, loop, accentCss])
 
   const local = (clientX: number, clientY: number) => {
     const r = navRef.current!.getBoundingClientRect()
@@ -393,7 +403,7 @@ export function LiquidNavbar({
       }}
       onPointerLeave={() => { st.current.mouse.on = false; loop() }}
       onPointerDown={(e) => { const p = local(e.clientX, e.clientY); ripple(p.x, p.y, 0.8) }}
-      style={style}
+      style={{ ...style, ["--n-accent" as string]: accentCss } as React.CSSProperties}
     >
       <style dangerouslySetInnerHTML={{ __html: NIMBUS_CSS }} />
       <span className="nimbus-glass" aria-hidden="true" />

@@ -81,11 +81,16 @@ const ITEMS: HubItem[] = [
 export function LearnHubPage() {
   return (
     <div className="animate-rise space-y-6">
-      <div>
-        <p className="eyebrow text-mist-600">Oʼz surʼatingizda</p>
-        <h1 className="mt-1 text-2xl font-bold text-mist-50">Oʼrganish</h1>
-        <p className="mt-1 text-sm text-mist-500">Bilim — har kuni bir qadam</p>
-      </div>
+      <header className="section-hero flex items-center gap-4">
+        <div className="min-w-0 flex-1">
+          <p className="eyebrow">Oʼz surʼatingizda</p>
+          <h1 className="mt-1 text-2xl font-bold text-mist-50">Oʼrganish</h1>
+          <p className="mt-1 text-sm text-mist-400">Bilim — har kuni bir qadam</p>
+        </div>
+        <span aria-hidden="true" className="grid size-14 shrink-0 rotate-[-6deg] place-items-center rounded-2xl bg-brand-500/15 text-brand-300 ring-1 ring-brand-400/25">
+          <IconTutor className="size-7" />
+        </span>
+      </header>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {ITEMS.map(({ path, label, hint, Icon, accent, glow, iconBg }) => (
           <Link
