@@ -87,7 +87,10 @@ def test_public_lesson_hides_drill_keys_and_drill_flow_resumes(monkeypatch):
         assert 'answer' not in text and 'alternatives' not in text
         public = lesson['teaching']['drills']
         assert {d['kind'] for d in public} == {'choose', 'order', 'gap'} and 'explanation_uz' not in public[0]
-        assert lesson['progress']['drills_done'] == {str(i): False for i in range(1, 7)}
+        generated = {str(i): False for i in range(1, 7)}
+        # Local drills from the lesson's own content follow the generated ones.
+        assert {k: v for k, v in lesson['progress']['drills_done'].items() if int(k) <= 6} == generated
+        assert all(not v for v in lesson['progress']['drills_done'].values())
         id_ = lesson['attempt_id']
 
         wrong = await grammar.drill('a1-be', grammar.DrillRequest(attempt_id=id_, drill_id=3, answer='I is a student'), user, session)
@@ -122,7 +125,9 @@ def test_open_lesson_without_drills_gets_them_once_generated(monkeypatch):
 
     async def scenario(session, user):
         lesson = await grammar.lesson('a1-be', grammar.LessonRequest(), user, session)
-        assert 'drills' not in lesson['teaching'] and 'drills_done' not in lesson['progress']
+        # Without generated drills the lesson still offers its own local ones (ids above 100).
+        local_ids = [d['id'] for d in lesson['teaching']['drills']]
+        assert local_ids and min(local_ids) > grammar_drills.LOCAL_ID_BASE
         with pytest.raises(HTTPException) as exc:
             await grammar.drill('a1-be', grammar.DrillRequest(attempt_id=lesson['attempt_id'], drill_id=1, answer='x'), user, session)
         assert exc.value.status_code == 404
@@ -130,7 +135,8 @@ def test_open_lesson_without_drills_gets_them_once_generated(monkeypatch):
         shared.payload = lesson_with_drills()
         await session.commit()
         resumed = await grammar.lesson('a1-be', grammar.LessonRequest(), user, session)
-        assert resumed['attempt_id'] == lesson['attempt_id'] and len(resumed['teaching']['drills']) == 6
+        assert resumed['attempt_id'] == lesson['attempt_id']
+        assert [d['id'] for d in resumed['teaching']['drills'][:6]] == list(range(1, 7))
         stored = (await session.get(LearningAttempt, lesson['attempt_id'])).payload
         assert stored['drills_version'] == grammar_drills.DRILLS_VERSION
 

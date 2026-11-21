@@ -329,3 +329,148 @@ def with_drills(payload: dict, drills: list[dict]) -> dict:
 def has_drills(payload: dict | None) -> bool:
     payload = payload or {}
     return payload.get('drills_version') == DRILLS_VERSION and bool((payload.get('teaching') or {}).get('drills'))
+
+
+# --------------------------------------------------------------------------- local drills
+# Built from the lesson's own examples and mistakes, without AI, so every lesson has a word
+# bank immediately. Ids start at LOCAL_ID_BASE so they never collide with generated drills and
+# stay stable (the same lesson always yields the same drills, so resume works).
+
+LOCAL_ID_BASE = 100
+MAX_ID = LOCAL_ID_BASE + 20
+TOTAL_LIMIT = 10
+
+
+def _diff_span(wrong: str, right: str) -> tuple[list[str], list[str], list[str], list[str]] | None:
+    """(prefix, wrong_span, right_span, suffix) when two sentences differ in one contiguous span."""
+    a, b = tokenize(wrong), tokenize(right)
+    ka, kb = [_token_key(t) for t in a], [_token_key(t) for t in b]
+    start = 0
+    while start < min(len(a), len(b)) and ka[start] == kb[start]:
+        start += 1
+    end_a, end_b = len(a), len(b)
+    while end_a > start and end_b > start and ka[end_a - 1] == kb[end_b - 1]:
+        end_a, end_b = end_a - 1, end_b - 1
+    if end_b == start or end_b - start > 3 or end_a - start > 3:
+        return None
+    return b[:start], a[start:end_a], b[start:end_b], b[end_b:]
+
+
+def local_drills(teaching: dict | None) -> list[dict]:
+    teaching = teaching or {}
+    mistakes = [m for m in teaching.get('mistakes') or [] if isinstance(m, dict)
+                and isinstance(m.get('wrong'), str) and isinstance(m.get('right'), str)]
+    wrong_words = []
+    for mistake in mistakes:
+        span = _diff_span(mistake['wrong'], mistake['right'])
+        if span and span[1]:
+            wrong_words.extend(span[1])
+    drills: list[dict] = []
+
+    examples = [*(teaching.get('examples') or []), *((teaching.get('discovery') or {}).get('examples') or [])]
+    for example in examples:
+        if len([d for d in drills if d['kind'] == 'order']) >= 3:
+            break
+        en, uz = example.get('en'), example.get('uz')
+        if not isinstance(en, str) or not isinstance(uz, str) or not uz.strip():
+            continue
+        words = tokenize(en)
+        if not 3 <= len(words) <= 12 or any(normalize(en) == normalize(d.get('answer', '')) for d in drills):
+            continue
+        keys = {_token_key(w) for w in words}
+        distractors = list(dict.fromkeys(w for w in wrong_words if _token_key(w) not in keys))[:2]
+        note = example.get('note_uz') if isinstance(example.get('note_uz'), str) else ''
+        drills.append(dict(kind='order', translation_uz=' '.join(uz.split()),
+                           tokens=shuffled_tokens(en, distractors, f'local:{en}'),
+                           answer=' '.join(words), alternatives=[],
+                           explanation_uz=note or f'Toʼgʼri tartib: {" ".join(words)}.'))
+
+    for index, mistake in enumerate(mistakes):
+        why = mistake.get('why_uz') if isinstance(mistake.get('why_uz'), str) else ''
+        span = _diff_span(mistake['wrong'], mistake['right'])
+        if index % 2 == 1 and span:
+            prefix, wrong, right, suffix = span
+            if not wrong:
+                continue
+            sentence = ' '.join([*prefix, BLANK, *suffix])
+            if mistake['right'].rstrip()[-1:] in _END_PUNCT:
+                sentence += mistake['right'].rstrip()[-1]
+            # The learner's typical wrong form names the word to change, like Duolingo's "(go)".
+            drills.append(dict(kind='gap', sentence=sentence, answer=' '.join(right), alternatives=[],
+                               hint=f'({" ".join(wrong)})',
+                               explanation_uz=why or f'Toʼgʼri: {mistake["right"]}'))
+        else:
+            options = sorted([mistake['right'], mistake['wrong']], key=lambda o: _token_key(o) + o)
+            drills.append(dict(kind='choose', prompt_uz='Qaysi gap toʼgʼri?', options=options,
+                               answer=mistake['right'], explanation_uz=why or f'Toʼgʼri: {mistake["right"]}'))
+        if len(drills) >= 8:
+            break
+
+    # Easiest first: noticing, then building, then producing the form.
+    order = {'choose': 0, 'order': 1, 'gap': 2}
+    drills.sort(key=lambda d: order[d['kind']])
+    for number, drill in enumerate(drills, LOCAL_ID_BASE + 1):
+        drill['id'] = number
+    return drills
+
+
+def _drill_key(drill: dict) -> str:
+    if drill['kind'] == 'choose':
+        return 'c:' + normalize(drill['answer'])
+    if drill['kind'] == 'order':
+        return 'o:' + normalize(drill['answer'])
+    return 'g:' + normalize(_gap_filled(drill, drill['answer']))
+
+
+def all_drills(payload: dict | None) -> list[dict]:
+    """Generated drills (when ready) plus the lesson's own local drills, deduplicated, capped."""
+    teaching = (payload or {}).get('teaching') or {}
+    generated = list(teaching.get('drills') or []) if has_drills(payload) else []
+    seen = {_drill_key(d) for d in generated}
+    merged = list(generated)
+    for drill in local_drills(teaching):
+        if len(merged) >= TOTAL_LIMIT:
+            break
+        if _drill_key(drill) not in seen:
+            seen.add(_drill_key(drill))
+            merged.append(drill)
+    return merged
+
+
+# --------------------------------------------------------------------------- mastery extras
+MASTERY_EXTRA = 5
+
+
+def _as_question(drill: dict, qid: int) -> dict | None:
+    """A drill as a multiple-choice mastery question (the mastery test UI shows options)."""
+    if drill['kind'] == 'choose':
+        return dict(id=qid, kind='multiple_choice', prompt=drill.get('prompt_uz') or 'Qaysi gap toʼgʼri?',
+                    options=list(drill['options']), answer=drill['answer'], explanation_uz=drill['explanation_uz'],
+                    source_drill=drill['id'])
+    if drill['kind'] == 'gap':
+        wrong = (drill.get('hint') or '').strip().strip('()').strip()
+        options = list(dict.fromkeys(o for o in (drill['answer'], wrong) if o))
+        if len(options) < 2 or normalize(wrong) == normalize(drill['answer']):
+            return None
+        options.sort(key=lambda o: (len(o), o))
+        prompt = drill['sentence'] + (f" {drill['hint']}" if drill.get('hint') else '')
+        return dict(id=qid, kind='multiple_choice', prompt=prompt, options=options, answer=drill['answer'],
+                    explanation_uz=drill['explanation_uz'], source_drill=drill['id'])
+    return None
+
+
+def mastery_extra(payload: dict) -> list[dict]:
+    """Up to five more mastery questions from the topic's drills, unseen ones first; ids follow the lesson's."""
+    seen = set((payload.get('drills') or {}).keys())
+    candidates = sorted(all_drills(payload), key=lambda d: (str(d['id']) in seen, d['id']))
+    base = max((q['id'] for q in payload.get('questions') or []), default=0)
+    prompts = {normalize(q.get('prompt', '')) for q in payload.get('questions') or []}
+    extra = []
+    for drill in candidates:
+        question = _as_question(drill, base + len(extra) + 1)
+        if question and normalize(question['prompt']) not in prompts:
+            prompts.add(normalize(question['prompt']))
+            extra.append(question)
+        if len(extra) >= MASTERY_EXTRA:
+            break
+    return extra

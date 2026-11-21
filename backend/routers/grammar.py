@@ -28,6 +28,8 @@ router = APIRouter(prefix='/api/grammar', tags=['grammar'])
 
 class LessonRequest(BaseModel):
     refresh: bool = False
+    # The learner is starting the mastery test: freeze its extra questions from the drills.
+    mastery: bool = False
 
 
 class GradeRequest(BaseModel):
@@ -49,7 +51,7 @@ class ApplyRequest(BaseModel):
 
 class DrillRequest(BaseModel):
     attempt_id: str = Field(max_length=40)
-    drill_id: int = Field(ge=1, le=grammar_drills.MAX_DRILLS)
+    drill_id: int = Field(ge=1, le=grammar_drills.MAX_ID)
     answer: str = Field(min_length=1, max_length=400)
 
 
@@ -65,7 +67,7 @@ def practice_progress(payload):
                     guided={str(q['id']): bool(records.get(f"guided:{q['id']}", {}).get('passed'))
                             for q in (payload.get('teaching') or {}).get('guided', [])},
                     application=bool(payload.get('application_passed')))
-    drills = (payload.get('teaching') or {}).get('drills') or []
+    drills = grammar_drills.all_drills(payload)
     if drills:
         progress['drills_done'] = {str(d['id']): bool(payload.get('drills', {}).get(str(d['id']), {}).get('passed'))
                                    for d in drills}
@@ -83,6 +85,11 @@ async def owned_attempt(session, user, topic_id, attempt_id):
     return attempt
 
 
+def mastery_questions(payload):
+    """The lesson's five questions plus the drill-based extras frozen when the test began."""
+    return [*payload['questions'], *payload.get('mastery_extra', [])]
+
+
 def public_lesson(attempt):
     payload = attempt.payload
     teaching = deepcopy(payload.get('teaching'))
@@ -90,7 +97,8 @@ def public_lesson(attempt):
         teaching['discovery']['question'] = public_questions([teaching['discovery']['question']])[0]
         teaching['guided'] = public_questions(teaching['guided'])
     if teaching is not None:
-        drills = grammar_drills.public_drills(teaching.pop('drills', None))
+        teaching.pop('drills', None)
+        drills = grammar_drills.public_drills(grammar_drills.all_drills(payload))
         if drills:
             teaching['drills'] = drills
     return dict(attempt_id=attempt.id, topic_id=attempt.topic_id, title=payload['title'],
@@ -101,7 +109,7 @@ def public_lesson(attempt):
                 application_feedback=payload.get('application_feedback'),
                 drills_version=payload.get('drills_version'),
                 drill_feedback={key: value['latest'] for key, value in payload.get('drills', {}).items()},
-                questions=public_questions(payload['questions']))
+                questions=public_questions(mastery_questions(payload)))
 
 
 @router.get('/curriculum')
@@ -140,6 +148,10 @@ async def lesson(topic_id: str, req: LessonRequest, user: User = Depends(get_cur
                     if shared and grammar_drills.has_drills(shared.payload):
                         existing.payload = grammar_drills.with_drills(existing.payload, shared.payload['teaching']['drills'])
                         await session.commit()
+                if (req.mastery and 'mastery_extra' not in existing.payload
+                        and practice_progress(existing.payload)['application']):
+                    existing.payload = {**existing.payload, 'mastery_extra': grammar_drills.mastery_extra(existing.payload)}
+                    await session.commit()
                 return public_lesson(existing)
         # Umumiy keshdan foydalanish: AI chaqiruvini tejaydi
         shared = await session.get(GrammarSharedLesson, topic_id)
@@ -204,7 +216,7 @@ async def drill(topic_id: str, req: DrillRequest, user: User = Depends(get_curre
     async with user_lock(user.id):
         attempt = await owned_attempt(session, user, topic_id, req.attempt_id)
         payload = deepcopy(attempt.payload)
-        item = next((d for d in (payload.get('teaching') or {}).get('drills') or [] if d['id'] == req.drill_id), None)
+        item = next((d for d in grammar_drills.all_drills(payload) if d['id'] == req.drill_id), None)
         if item is None:
             raise HTTPException(404, 'Mashq topilmadi.')
         given = ' '.join(req.answer.split())
@@ -313,7 +325,7 @@ async def grade(topic_id: str, req: GradeRequest, user: User = Depends(get_curre
         progress = practice_progress(attempt.payload)
         if not progress['discovery'] or not all(progress['guided'].values()) or not progress['application']:
             raise HTTPException(409, 'Avval misollar, yordamli mashqlar va o‘z gapingizni yakunlang.')
-        questions = attempt.payload['questions']
+        questions = mastery_questions(attempt.payload)
         if any(not isinstance(req.answers.get(str(q['id'])), str)
                or not req.answers[str(q['id'])].strip() for q in questions):
             raise HTTPException(422, 'Barcha savollarga javob bering.')
@@ -337,7 +349,7 @@ async def grade(topic_id: str, req: GradeRequest, user: User = Depends(get_curre
                       next_topic_id=pending[position + 1] if position + 1 < len(pending) else None)
         attempt.result = result
         await session.flush()
-        await save_test_result(session, user, payload={**attempt.payload, 'title': BY_ID[topic_id]['title']}, user_answers=req.answers)
+        await save_test_result(session, user, payload={**attempt.payload, 'questions': questions, 'title': BY_ID[topic_id]['title']}, user_answers=req.answers)
         await session.commit()
         return result
 
