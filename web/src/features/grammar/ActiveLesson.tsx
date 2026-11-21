@@ -6,6 +6,7 @@ import { IconSpeaker } from '../../components/icons.tsx'
 import { AnswerFeedback } from '../../components/feedback.tsx'
 import '../shared/play.css'
 import { useTts } from '../tts/useTts.ts'
+import { LessonIntro } from './LessonIntro.tsx'
 
 const STEPS = ['Farqni topish', 'Yordamli mashq', 'O‘z gapingiz', 'Mustaqil sinov']
 
@@ -26,6 +27,12 @@ export function ActiveLesson({ lesson, onUpdate, onMastery, initialStage }: {
   const [busy, setBusy] = useState(false)
   const [sheet, setSheet] = useState<GrammarPracticeFeedback | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const introKey = `selfeng-grammar-intro-${lesson.attempt_id}`
+  // A fresh lesson opens with Selfi and the rule cards; resumed lessons go straight on.
+  const [intro, setIntro] = useState(() => {
+    if (initialStage != null || progress.discovery) return false
+    try { return sessionStorage.getItem(introKey) !== 'done' } catch { return true }
+  })
   const tts = useTts()
   useEffect(() => {
     try { sessionStorage.setItem(`selfeng-grammar-sentence-${lesson.attempt_id}`, sentence) }
@@ -74,6 +81,12 @@ export function ActiveLesson({ lesson, onUpdate, onMastery, initialStage }: {
     if (stage === 0) setTimeout(() => document.getElementById('lesson-rule')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50)
     else if (shown.correct) nextGuided()
   }
+  function finishIntro() {
+    try { sessionStorage.setItem(introKey, 'done') } catch { /* show once per visit */ }
+    setIntro(false)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+  if (intro) return <LessonIntro teaching={teaching} title={lesson.title} onDone={finishIntro} />
   const lessonPercent = Math.round(((stage === 1 ? 1 + guidedIndex / Math.max(1, teaching.guided.length) : stage) / 4) * 100)
   return <div className="space-y-5">
     <div className="play-bar" role="progressbar" aria-label="Dars jarayoni" aria-valuenow={lessonPercent} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${Math.max(4, lessonPercent)}%` }} /></div>

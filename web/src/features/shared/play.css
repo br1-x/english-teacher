@@ -47,3 +47,16 @@ a.play-card:active, button.play-card:active { transform: translateY(4px); box-sh
 .play-pop { animation: play-pop .45s cubic-bezier(.2, 1.4, .4, 1) both; }
 @keyframes play-pop { from { opacity: 0; transform: scale(.7) translateY(10px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .play-pop { animation: none; } .play-bar > i { transition: none; } }
+
+/* Lesson intro (Selfi scene + rule cards) */
+.lesson-bubble { position: relative; max-width: 32rem; border: 2px solid var(--surface-border); border-bottom-width: 4px; border-radius: 1.25rem; padding: 1rem 1.25rem; background: var(--color-ink-900); }
+.lesson-bubble::before { content: ""; position: absolute; top: -9px; left: 50%; width: 16px; height: 16px; transform: translateX(-50%) rotate(45deg); background: inherit; border-left: 2px solid var(--surface-border); border-top: 2px solid var(--surface-border); }
+.lesson-scene { border-radius: 1rem; border: 2px dashed color-mix(in srgb, var(--section-accent, var(--color-brand-400)) 45%, transparent); padding: 1rem 1.25rem; background: color-mix(in srgb, var(--section-accent, var(--color-brand-500)) 7%, transparent); }
+.lesson-card { border: 2px solid var(--surface-border); border-bottom-width: 5px; border-radius: 1.5rem; padding: 1.25rem; background: var(--color-ink-900); }
+@media (min-width: 640px) { .lesson-card { padding: 2rem; } }
+.lesson-dot { height: 10px; width: 10px; border-radius: 999px; background: color-mix(in srgb, var(--color-mist-500) 35%, transparent); transition: width .25s ease, background .25s ease; }
+.lesson-dot.is-done { background: var(--color-brand-400); }
+.lesson-dot.is-active { width: 28px; background: var(--section-accent, var(--color-brand-400)); }
+.lesson-chip { border-radius: 999px; border: 2px solid color-mix(in srgb, var(--color-gold-400, #f5b800) 60%, transparent); border-bottom-width: 3px; padding: .25rem .8rem; font-size: .8rem; font-weight: 700; color: var(--color-mist-100); background: color-mix(in srgb, var(--color-gold-400, #f5b800) 14%, transparent); }
+.lesson-mark { border-radius: .3rem; padding: 0 .2rem; color: inherit; background: color-mix(in srgb, var(--color-gold-400, #f5b800) 35%, transparent); }
+@media (prefers-reduced-motion: reduce) { .lesson-dot { transition: none; } }
