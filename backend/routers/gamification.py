@@ -12,6 +12,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from database import get_session
 from deps import get_current_user
 from models import GameScore, User
+from services import certificates, duels
 from services.mistakes import answer_mistake, notebook
 from services.quests import daily_quests
 from services.study_clock import study_day
@@ -102,3 +103,58 @@ async def game_finish(body: GameResult, user: User = Depends(get_current_user),
     await session.commit()
     stats = await _game_stats(session, user.id)
     return {**stats, 'xp_awarded': xp, 'record': body.score > previous and body.score > 0, 'previous_best': previous}
+
+
+class DuelFinish(BaseModel):
+    picks: list[int] = Field(default_factory=list, max_length=duels.ROUNDS)
+
+
+@router.post("/duels", summary="60 soniya dueli yaratish")
+async def duel_create(user: User = Depends(get_current_user), session: AsyncSession = Depends(get_session)) -> dict[str, Any]:
+    duel = await duels.create(session, user)
+    return await duels.public(session, user, duel)
+
+
+@router.get("/duels", summary="Mening duellarim")
+async def duel_list(user: User = Depends(get_current_user), session: AsyncSession = Depends(get_session)) -> dict[str, Any]:
+    rows = await duels.mine(session, user)
+    for duel in rows:
+        await duels.settle(session, duel)
+    await session.commit()
+    return {'duels': [await duels.public(session, user, duel) for duel in rows]}
+
+
+@router.get("/duels/{duel_id}", summary="Duel holati")
+async def duel_get(duel_id: str, user: User = Depends(get_current_user), session: AsyncSession = Depends(get_session)) -> dict[str, Any]:
+    duel = await duels.get_visible(session, user, duel_id)
+    await duels.settle(session, duel)
+    await session.commit()
+    return await duels.public(session, user, duel)
+
+
+@router.post("/duels/{duel_id}/start", summary="Duelni boshlash (bir marta)")
+async def duel_start(duel_id: str, user: User = Depends(get_current_user), session: AsyncSession = Depends(get_session)) -> dict[str, Any]:
+    duel = await duels.get_visible(session, user, duel_id)
+    duel = await duels.start(session, user, duel)
+    return await duels.public(session, user, duel)
+
+
+@router.post("/duels/{duel_id}/finish", summary="Duel natijasini yuborish")
+async def duel_finish(duel_id: str, body: DuelFinish, user: User = Depends(get_current_user),
+                      session: AsyncSession = Depends(get_session)) -> dict[str, Any]:
+    duel = await duels.get_visible(session, user, duel_id)
+    duel = await duels.finish(session, user, duel, body.picks)
+    return await duels.public(session, user, duel)
+
+
+@router.get("/certificates", summary="Sertifikatlarim")
+async def certificate_list(user: User = Depends(get_current_user), session: AsyncSession = Depends(get_session)) -> dict[str, Any]:
+    return {'certificates': await certificates.sync(session, user)}
+
+
+@router.post("/certificates/{certificate_id}/seen", summary="Sertifikat koʼrildi")
+async def certificate_seen(certificate_id: int, user: User = Depends(get_current_user),
+                           session: AsyncSession = Depends(get_session)) -> dict[str, Any]:
+    if not await certificates.mark_seen(session, user, certificate_id):
+        raise HTTPException(404, "Sertifikat topilmadi.")
+    return {'ok': True}

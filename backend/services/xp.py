@@ -17,7 +17,7 @@ FIRST_LEVEL_XP = 100
 LEVEL_STEP_XP = 50
 LABELS = {
     'test': 'Test', 'word': 'Kunlik so‘z', 'daily': 'Kunlik dars yakunlandi', 'writing': 'Writing',
-    'grammar': 'Grammatika mavzusi', 'mistake': 'Xato tuzatildi', 'quest': 'Kunlik vazifa', 'game': '60 soniya o‘yini',
+    'grammar': 'Grammatika mavzusi', 'mistake': 'Xato tuzatildi', 'quest': 'Kunlik vazifa', 'game': '60 soniya o‘yini', 'duel': 'Duel g‘alabasi',
 }
 
 
