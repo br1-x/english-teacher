@@ -12,6 +12,8 @@ function backRoute(pathname: string): { path: string; label: string } | null {
   if (guide) return guide[2]
     ? { path: `/learn/${guide[1]}`, label: ({ listening: 'Listening', reading: 'Reading', writing: 'Writing' } as Record<string, string>)[guide[1]!]! }
     : { path: '/learn', label: 'O‘rganish' }
+  if (pathname.startsWith('/grammar/handbook/')) return { path: '/grammar/handbook', label: 'Qoidalar kitobi' }
+  if (pathname === '/grammar/handbook') return { path: '/grammar', label: 'Grammar' }
   if (['/grammar', '/vocabulary', '/tutor'].some(p => pathname === p || pathname.startsWith(p + '/')))
     return { path: '/learn', label: 'O‘rganish' }
   if (['/writing', '/listening', '/reading', '/grammar-test', '/mistakes', '/game'].some(p => pathname === p || pathname.startsWith(p + '/')))

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import type { ComponentType, SVGProps } from 'react'
-import { IconGrammar, IconTutor, IconVocabulary, IconArrowRight, IconListening, IconReading, IconWriting } from '../../components/icons.tsx'
+import { IconGrammar, IconTutor, IconVocabulary, IconArrowRight, IconListening, IconReading, IconWriting, IconBook } from '../../components/icons.tsx'
 
 interface HubItem {
   path: string
@@ -30,6 +30,15 @@ const ITEMS: HubItem[] = [
     accent: 'text-emerald-300',
     glow: 'bg-emerald-500/8 hover:bg-emerald-500/14',
     iconBg: 'bg-emerald-500/15',
+  },
+  {
+    path: '/grammar/handbook',
+    label: 'Qoidalar kitobi',
+    hint: 'A1 dan C1 gacha barcha grammatika qoidalari: formula, misollar, xatolar. Internetsiz ham ochiladi',
+    Icon: IconBook,
+    accent: 'text-teal-300',
+    glow: 'bg-teal-500/8 hover:bg-teal-500/14',
+    iconBg: 'bg-teal-500/15',
   },
   {
     path: '/vocabulary',

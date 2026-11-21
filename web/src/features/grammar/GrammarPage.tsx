@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
+import { OFFLINE_MESSAGE, SERVER_DOWN_MESSAGE } from '../../api/auth-fetch.ts'
 import { celebrate, notifyProgress } from '../../components/feedback.tsx'
 import { api, type Difficulty, type GrammarCurriculum, type GrammarGrade, type GrammarLesson, type GrammarTopic } from '../../api/client.ts'
 import { Button, Chip, EmptyState, ErrorBox, FIELD_CLASS, Loading, Panel, Segmented } from '../../components/ui.tsx'
@@ -7,15 +8,35 @@ import { AnswerChoices, LearningHero, QuestionMap, StepRail } from '../../compon
 import { IconArrowLeft, IconArrowRight, IconGrammar } from '../../components/icons.tsx'
 import { useAsync } from '../../hooks/useAsync.ts'
 import { ActiveLesson } from './ActiveLesson.tsx'
+import { HandbookList } from './HandbookPage.tsx'
+import { loadHandbook } from './handbook.ts'
+
+const isNetworkError = (message: string) => message === OFFLINE_MESSAGE || message === SERVER_DOWN_MESSAGE
+const HANDBOOK_LINK = 'inline-flex items-center gap-2 rounded-xl border border-line/15 px-4 py-2 text-sm font-medium text-mist-200 transition hover:bg-mist-50/5'
 
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'] as const
 const LEVEL_NAMES = { A1: 'Poydevor', A2: 'Kundalik muloqot', B1: 'Mustaqil fikr', B2: 'Murakkab tuzilmalar', C1: 'Erkin va aniq ifoda' }
 
 export function GrammarPage() {
   const course = useAsync(() => api.grammar.curriculum(), [])
+  // Warm the handbook chunk so the browser's service worker has it for offline use.
+  useEffect(() => { void loadHandbook().catch(() => {}) }, [])
   if (course.state.kind === 'loading') return <Loading label="Grammatika yo‘l xaritangiz yuklanmoqda…" />
-  if (course.state.kind === 'error') return <ErrorBox message={course.state.message} onRetry={course.reload} />
+  if (course.state.kind === 'error') return isNetworkError(course.state.message)
+    ? <OfflineGrammar onRetry={course.reload} />
+    : <ErrorBox message={course.state.message} onRetry={course.reload} />
   return <Course initial={course.state.data} />
+}
+
+function OfflineGrammar({ onRetry }: { onRetry: () => void }) {
+  const book = useAsync(() => loadHandbook(), [])
+  return <div className="space-y-5">
+    <Panel className="flex flex-wrap items-center justify-between gap-3 p-5">
+      <div><p className="font-semibold text-mist-100">Internetsiz rejim</p><p className="mt-1 text-sm text-mist-400">Mashq va testlar uchun internet kerak. Qoidalarni esa hozir oʼqishingiz mumkin.</p></div>
+      <Button variant="outline" onClick={onRetry}>Qayta ulanish</Button>
+    </Panel>
+    {book.state.kind === 'ready' ? <HandbookList topics={book.state.data.topics} compact /> : book.state.kind === 'error' ? <ErrorBox message={book.state.message} onRetry={book.reload} /> : <Loading label="Qoidalar kitobi ochilmoqda…" />}
+  </div>
 }
 
 function Course({ initial }: { initial: GrammarCurriculum }) {
@@ -109,10 +130,11 @@ function Course({ initial }: { initial: GrammarCurriculum }) {
     const answered = lesson?.questions.filter(q => answers[String(q.id)]).length || 0
     const feedback = question && result?.details.find(item => item.id === question.id)
     return <div className="animate-rise mx-auto max-w-5xl space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3"><Button variant="ghost" disabled={saving} onClick={back}><IconArrowLeft className="size-4" />Kursga qaytish</Button><Chip tone="brand">{selected.level} · {LEVEL_NAMES[selected.level]}</Chip></div>
+      <div className="flex flex-wrap items-center justify-between gap-3"><Button variant="ghost" disabled={saving} onClick={back}><IconArrowLeft className="size-4" />Kursga qaytish</Button><div className="flex flex-wrap items-center gap-2"><Link to={`/grammar/handbook/${selected.id}`} className={HANDBOOK_LINK}>Qoidani oʼqish</Link><Chip tone="brand">{selected.level} · {LEVEL_NAMES[selected.level]}</Chip></div></div>
       <div className="lesson-heading"><p className="eyebrow text-brand-300">Grammar studio / {String(selected.order + 1).padStart(2, '0')}-dars</p><h2>{selected.title}</h2><p>{teaching?.objective_uz || 'Misoldagi farqni toping, yordam bilan mashq qiling va o‘z fikringizni ifodalang.'}</p></div>
       {loading && <Panel className="p-6"><Loading label="Siz uchun qoida, misollar va yangi sinov tayyorlanmoqda…" /><p className="pb-4 text-center text-xs text-mist-500">Dars tayyor bo‘lgach avtomatik ochiladi.</p></Panel>}
       {error && <ErrorBox message={error} onRetry={!lesson ? () => void load(selected.id) : undefined} />}
+      {error && isNetworkError(error) && <p className="text-sm text-mist-400">Mashq qilish uchun internet kerak. <Link to={`/grammar/handbook/${selected.id}`} className="text-brand-300 underline">Qoidani oflayn oʼqing</Link></p>}
       {lesson && <>
         {phase !== 2 && <ActiveLesson key={lesson.attempt_id} lesson={lesson} initialStage={learningStage} onUpdate={updated => setLesson(current => current?.attempt_id === updated.attempt_id ? updated : current)} onMastery={() => setPhase(2)} />}
         {phase === 2 && question && <>
@@ -136,7 +158,7 @@ function Course({ initial }: { initial: GrammarCurriculum }) {
   return <div className="animate-rise space-y-7">
     <LearningHero eyebrow="Grammar studio" title="Qoidani yodlamang. Uni ishlating." description="Misoldan qoidani o‘zingiz toping. Yordam bilan mashq qiling, o‘z gapingizni tuzing va yordamsiz sinovdan o‘ting. Har javobingizdan keyin keyingi qadam aniq bo‘ladi."
       aside={<span className="learning-orbit" aria-hidden="true"><IconGrammar className="size-10" /></span>}>
-      <div className="flex flex-wrap items-center gap-4">{next && <Button onClick={() => open(next)}>{course.completed > 0 ? 'O‘qishni davom ettirish' : 'Birinchi darsni boshlash'}<IconArrowRight className="size-4" /></Button>}<span className="text-sm text-mist-400">{next?.title || 'Barcha mavzular yakunlangan!'}</span></div>
+      <div className="flex flex-wrap items-center gap-4">{next && <Button onClick={() => open(next)}>{course.completed > 0 ? 'O‘qishni davom ettirish' : 'Birinchi darsni boshlash'}<IconArrowRight className="size-4" /></Button>}<Link to="/grammar/handbook" className={HANDBOOK_LINK}>Qoidalar kitobi</Link><span className="text-sm text-mist-400">{next?.title || 'Barcha mavzular yakunlangan!'}</span></div>
     </LearningHero>
     <div className="learning-stats"><div><span>Hozirgi darajangiz</span><strong>{course.level}</strong></div><div><span>O‘zlashtirilgan darslar</span><strong>{course.completed}<small> / {course.total}</small></strong></div><div><span>Kursdagi o‘sish</span><strong>{Math.round(course.completed / course.total * 100)}<small>%</small></strong></div></div>
     <section className="space-y-5" aria-label="Grammatika kursi">
