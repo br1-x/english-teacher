@@ -101,7 +101,6 @@ export function ActiveLesson({ lesson, onUpdate, onMastery, initialStage }: {
       {progress.application && <div className="space-y-3"><p className="text-sm text-ok-400">Qoidani o‘z gapingizda qo‘lladingiz. Endi yordamsiz tekshiramiz.</p><Button onClick={onMastery}>5 savollik mustaqil sinov →</Button></div>}
     </Panel>}
     {error && <ErrorBox message={error} />}
-    {/* Portaled: the page-transition wrapper keeps a transform, which would un-fix the sheet. */}
     {sheet && <AnswerFeedback status={sheet.correct ? 'correct' : 'wrong'}
       title={stage === 0 && !sheet.correct ? 'Yaqin keldingiz!' : undefined}
       detail={<>{!sheet.correct && <b className="block">Toʼgʼri javob: {sheet.answer}</b>}{sheet.explanation_uz}</>}
