@@ -33,6 +33,7 @@ from services import placement
 from services.daily_vocabulary import user_lock
 from schemas import (
     ProfileUpdate,
+    BeginnerStart,
     DiagnosticSectionResult,
     DiagnosticTestResponse,
     ExamDateUpdate,
@@ -130,6 +131,33 @@ async def create_diagnostic(req: PlacementRequest, user: User = Depends(get_curr
     async with user_lock(user.id):
         attempt = await placement.prepare(session, user, req.level, req.listening_count, req.refresh)
         return placement.public_test(attempt)
+
+
+BEGINNER_BAND = 1.0
+BEGINNER_FOCUS = ['grammar', 'reading', 'listening']
+
+
+@router.post('/beginner', response_model=OnboardingStatus, summary="Testsiz, 0 dan boshlash")
+async def start_from_zero(req: BeginnerStart, user: User = Depends(get_current_user),
+                          session: AsyncSession = Depends(get_session)) -> OnboardingStatus:
+    """
+    Umuman bilmaydigan o'quvchi diagnostikasiz A1 dan boshlaydi.
+
+    Daraja klientdan olinmaydi: bu yo'l faqat A1 ni o'rnatadi. Aniq daraja
+    keyin Profildagi diagnostika orqali o'lchanadi.
+    """
+    async with user_lock(user.id):
+        apply_goal_settings(user, req)
+        try:
+            user = await complete_onboarding(
+                session, user, name=req.name, target_band=req.target_band,
+                daily_study_minutes=req.daily_study_minutes, estimated_band=BEGINNER_BAND,
+                level='A1', weak_skills=BEGINNER_FOCUS, exam_date=user.exam_date)
+        except ValueError as exc:
+            raise HTTPException(status_code=409, detail=str(exc)) from exc
+        await session.commit()
+        logger.info("Onboarding 0 dan: %s — A1, testsiz", user.name)
+        return _status(user)
 
 
 @router.get('/diagnostic', response_model=DiagnosticTestResponse, deprecated=True)

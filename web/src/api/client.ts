@@ -812,6 +812,10 @@ export const api = {
         '/api/onboarding/profile', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }),
     status: () => get<OnboardingStatus>('/api/onboarding/status'),
     diagnostic: (body: { level: Difficulty; listening_count: 5 | 10; refresh?: boolean }) => post<DiagnosticTest>('/api/onboarding/diagnostic', body),
+    /** Diagnostikasiz boshlash: server darajani A1 qilib, boshlang‘ich reja tuzadi. */
+    beginner: (body: { name: string; target_band: number; daily_study_minutes: number; exam_date: string | null
+      goal_type?: 'ielts' | 'english'; goal_days?: number; target_level?: Difficulty }) =>
+      post<OnboardingStatus>('/api/onboarding/beginner', body),
     /**
      * Profil + javoblarni yuboradi va shaxsiy rejani oladi.
      *

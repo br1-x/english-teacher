@@ -956,6 +956,22 @@ class ProfileUpdate(ExamDateMixin, GoalSettings):
         return value.strip()
 
 
+class BeginnerStart(ExamDateMixin, GoalSettings):
+    """Diagnostikasiz, 0 dan boshlash: faqat profil, daraja server tomonda A1."""
+
+    name: str = Field(..., min_length=1, max_length=64)
+    exam_date: dt.date | None = None
+    target_band: float = Field(..., ge=1.0, le=9.0)
+    daily_study_minutes: int = Field(..., ge=15, le=480)
+
+    @field_validator('name')
+    @classmethod
+    def _clean_name(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError('Ismingizni kiriting.')
+        return value.strip()
+
+
 class OnboardingRequest(ExamDateMixin, GoalSettings):
     """
     Onboardingni yakunlash so'rovi: profil + diagnostika javoblari.
