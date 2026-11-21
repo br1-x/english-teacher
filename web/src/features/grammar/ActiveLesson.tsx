@@ -39,6 +39,7 @@ export function ActiveLesson({ lesson, onUpdate, onMastery, initialStage }: {
     if (initialStage != null || progress.discovery) return false
     try { return sessionStorage.getItem(introKey) !== 'done' } catch { return true }
   })
+  const [introSeen, setIntroSeen] = useState(() => { try { return sessionStorage.getItem(introKey) === 'done' } catch { return false } })
   const drills = teaching.drills ?? []
   // Drills (steps 3–5) run before the own-sentence step; they are optional and never gate mastery.
   const [drillsOpen, setDrillsOpen] = useState(() => !progress.application && drills.some(d => !progress.drills_done?.[String(d.id)]))
@@ -98,10 +99,10 @@ export function ActiveLesson({ lesson, onUpdate, onMastery, initialStage }: {
   }
   function finishIntro() {
     try { sessionStorage.setItem(introKey, 'done') } catch { /* show once per visit */ }
-    setIntro(false)
+    setIntro(false); setIntroSeen(true)
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
-  if (intro) return <LessonIntro teaching={teaching} title={lesson.title} onDone={finishIntro} />
+  if (intro) return <LessonIntro lesson={lesson} onDone={finishIntro} onDrill={(id, result) => drillProgress(result.progress, id, result)} />
   const lessonPercent = Math.round(((stage === 1 ? 1 + guidedIndex / Math.max(1, teaching.guided.length) : stage === 2 && drillsOpen ? 2 + drillFraction * 0.7 : stage === 2 && progress.application ? 2.9 : stage === 2 && drills.length ? 2.7 : stage) / 4) * 100)
   if (finished) return <LessonFinish lesson={lesson} onMastery={onMastery} />
   return <div className="space-y-5">
@@ -114,7 +115,8 @@ export function ActiveLesson({ lesson, onUpdate, onMastery, initialStage }: {
         {!feedback && <div className="space-y-3"><p className="text-xs text-mist-500">Bu taxmin uchun ball kamaymaydi. Farqni topib ko‘ring.</p><Button disabled={!choice} loading={busy} onClick={() => void check()}>Taxminimni tekshirish</Button></div>}
         {feedback && !sheet && <Feedback feedback={feedback} />}
       </Panel>
-      {progress.discovery && <div id="lesson-rule" className="scroll-mt-24"><Panel className="space-y-5 p-5 sm:p-8"><p className="eyebrow text-brand-300">Endi farqning sababini ko‘ramiz</p><h3 className="text-xl font-semibold text-mist-50">Siz topgan qoida</h3><p className="text-base leading-8 text-mist-300">{teaching.usage_uz}</p><div className="formula-card"><span>Gap tuzilishi</span><p>{teaching.formula}</p></div><RuleDetails teaching={teaching} /><details className="rounded-xl border border-line/10 p-4"><summary className="text-sm font-medium text-mist-300">Yana misollar va odatiy xatolar</summary><div className="mt-5 space-y-4">{teaching.examples.map((item,index) => <div key={index} className="example-card"><p className="text-base text-mist-100">{item.en}</p><p className="mt-2 text-sm text-mist-500">{item.uz}</p><p className="mt-3 text-xs leading-6 text-brand-200">{item.note_uz}</p></div>)}{teaching.mistakes.map((item,index) => <div key={index} className="mistake-card"><p className="text-sm text-danger-400">✕ {item.wrong}</p><p className="mt-2 text-sm text-ok-400">✓ {item.right}</p><p className="mt-3 text-sm leading-7 text-mist-400">{item.why_uz}</p></div>)}{teaching.compare && <div className="lesson-note space-y-3"><p className="text-sm font-semibold text-mist-100">Solishtiring: {teaching.compare.topic}</p><p className="text-sm leading-7 text-mist-300">{teaching.compare.explanation_uz}</p>{teaching.compare.examples.map((item, index) => <p key={index} className="text-sm text-mist-200">{item.en} <span className="text-mist-500">— {item.uz}</span></p>)}</div>}</div></details>{teaching.ielts_tip_uz && <div className="rounded-xl border border-brand-500/25 bg-brand-500/8 p-4"><p className="eyebrow text-brand-300">IELTS maslahati</p><p className="mt-2 text-sm leading-7 text-mist-200">{teaching.ielts_tip_uz}</p></div>}<Button onClick={() => move(1)}>Birga mashq qilamiz →</Button></Panel></div>}
+      {progress.discovery && introSeen && <div id="lesson-rule" className="scroll-mt-24 space-y-4"><details className="rounded-2xl border border-line/15 p-4"><summary className="cursor-pointer text-sm font-semibold text-mist-200">📘 Qoidani yana bir koʼrish</summary><div className="mt-4"><RuleDetails teaching={teaching} /></div></details><Button className="w-full" onClick={() => move(1)}>Birga mashq qilamiz →</Button></div>}
+      {progress.discovery && !introSeen && <div id="lesson-rule" className="scroll-mt-24"><Panel className="space-y-5 p-5 sm:p-8"><p className="eyebrow text-brand-300">Endi farqning sababini ko‘ramiz</p><h3 className="text-xl font-semibold text-mist-50">Siz topgan qoida</h3><p className="text-base leading-8 text-mist-300">{teaching.usage_uz}</p><div className="formula-card"><span>Gap tuzilishi</span><p>{teaching.formula}</p></div><RuleDetails teaching={teaching} /><details className="rounded-xl border border-line/10 p-4"><summary className="text-sm font-medium text-mist-300">Yana misollar va odatiy xatolar</summary><div className="mt-5 space-y-4">{teaching.examples.map((item,index) => <div key={index} className="example-card"><p className="text-base text-mist-100">{item.en}</p><p className="mt-2 text-sm text-mist-500">{item.uz}</p><p className="mt-3 text-xs leading-6 text-brand-200">{item.note_uz}</p></div>)}{teaching.mistakes.map((item,index) => <div key={index} className="mistake-card"><p className="text-sm text-danger-400">✕ {item.wrong}</p><p className="mt-2 text-sm text-ok-400">✓ {item.right}</p><p className="mt-3 text-sm leading-7 text-mist-400">{item.why_uz}</p></div>)}{teaching.compare && <div className="lesson-note space-y-3"><p className="text-sm font-semibold text-mist-100">Solishtiring: {teaching.compare.topic}</p><p className="text-sm leading-7 text-mist-300">{teaching.compare.explanation_uz}</p>{teaching.compare.examples.map((item, index) => <p key={index} className="text-sm text-mist-200">{item.en} <span className="text-mist-500">— {item.uz}</span></p>)}</div>}</div></details>{teaching.ielts_tip_uz && <div className="rounded-xl border border-brand-500/25 bg-brand-500/8 p-4"><p className="eyebrow text-brand-300">IELTS maslahati</p><p className="mt-2 text-sm leading-7 text-mist-200">{teaching.ielts_tip_uz}</p></div>}<Button onClick={() => move(1)}>Birga mashq qilamiz →</Button></Panel></div>}
     </>}
     {stage === 1 && <Panel className="space-y-6 p-5 sm:p-8"><div><p className="eyebrow text-brand-300">02 / Yordam bilan qo‘llang · {guidedIndex + 1}/{teaching.guided.length}</p><h3 className="mt-3 text-xl font-semibold text-mist-50">{guidedIndex === 0 ? 'Birinchi misolni birga yechamiz' : 'Endi kamroq yordam bilan'}</h3><p className="mt-3 text-sm leading-7 text-mist-400">Adashsangiz, sababini tushuntiramiz. Bu mashq yakuniy ballga qo‘shilmaydi.</p></div>
       <p className="ex-prompt">{question.prompt}</p><ChoiceTiles name={question.prompt} options={question.options} value={choice} disabled={busy || Boolean(progress.guided[String(question.id)])} onChange={setGuidedChoice} />
@@ -175,7 +177,7 @@ function LessonFinish({ lesson, onMastery }: { lesson: GrammarLesson; onMastery:
       { label: 'Mukofot', value: `+${TOPIC_XP}`, emoji: '⚡', color: 'var(--color-gold-400, #f5b800)' },
     ]}>
     {perfect && <p><span className="lesson-badge">🏅 Mukammal dars</span></p>}
-    <p className="text-sm text-mist-400">+{TOPIC_XP} XP mustaqil sinovdan oʼtganda qoʼshiladi. Endi 5 savollik mustaqil sinov. Uni topshirsangiz, mavzu oʼzlashtirilgan hisoblanadi.</p>
+    <p className="text-sm text-mist-400">+{TOPIC_XP} XP mustaqil sinovdan oʼtganda qoʼshiladi. Endi mustaqil sinov: darsdagi va mashqlardagi savollar aralash keladi. Uni topshirsangiz, mavzu oʼzlashtirilgan hisoblanadi.</p>
     <Button className="w-full" onClick={onMastery}>Mustaqil sinovni boshlash →</Button>
   </ResultScreen>
 }

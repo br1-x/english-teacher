@@ -1,0 +1,25 @@
+/* Selfi conversation lesson: varied entrances so consecutive turns do not look the same. */
+.sl-scene { position: relative; display: grid; place-items: center; padding-top: .5rem; }
+.sl-scene-mascot { position: absolute; right: max(0px, calc(50% - 170px)); bottom: -8px; }
+.sl-count { display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; margin-right: .5rem; border-radius: 999px; font-size: .75rem; font-weight: 800; color: var(--color-brand-100); background: color-mix(in srgb, var(--section-accent, var(--color-brand-500)) 40%, transparent); vertical-align: middle; }
+.sl-summary-item { border-bottom: 2px dashed var(--surface-border); padding-bottom: 1.25rem; }
+.sl-summary-item:last-of-type { border-bottom: 0; }
+
+.sl-in-rise { animation: sl-rise .35s ease-out both; }
+.sl-in-left { animation: sl-left .35s ease-out both; }
+.sl-in-right { animation: sl-right .35s ease-out both; }
+.sl-in-pop { animation: sl-pop .35s cubic-bezier(.2,1.4,.4,1) both; }
+@keyframes sl-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes sl-left { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
+@keyframes sl-right { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+@keyframes sl-pop { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
+
+.sl-chip { animation: sl-pop .4s cubic-bezier(.2,1.4,.4,1) both; }
+.sl-strike { position: relative; display: inline-block; }
+.sl-strike::after { content: ""; position: absolute; left: 0; top: 52%; height: 2px; width: 100%; background: currentColor; transform-origin: left; animation: sl-strike .5s .35s ease-out both; }
+.sl-fix { animation: sl-rise .4s .8s ease-out both; }
+@keyframes sl-strike { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .sl-in-rise, .sl-in-left, .sl-in-right, .sl-in-pop, .sl-chip, .sl-fix, .sl-strike::after { animation: none; }
+}
