@@ -24,6 +24,7 @@ import { lazy, Suspense, useEffect, type ComponentType, type ReactNode } from 'r
 import { BrowserRouter, Link, Navigate, Route, Routes, useNavigate } from 'react-router-dom'
 import { setDeepLinkNavigator } from './native.ts'
 import { OpenInAppBanner } from './components/OpenInAppBanner.tsx'
+import { InstallIosBanner } from './components/InstallIosBanner.tsx'
 
 import { api } from './api/client.ts'
 import { DEFAULT_PATH, NAV_ITEMS } from './app/nav.ts'
@@ -224,5 +225,5 @@ function DeepLinkBridge() {
 }
 
 export default function App() {
-  return <BrowserRouter><DeepLinkBridge /><OpenInAppBanner /><ConnectivityBanner /><AuthGate><LearnerApp /></AuthGate></BrowserRouter>
+  return <BrowserRouter><DeepLinkBridge /><OpenInAppBanner /><InstallIosBanner /><ConnectivityBanner /><AuthGate><LearnerApp /></AuthGate></BrowserRouter>
 }
