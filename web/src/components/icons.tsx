@@ -1,440 +1,409 @@
 /**
- * Ikonalar — qo'lda yozilgan inline SVG.
+ * Icons — hand-written inline SVG, no icon package.
  *
- * Nega `lucide-react` kabi paket emas? Ilova to'liq lokal ishlashi kerak
- * va har bir qo'shimcha bog'liqlik Docker build'ini ham, `npm ci` ni ham
- * sekinlashtiradi. Bu yerdagi 20 ta ikona uchun bitta paket ortiqcha.
- *
- * Uslub YAGONA bo'lishi kerak (aks holda menyu "yig'ilgan" ko'rinmaydi):
- *   - 24x24 ko'rinish maydoni
- *   - `stroke="currentColor"` — rangni ota-elementdan oladi
- *   - 1.75 qalinlik, yumaloq uchlar
- * Shuning uchun hammasi `Icon` qobig'i orqali chiziladi.
+ * Two families share the same 24x24 box and props:
+ *   - Glyphs (check, arrows, play, menu …) use `currentColor` with a bold 2.4 stroke,
+ *     so they follow the surrounding text colour inside buttons and links.
+ *   - Toy icons (subjects, streak, goals …) are colourful filled illustrations with a
+ *     soft highlight, Duolingo-style. They keep their own palette wherever they are used.
  */
 
-import type { SVGProps } from 'react'
+import type { ReactNode, SVGProps } from 'react'
 
 type IconProps = SVGProps<SVGSVGElement>
 
-/** Umumiy qobiq — barcha ikonalar shu orqali chiziladi (uslub bir xil bo'lsin). */
+const C = {
+  green: '#58cc02', greenDark: '#46a302', greenLight: '#89e219',
+  blue: '#1cb0f6', blueDark: '#1899d6', blueLight: '#84d8ff',
+  purple: '#ce82ff', purpleDark: '#a568cc',
+  red: '#ff4b4b', redDark: '#ea2b2b',
+  gold: '#ffc800', goldDark: '#e5a400',
+  orange: '#ff9600', orangeDark: '#e08500',
+  white: '#ffffff', ink: '#3c3c3c', grey: '#afafaf', greyLight: '#e5e5e5',
+}
+
+/** Glyph wrapper: stroke icons that take the text colour. */
 function Icon({ children, ...props }: IconProps) {
   return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.75}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      {...props}
-    >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.4}
+      strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
       {children}
     </svg>
   )
 }
 
+/** Toy wrapper: filled, colourful, no stroke. */
+function Toy({ children, ...props }: IconProps & { children: ReactNode }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" {...props} fill="none" stroke="none">
+      {children}
+    </svg>
+  )
+}
+
+const Shine = ({ d }: { d: string }) => <path d={d} fill={C.white} opacity={0.45} />
+
 /* =============================================================================
- *  Bo'limlar (sidebar)
+ *  Subjects
  * ========================================================================== */
 
-/** Repetitor — bitiruv qalpog'i. */
+/** Tutor — graduation cap. */
 export function IconTutor(props: IconProps) {
   return (
-    <Icon {...props}>
-      <path d="M12 4 2 9l10 5 10-5-10-5Z" />
-      <path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5" />
-      <path d="M22 9v5" />
-    </Icon>
+    <Toy {...props}>
+      <path d="M6 11.5v4.3c0 1.8 2.7 3.2 6 3.2s6-1.4 6-3.2v-4.3l-6 3-6-3Z" fill={C.purpleDark} />
+      <path d="M12 3.5 1.5 8.8 12 14.1l10.5-5.3L12 3.5Z" fill={C.purple} />
+      <Shine d="M12 5.2 5.4 8.6l1.4.7L12 6.6Z" />
+      <path d="M21 9.3v5.2" stroke={C.gold} strokeWidth={1.8} strokeLinecap="round" />
+      <circle cx="21" cy="15.4" r="1.5" fill={C.gold} />
+    </Toy>
   )
 }
 
-/** Listening — quloqchin. */
+/** Listening — headphones. */
 export function IconListening(props: IconProps) {
   return (
-    <Icon {...props}>
-      <path d="M4 14v-2a8 8 0 0 1 16 0v2" />
-      <path d="M4 14h2.5a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-5Z" />
-      <path d="M20 14h-2.5a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1H19a1 1 0 0 0 1-1v-5Z" />
-    </Icon>
+    <Toy {...props}>
+      <path d="M3.5 14v-2a8.5 8.5 0 0 1 17 0v2" stroke={C.blueDark} strokeWidth={2.6} strokeLinecap="round" />
+      <rect x="2.5" y="12.5" width="6" height="8.5" rx="2.6" fill={C.blue} />
+      <rect x="15.5" y="12.5" width="6" height="8.5" rx="2.6" fill={C.blue} />
+      <Shine d="M4.2 14.2a1 1 0 0 1 2 0v3.2a1 1 0 0 1-2 0Z" />
+      <Shine d="M17.2 14.2a1 1 0 0 1 2 0v3.2a1 1 0 0 1-2 0Z" />
+    </Toy>
   )
 }
 
-/** Reading — ochiq kitob. */
+/** Reading — open book. */
 export function IconReading(props: IconProps) {
   return (
-    <Icon {...props}>
-      <path d="M12 6.5C10.5 5 8.5 4.5 5.5 4.5A1.5 1.5 0 0 0 4 6v11.5a1.5 1.5 0 0 0 1.5 1.5c3 0 5 .5 6.5 2 1.5-1.5 3.5-2 6.5-2a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5c-3 0-5 .5-6.5 2Z" />
-      <path d="M12 6.5v15" />
-    </Icon>
+    <Toy {...props}>
+      <path d="M12 6.5C9.6 4.8 6.3 4.2 2.5 4.6v14c3.8-.4 7.1.2 9.5 1.9Z" fill={C.red} />
+      <path d="M12 6.5c2.4-1.7 5.7-2.3 9.5-1.9v14c-3.8-.4-7.1.2-9.5 1.9Z" fill={C.redDark} />
+      <path d="M5 8.2c1.8-.1 3.4.2 4.7.9M5 11.4c1.8-.1 3.4.2 4.7.9M14.3 9.1c1.3-.7 2.9-1 4.7-.9" stroke={C.white} strokeWidth={1.3} strokeLinecap="round" opacity={0.75} />
+    </Toy>
   )
 }
 
-/** Grammar — "A" harfi va tag chizig'i. */
+/** Grammar — letter block. */
 export function IconGrammar(props: IconProps) {
   return (
-    <Icon {...props}>
-      <path d="M6 18 12 5l6 13" />
-      <path d="M8.5 13.5h7" />
-      <path d="M5 21.5h14" />
-    </Icon>
+    <Toy {...props}>
+      <rect x="3" y="4" width="18" height="17" rx="4.5" fill={C.greenDark} />
+      <rect x="3" y="3" width="18" height="15.5" rx="4.5" fill={C.green} />
+      <path d="M8.4 15 12 6.3 15.6 15M9.7 12h4.6" stroke={C.white} strokeWidth={2.3} strokeLinecap="round" strokeLinejoin="round" />
+    </Toy>
   )
 }
 
-/** Vocabulary — ustma-ust kartochkalar (flashcard). */
+/** Vocabulary — stacked word cards. */
 export function IconVocabulary(props: IconProps) {
   return (
-    <Icon {...props}>
-      <rect x="3" y="7" width="14" height="14" rx="2.5" />
-      <path d="M7 4.5h11A2.5 2.5 0 0 1 20.5 7v11" />
-      <path d="M7 12.5h6" />
-      <path d="M7 16.5h4" />
-    </Icon>
+    <Toy {...props}>
+      <rect x="6.5" y="2.5" width="14" height="15" rx="3.2" fill={C.goldDark} transform="rotate(8 13.5 10)" />
+      <rect x="3.5" y="5.5" width="14" height="15.5" rx="3.2" fill={C.gold} />
+      <path d="M7 10.5h7M7 14h4.5" stroke={C.white} strokeWidth={2} strokeLinecap="round" />
+      <Shine d="M5.3 7.4a1 1 0 0 1 1-1h2.2a.7.7 0 0 1 0 1.4H6.7a1 1 0 0 1-1.4-.4Z" />
+    </Toy>
   )
 }
 
-/** Writing — qalam va chiziq. */
+/** Writing — pencil. */
 export function IconWriting(props: IconProps) {
   return (
-    <Icon {...props}>
-      <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z" />
-      <path d="M14.5 5.5l3 3" />
-      <path d="M4 22h16" />
-    </Icon>
+    <Toy {...props}>
+      <path d="m15.2 3.8 5 5L9 20H4v-5Z" fill={C.orange} />
+      <path d="m17.7 6.3 2.5 2.5L9 20H6.5Z" fill={C.orangeDark} />
+      <path d="m15.2 3.8 1.6-1.6a1.8 1.8 0 0 1 2.5 0l2.5 2.5a1.8 1.8 0 0 1 0 2.5l-1.6 1.6Z" fill={C.red} />
+      <path d="M4 15v5h5Z" fill="#ffd8a8" />
+      <path d="M4 18.3V20h1.7Z" fill={C.ink} />
+    </Toy>
   )
 }
 
 /* =============================================================================
- *  Interfeys
+ *  Progress and motivation
  * ========================================================================== */
 
-/** Streak — olov. */
+/** Streak — flame. */
 export function IconFlame(props: IconProps) {
   return (
-    <Icon {...props}>
-      <path d="M12 2.5c2.5 3 5.5 5.5 5.5 9.5a5.5 5.5 0 0 1-11 0c0-1.8.8-3.2 1.8-4.4" />
-      <path d="M12 21a3 3 0 0 0 3-3c0-1.5-1-2.4-1.8-3.3-.5.9-1.2 1.3-1.7 1.3-.8 0-1.5-.7-1.5-1.7-1 1-1.5 2-1.5 3.2A3 3 0 0 0 12 21Z" />
-    </Icon>
+    <Toy {...props}>
+      <path d="M12 1.8c3.4 3.4 7 6.6 7 11.6a7 7 0 0 1-14 0c0-2.5 1.1-4.4 2.5-6 .3 1.8 1.2 3 2.4 3.3C10 7.4 10.6 4.4 12 1.8Z" fill={C.orange} />
+      <path d="M12 22a4 4 0 0 0 4-4c0-2-1.4-3.3-2.5-4.6-.6 1.2-1.5 1.8-2.3 1.8-1 0-1.9-.9-1.9-2.2C8 14.3 8 15.8 8 18a4 4 0 0 0 4 4Z" fill={C.gold} />
+      <Shine d="M8.6 10.6c.5-.9 1.1-1.6 1.6-2.1-.2.9-.2 1.8 0 2.6-.6.1-1.1 0-1.6-.5Z" />
+    </Toy>
   )
 }
 
-/** Maqsad — nishon. */
+/** Goal — target. */
 export function IconTarget(props: IconProps) {
   return (
-    <Icon {...props}>
-      <circle cx="12" cy="12" r="8.5" />
-      <circle cx="12" cy="12" r="4.5" />
-      <circle cx="12" cy="12" r="1" fill="currentColor" />
-    </Icon>
+    <Toy {...props}>
+      <circle cx="12" cy="12" r="10" fill={C.red} />
+      <circle cx="12" cy="12" r="7" fill={C.white} />
+      <circle cx="12" cy="12" r="4.3" fill={C.red} />
+      <circle cx="12" cy="12" r="1.8" fill={C.white} />
+    </Toy>
   )
 }
 
-/** Vaqt / kunlik me'yor. */
+/** Daily time. */
 export function IconClock(props: IconProps) {
   return (
-    <Icon {...props}>
-      <circle cx="12" cy="12" r="8.5" />
-      <path d="M12 7.5V12l3 2" />
-    </Icon>
+    <Toy {...props}>
+      <circle cx="12" cy="12.8" r="9.5" fill={C.blueDark} />
+      <circle cx="12" cy="12" r="9.5" fill={C.blue} />
+      <circle cx="12" cy="12" r="6.8" fill={C.white} />
+      <path d="M12 8v4.2l2.8 1.8" stroke={C.ink} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+    </Toy>
   )
 }
 
-/** Tasdiqlangan qadam / to'g'ri javob. */
+/** Statistics — bar chart. */
+export function IconChart(props: IconProps) {
+  return (
+    <Toy {...props}>
+      <rect x="3" y="12" width="5" height="9" rx="1.8" fill={C.blue} />
+      <rect x="9.5" y="7" width="5" height="14" rx="1.8" fill={C.green} />
+      <rect x="16" y="3" width="5" height="18" rx="1.8" fill={C.purple} />
+      <Shine d="M10.6 8.4h1v4h-1Z" />
+    </Toy>
+  )
+}
+
+/** Growth — rising arrow. */
+export function IconTrendUp(props: IconProps) {
+  return (
+    <Toy {...props}>
+      <path d="m3 17 6-6 4 4 7.5-7.5" stroke={C.greenDark} strokeWidth={3.4} strokeLinecap="round" strokeLinejoin="round" />
+      <path d="m3 16 6-6 4 4 7.5-7.5" stroke={C.green} strokeWidth={3.4} strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M14.5 5.5h6.5V12Z" fill={C.green} stroke={C.green} strokeWidth={1.4} strokeLinejoin="round" />
+    </Toy>
+  )
+}
+
+/** Sparkle — AI / new. */
+export function IconSparkle(props: IconProps) {
+  return (
+    <Toy {...props}>
+      <path d="M10 2.5c.7 4 2.5 5.8 6.5 6.5-4 .7-5.8 2.5-6.5 6.5-.7-4-2.5-5.8-6.5-6.5 4-.7 5.8-2.5 6.5-6.5Z" fill={C.gold} />
+      <path d="M18 13c.4 2.3 1.4 3.3 3.5 3.6-2.1.4-3.1 1.4-3.5 3.6-.4-2.2-1.4-3.2-3.5-3.6 2.1-.3 3.1-1.3 3.5-3.6Z" fill={C.orange} />
+      <circle cx="4.5" cy="18.5" r="1.6" fill={C.purple} />
+    </Toy>
+  )
+}
+
+/** Idea / tip. */
+export function IconLightbulb(props: IconProps) {
+  return (
+    <Toy {...props}>
+      <path d="M12 2a7 7 0 0 0-4.2 12.6c.8.6 1.2 1.4 1.2 2.4h6c0-1 .4-1.8 1.2-2.4A7 7 0 0 0 12 2Z" fill={C.gold} />
+      <rect x="9" y="17" width="6" height="2.4" rx="1" fill={C.grey} />
+      <rect x="10" y="19.6" width="4" height="2.2" rx="1" fill={C.ink} opacity={0.6} />
+      <Shine d="M8.4 6.6a4 4 0 0 1 2.6-2.2c.5-.1.7.6.2.8a3 3 0 0 0-1.9 1.8c-.2.5-1 .2-.9-.4Z" />
+    </Toy>
+  )
+}
+
+/** Book / rules. */
+export function IconBook(props: IconProps) {
+  return (
+    <Toy {...props}>
+      <path d="M5 3.5A1.5 1.5 0 0 1 6.5 2H19v17H6.5A1.5 1.5 0 0 0 5 20.5Z" fill={C.blue} />
+      <path d="M5 20.5A1.5 1.5 0 0 1 6.5 19H19v3H6.5A1.5 1.5 0 0 1 5 20.5Z" fill={C.greyLight} />
+      <rect x="9" y="5.5" width="7" height="3" rx="1.2" fill={C.white} opacity={0.85} />
+      <path d="M5 3.5V20.5" stroke={C.blueDark} strokeWidth={2} />
+    </Toy>
+  )
+}
+
+/** Locked. */
+export function IconLock(props: IconProps) {
+  return (
+    <Toy {...props}>
+      <path d="M7.5 10.5V8a4.5 4.5 0 0 1 9 0v2.5" stroke={C.grey} strokeWidth={2.6} strokeLinecap="round" />
+      <rect x="4.5" y="10" width="15" height="11.5" rx="3.2" fill={C.goldDark} />
+      <rect x="4.5" y="9.5" width="15" height="10.5" rx="3.2" fill={C.gold} />
+      <path d="M12 13.3v3" stroke={C.ink} strokeWidth={2.2} strokeLinecap="round" opacity={0.7} />
+    </Toy>
+  )
+}
+
+/** Profile — person. */
+export function IconPerson(props: IconProps) {
+  return (
+    <Toy {...props}>
+      <circle cx="12" cy="8" r="4.5" fill={C.blue} />
+      <path d="M3.5 21c.6-4.4 4-7 8.5-7s7.9 2.6 8.5 7Z" fill={C.blueDark} />
+      <Shine d="M10 5.6a2.5 2.5 0 0 1 1.8-.9c.5 0 .5.7 0 .8a1.8 1.8 0 0 0-1.2.6c-.4.4-.9-.1-.6-.5Z" />
+    </Toy>
+  )
+}
+
+/** Goal — flag. */
+export function IconGoal(props: IconProps) {
+  return (
+    <Toy {...props}>
+      <path d="M5 21.5V3" stroke={C.grey} strokeWidth={2.6} strokeLinecap="round" />
+      <path d="M6 3.5h12.5l-2.8 4.2 2.8 4.3H6Z" fill={C.red} />
+      <path d="M6 3.5h12.5l-1.4 2.1H6Z" fill={C.white} opacity={0.3} />
+    </Toy>
+  )
+}
+
+/** History / recent. */
+export function IconHistory(props: IconProps) {
+  return (
+    <Toy {...props}>
+      <circle cx="12.5" cy="12" r="9" fill={C.purple} />
+      <circle cx="12.5" cy="12" r="6.2" fill={C.white} />
+      <path d="M12.5 8.5V12l2.4 1.6" stroke={C.ink} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M1.8 9.8 4.6 13l3-2.9" fill={C.purpleDark} stroke={C.purpleDark} strokeWidth={1.4} strokeLinejoin="round" />
+    </Toy>
+  )
+}
+
+/** Speaker — pronunciation. */
+export function IconSpeaker(props: IconProps) {
+  return (
+    <Toy {...props}>
+      <path d="M3 9.2A1.2 1.2 0 0 1 4.2 8H7l5-4.3c.6-.5 1.5-.1 1.5.7v15.2c0 .8-.9 1.2-1.5.7L7 16H4.2A1.2 1.2 0 0 1 3 14.8Z" fill={C.blue} />
+      <path d="M16.5 8.6a4.6 4.6 0 0 1 0 6.8M19.3 5.8a8.5 8.5 0 0 1 0 12.4" stroke={C.blueDark} strokeWidth={2.2} strokeLinecap="round" />
+    </Toy>
+  )
+}
+
+/** Light theme. */
+export function IconSun(props: IconProps) {
+  return (
+    <Toy {...props}>
+      <path d="M12 1.8v2.4M12 19.8v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M1.8 12h2.4M19.8 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7" stroke={C.orange} strokeWidth={2.2} strokeLinecap="round" />
+      <circle cx="12" cy="12" r="5.6" fill={C.gold} />
+      <Shine d="M9.6 10.2a2.8 2.8 0 0 1 2-1.6c.5 0 .6.6.1.8a2 2 0 0 0-1.3 1.1c-.2.4-.9.2-.8-.3Z" />
+    </Toy>
+  )
+}
+
+/** Dark theme. */
+export function IconMoon(props: IconProps) {
+  return (
+    <Toy {...props}>
+      <path d="M20.5 14.6A8.8 8.8 0 1 1 9.4 3.5a7 7 0 0 0 11.1 11.1Z" fill={C.purple} />
+      <circle cx="17.5" cy="5" r="1.3" fill={C.gold} />
+      <circle cx="21" cy="9" r="0.9" fill={C.gold} />
+    </Toy>
+  )
+}
+
+/** Edit — pencil on paper. */
+export function IconEdit(props: IconProps) {
+  return (
+    <Toy {...props}>
+      <rect x="2.5" y="4" width="14" height="17" rx="3" fill={C.greyLight} />
+      <path d="M5.5 9h6M5.5 12.5h4" stroke={C.grey} strokeWidth={1.8} strokeLinecap="round" />
+      <path d="m18.6 3.6 1.8 1.8a1.6 1.6 0 0 1 0 2.3L12 16.1l-4 1 1-4 8.4-8.5a1.6 1.6 0 0 1 2.2 0Z" fill={C.orange} />
+    </Toy>
+  )
+}
+
+/** Delete. */
+export function IconTrash(props: IconProps) {
+  return (
+    <Toy {...props}>
+      <path d="M5 7h14l-1.2 12.6A2 2 0 0 1 15.8 21.5H8.2a2 2 0 0 1-2-1.9Z" fill={C.red} />
+      <rect x="3" y="4.5" width="18" height="3.2" rx="1.4" fill={C.redDark} />
+      <path d="M9.5 4.5V3.2c0-.5.4-.9.9-.9h3.2c.5 0 .9.4.9.9v1.3" stroke={C.redDark} strokeWidth={1.8} />
+      <path d="M10 11v6M14 11v6" stroke={C.white} strokeWidth={1.8} strokeLinecap="round" opacity={0.8} />
+    </Toy>
+  )
+}
+
+/* =============================================================================
+ *  Glyphs (currentColor)
+ * ========================================================================== */
+
 export function IconCheck(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="m4.5 12.5 5 5 10-11" />
-    </Icon>
-  )
+  return <Icon strokeWidth={3} {...props}><path d="m4.5 12.5 5 5 10-11" /></Icon>
 }
 
-/** Xato / noto'g'ri javob. */
 export function IconClose(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="M6 6l12 12M18 6 6 18" />
-    </Icon>
-  )
+  return <Icon strokeWidth={2.8} {...props}><path d="M6 6l12 12M18 6 6 18" /></Icon>
 }
 
-/** Ogohlantirish. */
 export function IconWarning(props: IconProps) {
   return (
     <Icon {...props}>
-      <path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" />
-      <path d="M12 9v4.5" />
-      <path d="M12 17.2h.01" />
+      <path d="M10.3 3.9 2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" />
+      <path d="M12 9.5v4" /><path d="M12 17h.01" strokeWidth={3} />
     </Icon>
   )
 }
 
-/** Yuklanmoqda — aylanadigan yoy (`animate-spin` bilan ishlatiladi). */
+export function IconAlertCircle(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7.5v5" /><path d="M12 16.3h.01" strokeWidth={3} />
+    </Icon>
+  )
+}
+
+/** Loading arc (used with `animate-spin`). */
 export function IconSpinner(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5" />
-    </Icon>
-  )
+  return <Icon strokeWidth={3} {...props}><path d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5" /></Icon>
 }
 
-/** Keyingi qadam — o'ngga o'q. */
 export function IconArrowRight(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="M4.5 12h15" />
-      <path d="m13.5 6 6 6-6 6" />
-    </Icon>
-  )
+  return <Icon {...props}><path d="M5 12h14M13 6l6 6-6 6" /></Icon>
 }
 
-/** Orqaga — chapga o'q. */
 export function IconArrowLeft(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="M19.5 12h-15" />
-      <path d="m10.5 18-6-6 6-6" />
-    </Icon>
-  )
+  return <Icon {...props}><path d="M19 12H5M11 6l-6 6 6 6" /></Icon>
 }
 
-/** Yangilash / qayta urinish. */
 export function IconRefresh(props: IconProps) {
   return (
     <Icon {...props}>
-      <path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1" />
-      <path d="M20.5 4.5V10H15" />
+      <path d="M20 11a8 8 0 0 0-14.6-4.5L4 8.5" /><path d="M4 4v4.5h4.5" />
+      <path d="M4 13a8 8 0 0 0 14.6 4.5L20 15.5" /><path d="M20 20v-4.5h-4.5" />
     </Icon>
   )
 }
 
-/** Yorqinlik / AI belgisi — uchqun. */
-export function IconSparkle(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="M12 3L14 9.5 20.5 11 14 12.5 12 19 10 12.5 3.5 11 10 9.5Z" />
-      <path d="M19 4v2.5M17.75 5.25h2.5" />
-    </Icon>
-  )
-}
-
-/** Menyu ochish/yopish (mobil). */
 export function IconMenu(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="M4 7h16M4 12h16M4 17h16" />
-    </Icon>
-  )
+  return <Icon {...props}><path d="M4 7h16M4 12h16M4 17h16" /></Icon>
 }
 
-/** Diagramma — taraqqiyot ko'rsatkichlari (ustunli + trend chizig'i). */
-export function IconChart(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="M4 20V4" />
-      <path d="M4 20h16" />
-      <path d="M8 20v-6" />
-      <path d="M13 20V9" />
-      <path d="M18 20v-7" />
-      <path d="M8 14l5-5 5 2" strokeDasharray="1.5 1.5" />
-    </Icon>
-  )
-}
-
-/** O'sish chizig'i — band dinamikasi. */
-export function IconTrendUp(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="M4 18L9.5 11.5l4.5 3.5L20 7" />
-      <path d="M15.5 7H20v4.5" />
-    </Icon>
-  )
-}
-
-/* =============================================================================
- *  Ovoz va media
- * ========================================================================== */
-
-/** Ijro etish (pleyer). */
 export function IconPlay(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="M7 4.5v15l12-7.5Z" />
-    </Icon>
-  )
+  return <Icon fill="currentColor" strokeWidth={2} {...props}><path d="M7.5 4.8c0-1 1-1.6 1.9-1.1l10.3 6.3c.8.5.8 1.6 0 2.1L9.4 18.4c-.9.5-1.9-.1-1.9-1.1Z" /></Icon>
 }
 
-/** To'xtatib turish (pleyer). */
 export function IconPause(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="M9 4.5v15M15 4.5v15" />
-    </Icon>
-  )
+  return <Icon fill="currentColor" strokeWidth={2} {...props}><rect x="6" y="4.5" width="4" height="15" rx="1.3" /><rect x="14" y="4.5" width="4" height="15" rx="1.3" /></Icon>
 }
 
-/** To'xtatish — yozib olishni ham, ijroni ham to'xtatadi. */
 export function IconStop(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <rect x="6" y="6" width="12" height="12" rx="2.5" />
-    </Icon>
-  )
+  return <Icon fill="currentColor" strokeWidth={2} {...props}><rect x="5.5" y="5.5" width="13" height="13" rx="2.5" /></Icon>
 }
 
-/** Ovoz / dinamik — matnni tinglash. */
-export function IconSpeaker(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="M4 9.5h3l4-3.5v12l-4-3.5H4Z" />
-      <path d="M15 9a4 4 0 0 1 0 6" />
-      <path d="M17.5 6.5a7.5 7.5 0 0 1 0 11" />
-    </Icon>
-  )
-}
-
-/* =============================================================================
- *  Amallar
- * ========================================================================== */
-
-/** Qo'shish. */
 export function IconPlus(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="M12 5v14M5 12h14" />
-    </Icon>
-  )
+  return <Icon strokeWidth={3} {...props}><path d="M12 5v14M5 12h14" /></Icon>
 }
 
-/** O'chirish (savat). */
-export function IconTrash(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="M4 7h16" />
-      <path d="M9.5 7V5.5a1.5 1.5 0 0 1 1.5-1.5h2a1.5 1.5 0 0 1 1.5 1.5V7" />
-      <path d="M6.5 7l.8 12a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4l.8-12" />
-    </Icon>
-  )
-}
-
-/** Tarix / vaqt bo'yicha ro'yxat. */
-export function IconHistory(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1" />
-      <path d="M3.5 4.5V10H9" />
-      <path d="M12 8v4.5l3 2" />
-    </Icon>
-  )
-}
-
-/** Maslahat / g'oya — "Yordam" tugmasi uchun. */
-export function IconLightbulb(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="M9 17.5a6 6 0 1 1 6 0v2a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 19.5Z" />
-      <path d="M9.5 17.5h5" />
-    </Icon>
-  )
-}
-
-/** Kitob — skriptni ochish / o'qish matni. */
-export function IconBook(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v13a1.5 1.5 0 0 0-1.5-1.5H4Z" />
-      <path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v13a1.5 1.5 0 0 1 1.5-1.5H20Z" />
-    </Icon>
-  )
-}
-
-/** Ko'z — yashirilganini ko'rsatish (skript, javob). */
 export function IconEye(props: IconProps) {
   return (
     <Icon {...props}>
       <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" />
-      <circle cx="12" cy="12" r="3" />
+      <circle cx="12" cy="12" r="3" fill="currentColor" />
     </Icon>
   )
 }
 
-/** Qulf — javobdan keyin ochiladigan blok. */
-export function IconLock(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <rect x="4.5" y="10.5" width="15" height="10" rx="2.5" />
-      <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" />
-    </Icon>
-  )
-}
-
-/** Foydalanuvchi profili — aylana inson. */
-export function IconPerson(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <circle cx="12" cy="8" r="4" />
-      <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
-    </Icon>
-  )
-}
-
-/** Chiqish — eshikdan o'q. */
 export function IconLogOut(props: IconProps) {
   return (
     <Icon {...props}>
-      <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
-      <path d="M10 17l5-5-5-5" />
-      <path d="M15 12H3" />
-    </Icon>
-  )
-}
-
-/** Quyosh — yorug' tema. */
-export function IconSun(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <circle cx="12" cy="12" r="4" />
-      <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
-    </Icon>
-  )
-}
-
-/** Oy — qorong'i tema. */
-export function IconMoon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="M20.5 14a8.5 8.5 0 0 1-10.5-10.5A8.5 8.5 0 1 0 20.5 14Z" />
-    </Icon>
-  )
-}
-
-/** Tahrirlash — qalam uchburchak. */
-export function IconEdit(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
-      <path d="M18.5 2.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4Z" />
-    </Icon>
-  )
-}
-
-/** Nishon — maqsad/goal. */
-export function IconGoal(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="M12 2v4m0 12v4M2 12h4m12 0h4" />
-      <circle cx="12" cy="12" r="6" />
-      <circle cx="12" cy="12" r="2" fill="currentColor" />
-    </Icon>
-  )
-}
-
-/** Ogohlantirish doirasi — uchburchakdan farqli, "e'tibor bering" ohangi. */
-export function IconAlertCircle(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <circle cx="12" cy="12" r="8.5" />
-      <path d="M12 7.75v5" />
-      <path d="M12 16.25h.01" />
+      <path d="M9.5 20.5H6a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2h3.5" />
+      <path d="M16 16.5 20.5 12 16 7.5M20.5 12H9.5" />
     </Icon>
   )
 }
