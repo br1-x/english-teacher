@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
-import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom'
+import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { findNavItem } from '../app/nav.ts'
 import { SECTION_BAR, SECTION_HOME, sectionFor } from '../app/sections.ts'
-import { IconArrowLeft, IconEye, IconTarget } from './icons.tsx'
+import { IconArrowLeft, IconEye } from './icons.tsx'
+import { StatChips } from './StatChips.tsx'
 import { BottomNav } from './BottomNav.tsx'
 import { Sidebar } from './Sidebar.tsx'
 import { FeedbackHost } from './feedback.tsx'
@@ -58,7 +59,7 @@ export function AppShell() {
     <>
       <div className="flex min-h-screen">
         <a href="#main-content" className="sr-only z-50 rounded-xl bg-brand-600 p-3 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Kontentga o‘tish</a>
-        {!focused && <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 border-r border-line/10 bg-ink-900 lg:block"><Sidebar /></aside>}
+        {!focused && <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 border-r-2 border-[var(--surface-border)] bg-ink-950 lg:block"><Sidebar /></aside>}
         <div className="min-w-0 flex-1">
           <header className="section-header sticky top-0 z-30 flex h-16 items-center gap-3 px-5 backdrop-blur-md lg:h-20 lg:px-10">
             {!focused && back && (
@@ -66,15 +67,15 @@ export function AppShell() {
                 type="button"
                 onClick={() => navigate(back.path)}
                 aria-label={back.label + 'ga qaytish'}
-                className="flex items-center gap-1.5 rounded-lg py-1.5 pl-1 pr-2.5 text-mist-400 transition hover:text-mist-100 lg:hidden"
+                className="flex items-center gap-1.5 rounded-xl py-1.5 pl-1 pr-2.5 text-mist-400 transition hover:text-mist-100 lg:hidden"
               >
                 <IconArrowLeft className="size-4 shrink-0" />
-                <span className="text-xs font-medium">{back.label}</span>
+                <span className="text-xs font-bold">{back.label}</span>
               </button>
             )}
             <div className="min-w-0 flex-1">
               <p className="eyebrow hidden text-brand-300 sm:block">{today ? 'Har kuni bir qadam oldinga' : SECTION_HOME[section].label}</p>
-              <h1 className="flex items-center gap-2 truncate text-sm font-semibold text-mist-100 sm:mt-1">
+              <h1 className="flex items-center gap-2 truncate text-base font-extrabold text-mist-100 sm:mt-1">
                 <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-brand-400 shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-brand-400)_22%,transparent)] sm:hidden" />
                 <span className="truncate">{pageTitle}</span>
               </h1>
@@ -85,18 +86,16 @@ export function AppShell() {
                 onClick={() => setFocused(!focused)}
                 aria-pressed={focused}
                 aria-label={focused ? 'Menyuni ko‘rsatish' : 'Diqqat rejimi'}
-                className="flex items-center gap-2 rounded-full border border-line/15 px-3 py-2 text-xs text-mist-400"
+                className="flex items-center gap-2 rounded-xl border-2 border-[var(--surface-border)] px-2.5 py-1.5 text-xs font-bold text-mist-400 shadow-[0_2px_0_var(--surface-edge)] active:translate-y-0.5 active:shadow-none"
                 title="Menyuni yashirish yoki ko‘rsatish"
               >
                 <IconEye className="size-4" />
                 <span className="hidden sm:inline">{focused ? 'Menyuni ko‘rsatish' : 'Diqqat rejimi'}</span>
               </button>
             )}
-            <Link to="/today" aria-label="Bugungi reja" className="hidden size-9 place-items-center rounded-full bg-brand-500/10 text-brand-200 sm:grid">
-              <IconTarget className="size-[18px]" />
-            </Link>
+            <StatChips />
           </header>
-          <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-[1440px] px-5 pt-7 pb-24 outline-none lg:px-10 lg:pt-9 lg:pb-9">
+          <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-[1440px] px-5 pt-7 pb-28 outline-none lg:px-10 lg:pt-9 lg:pb-9">
             <div key={location.pathname} className="animate-rise motion-reduce:animate-none"><Outlet /></div>
           </main>
           <footer className="mx-5 mb-20 hidden flex-wrap justify-between gap-2 border-t border-line/10 py-5 text-[10px] text-mist-600 lg:mb-0 lg:mx-10 lg:flex">

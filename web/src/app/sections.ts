@@ -21,18 +21,10 @@ export const SECTION_HOME: Record<Section, { path: string; label: string }> = {
   profile: { path: '/profile', label: 'Profil' },
 }
 
-/** Accent as 0–1 RGB for the WebGL navbar (matches --color-brand-300 of each section in dark mode). */
-export const SECTION_ACCENT_RGB: Record<Section, [number, number, number]> = {
-  today: [0.459, 0.710, 0.545],
-  learn: [0.663, 0.561, 0.886],
-  practise: [0.455, 0.710, 0.878],
-  profile: [0.886, 0.529, 0.608],
-}
-
 /** Status bar / browser chrome colour per section and theme (matches the tinted header). */
 export const SECTION_BAR: Record<Section, { dark: string; light: string }> = {
-  today: { dark: '#142019', light: '#eef2e8' },
-  learn: { dark: '#19192a', light: '#f2eff8' },
-  practise: { dark: '#121e27', light: '#ebf2f7' },
-  profile: { dark: '#21171d', light: '#f8eef1' },
+  today: { dark: '#131f24', light: '#ffffff' },
+  learn: { dark: '#181a2b', light: '#ffffff' },
+  practise: { dark: '#112029', light: '#ffffff' },
+  profile: { dark: '#22181e', light: '#ffffff' },
 }

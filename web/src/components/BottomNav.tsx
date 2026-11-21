@@ -1,15 +1,14 @@
 import { useEffect } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { LiquidNavbar } from './ui/liquid-glass-navbar.tsx'
 import { IconTarget, IconTutor, IconWriting, IconPerson } from './icons.tsx'
 import { useHaptics } from '../hooks/useHaptics.ts'
-import { SECTION_ACCENT_RGB, sectionFor, type Section } from '../app/sections.ts'
+import { sectionFor, type Section } from '../app/sections.ts'
 
 const TABS = [
-  { path: '/today',    label: 'Bugun',    icon: <IconTarget   className="size-[20px]" />, fx: 'glow'  as const },
-  { path: '/learn',    label: 'Oʼrganish', icon: <IconTutor   className="size-[20px]" />, fx: 'spin'  as const },
-  { path: '/practise', label: 'Mashqlar', icon: <IconWriting  className="size-[20px]" />, fx: 'wave'  as const },
-  { path: '/profile',  label: 'Profil',   icon: <IconPerson   className="size-[20px]" />, fx: 'pop'   as const },
+  { path: '/today',    label: 'Bugun',     Icon: IconTarget },
+  { path: '/learn',    label: 'Oʼrganish', Icon: IconTutor },
+  { path: '/practise', label: 'Mashqlar',  Icon: IconWriting },
+  { path: '/profile',  label: 'Profil',    Icon: IconPerson },
 ]
 
 const TAB_INDEX: Record<Section, number> = { today: 0, learn: 1, practise: 2, profile: 3 }
@@ -42,20 +41,24 @@ export function BottomNav() {
   }, [activeIdx, navigate])
 
   return (
-    <div
-      className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center lg:hidden"
-      style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
-    >
-      <div className="pointer-events-auto mb-3 inline-flex">
-        <LiquidNavbar
-          items={TABS}
-          active={activeIdx}
-          onChange={(i) => { haptics.tap(); navigate(TABS[i]!.path) }}
-          tone="dark"
-          accent={SECTION_ACCENT_RGB[section]}
-          sound={false}
-        />
-      </div>
-    </div>
+    <nav aria-label="Asosiy boʼlimlar"
+      className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-[var(--surface-border)] bg-ink-950 lg:hidden"
+      style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}>
+      <ul className="mx-auto grid max-w-lg grid-cols-4 gap-1 px-2 py-1.5">
+        {TABS.map(({ path, label, Icon }, index) => {
+          const active = index === activeIdx
+          return <li key={path}>
+            <button type="button" aria-current={active ? 'page' : undefined}
+              onClick={() => { if (!active) { haptics.tap(); navigate(path) } }}
+              className={`flex w-full flex-col items-center gap-0.5 rounded-2xl border-2 py-1.5 transition-colors ${active
+                ? 'border-brand-400 bg-brand-400/12'
+                : 'border-transparent hover:bg-mist-50/5'}`}>
+              <Icon key={active ? 'on' : 'off'} className={`size-7 ${active ? 'motion-safe:animate-[tab-bounce_.45s_ease-out]' : 'opacity-80 saturate-50'}`} />
+              <span className={`text-[11px] leading-tight ${active ? 'font-black text-brand-300' : 'font-bold text-mist-500'}`}>{label}</span>
+            </button>
+          </li>
+        })}
+      </ul>
+    </nav>
   )
 }
