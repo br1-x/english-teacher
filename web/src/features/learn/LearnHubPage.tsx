@@ -7,8 +7,8 @@ const ITEMS: PlayHubItem[] = [
     short: 'A1 dan C1 gacha bosqichma-bosqich',
     hint: 'Zamonlar, artikl, olmoshlar va passive — yoʼl boʼylab har kuni bitta dars, toj va mukofotlar bilan',
     emoji: '🧩',
-    color: '#58cc02',
-    edge: '#46a302',
+    color: '#398401',
+    edge: '#2c6600',
     badge: 'Asosiy',
   },
   {
@@ -17,8 +17,8 @@ const ITEMS: PlayHubItem[] = [
     short: 'AI bilan suhbat',
     hint: 'AI bilan inglizcha suhbat qiling, savollar bering, tushuntirish soʼraning',
     emoji: '🤖',
-    color: '#ce82ff',
-    edge: '#a568cc',
+    color: '#945db7',
+    edge: '#73488e',
   },
   {
     path: '/vocabulary',
@@ -26,8 +26,8 @@ const ITEMS: PlayHubItem[] = [
     short: 'Kunlik soʼzlar va takrorlash',
     hint: 'Kunlik yangi soʼz, rasm orqali yodlash, spaced repetition takrorlash va IELTS mavzulari',
     emoji: '🔤',
-    color: '#ff9600',
-    edge: '#cd7900',
+    color: '#aa6400',
+    edge: '#844e00',
   },
   {
     path: '/grammar/handbook',
@@ -35,8 +35,8 @@ const ITEMS: PlayHubItem[] = [
     short: 'Internetsiz ham ochiladi',
     hint: 'A1 dan C1 gacha barcha grammatika qoidalari: formula, misollar, xatolar. Internetsiz ham ochiladi',
     emoji: '📖',
-    color: '#00cd9c',
-    edge: '#00a57d',
+    color: '#008565',
+    edge: '#00674e',
   },
   {
     path: '/learn/listening',
@@ -44,8 +44,8 @@ const ITEMS: PlayHubItem[] = [
     short: 'Section 1–4 sirlari',
     hint: 'Section 1–4 qanday tuzilgan, harflar talaffuzi, sinonimlar va ball jadvali',
     emoji: '🎧',
-    color: '#1cb0f6',
-    edge: '#1899d6',
+    color: '#137cae',
+    edge: '#0e6087',
   },
   {
     path: '/learn/reading',
@@ -53,8 +53,8 @@ const ITEMS: PlayHubItem[] = [
     short: 'Passage 1–3, savol turlari',
     hint: 'Passage 1–3, 11 xil savol turi, False va Not Given farqi, skimming, vaqt rejasi',
     emoji: '📰',
-    color: '#ff4b4b',
-    edge: '#d33131',
+    color: '#d33e3e',
+    edge: '#a43030',
   },
   {
     path: '/learn/writing',
@@ -63,7 +63,7 @@ const ITEMS: PlayHubItem[] = [
     hint: 'Task 1 diagramma va Task 2 essay tuzilmasi, baholash mezonlari, tayyor iboralar',
     emoji: '✍️',
     color: '#2b70c9',
-    edge: '#1f5aa3',
+    edge: '#21579c',
   },
 ]
 

@@ -68,9 +68,9 @@ export function GrammarTestPage() {
         title={pct >= 80 ? 'Ajoyib natija!' : pct >= 60 ? 'Yaxshi, davom eting!' : 'Qoidalarni takrorlaymiz'}
         subtitle="Grammar test yakunlandi"
         stats={[
-          { label: 'Toʼgʼri', value: `${state.correct}/${state.total}`, emoji: '✅', color: '#58cc02' },
-          { label: 'Aniqlik', value: `${pct}%`, emoji: '🎯', color: '#1cb0f6' },
-          { label: 'Xato', value: `${wrong.length}`, emoji: '🧠', color: '#ff9600' },
+          { label: 'Toʼgʼri', value: `${state.correct}/${state.total}`, emoji: '✅', color: '#398401' },
+          { label: 'Aniqlik', value: `${pct}%`, emoji: '🎯', color: '#137cae' },
+          { label: 'Xato', value: `${wrong.length}`, emoji: '🧠', color: '#aa6400' },
         ]}>
         {wrong.length > 0 && <section className="space-y-3 text-left">
           <h2 className="text-lg font-black text-mist-50">Xatolar ustida ishlaymiz</h2>

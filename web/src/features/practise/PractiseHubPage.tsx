@@ -7,8 +7,8 @@ const ITEMS: PlayHubItem[] = [
     short: 'Toʼliq imtihon, band hisoboti',
     hint: 'Listening, Reading va Writing ketma-ket, haqiqiy vaqt bilan — oxirida band hisoboti',
     emoji: '🎯',
-    color: '#1cb0f6',
-    edge: '#1899d6',
+    color: '#137cae',
+    edge: '#0e6087',
     badge: 'IELTS',
   },
   {
@@ -17,8 +17,8 @@ const ITEMS: PlayHubItem[] = [
     short: 'Tezkor soʼz oʼyini',
     hint: 'Oʼz soʼzlaringiz bilan tezkor oʼyin: combo, rekord va XP',
     emoji: '⏱️',
-    color: '#ff9600',
-    edge: '#cd7900',
+    color: '#aa6400',
+    edge: '#844e00',
   },
   {
     path: '/game/duels',
@@ -26,8 +26,8 @@ const ITEMS: PlayHubItem[] = [
     short: 'Doʼstingizni chaqiring',
     hint: 'Doʼstingizni 60 soniyalik bellashuvga chaqiring — bir xil soʼzlar, gʼolib XP oladi',
     emoji: '⚔️',
-    color: '#ff4b4b',
-    edge: '#d33131',
+    color: '#d33e3e',
+    edge: '#a43030',
   },
   {
     path: '/grammar-test',
@@ -35,8 +35,8 @@ const ITEMS: PlayHubItem[] = [
     short: 'Darajangizga mos savollar',
     hint: 'Darajangizga mos 5–20 ta savol, natijalari saqlanadi',
     emoji: '🧩',
-    color: '#58cc02',
-    edge: '#46a302',
+    color: '#398401',
+    edge: '#2c6600',
   },
   {
     path: '/listening',
@@ -44,8 +44,8 @@ const ITEMS: PlayHubItem[] = [
     short: 'Cambridge testlari',
     hint: 'Audio eshitib savollarga javob bering, transcript bilan tahlil qiling',
     emoji: '🎧',
-    color: '#ce82ff',
-    edge: '#a568cc',
+    color: '#945db7',
+    edge: '#73488e',
   },
   {
     path: '/reading',
@@ -53,8 +53,8 @@ const ITEMS: PlayHubItem[] = [
     short: 'Matn va savollar',
     hint: 'Matn oʼqib tushunish, soʼz maʼnosi, True/False/Not Given',
     emoji: '📖',
-    color: '#00cd9c',
-    edge: '#00a57d',
+    color: '#008565',
+    edge: '#00674e',
   },
   {
     path: '/writing',
@@ -63,7 +63,7 @@ const ITEMS: PlayHubItem[] = [
     hint: 'Task 1 grafik tahlili, Task 2 esse yozish va AI baholash',
     emoji: '✍️',
     color: '#2b70c9',
-    edge: '#1f5aa3',
+    edge: '#21579c',
   },
   {
     path: '/mistakes',
@@ -71,8 +71,8 @@ const ITEMS: PlayHubItem[] = [
     short: 'Xatolarni qayta yeching',
     hint: 'Xato qilgan savollaringizni qayta yeching — 2 marta toʼgʼri javobdan soʼng daftardan chiqadi',
     emoji: '🧠',
-    color: '#ff86d0',
-    edge: '#d96bb0',
+    color: '#aa598b',
+    edge: '#84456c',
   },
 ]
 

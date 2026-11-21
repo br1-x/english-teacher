@@ -4,12 +4,12 @@ import { OFFLINE_MESSAGE, SERVER_DOWN_MESSAGE } from '../../api/auth-fetch.ts'
 import { celebrate, notifyProgress } from '../../components/feedback.tsx'
 import { api, type GrammarCurriculum, type GrammarGrade, type GrammarLesson, type GrammarTopic } from '../../api/client.ts'
 import { Button, Chip, ErrorBox, Loading, Panel } from '../../components/ui.tsx'
-import { AnswerChoices, QuestionMap, StepRail } from '../../components/LearningUI.tsx'
 import { IconArrowLeft } from '../../components/icons.tsx'
 import { useAsync } from '../../hooks/useAsync.ts'
 import { ActiveLesson } from './ActiveLesson.tsx'
 import { GrammarPath } from './GrammarPath.tsx'
 import { Mascot } from '../../components/mascot/Mascot.tsx'
+import { ChoiceTiles, ExerciseShell, ResultScreen } from '../shared/Exercise.tsx'
 import { HandbookList } from './HandbookPage.tsx'
 import { loadHandbook } from './handbook.ts'
 
@@ -54,13 +54,14 @@ function Course({ initial }: { initial: GrammarCurriculum }) {
   const [loading, setLoading] = useState(false)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [reviewing, setReviewing] = useState(false)
   const requestId = useRef(0)
   const pending = course.topics.filter(topic => !topic.completed)
   const next = pending.find(topic => topic.id === course.next_topic_id) || pending.find(topic => topic.level === course.level) || pending[0]
 
   async function load(id: string, refresh = false) {
     const mine = ++requestId.current
-    setLoading(true); setError(null); setLesson(null); setResult(null); setAnswers({}); setPhase(0); setLearningStage(null); setQuestionIndex(0)
+    setLoading(true); setError(null); setLesson(null); setResult(null); setAnswers({}); setPhase(0); setLearningStage(null); setQuestionIndex(0); setReviewing(false)
     try {
       const data = await api.grammar.lesson(id, refresh)
       if (mine === requestId.current) {
@@ -127,6 +128,47 @@ function Course({ initial }: { initial: GrammarCurriculum }) {
     const question = lesson?.questions[questionIndex]
     const answered = lesson?.questions.filter(q => answers[String(q.id)]).length || 0
     const feedback = question && result?.details.find(item => item.id === question.id)
+    if (lesson && phase === 2 && question && result && !reviewing) {
+      const passed = result.percent >= 80
+      return <ResultScreen mood={passed ? 'celebrate' : result.percent >= 60 ? 'happy' : 'sad'}
+        title={passed ? 'Mavzu oʼzlashtirildi!' : 'Yana biroz mashq qilamiz'}
+        subtitle={passed ? selected.title : 'Maqsad — kamida 80%. Xatolarni koʼrib, yangi sinovda qayta urining.'}
+        stats={[
+          { label: 'Toʼgʼri', value: `${result.correct}/${result.total}`, emoji: '✅', color: '#398401' },
+          { label: 'Natija', value: `${result.percent}%`, emoji: '🎯', color: '#137cae' },
+          { label: 'Eng yaxshi', value: `${Math.max(selected.best_score, result.percent)}%`, emoji: passed ? '👑' : '📈', color: '#8e6f00' },
+        ]}>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {result.completed && next ? <button type="button" className="play-btn" onClick={() => open(next)}>Keyingi dars</button>
+            : <button type="button" className="play-btn" disabled={saving} onClick={() => void load(selected.id, true)}>Yangi sinov</button>}
+          <button type="button" className="play-btn" data-tone="ghost" onClick={() => { setReviewing(true); setQuestionIndex(0) }}>Javoblarni koʼrish</button>
+          <button type="button" className="play-btn sm:col-span-2" data-tone="ghost" onClick={back}>Grammar yoʼliga</button>
+        </div>
+      </ResultScreen>
+    }
+    if (lesson && phase === 2 && question) {
+      const total = lesson.questions.length
+      const last = questionIndex === total - 1
+      const chosen = answers[String(question.id)] || ''
+      return <ExerciseShell value={result ? total : answered} total={total} label={`${questionIndex + 1}/${total}`} onClose={back}
+        footer={<>
+          {questionIndex > 0 && <button type="button" className="play-btn" data-tone="ghost" aria-label="Oldingi savol" disabled={saving} onClick={() => setQuestionIndex(index => index - 1)}>←</button>}
+          {result
+            ? last ? <button type="button" className="play-btn" onClick={() => setReviewing(false)}>Natijaga qaytish</button>
+              : <button type="button" className="play-btn" onClick={() => setQuestionIndex(index => index + 1)}>Keyingisi</button>
+            : last ? <button type="button" className="play-btn" disabled={saving || answered < total} onClick={() => void grade()}>{saving ? 'Tekshirilmoqda…' : 'Tekshirish'}</button>
+              : <button type="button" className="play-btn" disabled={!chosen} onClick={() => setQuestionIndex(index => index + 1)}>Davom etish</button>}
+        </>}>
+        <p className="ex-eyebrow">{result ? 'Javoblar tahlili' : 'Mustaqil sinov'} · {selected.title}</p>
+        <h2 className="ex-prompt">{question.prompt}</h2>
+        <ChoiceTiles name={`Savol ${questionIndex + 1}`} options={question.options} value={chosen} correct={feedback?.answer}
+          disabled={saving || Boolean(result)} onChange={value => setAnswers(old => ({ ...old, [String(question.id)]: value }))} />
+        {feedback && <div role="status" className="play-card space-y-1 p-4"><p className={`font-black ${feedback.correct ? 'text-ok-400' : 'text-danger-400'}`}>{feedback.correct ? 'Toʼgʼri!' : `Toʼgʼri javob: ${feedback.answer}`}</p><p className="text-sm leading-7 text-mist-300">{feedback.explanation_uz}</p></div>}
+        {!result && last && answered < total && <p className="text-sm font-bold text-mist-500">Hali {total - answered} ta savolga javob berilmagan.</p>}
+        {!result && <button type="button" className="self-start text-sm font-bold text-brand-300 underline-offset-4 hover:underline" disabled={saving} onClick={() => setPhase(0)}>📘 Darsni qayta koʼrish</button>}
+        {error && <ErrorBox message={error} />}
+      </ExerciseShell>
+    }
     return <div className="animate-rise mx-auto max-w-5xl space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3"><Button variant="ghost" disabled={saving} onClick={back}><IconArrowLeft className="size-4" />Kursga qaytish</Button><div className="flex flex-wrap items-center gap-2"><Link to={`/grammar/handbook/${selected.id}`} className={HANDBOOK_LINK}>Qoidani oʼqish</Link><Chip tone="brand">{selected.level} · {LEVEL_NAMES[selected.level]}</Chip></div></div>
       <div className="lesson-heading"><p className="eyebrow text-brand-300">Grammar studio / {String(selected.order + 1).padStart(2, '0')}-dars</p><h2>{selected.title}</h2><p>{teaching?.objective_uz || 'Misoldagi farqni toping, yordam bilan mashq qiling va o‘z fikringizni ifodalang.'}</p></div>
@@ -135,18 +177,6 @@ function Course({ initial }: { initial: GrammarCurriculum }) {
       {error && isNetworkError(error) && <p className="text-sm text-mist-400">Mashq qilish uchun internet kerak. <Link to={`/grammar/handbook/${selected.id}`} className="text-brand-300 underline">Qoidani oflayn oʼqing</Link></p>}
       {lesson && <>
         {phase !== 2 && <ActiveLesson key={lesson.attempt_id} lesson={lesson} initialStage={learningStage} onUpdate={updated => setLesson(current => current?.attempt_id === updated.attempt_id ? updated : current)} onMastery={() => setPhase(2)} />}
-        {phase === 2 && question && <>
-          <StepRail steps={['Farqni topish', 'Yordamli mashq', 'O‘z gapingiz', 'Mustaqil sinov']} current={3} onSelect={index => { if (index < 3) { setLearningStage(index); setPhase(0) } }} disabled={saving} />
-          {result && <section className="result-banner" role="status"><div><p className="eyebrow">{result.percent >= 80 ? 'Mavzu o‘zlashtirildi' : 'Yana biroz mashq qilamiz'}</p><h3>{result.percent}% <span>· {result.correct}/{result.total} to‘g‘ri</span></h3><p>{result.percent >= 80 ? 'Yaxshi natija! Xatolar bo‘lsa, sababini ko‘rib chiqing.' : 'Maqsad — kamida 80%. Xatolarni tushunib, yangi savollarda qayta sinang.'}</p></div><div className="flex flex-wrap gap-2"><Button variant="outline" disabled={saving} onClick={() => void load(selected.id, true)}>Yangi sinov</Button>{result.completed && next && <Button onClick={() => open(next)}>Keyingi dars →</Button>}</div></section>}
-          <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_260px]">
-            <Panel className="space-y-6 p-6 sm:p-8"><p className="eyebrow text-brand-300">{result ? 'Javoblar tahlili' : '03 / Mustaqil sinov'} · {questionIndex + 1}/{lesson.questions.length}</p>
-              <AnswerChoices id={`grammar-${question.id}`} prompt={question.prompt} options={question.options} value={answers[String(question.id)] || ''} onChange={value => setAnswers(old => ({ ...old, [String(question.id)]: value }))} disabled={saving || Boolean(result)} correctAnswer={feedback?.answer} />
-              {feedback && <div role="status" className={`rounded-xl p-5 ${feedback.correct ? 'bg-ok-500/10' : 'bg-warn-500/10'}`}><p className="font-medium text-mist-100">{feedback.correct ? 'To‘g‘ri javob!' : `To‘g‘ri javob: ${feedback.answer}`}</p><p className="mt-2 text-sm leading-7 text-mist-300">{feedback.explanation_uz}</p></div>}
-              <div className="flex flex-wrap justify-between gap-3 border-t border-line/10 pt-5"><Button variant="ghost" disabled={questionIndex === 0 || saving} onClick={() => setQuestionIndex(index => index - 1)}>← Oldingi</Button>{questionIndex < lesson.questions.length - 1 ? <Button onClick={() => setQuestionIndex(index => index + 1)} disabled={saving}>Keyingi savol →</Button> : !result ? <Button loading={saving} disabled={answered < lesson.questions.length} onClick={() => void grade()}>Sinovni yakunlash</Button> : <Button variant="outline" onClick={back}>Kursga qaytish</Button>}</div>
-            </Panel>
-            <aside className="lesson-note"><h3>{result ? 'Natijalar xaritasi' : 'Savollar xaritasi'}</h3><QuestionMap count={lesson.questions.length} current={questionIndex} answered={index => Boolean(answers[String(lesson.questions[index]!.id)])} onSelect={index => { if (!saving) setQuestionIndex(index) }} results={result ? index => Boolean(result.details.find(item => item.id === lesson.questions[index]!.id)?.correct) : undefined} /><p>{answered}/{lesson.questions.length} savol javoblandi. {result ? 'Istalgan savolni bosib tushuntirishini o‘qing.' : 'Javoblarni yakunlashdan oldin o‘zgartirishingiz mumkin.'}</p>{!result && <Button variant="outline" onClick={() => setPhase(0)} disabled={saving}>Darsni qayta ko‘rish</Button>}</aside>
-          </div>
-        </>}
       </>}
     </div>
   }

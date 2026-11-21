@@ -112,10 +112,10 @@ export function DashboardPage() {
     </div>
     <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
       {[
-        { label: 'Faol kunlar', value: `${act?.days_active ?? '—'}`, emoji: '📅', color: '#ff9600', hint: 'Oxirgi 12 haftada' },
-        { label: 'Testlar', value: `${data.tests_taken}`, emoji: '✅', color: '#58cc02', hint: data.tests_taken ? `Oʼrtacha ${data.average_score.toFixed(0)}%` : 'Birinchi testni boshlang' },
-        { label: 'Soʼzlar', value: `${data.vocabulary_total}`, emoji: '📚', color: '#1cb0f6', hint: `${data.vocabulary_mastered} ta oʼzlashtirilgan` },
-        { label: 'Yutuqlar', value: act ? `${act.achievements.filter(a => a.unlocked).length}/${act.achievements.length}` : '—', emoji: '🏆', color: '#ffc800', hint: 'Profilda batafsil' },
+        { label: 'Faol kunlar', value: `${act?.days_active ?? '—'}`, emoji: '📅', color: '#aa6400', hint: 'Oxirgi 12 haftada' },
+        { label: 'Testlar', value: `${data.tests_taken}`, emoji: '✅', color: '#398401', hint: data.tests_taken ? `Oʼrtacha ${data.average_score.toFixed(0)}%` : 'Birinchi testni boshlang' },
+        { label: 'Soʼzlar', value: `${data.vocabulary_total}`, emoji: '📚', color: '#137cae', hint: `${data.vocabulary_mastered} ta oʼzlashtirilgan` },
+        { label: 'Yutuqlar', value: act ? `${act.achievements.filter(a => a.unlocked).length}/${act.achievements.length}` : '—', emoji: '🏆', color: '#8e6f00', hint: 'Profilda batafsil' },
       ].map((stat, index) => <div key={stat.label} className="play-stat play-pop bg-ink-900" style={{ ['--stat' as string]: stat.color, animationDelay: `${index * 70}ms` }}>
         <b>{stat.label}</b><strong><span aria-hidden="true">{stat.emoji}</span>{stat.value}</strong><span className="text-center text-[11px] font-semibold text-mist-500">{stat.hint}</span>
       </div>)}

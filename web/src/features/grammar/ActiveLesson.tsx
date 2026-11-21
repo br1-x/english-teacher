@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { api, type GrammarLesson, type GrammarPracticeFeedback } from '../../api/client.ts'
 import { AnswerChoices, StepRail } from '../../components/LearningUI.tsx'
 import { Button, ErrorBox, FIELD_CLASS, Panel } from '../../components/ui.tsx'
@@ -101,11 +102,12 @@ export function ActiveLesson({ lesson, onUpdate, onMastery, initialStage }: {
       {progress.application && <div className="space-y-3"><p className="text-sm text-ok-400">Qoidani o‘z gapingizda qo‘lladingiz. Endi yordamsiz tekshiramiz.</p><Button onClick={onMastery}>5 savollik mustaqil sinov →</Button></div>}
     </Panel>}
     {error && <ErrorBox message={error} />}
-    {sheet && <AnswerFeedback status={sheet.correct ? 'correct' : 'wrong'}
+    {/* Portaled: the page-transition wrapper keeps a transform, which would un-fix the sheet. */}
+    {sheet && createPortal(<AnswerFeedback status={sheet.correct ? 'correct' : 'wrong'}
       title={stage === 0 && !sheet.correct ? 'Yaqin keldingiz!' : undefined}
       detail={<>{!sheet.correct && <b className="block">Toʼgʼri javob: {sheet.answer}</b>}{sheet.explanation_uz}</>}
       continueLabel={stage === 0 ? 'Qoidani koʼrish' : sheet.correct ? (guidedIndex < teaching.guided.length - 1 ? 'Davom etish' : 'Oʼz gapimni tuzaman') : 'Qayta urinish'}
-      onContinue={continueAfterSheet} />}
+      onContinue={continueAfterSheet} />, document.body)}
     {tts.error && <p role="alert" className="text-sm text-danger-400">{tts.error}</p>}
   </div>
 }
