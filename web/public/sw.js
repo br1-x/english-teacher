@@ -1,9 +1,9 @@
 /* SelfENG service worker — browser build only. API traffic is never cached. */
-const VERSION = 'selfeng-v3'
+const VERSION = 'selfeng-v4'
 const SHELL = `${VERSION}-shell`
 const RUNTIME = `${VERSION}-runtime`
 const CORE = ['/', '/theme-boot.js', '/selfeng-mark.svg', '/manifest.webmanifest', '/icons/icon-192.png']
-const FONTS = ["/fonts/selfemoji-core.ttf","/fonts/V8mDoQDjQSkFtoMM3T6r8E7mPb54C-s0.woff2","/fonts/V8mDoQDjQSkFtoMM3T6r8E7mPb94C-s0.woff2","/fonts/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2","/fonts/XRXV3I6Li01BKofIMeaBXso.woff2","/fonts/XRXV3I6Li01BKofINeaB.woff2","/fonts/XRXV3I6Li01BKofIO-aBXso.woff2","/fonts/XRXV3I6Li01BKofIOOaBXso.woff2","/fonts/XRXV3I6Li01BKofIOuaBXso.woff2"]
+const FONTS = ["/fonts/selfemoji-core-7df811b9.ttf","/fonts/V8mDoQDjQSkFtoMM3T6r8E7mPb54C-s0.woff2","/fonts/V8mDoQDjQSkFtoMM3T6r8E7mPb94C-s0.woff2","/fonts/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2","/fonts/XRXV3I6Li01BKofIMeaBXso.woff2","/fonts/XRXV3I6Li01BKofINeaB.woff2","/fonts/XRXV3I6Li01BKofIO-aBXso.woff2","/fonts/XRXV3I6Li01BKofIOOaBXso.woff2","/fonts/XRXV3I6Li01BKofIOuaBXso.woff2"]
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
