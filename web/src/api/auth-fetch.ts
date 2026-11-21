@@ -24,14 +24,24 @@ export async function authFetch(input: RequestInfo | URL, init: RequestInit = {}
   headers.set('X-SelfENG-Request', '1')
   // The native app bundles its assets, so API calls need the absolute backend origin.
   const url = typeof input === 'string' && input.startsWith('/') && API_BASE ? API_BASE + input : input
-  let response: Response
-  try {
-    response = await fetch(url, { ...init, headers, credentials: API_BASE ? 'include' : 'same-origin' })
-  } catch (err) {
-    if (err instanceof DOMException && err.name === 'AbortError') throw err
-    const offline = typeof navigator !== 'undefined' && navigator.onLine === false
-    reportServerReachable(false)
-    throw new NetworkError(offline)
+  const method = (init.method ?? (input instanceof Request ? input.method : 'GET')).toUpperCase()
+  // Reads are safe to repeat; mobile networks drop single requests (handover, app resume, DNS),
+  // so a GET only counts as offline after two quick retries. Writes are never repeated.
+  const delays = method === 'GET' || method === 'HEAD' ? [600, 1800] : []
+  let response: Response | undefined
+  for (let attempt = 0; ; attempt++) {
+    try {
+      response = await fetch(url, { ...init, headers, credentials: API_BASE ? 'include' : 'same-origin' })
+      break
+    } catch (err) {
+      if (err instanceof DOMException && err.name === 'AbortError') throw err
+      if (init.signal?.aborted) throw err
+      const delay = delays[attempt]
+      if (delay !== undefined) { await new Promise(resolve => setTimeout(resolve, delay)); continue }
+      const offline = typeof navigator !== 'undefined' && navigator.onLine === false
+      reportServerReachable(false)
+      throw new NetworkError(offline)
+    }
   }
   // nginx answers 502-504 with HTML when the backend container is down.
   const gatewayDown = response.status >= 502 && response.status <= 504
