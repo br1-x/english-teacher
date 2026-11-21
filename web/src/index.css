@@ -112,13 +112,13 @@
 /* Section identity. Each main area remaps the brand scale, so headers, buttons, progress
    bars and active states follow it; ok/warn/danger stay semantic. Set by AppShell on <html>. */
 /* The logo keeps the original green whatever section is active. */
-:root { --section-bar: #131f24; --brand-fixed: #58cc02; }
+:root { --section-bar: #131f24; --brand-fixed: #58cc02; --brand-bright: #58cc02; }
 :root[data-theme='light'] { --section-bar: #ffffff; --brand-fixed: #2c8711; }
 :root[data-section='learn'] {
   --color-brand-50: #faf4ff; --color-brand-100: #f3e6ff; --color-brand-200: #e7cbff; --color-brand-300: #d9a8ff;
   --color-brand-400: #ce82ff; --color-brand-500: #a560e8; --color-brand-600: #7e46cc; --color-brand-700: #6a39b0;
   --color-brand-800: #57309a; --color-brand-900: #3d2470;
-  --section-bar: #181a2b; --hero-bg: #2a2244;
+  --section-bar: #181a2b; --hero-bg: #2a2244; --brand-bright: #ce82ff;
 }
 :root[data-theme='light'][data-section='learn'] {
   --color-brand-100: #3d2470; --color-brand-200: #57309a; --color-brand-300: #6a39b0; --color-brand-400: #7e46cc;
@@ -128,7 +128,7 @@
   --color-brand-50: #e8f7ff; --color-brand-100: #ccefff; --color-brand-200: #9fdcff; --color-brand-300: #84d8ff;
   --color-brand-400: #1cb0f6; --color-brand-500: #1899d6; --color-brand-600: #1474b8; --color-brand-700: #0f5f98;
   --color-brand-800: #0d4c7a; --color-brand-900: #0a3a5c;
-  --section-bar: #112029; --hero-bg: #12344a;
+  --section-bar: #112029; --hero-bg: #12344a; --brand-bright: #1cb0f6;
 }
 :root[data-theme='light'][data-section='practise'] {
   --color-brand-100: #0a3a5c; --color-brand-200: #0d4c7a; --color-brand-300: #0f5f98; --color-brand-400: #1474b8;
@@ -138,7 +138,7 @@
   --color-brand-50: #fff0f0; --color-brand-100: #ffdcdc; --color-brand-200: #ffb0b0; --color-brand-300: #ff9b9b;
   --color-brand-400: #ff6b6b; --color-brand-500: #ea3f55; --color-brand-600: #cc3047; --color-brand-700: #a8263b;
   --color-brand-800: #861f30; --color-brand-900: #631826;
-  --section-bar: #22181e; --hero-bg: #3d1f2a;
+  --section-bar: #22181e; --hero-bg: #3d1f2a; --brand-bright: #ff6b6b;
   --heat-1: #631826; --heat-2: #a8263b; --heat-3: #ea3f55; --heat-4: #ff9b9b;
 }
 :root[data-theme='light'][data-section='profile'] {
@@ -212,7 +212,7 @@ button:not(:disabled), summary { cursor: pointer; }
 /* Progress: thick track, bright fill with a glossy highlight stripe. */
 .progress-track { position: relative; overflow: hidden; border-radius: 999px; background: var(--progress-track); }
 .progress-fill {
-  position: relative; height: 100%; border-radius: 999px; background: var(--progress-color, var(--color-brand-400));
+  position: relative; height: 100%; border-radius: 999px; background: var(--progress-color, var(--brand-bright));
   transition: width .6s cubic-bezier(.2, .9, .3, 1.2);
 }
 .progress-fill::after {

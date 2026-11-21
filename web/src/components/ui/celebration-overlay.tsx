@@ -63,6 +63,7 @@ export function CelebrationOverlay({
   const big = BIG.has(type)
   return (
     <div className="pointer-events-none fixed inset-0 z-50 flex items-center justify-center">
+      {big && <div aria-hidden="true" className="animate-fade absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,#00000033,#0000008c)]" />}
       {big && <Confetti />}
       <div className="relative flex flex-col items-center">
         <LottiePlayer

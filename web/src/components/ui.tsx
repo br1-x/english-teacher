@@ -365,7 +365,8 @@ export function Meter({ value, label }: { value: number; label?: string }) {
 export type ProgressTone = 'brand' | 'ok' | 'gold' | 'danger' | 'sky' | 'grape'
 
 const PROGRESS_COLORS: Record<ProgressTone, string> = {
-  brand: 'var(--color-brand-400)',
+  /* Graphics stay bright in both themes; text shades differ per theme. */
+  brand: 'var(--brand-bright)',
   ok: '#58cc02',
   gold: '#ffc800',
   danger: '#ff4b4b',
