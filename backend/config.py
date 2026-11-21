@@ -40,6 +40,8 @@ class Settings(BaseSettings):
     # ------------------------------------------------------------- LLM Provayder
     # "groq", "mistral", "openrouter", "dahl", "intern" yoki "ollama".
     llm_provider: str = "groq"
+    # Used when the main provider fails or rate-limits (e.g. "groq"); empty = off.
+    llm_fallback_provider: str = ""
     groq_api_key: str = ""
     groq_model: str = "qwen/qwen3.8-27b"
     groq_base_url: str = "https://api.groq.com/openai/v1"

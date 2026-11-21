@@ -18,6 +18,8 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+import re
+import time
 from urllib.parse import urljoin
 from collections.abc import AsyncIterator
 from typing import Any
@@ -30,10 +32,18 @@ logger = logging.getLogger(__name__)
 
 _RETRYABLE_HTTP_STATUS = {502, 503, 529}
 _RETRY_DELAY = 1.5
+_THINK_BLOCK = re.compile(r'<think>.*?</think>', re.DOTALL)
+_FALLBACK_COOLDOWN = 120.0
 
 
 class OllamaError(RuntimeError):
     """Tanlangan LLM provayderi bilan aloqa xatosi."""
+
+    def __init__(self, message: str, *, status: int | None = None, transient: bool = False) -> None:
+        super().__init__(message)
+        self.status = status
+        # Rate limits, gateway errors and dropped connections: worth trying another provider.
+        self.transient = transient or status == 429 or (status is not None and status >= 500)
 
 
 class _ThinkFilter:
@@ -73,36 +83,49 @@ class _ThinkFilter:
 class OllamaClient:
     """Ollama, Groq, Mistral, OpenRouter, Dahl va Intern uchun yagona klient."""
 
-    def __init__(self, base_url: str | None = None, timeout: float | None = None) -> None:
+    def __init__(self, base_url: str | None = None, timeout: float | None = None,
+                 provider: str | None = None) -> None:
         self.base_url = (base_url or settings.ollama_base_url).rstrip("/")
         self.timeout = timeout or settings.ollama_timeout
+        self._provider = provider
+
+    @property
+    def provider(self) -> str:
+        """Pinned provider, or the configured one (read live so settings changes apply)."""
+        return (self._provider or settings.llm_provider).lower()
+
+    @property
+    def model(self) -> str:
+        if self.provider in {"groq", "mistral", "openrouter", "dahl", "intern"}:
+            return getattr(settings, f"{self.provider}_model")
+        return settings.ollama_model
 
     @property
     def is_groq(self) -> bool:
-        return settings.llm_provider.lower() == "groq"
+        return self.provider == "groq"
 
     @property
     def is_remote(self) -> bool:
         """API kaliti yo'q bo'lsa ham tanlangan provayder o'zgarmaydi."""
-        return settings.llm_provider.lower() in {"groq", "mistral", "openrouter", 'dahl', 'intern'}
+        return self.provider in {"groq", "mistral", "openrouter", 'dahl', 'intern'}
 
     @property
     def provider_label(self) -> str:
-        return {'mistral': 'Mistral', 'groq': 'Groq', 'openrouter': 'OpenRouter', 'dahl': 'Dahl', 'intern': 'Intern InkStone'}.get(settings.llm_provider.lower(), 'Ollama')
+        return {'mistral': 'Mistral', 'groq': 'Groq', 'openrouter': 'OpenRouter', 'dahl': 'Dahl', 'intern': 'Intern InkStone'}.get(self.provider, 'Ollama')
 
     @property
     def api_base_url(self) -> str:
-        if settings.llm_provider.lower() == 'intern':
+        if self.provider == 'intern':
             return settings.intern_base_url.rstrip('/')
-        if settings.llm_provider.lower() == 'dahl':
+        if self.provider == 'dahl':
             return settings.dahl_base_url.rstrip('/')
-        if settings.llm_provider.lower() == 'openrouter':
+        if self.provider == 'openrouter':
             return settings.openrouter_base_url.rstrip('/')
-        url = settings.mistral_base_url if settings.llm_provider.lower() == "mistral" else settings.groq_base_url
+        url = settings.mistral_base_url if self.provider == "mistral" else settings.groq_base_url
         return url.rstrip("/")
 
     def _api_headers(self) -> dict[str, str]:
-        provider = settings.llm_provider.lower()
+        provider = self.provider
         key = getattr(settings, f'{provider}_api_key')
         if not key.strip():
             variable = provider.upper() + '_API_KEY'
@@ -113,17 +136,17 @@ class OllamaClient:
         return headers
 
     def _model_options(self) -> dict[str, Any]:
-        if settings.llm_provider.lower() == 'intern' and settings.active_model.lower().startswith('deepseek-'):
+        if self.provider == 'intern' and self.model.lower().startswith('deepseek-'):
             return {'thinking': {'type': 'enabled' if settings.intern_thinking_enabled else 'disabled'}}
         return {}
 
     def _api_error(self, response: httpx.Response, body: str) -> str:
-        if settings.llm_provider.lower() == 'dahl' and response.status_code == 402:
+        if self.provider == 'dahl' and response.status_code == 402:
             return 'Dahl kalitidagi tokenlar tugagan yoki ajratilmagan (402). Account → API keys → Allocate tokens bo‘limini tekshiring.'
         if response.status_code == 429:
             wait = response.headers.get("retry-after")
             retry = f" {wait} soniyadan keyin qayta urinib ko'ring." if wait and wait.isdigit() else " Birozdan keyin qayta urinib ko'ring yoki hisob limitini tekshiring."
-            if settings.llm_provider.lower() == 'dahl':
+            if self.provider == 'dahl':
                 return 'Dahl modeli band yoki parallel so‘rovlar limiti (429).' + retry
             return f"{self.provider_label} API limiti tugadi (429)." + retry
         return f"{self.provider_label} API {response.status_code}: {body[:400]}"
@@ -170,20 +193,20 @@ class OllamaClient:
         if self.is_remote:
             result: dict[str, Any] = {
                 "reachable": False,
-                "provider": settings.llm_provider.lower(),
-                "model": settings.active_model,
+                "provider": self.provider,
+                "model": self.model,
                 "model_available": False,
                 "available_models": [],
                 "error": None,
             }
             try:
                 async with httpx.AsyncClient(timeout=httpx.Timeout(10.0)) as client:
-                    if settings.llm_provider.lower() == 'openrouter':
+                    if self.provider == 'openrouter':
                         # Its model catalogue is public, so check the key itself
                         # before reporting the configured provider as ready.
                         key_response = await client.get(f'{self.api_base_url}/key', headers=self._api_headers())
                         key_response.raise_for_status()
-                    if settings.llm_provider.lower() == 'dahl':
+                    if self.provider == 'dahl':
                         balance_response = await client.get(urljoin(self.api_base_url, '/tokens/current'), headers=self._api_headers())
                         balance_response.raise_for_status()
                         balance = balance_response.json()['available_tokens']
@@ -199,7 +222,7 @@ class OllamaClient:
                     names = [m.get("id", "") for m in models_data]
                     result["reachable"] = True
                     result["available_models"] = names
-                    result["model_available"] = settings.active_model in names
+                    result["model_available"] = self.model in names
             except Exception as exc:
                 logger.warning("%s API ga ulanib bo'lmadi: %s", self.provider_label, exc)
                 result["error"] = f"{type(exc).__name__}: {exc}"
@@ -208,7 +231,7 @@ class OllamaClient:
         result = {
             "reachable": False,
             "provider": "ollama",
-            "model": settings.active_model,
+            "model": self.model,
             "model_available": False,
             "available_models": [],
             "error": None,
@@ -260,7 +283,7 @@ class OllamaClient:
         """
         if self.is_remote:
             yield {
-                "status": f"{self.provider_label} bulut modeli tayyor ({settings.active_model})",
+                "status": f"{self.provider_label} bulut modeli tayyor ({self.model})",
                 "completed": 1,
                 "total": 1,
             }
@@ -295,7 +318,7 @@ class OllamaClient:
         """
         if self.is_remote:
             payload: dict[str, Any] = {
-                "model": settings.active_model,
+                "model": self.model,
                 "messages": messages,
                 "stream": True,
                 "temperature": temperature if temperature is not None else settings.ollama_temperature,
@@ -306,9 +329,9 @@ class OllamaClient:
             if stop:
                 payload["stop"] = stop
 
-            reasoning_filter = _ThinkFilter() if settings.llm_provider.lower() == 'dahl' else None
+            reasoning_filter = _ThinkFilter() if self.provider in {'dahl', 'groq'} else None
             try:
-                timeout = httpx.Timeout(connect=10.0, read=self.timeout if settings.llm_provider.lower() in {'dahl', 'intern'} else 90.0, write=15.0, pool=10.0)
+                timeout = httpx.Timeout(connect=10.0, read=self.timeout if self.provider in {'dahl', 'intern'} else 90.0, write=15.0, pool=10.0)
                 async with httpx.AsyncClient(timeout=timeout) as client:
                     async with client.stream(
                         "POST",
@@ -318,7 +341,7 @@ class OllamaClient:
                     ) as resp:
                         if resp.status_code >= 400:
                             body = (await resp.aread()).decode("utf-8", "replace")
-                            raise OllamaError(self._api_error(resp, body))
+                            raise OllamaError(self._api_error(resp, body), status=resp.status_code)
                         async for line in resp.aiter_lines():
                             line = line.strip()
                             if not line or not line.startswith("data:"):
@@ -344,7 +367,7 @@ class OllamaClient:
                             if remaining:
                                 yield remaining
             except httpx.RequestError as exc:
-                raise OllamaError(f"{self.provider_label} API bilan aloqa uzildi ({type(exc).__name__}): {exc}") from exc
+                raise OllamaError(f"{self.provider_label} API bilan aloqa uzildi ({type(exc).__name__}): {exc}", transient=True) from exc
             return
 
         payload = {
@@ -397,14 +420,14 @@ class OllamaClient:
         Test generatsiyasi va javoblarni tekshirish uchun ishlatiladi:
         u yerda JSON butun bo'lishi shart, bo'lak-bo'lak kerak emas.
         """
-        if settings.llm_provider.lower() in {'dahl', 'intern'}:
+        if self.provider in {'dahl', 'intern'}:
             # Use the gateway's SSE transport even for JSON callers. It keeps
             # the connection active while a reasoning model prepares a reply.
-            return ''.join([piece async for piece in self.chat_stream(
+            return ''.join([piece async for piece in OllamaClient.chat_stream(self, 
                 messages, temperature=temperature, num_predict=num_predict, stop=stop)]).strip()
         if self.is_remote:
             payload: dict[str, Any] = {
-                "model": settings.active_model,
+                "model": self.model,
                 "messages": messages,
                 "stream": False,
                 "temperature": temperature if temperature is not None else settings.ollama_temperature,
@@ -430,22 +453,22 @@ class OllamaClient:
                                 logger.warning("%s %s, %.1fs dan so'ng qayta urinilmoqda", self.provider_label, resp.status_code, _RETRY_DELAY)
                                 await asyncio.sleep(_RETRY_DELAY)
                                 continue
-                            raise OllamaError(self._api_error(resp, resp.text))
+                            raise OllamaError(self._api_error(resp, resp.text), status=resp.status_code)
                         data = resp.json()
                         if data.get('error'):
                             raise OllamaError(f"{self.provider_label} API xatosi: {str(data['error'])[:400]}")
                         choices = data.get("choices", [])
                         if not choices:
                             return ""
-                        return choices[0].get("message", {}).get("content", "") or ''
+                        return _THINK_BLOCK.sub('', choices[0].get("message", {}).get("content", "") or '').strip()
                 except httpx.RequestError as exc:
                     last_exc = exc
                     if _attempt == 0:
                         logger.warning("%s tarmoq xatosi, %.1fs dan so'ng qayta urinilmoqda: %s", self.provider_label, _RETRY_DELAY, exc)
                         await asyncio.sleep(_RETRY_DELAY)
                     else:
-                        raise OllamaError(f"{self.provider_label} API ga ulanib bo'lmadi ({type(exc).__name__}): {exc}") from exc
-            raise OllamaError(f"{self.provider_label} API ga ulanib bo'lmadi: {last_exc}")
+                        raise OllamaError(f"{self.provider_label} API ga ulanib bo'lmadi ({type(exc).__name__}): {exc}", transient=True) from exc
+            raise OllamaError(f"{self.provider_label} API ga ulanib bo'lmadi: {last_exc}", transient=True)
 
         payload = {
             "model": settings.ollama_model,
@@ -527,5 +550,64 @@ class OllamaClient:
             ) from exc
 
 
+class FallbackClient(OllamaClient):
+    """Configured provider first; on failure the same request goes to LLM_FALLBACK_PROVIDER.
+
+    After a rate limit or outage the primary is skipped for a short cooldown so a busy
+    provider is not hammered while learners wait.
+    """
+
+    def __init__(self) -> None:
+        super().__init__()
+        self._skip_primary_until = 0.0
+
+    def fallback(self) -> OllamaClient | None:
+        name = (settings.llm_fallback_provider or '').strip().lower()
+        if not name or name == self.provider:
+            return None
+        if name != 'ollama' and not str(getattr(settings, f'{name}_api_key', '') or '').strip():
+            return None
+        return OllamaClient(provider=name)
+
+    def _primary_cooling(self) -> bool:
+        return time.monotonic() < self._skip_primary_until
+
+    def _failed(self, exc: OllamaError, backup: OllamaClient) -> None:
+        if exc.transient:
+            self._skip_primary_until = time.monotonic() + _FALLBACK_COOLDOWN
+        logger.warning("%s ishlamadi (%s); %s ga o'tildi", self.provider_label, exc, backup.provider_label)
+
+    async def chat(self, messages, **kwargs) -> str:
+        backup = self.fallback()
+        if backup and self._primary_cooling():
+            return await backup.chat(messages, **kwargs)
+        try:
+            return await OllamaClient.chat(self, messages, **kwargs)
+        except OllamaError as exc:
+            if not backup:
+                raise
+            self._failed(exc, backup)
+            return await backup.chat(messages, **kwargs)
+
+    async def chat_stream(self, messages, **kwargs) -> AsyncIterator[str]:
+        backup = self.fallback()
+        if backup and self._primary_cooling():
+            async for piece in backup.chat_stream(messages, **kwargs):
+                yield piece
+            return
+        started = False
+        try:
+            async for piece in OllamaClient.chat_stream(self, messages, **kwargs):
+                started = True
+                yield piece
+        except OllamaError as exc:
+            # Once text reached the learner, switching models mid-answer would garble it.
+            if not backup or started:
+                raise
+            self._failed(exc, backup)
+            async for piece in backup.chat_stream(messages, **kwargs):
+                yield piece
+
+
 # Yagona umumiy nusxa — har bir so'rovda yangi klient yaratmaslik uchun.
-ollama = OllamaClient()
+ollama = FallbackClient()
