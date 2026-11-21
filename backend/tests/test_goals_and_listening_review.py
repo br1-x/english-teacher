@@ -34,9 +34,9 @@ def test_goal_plan_matches_deadline_level_and_daily_budget(days, level):
 
 
 def test_shorter_deadline_has_fewer_topics_and_mastered_topics_are_skipped():
-    short = build_goal_plan(20, level='A1', daily_minutes=30, completed_topics={'a1-be'})
-    long = build_goal_plan(30, level='A1', daily_minutes=30, completed_topics={'a1-be'})
-    assert short[0][1]['grammar_topic_ids'][0] == 'a1-pronouns'
+    short = build_goal_plan(20, level='A1', daily_minutes=30, completed_topics={'a1-parts-of-speech'})
+    long = build_goal_plan(30, level='A1', daily_minutes=30, completed_topics={'a1-parts-of-speech'})
+    assert short[0][1]['grammar_topic_ids'][0] == 'a1-word-order'
     assert sum(len(t['grammar_topic_ids']) for _, t in short) < sum(len(t['grammar_topic_ids']) for _, t in long)
 
 

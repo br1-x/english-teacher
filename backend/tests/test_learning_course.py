@@ -35,7 +35,7 @@ async def finish_active_lesson(session, user, lesson):
 
 
 def test_curriculum_has_every_level_and_all_twelve_tenses():
-    assert len(TOPICS) == 87
+    assert len(TOPICS) == 101
     assert len({t['id'] for t in TOPICS}) == len(TOPICS)
     assert {t['level'] for t in TOPICS} == set(ai_exercises.LEVELS)
     for slug in ('present-simple', 'present-continuous', 'present-perfect', 'perfect-continuous',
