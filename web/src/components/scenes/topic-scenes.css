@@ -1,0 +1,65 @@
+.topic-scene { overflow: visible; color: var(--color-mist-200, #4b4b4b); }
+.topic-scene * { transform-box: view-box; }
+.topic-scene text { font-family: 'SelfEmoji', 'Nunito', system-ui, sans-serif; }
+.ts-spin { transform-origin: 80px 50px; animation: ts-spin 3s linear infinite; }
+.ts-spin-slow { transform-origin: 80px 50px; animation: ts-spin 18s linear infinite; }
+.ts-slide-x { animation: ts-slide-x 4s ease-in-out infinite; }
+.ts-rewind { transform-origin: 80px 50px; animation: ts-rewind 2.4s ease-in-out infinite; }
+.ts-launch { animation: ts-launch 2.4s ease-in-out infinite; }
+.ts-flame { transform-origin: 80px 64px; animation: ts-flame .25s ease-in-out infinite alternate; }
+.ts-swap-a { animation: ts-swap-a 3s ease-in-out infinite; }
+.ts-swap-b { animation: ts-swap-b 3s ease-in-out infinite; }
+.ts-grow { transform-box: fill-box; transform-origin: center bottom; animation: ts-grow 2.4s ease-out infinite; }
+.ts-twinkle { animation: ts-twinkle 1.4s ease-in-out infinite; }
+.ts-flip { animation: ts-flip 3.2s ease-in-out infinite; }
+.ts-prep { animation: ts-prep 4.5s ease-in-out infinite; }
+.ts-dash { stroke-dasharray: 90; animation: ts-dash 2.4s ease-in-out infinite; }
+.ts-delay { animation-delay: .6s; }
+.ts-delay2 { animation-delay: 1.2s; }
+.ts-delay3 { animation-delay: 1.8s; }
+.ts-light { animation: ts-light 2.1s steps(1) infinite; }
+.ts-bounce { animation: ts-bounce 1.2s cubic-bezier(.3,0,.4,1) infinite; }
+.ts-pop { animation: ts-pop 2.4s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+.ts-pass-a { animation: ts-pass 3s ease-in-out infinite; }
+.ts-pass-b { animation: ts-pass 3s ease-in-out infinite 1.5s; }
+.ts-link { animation: ts-link 2.4s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+.ts-slide-1 { animation: ts-order-1 4s ease-in-out infinite; }
+.ts-slide-2 { animation: ts-order-2 4s ease-in-out infinite; }
+.ts-slide-3 { animation: ts-order-3 4s ease-in-out infinite; }
+.ts-join-a { animation: ts-join-a 2.6s ease-in-out infinite; }
+.ts-join-b { animation: ts-join-b 2.6s ease-in-out infinite; }
+
+@keyframes ts-spin { to { transform: rotate(360deg); } }
+@keyframes ts-slide-x { 0%, 100% { transform: translate(30px, 52px); } 33% { transform: translate(80px, 52px); } 66% { transform: translate(130px, 52px); } }
+@keyframes ts-rewind { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-40deg); } }
+@keyframes ts-launch { 0%, 100% { transform: translateY(4px); } 50% { transform: translateY(-6px); } }
+@keyframes ts-flame { from { transform: scaleY(.8); } to { transform: scaleY(1.15); } }
+@keyframes ts-swap-a { 0%, 20% { transform: translateX(0); } 45%, 70% { transform: translateX(84px); } 95%, 100% { transform: translateX(0); } }
+@keyframes ts-swap-b { 0%, 20% { transform: translateX(0); } 45%, 70% { transform: translateX(-84px); } 95%, 100% { transform: translateX(0); } }
+@keyframes ts-grow { 0% { transform: scaleY(.1); } 40%, 100% { transform: scaleY(1); } }
+@keyframes ts-twinkle { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
+@keyframes ts-flip { 0%, 60%, 100% { transform: scaleX(1); } 70% { transform: scaleX(0); } 80% { transform: scaleX(1); } }
+@keyframes ts-prep {
+  0%, 18% { transform: translate(80px, 66px); }
+  25%, 43% { transform: translate(80px, 22px); }
+  50%, 68% { transform: translate(122px, 76px); }
+  75%, 93% { transform: translate(34px, 76px); }
+  100% { transform: translate(80px, 66px); }
+}
+@keyframes ts-dash { 0% { stroke-dashoffset: 90; } 60%, 100% { stroke-dashoffset: 0; } }
+@keyframes ts-light { 0%, 33% { opacity: 1; } 34%, 100% { opacity: .22; } }
+@keyframes ts-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@keyframes ts-pop { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.15); } 30% { transform: scale(1); } }
+@keyframes ts-pass { 0%, 100% { transform: translateY(0); opacity: 1; } 50% { transform: translateY(-6px); opacity: .7; } }
+@keyframes ts-link { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+@keyframes ts-order-1 { 0%, 15% { transform: translateX(100px); } 40%, 100% { transform: translateX(0); } }
+@keyframes ts-order-2 { 0%, 15% { transform: translateX(-50px); } 40%, 100% { transform: translateX(0); } }
+@keyframes ts-order-3 { 0%, 15% { transform: translateX(-50px); } 40%, 100% { transform: translateX(0); } }
+@keyframes ts-join-a { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(16px); } }
+@keyframes ts-join-b { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-16px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .topic-scene, .topic-scene * { animation: none !important; }
+  .ts-prep { transform: translate(80px, 66px); }
+  .ts-slide-x { transform: translate(80px, 52px); }
+}
