@@ -1,4 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 import { useHaptics } from '../hooks/useHaptics.ts'
 import { playSound } from '../native.ts'
 import { IconCheck, IconClose } from './icons.tsx'
@@ -128,7 +129,8 @@ export function AnswerFeedback({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [status])
 
-  return (
+  // Portaled: a transformed page wrapper would otherwise pin this "fixed" sheet to the page, not the screen.
+  return createPortal(
     <div role="alertdialog" aria-live="assertive" aria-label={correct ? 'Toʼgʼri javob' : 'Notoʼgʼri javob'}
       className={`answer-sheet fixed inset-x-0 bottom-0 z-[64] border-t-2 ${correct
         ? 'border-[#58cc02]/50 [background:color-mix(in_srgb,#58cc02_16%,var(--color-ink-900))]'
@@ -152,6 +154,7 @@ export function AnswerFeedback({
           {continueLabel}
         </Button>
       </div>
-    </div>
+    </div>,
+    document.body,
   )
 }
