@@ -3,6 +3,8 @@ import { api, type GrammarLesson, type GrammarPracticeFeedback } from '../../api
 import { AnswerChoices, StepRail } from '../../components/LearningUI.tsx'
 import { Button, ErrorBox, FIELD_CLASS, Panel } from '../../components/ui.tsx'
 import { IconSpeaker } from '../../components/icons.tsx'
+import { AnswerFeedback } from '../../components/feedback.tsx'
+import '../shared/play.css'
 import { useTts } from '../tts/useTts.ts'
 
 const STEPS = ['Farqni topish', 'Yordamli mashq', 'O‘z gapingiz', 'Mustaqil sinov']
@@ -22,6 +24,7 @@ export function ActiveLesson({ lesson, onUpdate, onMastery, initialStage }: {
     catch { return lesson.application_feedback?.sentence || '' }
   })
   const [busy, setBusy] = useState(false)
+  const [sheet, setSheet] = useState<GrammarPracticeFeedback | null>(null)
   const [error, setError] = useState<string | null>(null)
   const tts = useTts()
   useEffect(() => {
@@ -40,6 +43,7 @@ export function ActiveLesson({ lesson, onUpdate, onMastery, initialStage }: {
       const result = await api.grammar.practice(lesson.topic_id, { attempt_id: lesson.attempt_id,
         stage: stage === 0 ? 'discovery' : 'guided', question_id: question.id, answer: choice })
       onUpdate({ ...lesson, progress: result.progress, practice_feedback: { ...lesson.practice_feedback, [key]: result } })
+      setSheet(result)
     } catch (caught) { setError(caught instanceof Error ? caught.message : String(caught)) }
     finally { setBusy(false) }
   }
@@ -59,26 +63,36 @@ export function ActiveLesson({ lesson, onUpdate, onMastery, initialStage }: {
     if (value === 3) onMastery()
     else setStage(value)
   }
+  function nextGuided() {
+    if (guidedIndex < teaching.guided.length - 1) { setGuidedIndex(index => index + 1); setGuidedChoice(''); setHint(false) }
+    else move(2)
+  }
+  function continueAfterSheet() {
+    const shown = sheet
+    setSheet(null)
+    if (!shown) return
+    if (stage === 0) setTimeout(() => document.getElementById('lesson-rule')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50)
+    else if (shown.correct) nextGuided()
+  }
+  const lessonPercent = Math.round(((stage === 1 ? 1 + guidedIndex / Math.max(1, teaching.guided.length) : stage) / 4) * 100)
   return <div className="space-y-5">
+    <div className="play-bar" role="progressbar" aria-label="Dars jarayoni" aria-valuenow={lessonPercent} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${Math.max(4, lessonPercent)}%` }} /></div>
     <StepRail steps={STEPS} current={stage} maxStep={maxStep} onSelect={move} disabled={busy} />
     {stage === 0 && <>
       <Panel className="space-y-6 p-5 sm:p-8"><div><p className="eyebrow text-brand-300">01 / Avval o‘zingiz payqang</p><h3 className="mt-3 text-xl font-semibold text-mist-50">Bu misollarda nima o‘zgargan?</h3><p className="mt-3 text-sm leading-7 text-mist-400">{teaching.discovery.context_uz}</p></div>
         <div className="grid gap-4 sm:grid-cols-2">{teaching.discovery.examples.map((example, index) => <div key={index} className="example-card"><div className="flex items-start justify-between gap-2"><p className="text-lg font-medium leading-8 text-mist-100">{example.en}</p><Button variant="ghost" aria-label={`${index + 1}-misolni tinglash`} loading={tts.loadingKey === `discovery-${index}`} onClick={() => void tts.speak(example.en, `discovery-${index}`)}><IconSpeaker className="size-4" /></Button></div><p className="mt-3 text-sm leading-6 text-mist-500">{example.uz}</p></div>)}</div>
         <AnswerChoices id={`discovery-${question.id}`} prompt={question.prompt} options={question.options} value={discoveryChoice} disabled={busy || Boolean(feedback)} onChange={setDiscoveryChoice} />
         {!feedback && <div className="space-y-3"><p className="text-xs text-mist-500">Bu taxmin uchun ball kamaymaydi. Farqni topib ko‘ring.</p><Button disabled={!choice} loading={busy} onClick={() => void check()}>Taxminimni tekshirish</Button></div>}
-        {feedback && <Feedback feedback={feedback} />}
+        {feedback && !sheet && <Feedback feedback={feedback} />}
       </Panel>
-      {progress.discovery && <Panel className="space-y-5 p-5 sm:p-8"><p className="eyebrow text-brand-300">Endi farqning sababini ko‘ramiz</p><h3 className="text-xl font-semibold text-mist-50">Siz topgan qoida</h3><p className="text-base leading-8 text-mist-300">{teaching.usage_uz}</p><div className="formula-card"><span>Gap tuzilishi</span><p>{teaching.formula}</p></div><RuleDetails teaching={teaching} /><details className="rounded-xl border border-line/10 p-4"><summary className="text-sm font-medium text-mist-300">Yana misollar va odatiy xatolar</summary><div className="mt-5 space-y-4">{teaching.examples.map((item,index) => <div key={index} className="example-card"><p className="text-base text-mist-100">{item.en}</p><p className="mt-2 text-sm text-mist-500">{item.uz}</p><p className="mt-3 text-xs leading-6 text-brand-200">{item.note_uz}</p></div>)}{teaching.mistakes.map((item,index) => <div key={index} className="mistake-card"><p className="text-sm text-danger-400">✕ {item.wrong}</p><p className="mt-2 text-sm text-ok-400">✓ {item.right}</p><p className="mt-3 text-sm leading-7 text-mist-400">{item.why_uz}</p></div>)}{teaching.compare && <div className="lesson-note space-y-3"><p className="text-sm font-semibold text-mist-100">Solishtiring: {teaching.compare.topic}</p><p className="text-sm leading-7 text-mist-300">{teaching.compare.explanation_uz}</p>{teaching.compare.examples.map((item, index) => <p key={index} className="text-sm text-mist-200">{item.en} <span className="text-mist-500">— {item.uz}</span></p>)}</div>}</div></details>{teaching.ielts_tip_uz && <div className="rounded-xl border border-brand-500/25 bg-brand-500/8 p-4"><p className="eyebrow text-brand-300">IELTS maslahati</p><p className="mt-2 text-sm leading-7 text-mist-200">{teaching.ielts_tip_uz}</p></div>}<Button onClick={() => move(1)}>Birga mashq qilamiz →</Button></Panel>}
+      {progress.discovery && <div id="lesson-rule" className="scroll-mt-24"><Panel className="space-y-5 p-5 sm:p-8"><p className="eyebrow text-brand-300">Endi farqning sababini ko‘ramiz</p><h3 className="text-xl font-semibold text-mist-50">Siz topgan qoida</h3><p className="text-base leading-8 text-mist-300">{teaching.usage_uz}</p><div className="formula-card"><span>Gap tuzilishi</span><p>{teaching.formula}</p></div><RuleDetails teaching={teaching} /><details className="rounded-xl border border-line/10 p-4"><summary className="text-sm font-medium text-mist-300">Yana misollar va odatiy xatolar</summary><div className="mt-5 space-y-4">{teaching.examples.map((item,index) => <div key={index} className="example-card"><p className="text-base text-mist-100">{item.en}</p><p className="mt-2 text-sm text-mist-500">{item.uz}</p><p className="mt-3 text-xs leading-6 text-brand-200">{item.note_uz}</p></div>)}{teaching.mistakes.map((item,index) => <div key={index} className="mistake-card"><p className="text-sm text-danger-400">✕ {item.wrong}</p><p className="mt-2 text-sm text-ok-400">✓ {item.right}</p><p className="mt-3 text-sm leading-7 text-mist-400">{item.why_uz}</p></div>)}{teaching.compare && <div className="lesson-note space-y-3"><p className="text-sm font-semibold text-mist-100">Solishtiring: {teaching.compare.topic}</p><p className="text-sm leading-7 text-mist-300">{teaching.compare.explanation_uz}</p>{teaching.compare.examples.map((item, index) => <p key={index} className="text-sm text-mist-200">{item.en} <span className="text-mist-500">— {item.uz}</span></p>)}</div>}</div></details>{teaching.ielts_tip_uz && <div className="rounded-xl border border-brand-500/25 bg-brand-500/8 p-4"><p className="eyebrow text-brand-300">IELTS maslahati</p><p className="mt-2 text-sm leading-7 text-mist-200">{teaching.ielts_tip_uz}</p></div>}<Button onClick={() => move(1)}>Birga mashq qilamiz →</Button></Panel></div>}
     </>}
     {stage === 1 && <Panel className="space-y-6 p-5 sm:p-8"><div><p className="eyebrow text-brand-300">02 / Yordam bilan qo‘llang · {guidedIndex + 1}/{teaching.guided.length}</p><h3 className="mt-3 text-xl font-semibold text-mist-50">{guidedIndex === 0 ? 'Birinchi misolni birga yechamiz' : 'Endi kamroq yordam bilan'}</h3><p className="mt-3 text-sm leading-7 text-mist-400">Adashsangiz, sababini tushuntiramiz. Bu mashq yakuniy ballga qo‘shilmaydi.</p></div>
       <AnswerChoices id={`guided-${question.id}`} prompt={question.prompt} options={question.options} value={choice} disabled={busy || Boolean(progress.guided[String(question.id)])} onChange={setGuidedChoice} />
       {!progress.guided[String(question.id)] && <div className="flex flex-wrap gap-3"><Button variant="outline" onClick={() => setHint(value => !value)}>{hint ? 'Yordamni yopish' : 'Kichik yordam kerak'}</Button><Button disabled={!choice} loading={busy} onClick={() => void check()}>Javobimni tekshirish</Button></div>}
       {hint && <div className="lesson-note"><p className="text-sm leading-7 text-mist-300">{teaching.guided[guidedIndex]!.hint_uz}</p></div>}
-      {feedback && <Feedback feedback={feedback} />}
-      {progress.guided[String(question.id)] && <Button onClick={() => {
-        if (guidedIndex < teaching.guided.length - 1) { setGuidedIndex(index => index + 1); setGuidedChoice(''); setHint(false) }
-        else move(2)
-      }}>{guidedIndex < teaching.guided.length - 1 ? 'Yana bir yangi vaziyat →' : 'Endi o‘z gapingizni tuzing →'}</Button>}
+      {feedback && !sheet && <Feedback feedback={feedback} />}
+      {progress.guided[String(question.id)] && !sheet && <Button onClick={nextGuided}>{guidedIndex < teaching.guided.length - 1 ? 'Yana bir yangi vaziyat →' : 'Endi o‘z gapingizni tuzing →'}</Button>}
       {feedback && !feedback.correct && !progress.guided[String(question.id)] && <p className="text-sm text-mist-500">Izohga tayanib, javobni o‘zgartiring va yana tekshiring.</p>}
     </Panel>}
     {stage === 2 && <Panel className="space-y-6 p-5 sm:p-8"><div><p className="eyebrow text-brand-300">03 / Qoidani o‘z hayotingizga bog‘lang</p><h3 className="mt-3 text-xl font-semibold text-mist-50">Endi gapni o‘zingiz tuzing</h3><p className="mt-3 text-sm leading-7 text-mist-400">{teaching.production.context_uz}</p></div>
@@ -87,6 +101,11 @@ export function ActiveLesson({ lesson, onUpdate, onMastery, initialStage }: {
       {progress.application && <div className="space-y-3"><p className="text-sm text-ok-400">Qoidani o‘z gapingizda qo‘lladingiz. Endi yordamsiz tekshiramiz.</p><Button onClick={onMastery}>5 savollik mustaqil sinov →</Button></div>}
     </Panel>}
     {error && <ErrorBox message={error} />}
+    {sheet && <AnswerFeedback status={sheet.correct ? 'correct' : 'wrong'}
+      title={stage === 0 && !sheet.correct ? 'Yaqin keldingiz!' : undefined}
+      detail={<>{!sheet.correct && <b className="block">Toʼgʼri javob: {sheet.answer}</b>}{sheet.explanation_uz}</>}
+      continueLabel={stage === 0 ? 'Qoidani koʼrish' : sheet.correct ? (guidedIndex < teaching.guided.length - 1 ? 'Davom etish' : 'Oʼz gapimni tuzaman') : 'Qayta urinish'}
+      onContinue={continueAfterSheet} />}
     {tts.error && <p role="alert" className="text-sm text-danger-400">{tts.error}</p>}
   </div>
 }
