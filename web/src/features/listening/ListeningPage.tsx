@@ -23,6 +23,7 @@
  * o'z natijasini yuborib, `skill_stats` da to'rtta "sessiya" bo'lardi.
  */
 
+import { MascotBubble } from '../../components/mascot/Mascot.tsx'
 import { useState } from 'react'
 
 import {
@@ -157,6 +158,7 @@ function SetupPanel({
   return (
     <div className="animate-rise space-y-5">
       <Panel className="p-6">
+        <MascotBubble mood="listen" size={64} className="mb-5"><p className="font-semibold">Quloqchinni taqing! Audio imtihonda bir marta eshittiriladi, savollarni oldindan oʼqib oling.</p></MascotBubble>
         <SectionTitle
           title="IELTS Listening"
           subtitle="Cambridge kitobidan test tanlang. IELTS savol qog‘ozi bilan mashq qiling, yakunda transcript va audio orqali javoblarni tahlil qiling."

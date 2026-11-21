@@ -64,7 +64,7 @@ export function GrammarTestPage() {
     const pct = state.percent
     const wrong = state.details.filter(d => !d.correct)
     return (
-      <ResultScreen mood={pct >= 80 ? 'celebrate' : pct >= 60 ? 'happy' : 'sad'}
+      <ResultScreen mood={pct >= 90 ? 'proud' : pct >= 80 ? 'celebrate' : pct >= 60 ? 'happy' : 'oops'}
         title={pct >= 80 ? 'Ajoyib natija!' : pct >= 60 ? 'Yaxshi, davom eting!' : 'Qoidalarni takrorlaymiz'}
         subtitle="Grammar test yakunlandi"
         stats={[

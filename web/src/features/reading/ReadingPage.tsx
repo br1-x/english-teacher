@@ -1,3 +1,4 @@
+import { MascotBubble } from '../../components/mascot/Mascot.tsx'
 import { useEffect, useRef, useState } from 'react'
 import { api, type Difficulty, type ReadingGenerateResponse } from '../../api/client.ts'
 import { Button, Chip, ErrorBox, Field, FIELD_CLASS, Loading, Panel, SectionTitle, Segmented } from '../../components/ui.tsx'
@@ -39,6 +40,7 @@ export function ReadingPage() {
   const cached = articles.state.kind === 'ready' ? articles.state.data : []
   return <div className="animate-rise space-y-5">
     <Panel className="space-y-5 p-5 sm:p-6">
+      <MascotBubble mood="read" size={64}><p className="font-semibold">Avval savollarni oʼqing, keyin matndan kalit soʼzlarni qidiring.</p></MascotBubble>
       <SectionTitle title="Reading: o‘qing va tushuning" subtitle="AI darajangizga mos original matn va savollar yaratadi. Tashqi saytdan maqola qidirishingiz shart emas." />
       <Segmented value={source} onChange={value => { setSource(value); setUrl('') }} disabled={busy} options={[{ value: 'ai', label: 'AI bilan yangi matn' }, { value: 'cache', label: 'Saqlangan maqola' }, { value: 'url', label: 'Maqola havolasi' }]} />
       {source === 'ai' && <Field label="Mavzu (ixtiyoriy)"><input disabled={busy} value={topic} maxLength={200} onChange={e => setTopic(e.target.value)} placeholder="Masalan: travel, technology, daily life" className={FIELD_CLASS} /></Field>}

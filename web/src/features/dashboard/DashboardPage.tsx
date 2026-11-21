@@ -80,7 +80,7 @@ export function DashboardPage() {
           <span className="play-chip" data-tone="goal" title="Kunlik maqsad">🎯 {act ? `${act.today_minutes}/${act.daily_goal_minutes}` : '—'} daq</span>
         </div>
       </div>
-      <MascotBubble mood={goalDone ? 'celebrate' : 'wave'} size={96} className="mt-5">
+      <MascotBubble mood={goalDone ? 'celebrate' : act && act.streak_days > 1 ? 'streak' : 'wave'} size={96} className="mt-5">
         <p className="text-lg font-black text-mist-50">Salom, {data.student_name}!</p>
         <p className="mt-1 text-sm font-semibold text-mist-400">{greeting}</p>
       </MascotBubble>

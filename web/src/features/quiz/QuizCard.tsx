@@ -389,7 +389,7 @@ export function QuizCard({
           }`}
         >
           <div className="flex items-center gap-3">
-            <Mascot mood={percent >= 90 ? 'celebrate' : passed ? 'happy' : 'thinking'} size={64} className="shrink-0" />
+            <Mascot mood={percent >= 90 ? 'proud' : passed ? 'clap' : 'oops'} size={64} className="shrink-0" />
             <div className="min-w-0 flex-1">
               <p className="text-lg font-black text-mist-50">
                 {percent >= 90 ? 'Ajoyib!' : passed ? 'Yaxshi natija!' : 'Yana bir urinib koʼramiz'}

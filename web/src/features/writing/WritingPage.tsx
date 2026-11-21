@@ -23,6 +23,7 @@
  * o'z vaqtini o'zi boshqarishni o'rganishi kerak.
  */
 
+import { MascotBubble } from '../../components/mascot/Mascot.tsx'
 import { celebrate, notifyProgress } from '../../components/feedback.tsx'
 import { useEffect, useRef, useState } from 'react'
 
@@ -187,6 +188,7 @@ function ComposeTab({ onSaved }: { onSaved: () => void }) {
     <div className="space-y-5">
       {/* --- Sozlash --- */}
       <Panel className="p-6">
+        <MascotBubble mood="write" size={64} className="mb-5"><p className="font-semibold">Avval reja tuzing: kirish, ikki asosiy fikr va xulosa. Keyin yozamiz!</p></MascotBubble>
         <SectionTitle
           title="Vazifa olish"
           subtitle="IELTS Writing vazifasi matni model tomonidan yoziladi — imtihondagidek."

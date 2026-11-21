@@ -6,6 +6,7 @@ import { celebrate, toast } from '../../components/feedback.tsx'
 import { Button, EmptyState, ErrorBox, Panel, Skeleton } from '../../components/ui.tsx'
 import { useAsync } from '../../hooks/useAsync.ts'
 import { useAccount } from '../auth/AuthGate.tsx'
+import { Mascot } from '../../components/mascot/Mascot.tsx'
 import { certificateDate, renderCertificate, shareCertificate, shareCertificateTo, telegramLinkShareUrl, type ShareTarget } from './certificate.ts'
 import { APP_LABEL } from '../../config/links.ts'
 import { openExternal } from '../../native.ts'
@@ -85,6 +86,7 @@ function CertificateModal({ certificate, onClose }: { certificate: CertificateIn
   return createPortal(<div role="dialog" aria-modal="true" aria-label="Yangi sertifikat"
     className="animate-fade fixed inset-0 z-[70] grid place-items-center bg-black/70 p-4 backdrop-blur-sm">
     <div className="w-full max-w-lg space-y-4 rounded-3xl border border-line/15 bg-ink-900 p-5 text-center shadow-2xl">
+      <Mascot mood="cheer" size={96} className="mx-auto" />
       <p className="eyebrow text-amber-300">Tabriklaymiz!</p>
       <h2 className="text-2xl font-bold text-mist-50">{certificate.title}</h2>
       <p className="text-sm text-mist-400">{certificate.subtitle} · {certificateDate(certificate.date)}</p>

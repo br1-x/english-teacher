@@ -74,7 +74,7 @@ export function CelebrationOverlay({
           onComplete={onDone}
         />
         {big && <div className="animate-pop -mt-10 flex flex-col items-center gap-2">
-          <Mascot mood="celebrate" size={96} />
+          <Mascot mood={type === 'streak' ? 'streak' : type === 'achievement' ? 'proud' : type === 'levelup' ? 'cheer' : 'celebrate'} size={96} />
           <p className="rounded-2xl border-2 border-[#ffc800] bg-ink-900 px-4 py-1.5 text-lg font-black text-mist-50 shadow-[0_4px_0_#e5a400]">{TITLES[type]}</p>
         </div>}
       </div>

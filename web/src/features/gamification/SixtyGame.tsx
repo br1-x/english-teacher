@@ -143,7 +143,7 @@ export function SixtyGame() {
 
   const best = stats.state.kind === 'ready' ? stats.state.data.best_score : 0
   if (phase === 'done') return (
-    <ResultScreen mood={saved?.record || totals.correct >= 10 ? 'celebrate' : totals.correct > 0 ? 'happy' : 'sad'}
+    <ResultScreen mood={saved?.record ? 'proud' : totals.correct >= 10 ? 'celebrate' : totals.correct > 0 ? 'happy' : 'sad'}
       title={saved?.record ? 'Yangi rekord!' : 'Vaqt tugadi!'}
       subtitle={<span className="text-5xl font-black tabular-nums text-mist-50">{totals.score} <span className="text-base text-mist-500">ball</span></span>}
       stats={[
@@ -167,7 +167,7 @@ export function SixtyGame() {
   return (
     <div className="animate-rise mx-auto max-w-md space-y-4">
       <Panel className="space-y-5 p-7 text-center">
-        <Mascot mood="wave" size={110} className="mx-auto" />
+        <Mascot mood="run" size={110} className="mx-auto" />
         <h2 className="text-3xl font-black text-mist-50">⚡ 60 soniya</h2>
         <p className="text-sm leading-relaxed text-mist-400">Oʼz lugʼatingizdagi soʼzlarning juftini toping. Ketma-ket 3 ta toʼgʼri javob ballni ikki baravar qiladi — ×5 gacha.</p>
         <div className="grid grid-cols-2 gap-3 text-sm">

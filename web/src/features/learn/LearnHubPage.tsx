@@ -68,6 +68,6 @@ const ITEMS: PlayHubItem[] = [
 ]
 
 export function LearnHubPage() {
-  return <PlayHub eyebrow="Oʼz surʼatingizda" title="Oʼrganish" mood="happy" items={ITEMS}
+  return <PlayHub eyebrow="Oʼz surʼatingizda" title="Oʼrganish" mood="teach" items={ITEMS}
     bubble={<><b className="font-black text-mist-50">Bugun nimani oʼrganamiz?</b><br /><span className="text-mist-400">Grammar yoʼlidan boshlash eng yaxshi tanlov!</span></>} />
 }

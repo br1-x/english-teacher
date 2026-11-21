@@ -33,7 +33,8 @@ function OfflineGrammar({ onRetry }: { onRetry: () => void }) {
   const book = useAsync(() => loadHandbook(), [])
   return <div className="space-y-5">
     <Panel className="flex flex-wrap items-center justify-between gap-3 p-5">
-      <div><p className="font-semibold text-mist-100">Internetsiz rejim</p><p className="mt-1 text-sm text-mist-400">Mashq va testlar uchun internet kerak. Qoidalarni esa hozir oʼqishingiz mumkin.</p></div>
+      <Mascot mood="sleep" size={64} className="shrink-0" />
+      <div className="min-w-0 flex-1"><p className="font-semibold text-mist-100">Internetsiz rejim</p><p className="mt-1 text-sm text-mist-400">Mashq va testlar uchun internet kerak. Qoidalarni esa hozir oʼqishingiz mumkin.</p></div>
       <Button variant="outline" onClick={onRetry}>Qayta ulanish</Button>
     </Panel>
     {book.state.kind === 'ready' ? <HandbookList topics={book.state.data.topics} compact /> : book.state.kind === 'error' ? <ErrorBox message={book.state.message} onRetry={book.reload} /> : <Loading label="Qoidalar kitobi ochilmoqda…" />}
@@ -140,7 +141,7 @@ function Course({ initial }: { initial: GrammarCurriculum }) {
     const feedback = question && result?.details.find(item => item.id === question.id)
     if (lesson && phase === 2 && question && result && !reviewing) {
       const passed = result.percent >= 80
-      return <ResultScreen mood={passed ? 'celebrate' : result.percent >= 60 ? 'happy' : 'sad'}
+      return <ResultScreen mood={passed ? (result.percent >= 90 ? 'proud' : 'celebrate') : result.percent >= 60 ? 'happy' : 'oops'}
         title={passed ? 'Mavzu oʼzlashtirildi!' : 'Yana biroz mashq qilamiz'}
         subtitle={passed ? selected.title : 'Maqsad — kamida 80%. Xatolarni koʼrib, yangi sinovda qayta urining.'}
         stats={[
@@ -214,6 +215,6 @@ function Course({ initial }: { initial: GrammarCurriculum }) {
       <Link to="/grammar-test"><span aria-hidden="true">📝</span>Grammar test</Link>
       <Link to="/mistakes"><span aria-hidden="true">🧠</span>Xatolar daftari</Link>
     </nav>
-    <GrammarPath course={course} nextId={next?.id ?? null} onOpen={open} mascot={<Mascot mood="happy" size={64} />} />
+    <GrammarPath course={course} nextId={next?.id ?? null} onOpen={open} mascot={<Mascot mood="point" size={64} />} />
   </div>
 }

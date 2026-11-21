@@ -10,6 +10,7 @@ import type { ButtonHTMLAttributes, ReactNode, Ref } from 'react'
 
 import { IconRefresh, IconSpinner, IconWarning } from './icons.tsx'
 import { Mascot, type MascotMood } from './mascot/Mascot.tsx'
+import { OFFLINE_MESSAGE, SERVER_DOWN_MESSAGE } from '../api/auth-fetch.ts'
 
 /** Sinf nomlarini qo'shish (o'zimizning `cn` — kichik, lekin yetarli). */
 function cn(...parts: Array<string | false | null | undefined>): string {
@@ -170,7 +171,7 @@ export function ErrorBox({
   return (
     <Panel className="p-5">
       <div className="flex items-start gap-3">
-        <Mascot mood="sad" size={52} className="shrink-0" />
+        <Mascot mood={message === OFFLINE_MESSAGE || message === SERVER_DOWN_MESSAGE ? 'sleep' : 'oops'} size={52} className="shrink-0" />
         <div className="min-w-0 flex-1 space-y-3">
           <p className="flex items-center gap-1.5 text-sm font-extrabold text-danger-400">
             <IconWarning className="size-4 shrink-0" />

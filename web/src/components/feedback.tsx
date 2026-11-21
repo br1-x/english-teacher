@@ -147,7 +147,7 @@ export function AnswerFeedback({
             </p>
             {detail !== undefined && <div className={`mt-0.5 text-sm font-semibold leading-relaxed ${correct ? 'text-ok-400' : 'text-danger-400'}`}>{detail}</div>}
           </div>
-          <Mascot mood={correct ? 'celebrate' : 'sad'} size={60} className="ml-auto hidden shrink-0 sm:block" />
+          <Mascot mood={correct ? 'clap' : 'oops'} size={60} className="ml-auto hidden shrink-0 sm:block" />
         </div>
         <Button ref={button} variant={correct ? 'success' : 'danger'} onClick={onContinue}
           className="w-full py-3 text-base sm:w-auto sm:min-w-44">
