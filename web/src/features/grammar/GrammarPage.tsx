@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { OFFLINE_MESSAGE, SERVER_DOWN_MESSAGE } from '../../api/auth-fetch.ts'
 import { celebrate, notifyProgress } from '../../components/feedback.tsx'
 import { api, type GrammarCurriculum, type GrammarGrade, type GrammarLesson, type GrammarTopic } from '../../api/client.ts'
-import { Button, Chip, ErrorBox, Loading, Panel } from '../../components/ui.tsx'
+import { Button, Chip, ErrorBox, Loading, Panel, ProgressRing } from '../../components/ui.tsx'
 import { IconArrowLeft } from '../../components/icons.tsx'
 import { useAsync } from '../../hooks/useAsync.ts'
 import { ActiveLesson } from './ActiveLesson.tsx'
@@ -96,6 +96,16 @@ function Course({ initial }: { initial: GrammarCurriculum }) {
       else sessionStorage.setItem(`selfeng-grammar-${lesson.attempt_id}`, JSON.stringify(answers))
     } catch { /* Continue in memory when browser storage is unavailable. */ }
   }, [lesson, answers, result])
+  // The mastery test adds questions from the topic's drills; the server freezes them on this call.
+  async function startMastery() {
+    if (!lesson || !selected) return
+    try {
+      const data = await api.grammar.lesson(selected.id, false, true)
+      if (data.attempt_id === lesson.attempt_id) setLesson(data)
+    } catch { /* The five lesson questions still make a complete test. */ }
+    setQuestionIndex(0); setPhase(2)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
   function open(topic: GrammarTopic) {
     setParams({ topic: topic.id })
     window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -176,7 +186,7 @@ function Course({ initial }: { initial: GrammarCurriculum }) {
       {error && <ErrorBox message={error} onRetry={!lesson ? () => void load(selected.id) : undefined} />}
       {error && isNetworkError(error) && <p className="text-sm text-mist-400">Mashq qilish uchun internet kerak. <Link to={`/grammar/handbook/${selected.id}`} className="text-brand-300 underline">Qoidani oflayn oʼqing</Link></p>}
       {lesson && <>
-        {phase !== 2 && <ActiveLesson key={lesson.attempt_id} lesson={lesson} initialStage={learningStage} onUpdate={updated => setLesson(current => current?.attempt_id === updated.attempt_id ? updated : current)} onMastery={() => setPhase(2)} />}
+        {phase !== 2 && <ActiveLesson key={lesson.attempt_id} lesson={lesson} initialStage={learningStage} onUpdate={updated => setLesson(current => current?.attempt_id === updated.attempt_id ? updated : current)} onMastery={() => void startMastery()} />}
       </>}
     </div>
   }
@@ -190,12 +200,12 @@ function Course({ initial }: { initial: GrammarCurriculum }) {
           <h1 className="mt-1 text-2xl font-black text-mist-50 sm:text-3xl">{next ? next.title : 'Barcha mavzular yakunlangan!'}</h1>
           <p className="mt-1 text-sm font-semibold text-mist-400">{next ? `${next.level} · ${LEVEL_NAMES[next.level]}` : 'Ajoyib natija — istalgan darsni takrorlang.'}</p>
         </div>
-        <Mascot mood={next ? 'wave' : 'celebrate'} size={84} className="shrink-0" />
+        {/* Selfi lives on the path beside the current lesson; one companion per screen. */}
+        <ProgressRing value={percent} size={84} tone="gold" className="shrink-0" label={`${percent}% yakunlangan`}><span className="text-lg font-black text-mist-50">{percent}%</span></ProgressRing>
       </div>
       <div className="mt-4 flex flex-wrap gap-2 text-sm font-extrabold">
         <span className="rounded-full bg-mist-50/8 px-3 py-1.5 text-mist-100">🎯 {course.level} daraja</span>
         <span className="rounded-full bg-mist-50/8 px-3 py-1.5 text-mist-100">👑 {course.completed}/{course.total} dars</span>
-        <span className="rounded-full bg-mist-50/8 px-3 py-1.5 text-mist-100">📈 {percent}%</span>
       </div>
       {next && <button type="button" onClick={() => open(next)} className="gp-hero-go mt-5">{course.completed > 0 ? 'Davom etish' : 'Birinchi darsni boshlash'}</button>}
     </section>

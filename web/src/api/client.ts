@@ -907,7 +907,7 @@ export const api = {
     drill: (topicId: string, body: { attempt_id: string; drill_id: number; answer: string }) => post<GrammarDrillFeedback & { progress: GrammarPracticeProgress }>(`/api/grammar/${topicId}/drill`, body),
     apply: (topicId: string, body: { attempt_id: string; sentence: string }) => post<GrammarApplicationFeedback & { progress: GrammarPracticeProgress }>(`/api/grammar/${topicId}/apply`, body),
     curriculum: () => get<GrammarCurriculum>('/api/grammar/curriculum'),
-    lesson: (topicId: string, refresh = false) => post<GrammarLesson>(`/api/grammar/${topicId}/lesson`, { refresh }),
+    lesson: (topicId: string, refresh = false, mastery = false) => post<GrammarLesson>(`/api/grammar/${topicId}/lesson`, { refresh, mastery }),
     grade: (topicId: string, attemptId: string, answers: Record<string, string>) => post<GrammarGrade>(
       `/api/grammar/${topicId}/grade`, { attempt_id: attemptId, answers }),
     quickTest: (count: number) => post<{ attempt_id: string; level: string; questions: Array<{ id: number; prompt: string; options: string[]; kind: string }>; total: number }>(

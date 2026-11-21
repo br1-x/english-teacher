@@ -34,7 +34,9 @@ def test_public_lesson_hides_every_unsubmitted_key(monkeypatch):
         assert 'answer' in private['teaching']['discovery']['question']
         assert all('answer' in q for q in private['teaching']['guided'])
         assert all('answer' in q for q in private['questions'])
-        assert lesson['progress'] == {'discovery': False, 'guided': {'1': False, '2': False}, 'application': False}
+        progress = {k: v for k, v in lesson['progress'].items() if k != 'drills_done'}
+        assert progress == {'discovery': False, 'guided': {'1': False, '2': False}, 'application': False}
+        assert not any(lesson['progress'].get('drills_done', {}).values())
     asyncio.run(database_scenario(scenario))
 
 
@@ -128,4 +130,40 @@ def test_old_cached_lessons_are_preserved_but_new_teaching_is_served(monkeypatch
         assert new['teaching_version']==2
         assert (await start(session,user))['attempt_id']==new['attempt_id']
         assert await session.get(LearningAttempt,'old-passive-lesson') is not None
+    asyncio.run(database_scenario(scenario))
+
+
+def test_mastery_test_grows_with_drill_questions_and_old_attempts_still_grade(monkeypatch):
+    mock_generation(monkeypatch)
+
+    async def scenario(session, user):
+        lesson = await start(session, user)
+        await finish_active_lesson(session, user, lesson)
+        assert len(lesson['questions']) == 5  # extras appear only once the mastery test starts
+        mastery = await grammar.lesson('a1-be', grammar.LessonRequest(mastery=True), user, session)
+        assert mastery['attempt_id'] == lesson['attempt_id']
+        ids = [q['id'] for q in mastery['questions']]
+        assert len(ids) > 5 and ids == list(range(1, len(ids) + 1))
+        assert 'answer' not in json.dumps(mastery['questions']) and 'explanation_uz' not in json.dumps(mastery['questions'])
+        stored = (await session.get(LearningAttempt, lesson['attempt_id'])).payload
+        frozen = stored['mastery_extra']
+        again = await grammar.lesson('a1-be', grammar.LessonRequest(mastery=True), user, session)
+        assert (await session.get(LearningAttempt, lesson['attempt_id'])).payload['mastery_extra'] == frozen
+        assert [q['id'] for q in again['questions']] == ids
+        answers = {str(q['id']): q['answer'] for q in [*stored['questions'], *frozen]}
+        missing = dict(answers); missing.pop(str(ids[-1]))
+        with pytest.raises(HTTPException) as exc:
+            await grammar.grade('a1-be', grammar.GradeRequest(attempt_id=lesson['attempt_id'], answers=missing), user, session)
+        assert exc.value.status_code == 422
+        result = await grammar.grade('a1-be', grammar.GradeRequest(attempt_id=lesson['attempt_id'], answers=answers), user, session)
+        assert result['total'] == len(ids) and result['percent'] == 100 and result['completed']
+
+        # An attempt that never froze extras (older client or in-progress before the change) grades five.
+        old = await grammar.lesson('a1-be', grammar.LessonRequest(refresh=True), user, session)
+        await finish_active_lesson(session, user, old)
+        payload = (await session.get(LearningAttempt, old['attempt_id'])).payload
+        result = await grammar.grade('a1-be', grammar.GradeRequest(attempt_id=old['attempt_id'],
+            answers={str(q['id']): q['answer'] for q in payload['questions']}), user, session)
+        assert result['total'] == 5
+
     asyncio.run(database_scenario(scenario))
