@@ -267,7 +267,8 @@ async def auth_request_guard(request: Request, call_next):
     else:
         response = await call_next(request)
     response.headers.update(_security_headers(is_secure=_request_is_secure(request)))
-    if request.url.path.startswith("/api/"):
+    # Routes that serve immutable media (TTS, listening audio, images) set their own policy.
+    if request.url.path.startswith("/api/") and "cache-control" not in response.headers:
         response.headers["Cache-Control"] = "no-store"
     return response
 
