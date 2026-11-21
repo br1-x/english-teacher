@@ -8,6 +8,7 @@ import { useTts } from '../tts/useTts.ts'
 import { WordPicture } from './WordPicture.tsx'
 import { StepRail } from '../../components/LearningUI.tsx'
 import { FlipCard } from '../../components/ui/flip-card.tsx'
+import '../shared/play.css'
 
 type Stage = 'recall' | 'sentence' | 'reinforce'
 type Feedback = { correct: boolean; feedback_uz: string; improved_sentence: string }
@@ -64,7 +65,7 @@ export function ReviewSession({ cards, onFinished }: { cards: VocabularyCard[]; 
   const steps: Stage[] = ['recall', 'sentence', 'reinforce']
   return <Panel className="overflow-hidden">
     <div className="space-y-4 border-b border-line/10 bg-brand-500/8 p-5">
-      <div className="flex justify-between text-sm"><h2 className="font-semibold text-mist-100">So‘zni faol yodlash</h2><span className="text-mist-500">{index + 1} / {cards.length}</span></div>
+      <div className="flex items-center gap-3"><div className="play-bar flex-1" role="progressbar" aria-label="Takrorlash jarayoni" aria-valuemin={0} aria-valuemax={cards.length} aria-valuenow={index}><i style={{ width: `${Math.max(3, index / cards.length * 100)}%` }} /></div><span className="text-sm font-black tabular-nums text-mist-500">{index + 1}/{cards.length}</span></div><h2 className="text-xl font-black text-mist-50">So‘zni faol yodlash</h2>
       <StepRail steps={['Yozib eslash', 'Gap tuzish', 'Mustahkamlash']} current={steps.indexOf(stage)} />
     </div>
     <div className="space-y-5 p-5 sm:p-7">
@@ -114,7 +115,7 @@ export function ReviewSession({ cards, onFinished }: { cards: VocabularyCard[]; 
             </div>
           }
         />
-        <div className="space-y-3 border-t border-line/10 pt-5"><p className="text-sm text-mist-400">{recalled && feedback?.correct ? 'Qanchalik oson esladingiz?' : 'Bu so‘zni ertaga yana mashq qilamiz.'}</p><div className="flex flex-wrap gap-2">{(recalled && feedback?.correct ? [{ q: 3, label: 'Qiyin esladim' }, { q: 4, label: 'Esladim' }, { q: 5, label: 'Oson' }] : [{ q: 1, label: 'Saqlash va keyingi so‘z' }]).map(option => <Button key={option.q} variant="outline" loading={busy} onClick={() => void grade(option.q)}>{option.label}</Button>)}</div></div>
+        <div className="space-y-3 border-t border-line/10 pt-5"><p className="text-sm text-mist-400">{recalled && feedback?.correct ? 'Qanchalik oson esladingiz?' : 'Bu so‘zni ertaga yana mashq qilamiz.'}</p><div className="flex flex-wrap gap-2">{(recalled && feedback?.correct ? [{ q: 3, label: '😅 Qiyin', tone: 'ghost' }, { q: 4, label: '🙂 Esladim', tone: 'brand' }, { q: 5, label: '😎 Oson', tone: undefined }] : [{ q: 1, label: 'Keyingi soʼz', tone: undefined }]).map(option => <button key={option.q} type="button" className="play-btn flex-1" data-tone={option.tone} disabled={busy} onClick={() => void grade(option.q)}>{option.label}</button>)}</div></div>
       </>}
       {(error || tts.error) && <p role="alert" className="rounded-xl bg-danger-500/10 p-3 text-sm text-danger-400">{error || tts.error}</p>}
     </div>
