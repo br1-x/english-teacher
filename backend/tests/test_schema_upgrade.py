@@ -23,7 +23,7 @@ def configure(tmp_path, monkeypatch):
 
 def assert_current(engine):
     with engine.connect() as connection:
-        assert connection.scalar(sa.text('select version_num from alembic_version')) == '0017'
+        assert connection.scalar(sa.text('select version_num from alembic_version')) == '0018'
         assert compare_metadata(MigrationContext.configure(connection), Base.metadata) == []
 
 

@@ -136,6 +136,10 @@ def test_old_cached_lessons_are_preserved_but_new_teaching_is_served(monkeypatch
 def test_mastery_test_grows_with_drill_questions_and_old_attempts_still_grade(monkeypatch):
     mock_generation(monkeypatch)
 
+    async def chat(*args, **kwargs):  # the sentence check must not reach a real AI provider
+        return json.dumps({'correct': True, 'feedback_uz': 'Toʼgʼri.', 'improved_sentence': 'I am ready to learn.'})
+    monkeypatch.setattr(grammar.ollama, 'chat', chat)
+
     async def scenario(session, user):
         lesson = await start(session, user)
         await finish_active_lesson(session, user, lesson)

@@ -212,6 +212,7 @@ async def _grade_objective(session: AsyncSession, user: User, attempt: MockAttem
     attempt.sections = {**attempt.sections, stage: {**graded, 'raw40': raw, 'band': band_for(raw, table)}}
     if questions:
         await save_test_result(session, user, user_answers=answers, duration_seconds=DURATIONS[stage],
+                               counts_for_band=True, band=band_for(raw, table),
                                payload={'type': 'quiz', 'title': f'Mock test — {title}', 'skill': stage,
                                         'difficulty': attempt.payload.get('level') or user.level, 'questions': questions})
 

@@ -287,6 +287,8 @@ class TestResult(Base):
     score_percent: Mapped[float] = mapped_column(Float, default=0.0)
     # Shu natijadan chiqarilgan IELTS band taxmini.
     band_estimate: Mapped[float | None] = mapped_column(Float, nullable=True)
+    # Only IELTS-format evidence (mock exams, Cambridge tests) moves the learner's overall band.
+    counts_for_band: Mapped[bool] = mapped_column(Boolean, default=False, server_default='0')
 
     duration_seconds: Mapped[int | None] = mapped_column(Integer, nullable=True)
     is_completed: Mapped[bool] = mapped_column(Boolean, default=True)

@@ -369,6 +369,8 @@ async def save_test_result(
     user_answers: dict[str, Any],
     conversation_id: int | None = None,
     duration_seconds: int | None = None,
+    counts_for_band: bool = False,
+    band: float | None = None,
 ) -> TestResult:
     """
     Test natijasini saqlaydi va statistikani yangilaydi.
@@ -396,6 +398,7 @@ async def save_test_result(
     result = TestResult(
         user_id=user.id,
         conversation_id=conversation_id,
+        counts_for_band=counts_for_band,
         title=title,
         skill=skill,
         difficulty=difficulty,
@@ -441,7 +444,8 @@ async def save_test_result(
     result.score_percent = round(
         correct_count / len(questions) * 100, 1
     ) if questions else 0.0
-    result.band_estimate = estimate_band(result.score_percent, difficulty)
+    # IELTS-format callers pass the official raw-score band; others get the rough heuristic.
+    result.band_estimate = band if band is not None else estimate_band(result.score_percent, difficulty)
 
     # --- Ko'nikma statistikasini yangilash ---
     await _update_skill_stats(
@@ -679,10 +683,15 @@ def _shift_level(level: str, delta: int) -> str:
 
 
 async def _refresh_estimated_band(session: AsyncSession, user: User) -> None:
-    """Oxirgi 10 ta testning o'rtacha band taxminidan umumiy bahoni yangilaydi."""
+    """Overall band = average of the last 10 IELTS-format results (mock, Cambridge).
+
+    Grammar lessons, quick tests and chat quizzes do not measure an IELTS band, so they
+    never move it; without IELTS-format results the calibrated placement value stays.
+    """
     result = await session.execute(
         select(TestResult.band_estimate)
-        .where(TestResult.user_id == user.id, TestResult.band_estimate.is_not(None))
+        .where(TestResult.user_id == user.id, TestResult.band_estimate.is_not(None),
+               TestResult.counts_for_band.is_(True))
         .order_by(TestResult.id.desc())
         .limit(10)
     )

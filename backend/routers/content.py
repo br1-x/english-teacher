@@ -503,8 +503,12 @@ async def listening_submit(test_id: int, req: ListeningSubmit, user: User = Depe
         result = dict(correct=correct, total=len(details), percent=round(correct / len(details) * 100, 1) if details else 0,
                       details=details, attempt_id=attempt.id)
         if details:
+            from services.mock import LISTENING_BANDS, band_for, raw_to_40
             await save_test_result(session, user, payload=build_test_payload(row, difficulty=attempt.level),
-                                   user_answers=req.answers, duration_seconds=req.duration_seconds)
+                                   user_answers=req.answers, duration_seconds=req.duration_seconds,
+                                   # A single 10-question section scaled to 40 would overstate the band.
+                                   counts_for_band=len(details) >= 30,
+                                   band=band_for(raw_to_40(correct, len(details)), LISTENING_BANDS))
         attempt.result = result
         await session.commit()
         return result
