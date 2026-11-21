@@ -6,9 +6,10 @@
  * uchun "karta qanday ko'rinadi" degan savolning javobi bitta faylda.
  */
 
-import type { ButtonHTMLAttributes, ReactNode } from 'react'
+import type { ButtonHTMLAttributes, ReactNode, Ref } from 'react'
 
 import { IconRefresh, IconSpinner, IconWarning } from './icons.tsx'
+import { Mascot, type MascotMood } from './mascot/Mascot.tsx'
 
 /** Sinf nomlarini qo'shish (o'zimizning `cn` — kichik, lekin yetarli). */
 function cn(...parts: Array<string | false | null | undefined>): string {
@@ -23,15 +24,22 @@ export function Panel({
   children,
   className,
   raised = false,
+  interactive = false,
+  id,
 }: {
   children: ReactNode
+  id?: string
   className?: string
   raised?: boolean
+  /** Hover lift and press-down, for cards that open something. */
+  interactive?: boolean
 }) {
   return (
     <div
+      id={id}
       className={cn(
         raised ? 'panel-raised' : 'panel',
+        interactive && 'panel-interactive',
         'rounded-panel',
         className,
       )}
@@ -70,14 +78,16 @@ export function SectionTitle({
  *  Tugma
  * ========================================================================== */
 
-type ButtonVariant = 'primary' | 'ghost' | 'outline'
+export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'success' | 'gold'
 
 const BUTTON_STYLES: Record<ButtonVariant, string> = {
-  primary:
-    'bg-brand-600 text-white shadow-sm hover:bg-brand-500 disabled:hover:bg-brand-600',
-  ghost: 'text-mist-400 hover:bg-mist-50/5 hover:text-mist-50',
-  outline:
-    'border border-line/10 text-mist-200 hover:border-line/20 hover:bg-mist-50/5',
+  primary: 'btn3d',
+  secondary: 'btn3d btn3d-secondary',
+  outline: 'btn3d btn3d-outline',
+  ghost: 'btn3d btn3d-ghost',
+  danger: 'btn3d btn3d-danger',
+  success: 'btn3d btn3d-success',
+  gold: 'btn3d btn3d-gold',
 }
 
 export function Button({
@@ -89,6 +99,7 @@ export function Button({
 }: ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: ButtonVariant
   loading?: boolean
+  ref?: Ref<HTMLButtonElement>
 }) {
   return (
     <button
@@ -97,9 +108,9 @@ export function Button({
       // bu muhim (ikki marta yuborilsa, diagnostika ikki marta saqlanardi).
       disabled={props.disabled === true || loading}
       className={cn(
-        'inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5',
-        'text-sm font-medium transition',
-        'disabled:cursor-not-allowed disabled:opacity-50',
+        'inline-flex items-center justify-center gap-2 px-4 py-2.5',
+        'text-sm select-none',
+        'disabled:cursor-not-allowed disabled:opacity-55',
         BUTTON_STYLES[variant],
         className,
       )}
@@ -159,9 +170,10 @@ export function ErrorBox({
   return (
     <Panel className="p-5">
       <div className="flex items-start gap-3">
-        <IconWarning className="mt-0.5 size-5 shrink-0 text-danger-400" />
+        <Mascot mood="sad" size={52} className="shrink-0" />
         <div className="min-w-0 flex-1 space-y-3">
-          <p className="text-sm font-medium text-danger-400">
+          <p className="flex items-center gap-1.5 text-sm font-extrabold text-danger-400">
+            <IconWarning className="size-4 shrink-0" />
             Xatolik yuz berdi
           </p>
           <p className="rounded-lg bg-ink-950/30 p-3 font-mono text-xs break-words text-mist-400">
@@ -200,11 +212,11 @@ export function StatCard({
     <Panel className="p-4">
       <div className="flex items-center gap-2 text-mist-500">
         {icon}
-        <span className="text-xs font-medium tracking-wide uppercase">
+        <span className="text-xs font-bold tracking-wide uppercase">
           {label}
         </span>
       </div>
-      <p className={cn('mt-2 text-2xl font-semibold tracking-tight', tone)}>
+      <p className={cn('mt-2 text-2xl font-black tracking-tight', tone)}>
         {value}
       </p>
       {hint !== undefined && (
@@ -269,7 +281,7 @@ export function Segmented<T extends string>({
   disabled?: boolean
 }) {
   return (
-    <div className="inline-flex max-w-full flex-wrap rounded-xl border border-line/10 bg-ink-950/25 p-0.5">
+    <div className="inline-flex max-w-full flex-wrap gap-1 rounded-2xl border-2 border-[var(--surface-border)] bg-ink-850 p-1">
       {options.map((option) => (
         <button
           key={option.value}
@@ -278,9 +290,9 @@ export function Segmented<T extends string>({
           aria-pressed={value === option.value}
           onClick={() => onChange(option.value)}
           className={cn(
-            'rounded-[0.6rem] px-3 py-1.5 text-xs font-medium transition',
+            'rounded-xl px-3 py-1.5 text-xs font-bold transition',
             value === option.value
-              ? 'bg-brand-600 text-white shadow-sm shadow-brand-900/40'
+              ? 'bg-brand-600 text-white shadow-[0_3px_0_var(--color-brand-800)]'
               : 'text-mist-400 hover:bg-mist-50/5 hover:text-mist-100',
             disabled && 'cursor-not-allowed opacity-60',
           )}
@@ -318,7 +330,7 @@ export function Chip({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs',
+        'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold',
         CHIP_STYLES[tone],
       )}
     >
@@ -336,25 +348,87 @@ export function Chip({
  */
 export function Meter({ value, label }: { value: number; label?: string }) {
   const clamped = Math.max(0, Math.min(100, value))
-  const color =
-    clamped >= 75 ? 'bg-ok-500' : clamped >= 50 ? 'bg-warn-500' : 'bg-danger-500'
-
+  const tone: ProgressTone = clamped >= 75 ? 'ok' : clamped >= 50 ? 'gold' : 'danger'
   return (
-    <div className="space-y-1">
+    <div className="space-y-1.5">
       {label !== undefined && (
         <div className="flex items-baseline justify-between gap-2">
-          <span className="text-xs text-mist-400">{label}</span>
-          <span className="text-xs font-medium text-mist-200">
-            {Math.round(clamped)}%
-          </span>
+          <span className="text-xs font-semibold text-mist-400">{label}</span>
+          <span className="text-xs font-extrabold text-mist-200">{Math.round(clamped)}%</span>
         </div>
       )}
-      <div className="h-1.5 overflow-hidden rounded-full bg-mist-50/5">
-        <div
-          className={cn('h-full rounded-full transition-all', color)}
-          style={{ width: `${clamped}%` }}
-        />
-      </div>
+      <ProgressBar value={clamped} tone={tone} size="sm" />
+    </div>
+  )
+}
+
+export type ProgressTone = 'brand' | 'ok' | 'gold' | 'danger' | 'sky' | 'grape'
+
+const PROGRESS_COLORS: Record<ProgressTone, string> = {
+  brand: 'var(--color-brand-400)',
+  ok: '#58cc02',
+  gold: '#ffc800',
+  danger: '#ff4b4b',
+  sky: '#1cb0f6',
+  grape: '#ce82ff',
+}
+
+/** Thick rounded progress bar with a glossy stripe; `value` is 0–100. */
+export function ProgressBar({
+  value,
+  tone = 'brand',
+  size = 'md',
+  className,
+  label,
+}: {
+  value: number
+  tone?: ProgressTone
+  size?: 'sm' | 'md' | 'lg'
+  className?: string
+  /** Accessible name; the bar is announced as a progressbar. */
+  label?: string
+}) {
+  const clamped = Math.max(0, Math.min(100, value))
+  const height = size === 'sm' ? 'h-2.5' : size === 'lg' ? 'h-5' : 'h-4'
+  return (
+    <div className={cn('progress-track', height, className)} role="progressbar" aria-label={label}
+      aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(clamped)}>
+      <div className="progress-fill" style={{ width: `${clamped}%`, ['--progress-color' as string]: PROGRESS_COLORS[tone] }} />
+    </div>
+  )
+}
+
+/** Circular progress (daily goal, XP); children render in the centre. */
+export function ProgressRing({
+  value,
+  size = 72,
+  stroke = 9,
+  tone = 'brand',
+  children,
+  className,
+  label,
+}: {
+  value: number
+  size?: number
+  stroke?: number
+  tone?: ProgressTone
+  children?: ReactNode
+  className?: string
+  label?: string
+}) {
+  const clamped = Math.max(0, Math.min(100, value))
+  const r = (size - stroke) / 2
+  const length = 2 * Math.PI * r
+  return (
+    <div className={cn('relative inline-grid place-items-center', className)} style={{ width: size, height: size }}
+      role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(clamped)}>
+      <svg width={size} height={size} className="-rotate-90" aria-hidden="true">
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--progress-track)" strokeWidth={stroke} />
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={PROGRESS_COLORS[tone]} strokeWidth={stroke}
+          strokeLinecap="round" strokeDasharray={length} strokeDashoffset={length * (1 - clamped / 100)}
+          style={{ transition: 'stroke-dashoffset .7s cubic-bezier(.2,.9,.3,1.1)' }} />
+      </svg>
+      <div className="absolute inset-0 grid place-items-center text-center">{children}</div>
     </div>
   )
 }
@@ -389,23 +463,27 @@ export function EmptyState({
   title,
   hint,
   action,
+  mood = 'thinking',
 }: {
   icon?: ReactNode
   title: string
   hint?: string
   action?: ReactNode
+  /** Mascot expression; the mascot replaces the old grey icon tile. */
+  mood?: MascotMood
 }) {
   return (
-    <div className="flex flex-col items-center gap-3 px-6 py-12 text-center">
-      {icon !== undefined && (
-        <span className="grid size-12 place-items-center rounded-2xl bg-mist-50/5 text-mist-500">
-          {icon}
-        </span>
-      )}
-      <p className="text-sm font-medium text-mist-200">{title}</p>
-      {hint !== undefined && (
-        <p className="max-w-md text-xs leading-relaxed text-mist-500">{hint}</p>
-      )}
+    <div className="flex flex-col items-center gap-3 px-6 py-10 text-center">
+      <Mascot mood={mood} size={92} />
+      <div className="mascot-bubble bubble-up relative max-w-md rounded-2xl border-2 border-[var(--surface-border)] bg-ink-900 px-5 py-3">
+        <p className="flex items-center justify-center gap-2 text-sm font-extrabold text-mist-100">
+          {icon !== undefined && <span className="inline-grid size-5 place-items-center [&>svg]:size-5">{icon}</span>}
+          {title}
+        </p>
+        {hint !== undefined && (
+          <p className="mt-1 text-xs leading-relaxed text-mist-500">{hint}</p>
+        )}
+      </div>
       {action !== undefined && <div className="mt-1">{action}</div>}
     </div>
   )
