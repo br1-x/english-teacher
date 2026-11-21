@@ -9,12 +9,13 @@ import { AudioPlayer, audioTime, type AudioPlayerHandle } from './AudioPlayer.ts
 function hasAnswer(value: unknown): boolean {
   return Array.isArray(value) ? value.length > 0 : typeof value === 'object' && value !== null ? Object.keys(value).length > 0 : value !== undefined && value !== null && String(value).trim() !== ''
 }
-function InlineAnswer({ question, value, disabled, onChange }: {
-  question: QuizQuestion; value: unknown; disabled: boolean; onChange: (value: unknown) => void
+function InlineAnswer({ question, value, disabled, base, onChange }: {
+  question: QuizQuestion; value: unknown; disabled: boolean; base: number; onChange: (value: unknown) => void
 }) {
   const match = question.prompt.match(/_{2,}/) || question.prompt.match(/\.{3,}|…+/)
   const index = match?.index ?? question.prompt.length
-  return <label><span>{question.prompt.slice(0, index)} </span><input type="text" className="exam-answer-input" aria-label={`Javob ${question.id}`} autoComplete="off" autoCorrect="off" autoCapitalize="none" spellCheck={false} maxLength={200} placeholder={String(question.id)} disabled={disabled} value={typeof value === 'string' ? value : ''} onChange={e => onChange(e.target.value)} /><span>{match ? question.prompt.slice(index + match[0].length) : ''}</span></label>
+  // A <label> would focus the input (and open the keyboard) on every long press used to highlight.
+  return <span><span><MarkableWords text={question.prompt.slice(0, index)} offset={base} /> </span><input type="text" className="exam-answer-input" aria-label={`Javob ${question.id}`} autoComplete="off" autoCorrect="off" autoCapitalize="none" spellCheck={false} maxLength={200} placeholder={String(question.id)} disabled={disabled} value={typeof value === 'string' ? value : ''} onChange={e => onChange(e.target.value)} /><span>{match ? <MarkableWords text={question.prompt.slice(index + match[0].length)} offset={base + 5000} /> : ''}</span></span>
 }
 
 export function ListeningWorkspace({ exercise, onClose }: { exercise: ListeningGenerateResponse; onClose: () => void }) {
@@ -94,18 +95,21 @@ export function ListeningWorkspace({ exercise, onClose }: { exercise: ListeningG
       <section className="exam-paper" aria-label={`Section ${part.part} savollari`}>
         <h3 className="exam-section-heading">SECTION {part.part}</h3>
         <form className="exam-paper-body" onSubmit={e => { e.preventDefault(); void finish() }} onKeyDown={e => { if (e.key === 'Enter' && e.target instanceof HTMLInputElement && e.target.type === 'text') { e.preventDefault(); const index = questions.findIndex(q => `Javob ${q.id}` === (e.target as HTMLInputElement).getAttribute('aria-label')); const next = questions[index + 1]; if (next) goToQuestion(next.id) } }}>
+          <MarkableArea key={`${exercise.attempt_id}-${part.part}-${Boolean(result)}`} storageKey={`listening-paper-${exercise.attempt_id}-${part.part}`} source="listening" topic={exercise.title} lookup={Boolean(result)}>
           <strong>Questions {part.questions[0]?.id || 1}–{part.questions.at(-1)?.id || questions.length}</strong>
-          <p className="exam-instruction">{part.instruction || 'Listen and answer the questions below.'}</p>
-          <h4 className="exam-topic">{part.title || `CAMBRIDGE ${exercise.book} · TEST ${exercise.test_number} · SECTION ${part.part}`}</h4>
-          {part.questions.map(question => {
+          <p className="exam-instruction"><MarkableWords text={part.instruction || 'Listen and answer the questions below.'} offset={2_000_000} /></p>
+          <h4 className="exam-topic"><MarkableWords text={part.title || `CAMBRIDGE ${exercise.book} · TEST ${exercise.test_number} · SECTION ${part.part}`} offset={3_000_000} /></h4>
+          {part.questions.map((question, questionIndex) => {
+            const base = (questionIndex + 1) * 10_000
             const feedback = result?.details.find(q => String(q.id) === String(question.id))
             const evidence = transcript?.evidence[String(question.id)]
             return <div id={`listening-question-${question.id}`} key={question.id} className={`exam-question ${feedback ? feedback.correct ? 'correct' : 'incorrect' : ''}`}>
               <span className="exam-question-number">{question.id}</span>
-              {['fill_blank', 'short_answer'].includes(question.kind) ? <InlineAnswer question={question} value={answers[String(question.id)]} disabled={Boolean(result) || busy} onChange={value => setAnswers(old => ({ ...old, [String(question.id)]: value }))} /> : <><span>{question.prompt}</span><div className="exam-choice"><QuestionView question={question} value={answers[String(question.id)]} disabled={Boolean(result) || busy} onChange={value => setAnswers(old => ({ ...old, [String(question.id)]: value }))} /></div></>}
+              {['fill_blank', 'short_answer'].includes(question.kind) ? <InlineAnswer question={question} base={base} value={answers[String(question.id)]} disabled={Boolean(result) || busy} onChange={value => setAnswers(old => ({ ...old, [String(question.id)]: value }))} /> : <><span><MarkableWords text={question.prompt} offset={base} /></span><div className="exam-choice"><QuestionView question={question} value={answers[String(question.id)]} disabled={Boolean(result) || busy} onChange={value => setAnswers(old => ({ ...old, [String(question.id)]: value }))} /></div></>}
               {feedback && <div className="exam-answer-feedback"><p>{feedback.correct ? '✓ To‘g‘ri' : `✗ Sizning javobingiz: ${formatAnswer(feedback.given)}`} · Javob: <strong>{formatAnswer(feedback.answer)}</strong></p>{feedback.explanation_uz && <p>{feedback.explanation_uz}</p>}{evidence && <button type="button" onClick={() => playLine(evidence.segment_index)}>▶ {evidence.match === 'answer' ? 'Javob aytilgan joyni eshitish' : 'Mazmunga yaqin parchani eshitish'} · {audioTime(segments[evidence.segment_index]?.start || 0)}</button>}</div>}
             </div>
           })}
+          </MarkableArea>
           {!questions.length && <p className="exam-instruction">Bu manbada savol qog‘ozi yo‘q. Audioni tinglab, yakunlagach transcript orqali tekshiring.</p>}
         </form>
       </section>

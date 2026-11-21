@@ -33,8 +33,11 @@ function readMarks(key: string): Set<number> {
  * after it, a mouse selection, or right-click like the IELTS computer test)
  * highlights words instead of opening the copy menu. Highlights persist per text.
  */
-export function MarkableArea({ storageKey, source, topic, className = '', children }: {
-  storageKey: string; source: 'reading' | 'listening'; topic?: string; className?: string; children: ReactNode
+export function MarkableArea({ storageKey, source, topic, className = '', lookup = true, children }: {
+  storageKey: string; source: 'reading' | 'listening'; topic?: string; className?: string
+  /** Off during an exam: a press only highlights, nothing reveals meanings. */
+  lookup?: boolean
+  children: ReactNode
 }) {
   const [marks, setMarks] = useState<Set<number>>(() => readMarks(storageKey))
   const [preview, setPreview] = useState<Set<number>>(new Set())
@@ -70,7 +73,7 @@ export function MarkableArea({ storageKey, source, topic, className = '', childr
     if (!range.length) return
     persist(toggleRange(marks, range))
     haptics.tap()
-    open(range)
+    if (lookup) open(range)
   }
 
   function cancelPress() {
@@ -123,7 +126,7 @@ export function MarkableArea({ storageKey, source, topic, className = '', childr
     press.current = null
     setPreview(new Set())
     if (current.marking) markAndOpen(current.range)
-    else open([current.offset])
+    else if (lookup) open([current.offset])
   }
 
   function onPointerCancel() {
@@ -132,7 +135,9 @@ export function MarkableArea({ storageKey, source, topic, className = '', childr
     else cancelPress()
   }
 
-  function onMouseUp() {
+  function onMouseUp(event: React.MouseEvent) {
+    // Selecting text inside an answer box must keep working.
+    if ((event.target as HTMLElement).closest('input, textarea, select')) return
     const native = window.getSelection()
     if (!native || native.isCollapsed || !area.current) return
     const range = words().filter(element => native.containsNode(element, true)).map(element => Number(element.dataset.w))
@@ -142,11 +147,12 @@ export function MarkableArea({ storageKey, source, topic, className = '', childr
   }
 
   function onContextMenu(event: React.MouseEvent) {
+    const target = (event.target as HTMLElement).closest<HTMLElement>('[data-w]')
+    if (!target) return
     event.preventDefault()
     if (press.current?.marking) return
-    const target = (event.target as HTMLElement).closest<HTMLElement>('[data-w]')
-    if (target && event.nativeEvent instanceof PointerEvent && event.nativeEvent.pointerType !== 'mouse') return
-    if (target) { cancelPress(); markAndOpen([Number(target.dataset.w)]) }
+    if (event.nativeEvent instanceof PointerEvent && event.nativeEvent.pointerType !== 'mouse') return
+    cancelPress(); markAndOpen([Number(target.dataset.w)])
   }
 
   const value = useMemo(() => ({ marks, preview, saved }), [marks, preview, saved])
