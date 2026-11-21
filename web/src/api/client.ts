@@ -638,6 +638,13 @@ export interface GrammarLesson {
     discovery: { context_uz: string; examples: { en: string; uz: string }[]; question: DiagnosticQuestion }
     guided: (DiagnosticQuestion & { hint_uz: string })[]
     production: { prompt_uz: string; context_uz: string; starter: string }
+    /* teaching v3: full self-study theory */
+    explanation_uz?: string
+    forms?: { label_uz: string; pattern: string; example: string }[]
+    usage_cases_uz?: string[]
+    signal_words?: string[]
+    compare?: { topic: string; explanation_uz: string; examples: { en: string; uz: string }[] }
+    ielts_tip_uz?: string
   } | null
   teaching_version?: number
   progress: GrammarPracticeProgress
