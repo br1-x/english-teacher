@@ -20,8 +20,23 @@ def active_teaching():
         formula='I am / He or she is / You are',
         usage_uz='Kim ekanimizni aytish uchun shu shakllarni ishlatamiz.',
         examples=[dict(en=en, uz='Tarjima', note_uz='Egaga mos shakl.') for en in
-                  ['I am a student.', 'She is a teacher.', 'You are a doctor.']],
-        mistakes=[dict(wrong='I is a student.', right='I am a student.', why_uz='I bilan am ishlatiladi.')],
+                  ['I am a student.', 'She is a teacher.', 'You are a doctor.',
+                   'He is not at home.', 'Are they ready?', 'We are friends.']],
+        mistakes=[dict(wrong='I is a student.', right='I am a student.', why_uz='I bilan faqat am ishlatiladi.'),
+                  dict(wrong='She teacher.', right='She is a teacher.', why_uz='O‘zbek tilida fe’l tushib qoladi, inglizchada esa be kerak.'),
+                  dict(wrong='They is happy.', right='They are happy.', why_uz='Ko‘plikdagi ega bilan are ishlatiladi.')],
+        explanation_uz=('To be fe’li gapda kim yoki nima ekanini bildiradi. O‘zbek tilida bu fe’l ko‘pincha '
+                        'aytilmaydi, lekin ingliz tilida har bir gapda fe’l bo‘lishi kerak.\n\n'
+                        'Ega bilan mos shaklni tanlaymiz: I bilan am, he, she va it bilan is, qolganlari bilan are.'),
+        forms=[dict(label_uz='Darak gap', pattern='Subject + am/is/are', example='I am a student.'),
+               dict(label_uz='Inkor', pattern='Subject + am/is/are + not', example='She is not tired.'),
+               dict(label_uz='So‘roq', pattern='Am/Is/Are + subject ...?', example='Are you ready?')],
+        usage_cases_uz=['Kim ekanini aytish uchun ishlatiladi.', 'Holat va his-tuyg‘uni aytishda ishlatiladi.',
+                        'Joyni aytishda ishlatiladi.'],
+        signal_words=[],
+        compare=dict(topic='Have / has', explanation_uz='Be kim ekanini, have esa nimaga ega ekanini bildiradi.',
+                     examples=[dict(en='I am a doctor.', uz='Men shifokorman.'),
+                               dict(en='I have a car.', uz='Mening mashinam bor.')]),
         discovery=dict(
             context_uz='Yangi sinfda ikki kishi o‘zini tanishtiryapti.',
             examples=[dict(en='I am a student.', uz='Men o‘quvchiman.'),
@@ -57,7 +72,7 @@ def test_passive_lesson_cannot_silently_replace_active_learning(monkeypatch, sta
     with pytest.raises(HTTPException) as error:
         asyncio.run(ai_exercises.generate_exercise('grammar', 'A1', 5, 'To be'))
     assert error.value.status_code == 502
-    assert len(calls) == 2
+    assert len(calls) == 3  # Structured lessons get one more repair attempt.
     assert 'Previous response was invalid' in calls[1][1]['content']
 
 
@@ -67,7 +82,8 @@ def test_active_generation_versions_lesson_and_keeps_keys_server_side(monkeypatc
 
     monkeypatch.setattr(ai_exercises.ollama, 'chat', chat)
     lesson = asyncio.run(ai_exercises.generate_exercise('grammar', 'A1', 5, 'To be'))
-    assert lesson['teaching_version'] == 2
+    assert lesson['teaching_version'] == 3
+    assert len(lesson['teaching']['examples']) == 6 and lesson['teaching']['forms']
     guided = lesson['teaching']['guided']
     assert [q['id'] for q in guided] == [1, 2]
     assert guided[0]['hint_uz']

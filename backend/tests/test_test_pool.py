@@ -16,7 +16,7 @@ from test_learning_course import exercise
 
 
 def placement_generator(calls):
-    async def generate(skill, level, count, topic, *, question_levels=None):
+    async def generate(skill, level, count, topic, *, question_levels=None, **kwargs):
         calls.append((skill, level, count))
         result = exercise(skill, count, level)
         for question, value in zip(result['questions'], question_levels or [level] * count):

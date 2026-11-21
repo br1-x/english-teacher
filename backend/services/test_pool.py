@@ -113,7 +113,8 @@ async def grammar_test(session, user, count: int,
         if on_live:
             on_live()
         # Short tests are served from a full-size test, so the stored variant is reusable.
-        exercise = await generate("grammar", user.level, max(count, GRAMMAR_SIZE), topic=GRAMMAR_TOPIC)
+        # A quick test needs only questions, not the full lesson schema.
+        exercise = await generate("grammar", user.level, max(count, GRAMMAR_SIZE), topic=GRAMMAR_TOPIC, lesson=False)
         item = await store(session, GRAMMAR, user.level, key, GRAMMAR_VERSION, exercise) \
             if user.level in LEVELS else None
         payload = private_copy(item) if item else copy.deepcopy(exercise)
@@ -139,7 +140,7 @@ async def _generate(kind: str, level: str, shape: int) -> dict:
         from services import placement
         return await placement.generate_pool_payload(level, shape)
     from services.ai_exercises import generate_exercise
-    return await generate_exercise("grammar", level, GRAMMAR_SIZE, topic=GRAMMAR_TOPIC)
+    return await generate_exercise("grammar", level, GRAMMAR_SIZE, topic=GRAMMAR_TOPIC, lesson=False)
 
 
 def _identity(kind: str, shape: int) -> tuple[str, int]:

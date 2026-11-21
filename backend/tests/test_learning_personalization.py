@@ -20,15 +20,9 @@ from test_mixed_placement import attempt_for
 
 
 def teaching():
-    value = dict(objective_uz='O‘zingizni tanishtira olasiz.', formula='I + am + noun',
-                usage_uz='Kim ekaningizni yoki holatingizni aytish uchun ishlating.',
-                examples=[dict(en=text, uz='Tarjima', note_uz='Qisqa izoh')
-                          for text in ['I am a student.', 'She is not tired.', 'Are you ready?']],
-                mistakes=[dict(wrong='I is a student.', right='I am a student.', why_uz='I bilan am ishlatiladi.')])
-
     from test_grammar_pedagogy import active_teaching
-    active = active_teaching()
-    value.update({key: active[key] for key in ('discovery', 'guided', 'production')})
+    value = active_teaching()
+    value['formula'] = 'I + am + noun'
     return value
 
 

@@ -15,7 +15,8 @@ from crud import check_answer, save_test_result
 from database import get_session
 from deps import get_current_user
 from models import GrammarProgress, GrammarSharedLesson, LearningAttempt, User, StudyPlanDay
-from services.ai_exercises import generate_exercise, public_questions
+from services.ai_exercises import SERVABLE_TEACHING_VERSIONS, generate_exercise, public_questions
+from services.grammar_guidance import guidance_for
 from services.daily_vocabulary import user_lock
 from services.grammar_course import TOPICS, BY_ID
 from services import test_pool
@@ -48,7 +49,7 @@ class ApplyRequest(BaseModel):
 
 def current_lesson(payload):
     teaching = payload.get('teaching') or {}
-    return (payload.get('teaching_version') == 2 and bool(teaching.get('discovery'))
+    return (payload.get('teaching_version') in SERVABLE_TEACHING_VERSIONS and bool(teaching.get('discovery'))
             and len(teaching.get('guided', [])) == 2 and bool(teaching.get('production')))
 
 
@@ -127,7 +128,8 @@ async def lesson(topic_id: str, req: LessonRequest, user: User = Depends(get_cur
                 LearningAttempt.topic_id == topic_id
             ).order_by(LearningAttempt.created_at.desc()).limit(5))).all()
             previous = [q['prompt'] for old in recent for q in old.payload.get('questions', [])]
-            payload = await generate_exercise('grammar', topic['level'], 5, topic['title'], avoid_prompts=previous)
+            payload = await generate_exercise('grammar', topic['level'], 5, topic['title'], avoid_prompts=previous,
+                                              guidance=guidance_for(topic_id))
             # Umumiy keshga saqlash
             if shared is None:
                 session.add(GrammarSharedLesson(topic_id=topic_id, payload=payload))
