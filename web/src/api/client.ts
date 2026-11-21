@@ -623,6 +623,78 @@ export interface MistakeResult extends MistakeItem { correct: boolean; answer: u
 
 export interface GameStats { best_score: number; games_played: number }
 
+/* --- Mock exam --- */
+export type MockStage = 'listening' | 'reading' | 'writing' | 'grading' | 'done'
+export interface MockListeningPart { part: number; title?: string; instruction?: string; questions: QuizQuestion[] }
+export interface MockReport {
+  overall_band: number
+  bands: Partial<Record<'listening' | 'reading' | 'writing', number>>
+  target_band: number | null
+  listening: { correct: number | null; total: number | null; raw40: number | null; band: number | null }
+  reading: { correct: number | null; total: number | null; raw40: number | null; band: number | null }
+  writing: { band: number | null; words: number | null; criteria: Record<string, number | null> | null; submission_id: number | null; note?: string | null }
+  weak_skills: ('listening' | 'reading' | 'writing')[]
+  weak_question_types: { skill: string; kind: string; label: string; correct: number; total: number }[]
+  next_steps: { label: string; path: string }[]
+}
+export interface MockState {
+  id: string
+  stage: MockStage
+  created_at: string | null
+  server_now: string
+  deadline: string | null
+  seconds_left: number
+  durations: Record<'listening' | 'reading' | 'writing', number>
+  draft: Record<string, unknown>
+  content: null | {
+    title?: string; audio_url?: string; parts?: MockListeningPart[]; questions?: QuizQuestion[]
+    passages?: { title: string; material: string; questions: QuizQuestion[] }[]
+    prompt?: string; min_words?: number
+  }
+  result: MockReport | null
+}
+export interface MockHistory {
+  active_id: string | null
+  attempts: { id: string; stage: MockStage; created_at: string | null; completed_at: string | null; overall_band: number | null; bands: MockReport['bands'] }[]
+}
+
+/* --- Duels --- */
+export interface DuelResult { score: number; correct: number; wrong: number; best_combo: number; abandoned?: boolean }
+export interface DuelItem { prompt: string; options: string[]; direction: 'en-uz' | 'uz-en'; word: string; answer: number }
+export interface DuelState {
+  id: string
+  role: 'challenger' | 'opponent' | 'guest'
+  expires_at: string
+  expired: boolean
+  challenger: { name: string | null; result: DuelResult | null; finished: boolean }
+  opponent: { name: string | null; result: DuelResult | null; finished: boolean }
+  started: boolean
+  finished: boolean
+  seconds_left: number
+  items: DuelItem[] | null
+  winner: 'me' | 'rival' | null
+  draw: boolean
+  win_xp: number
+}
+
+/* --- Certificates --- */
+export interface CertificateInfo { id: number; kind: 'xp' | 'cefr'; value: string; title: string; subtitle: string; date: string; new: boolean }
+
+/* --- Admin statistics --- */
+export interface AdminStats {
+  generated_at: string
+  active_users: { day: number; week: number; month: number }
+  total_users: number
+  registrations: { date: string; count: number }[]
+  activity: ({ date: string } & Record<string, number | string>)[]
+  missed_grammar_topics: { id: string; title: string; level: string | null; average_score: number; learners: number }[]
+  question_types: { kind: string; answers: number; wrong: number; accuracy: number }[]
+  average_bands: Record<string, { band: number; count: number }>
+  cache: { grammar: { cached: number; v3: number; total: number }; test_pool: Record<string, unknown> }
+  learners: { id: number; name: string; username: string | null; level: string; target_band: number; is_admin: boolean
+    created_at: string | null; last_active: string | null; streak_days: number; total_xp: number; xp_level: number; active_days_30: number }[]
+}
+
 export interface DailyVocabularyLesson {
   day: string
   goal: number
@@ -977,6 +1049,32 @@ export const api = {
       post<GameStats & { xp_awarded: number; record: boolean; previous_best: number }>('/api/games/sixty', body),
   },
 
+  mock: {
+    history: () => get<MockHistory>('/api/mock'),
+    start: () => postEmpty<MockState>('/api/mock/start'),
+    state: (id: string) => get<MockState>(`/api/mock/${id}`),
+    draft: (id: string, stage: 'listening' | 'reading' | 'writing', answers: Record<string, unknown>) =>
+      request<{ saved: boolean }>(`/api/mock/${id}/draft`, {
+        method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ stage, answers }),
+      }),
+    submit: (id: string, stage: 'listening' | 'reading' | 'writing', answers: Record<string, unknown>) =>
+      post<MockState>(`/api/mock/${id}/submit`, { stage, answers }),
+    grade: (id: string) => postEmpty<MockState>(`/api/mock/${id}/grade`),
+  },
+
+  duels: {
+    list: () => get<{ duels: DuelState[] }>('/api/duels'),
+    create: () => postEmpty<DuelState>('/api/duels'),
+    get: (id: string) => get<DuelState>(`/api/duels/${encodeURIComponent(id)}`),
+    start: (id: string) => postEmpty<DuelState>(`/api/duels/${encodeURIComponent(id)}/start`),
+    finish: (id: string, picks: number[]) => post<DuelState>(`/api/duels/${encodeURIComponent(id)}/finish`, { picks }),
+  },
+
+  certificates: {
+    list: () => get<{ certificates: CertificateInfo[] }>('/api/certificates'),
+    seen: (id: number) => postEmpty<{ ok: boolean }>(`/api/certificates/${id}/seen`),
+  },
+
   achievements: {
     /** 84 kunlik faoliyat heatmap + umumiy statistika (yutuqlar uchun). */
     summary: () => get<ActivitySummary>('/api/achievements/summary'),
@@ -1130,5 +1228,6 @@ export const api = {
     users: (page = 1, perPage = 20) =>
       get<Record<string, unknown>>(`/api/admin/users?page=${page}&per_page=${perPage}`),
     analytics: () => get<Record<string, unknown>>('/api/admin/analytics'),
+    stats: () => get<AdminStats>('/api/admin/stats'),
   },
 }

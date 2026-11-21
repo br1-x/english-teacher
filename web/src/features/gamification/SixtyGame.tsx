@@ -155,6 +155,7 @@ export function SixtyGame() {
         {saveError && <div className="space-y-2"><p role="alert" className="text-sm text-danger-400">{saveError}</p><Button variant="outline" onClick={() => void save(totals)}>Qayta saqlash</Button></div>}
         <div className="flex flex-wrap justify-center gap-3">
           <Button onClick={start}>Yana oʼynash</Button>
+          <Link to="/game/duels" className="inline-flex items-center rounded-xl bg-amber-400/10 px-4 py-2.5 text-xs font-semibold text-amber-200 hover:bg-amber-400/20">⚔️ Duelga chaqirish</Link>
           {saved?.record && <ShareButton className="bg-amber-400/15 px-4 py-2.5 text-amber-200 hover:bg-amber-400/25"
             card={{ emoji: '⚡', headline: String(totals.score), title: '60 soniya oʼyinida rekord', subtitle: `${totals.correct} ta soʼz · ${totals.bestCombo} ketma-ket`, name: account.name, accent: 'gold' }}
             message={`SelfENG "60 soniya" oʼyinida ${totals.score} ball toʼpladim!`} />}
@@ -174,6 +175,7 @@ export function SixtyGame() {
           <div className="rounded-2xl bg-mist-50/5 p-3"><p className="text-xl font-bold tabular-nums text-mist-50">{words.length}</p><p className="text-[11px] text-mist-500">soʼz oʼyinda</p></div>
         </div>
         <Button onClick={start} className="w-full py-3.5 text-base">Boshlash</Button>
+        <Link to="/game/duels" className="block text-sm font-semibold text-brand-300">⚔️ Doʼstni duelga chaqirish →</Link>
       </Panel>
     </div>
   )

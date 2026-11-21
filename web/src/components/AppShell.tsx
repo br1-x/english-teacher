@@ -17,9 +17,9 @@ function backRoute(pathname: string): { path: string; label: string } | null {
   if (pathname === '/grammar/handbook') return { path: '/grammar', label: 'Grammar' }
   if (['/grammar', '/vocabulary', '/tutor'].some(p => pathname === p || pathname.startsWith(p + '/')))
     return { path: '/learn', label: 'O‘rganish' }
-  if (['/writing', '/listening', '/reading', '/grammar-test', '/game'].some(p => pathname === p || pathname.startsWith(p + '/')))
+  if (['/writing', '/listening', '/reading', '/grammar-test', '/game', '/practise/mock'].some(p => pathname === p || pathname.startsWith(p + '/')))
     return { path: '/practise', label: 'Mashqlar' }
-  if (['/league', '/mistakes', '/statistics', '/admin'].some(p => pathname === p || pathname.startsWith(p + '/')))
+  if (['/league', '/mistakes', '/statistics', '/admin', '/profile/certificates'].some(p => pathname === p || pathname.startsWith(p + '/')))
     return { path: '/profile', label: 'Profil' }
   return null
 }

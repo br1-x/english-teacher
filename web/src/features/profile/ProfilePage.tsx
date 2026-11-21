@@ -297,6 +297,11 @@ export function ProfilePage() {
           <span className="min-w-0 flex-1">Telegram kanalimiz<span className="mt-0.5 block text-xs font-normal text-mist-500">IELTS maslahatlari va yangiliklar</span></span>
           <IconArrowRight className="size-4 text-mist-600" />
         </ExternalLink>
+        <Link to="/profile/certificates" className="flex w-full items-center gap-3 rounded-2xl border border-amber-400/20 bg-amber-400/8 px-5 py-4 text-sm font-medium text-mist-100 transition hover:bg-amber-400/12">
+          <span aria-hidden="true" className="grid size-5 shrink-0 place-items-center text-base">🎓</span>
+          <span className="min-w-0 flex-1">Sertifikatlarim<span className="mt-0.5 block text-xs font-normal text-mist-500">Har yangi daraja uchun ulashsa boʼladigan sertifikat</span></span>
+          <IconArrowRight className="size-4 text-mist-600" />
+        </Link>
         {account?.is_admin && (
           <Link to="/admin" className="flex w-full items-center gap-3 rounded-2xl border border-brand-500/20 bg-brand-500/5 px-5 py-4 text-sm font-medium text-brand-200 transition hover:bg-brand-500/10">
             <span className="grid size-5 shrink-0 place-items-center rounded-full bg-brand-500/20 text-xs font-bold text-brand-400">A</span>

@@ -51,6 +51,11 @@ import { ListeningGuide, ListeningGuideSection, ReadingGuide, ReadingGuideSectio
 const LeaguePage = lazy(() => import('./features/gamification/LeaguePage.tsx').then(m => ({ default: m.LeaguePage })))
 const MistakesPage = lazy(() => import('./features/gamification/MistakesPage.tsx').then(m => ({ default: m.MistakesPage })))
 const SixtyGame = lazy(() => import('./features/gamification/SixtyGame.tsx').then(m => ({ default: m.SixtyGame })))
+const MockPage = lazy(() => import('./features/mock/MockPage.tsx').then(m => ({ default: m.MockPage })))
+const DuelRoom = lazy(() => import('./features/game/DuelPage.tsx').then(m => ({ default: m.DuelRoom })))
+const DuelListPage = lazy(() => import('./features/game/DuelPage.tsx').then(m => ({ default: m.DuelListPage })))
+const CertificatesPage = lazy(() => import('./features/share/Certificates.tsx').then(m => ({ default: m.CertificatesPage })))
+const CertificateWatcher = lazy(() => import('./features/share/Certificates.tsx').then(m => ({ default: m.CertificateWatcher })))
 
 /**
  * Yo'l -> sahifa.
@@ -141,6 +146,11 @@ function AppRoutes() {
         <Route path="/league" element={<Suspense fallback={<Loading />}><LeaguePage /></Suspense>} />
         <Route path="/mistakes" element={<Suspense fallback={<Loading />}><MistakesPage /></Suspense>} />
         <Route path="/game" element={<Suspense fallback={<Loading />}><SixtyGame /></Suspense>} />
+        <Route path="/game/duels" element={<Suspense fallback={<Loading />}><DuelListPage /></Suspense>} />
+        <Route path="/game/duel/:duelId" element={<Suspense fallback={<Loading />}><DuelRoom /></Suspense>} />
+        <Route path="/practise/mock" element={<Suspense fallback={<Loading />}><MockPage /></Suspense>} />
+        <Route path="/practise/mock/:attemptId" element={<Suspense fallback={<Loading />}><MockPage /></Suspense>} />
+        <Route path="/profile/certificates" element={<Suspense fallback={<Loading />}><CertificatesPage /></Suspense>} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
@@ -188,7 +198,10 @@ function LearnerApp() {
   return (
     <>
       {state.data.completed ? (
-        <AppRoutes />
+        <>
+          <AppRoutes />
+          <Suspense fallback={null}><CertificateWatcher /></Suspense>
+        </>
       ) : (
         // Tugagach status QAYTA so'raladi — shundan keyingina menyu
         // ko'rinadi, ya'ni reja serverda haqiqatan yozilgan bo'ladi.

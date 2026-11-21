@@ -2,8 +2,9 @@ import { useState } from 'react'
 import { useAsync } from '../../hooks/useAsync.ts'
 import { api } from '../../api/client.ts'
 import { Loading, ErrorBox } from '../../components/ui.tsx'
+import { AdminStatsTab } from './AdminStats.tsx'
 
-type Tab = 'overview' | 'users' | 'analytics'
+type Tab = 'stats' | 'overview' | 'users' | 'analytics'
 
 function StatCard({ label, value }: { label: string; value: number | string }) {
   return (
@@ -174,13 +175,14 @@ function AnalyticsTab() {
 }
 
 const TABS: Array<{ id: Tab; label: string }> = [
+  { id: 'stats', label: 'Statistika' },
   { id: 'overview', label: 'Ko\'rinish' },
   { id: 'users', label: 'Foydalanuvchilar' },
   { id: 'analytics', label: 'Analitika' },
 ]
 
 export function AdminPage() {
-  const [tab, setTab] = useState<Tab>('overview')
+  const [tab, setTab] = useState<Tab>('stats')
 
   return (
     <div className="animate-rise space-y-6">
@@ -203,6 +205,7 @@ export function AdminPage() {
           </button>
         ))}
       </div>
+      {tab === 'stats' && <AdminStatsTab />}
       {tab === 'overview' && <OverviewTab />}
       {tab === 'users' && <UsersTab />}
       {tab === 'analytics' && <AnalyticsTab />}

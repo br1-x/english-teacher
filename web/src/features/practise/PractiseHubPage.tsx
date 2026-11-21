@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import type { ComponentType, SVGProps } from 'react'
-import { IconListening, IconReading, IconWriting, IconGrammar, IconArrowRight, IconRefresh, IconClock } from '../../components/icons.tsx'
+import { IconListening, IconReading, IconWriting, IconGrammar, IconArrowRight, IconRefresh, IconClock, IconTarget, IconSparkle } from '../../components/icons.tsx'
 
 interface HubItem {
   path: string
@@ -13,6 +13,15 @@ interface HubItem {
 }
 
 const ITEMS: HubItem[] = [
+  {
+    path: '/practise/mock',
+    label: 'Mock test',
+    hint: 'Listening, Reading va Writing ketma-ket, haqiqiy vaqt bilan — oxirida band hisoboti',
+    Icon: IconTarget,
+    accent: 'text-brand-300',
+    glow: 'bg-brand-500/10 hover:bg-brand-500/16',
+    iconBg: 'bg-brand-500/20',
+  },
   {
     path: '/writing',
     label: 'Writing',
@@ -66,6 +75,15 @@ const ITEMS: HubItem[] = [
     accent: 'text-orange-300',
     glow: 'bg-orange-500/8 hover:bg-orange-500/14',
     iconBg: 'bg-orange-500/15',
+  },
+  {
+    path: '/game/duels',
+    label: 'Duel',
+    hint: 'Doʼstingizni 60 soniyalik bellashuvga chaqiring — bir xil soʼzlar, gʼolib XP oladi',
+    Icon: IconSparkle,
+    accent: 'text-yellow-300',
+    glow: 'bg-yellow-500/8 hover:bg-yellow-500/14',
+    iconBg: 'bg-yellow-500/15',
   },
 ]
 
