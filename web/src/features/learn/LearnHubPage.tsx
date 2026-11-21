@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import type { ComponentType, SVGProps } from 'react'
-import { IconGrammar, IconTutor, IconVocabulary, IconArrowRight } from '../../components/icons.tsx'
+import { IconGrammar, IconTutor, IconVocabulary, IconArrowRight, IconListening, IconWriting } from '../../components/icons.tsx'
 
 interface HubItem {
   path: string
@@ -40,6 +40,24 @@ const ITEMS: HubItem[] = [
     glow: 'bg-violet-500/8 hover:bg-violet-500/14',
     iconBg: 'bg-violet-500/15',
   },
+  {
+    path: '/learn/listening',
+    label: 'Listening',
+    hint: 'Section 1–4 qanday tuzilgan, harflar talaffuzi, koʼp uchraydigan xatolar va ball jadvali',
+    Icon: IconListening,
+    accent: 'text-amber-300',
+    glow: 'bg-amber-500/8 hover:bg-amber-500/14',
+    iconBg: 'bg-amber-500/15',
+  },
+  {
+    path: '/learn/writing',
+    label: 'Writing',
+    hint: 'Task 1 diagramma va Task 2 essay tuzilmasi, baholash mezonlari, tayyor iboralar',
+    Icon: IconWriting,
+    accent: 'text-sky-300',
+    glow: 'bg-sky-500/8 hover:bg-sky-500/14',
+    iconBg: 'bg-sky-500/15',
+  },
 ]
 
 export function LearnHubPage() {
@@ -50,7 +68,7 @@ export function LearnHubPage() {
         <h1 className="mt-1 text-2xl font-bold text-mist-50">Oʼrganish</h1>
         <p className="mt-1 text-sm text-mist-500">Bilim — har kuni bir qadam</p>
       </div>
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {ITEMS.map(({ path, label, hint, Icon, accent, glow, iconBg }) => (
           <Link
             key={path}

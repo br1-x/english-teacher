@@ -45,6 +45,7 @@ import { useAsync } from './hooks/useAsync.ts'
 import { AuthGate, useAccount } from './features/auth/AuthGate.tsx'
 import { ConnectivityBanner } from './components/ConnectivityBanner.tsx'
 import { NetworkError } from './api/auth-fetch.ts'
+import { ListeningGuide, ListeningGuideSection, WritingGuide, WritingGuideSection } from './features/guides/routes.tsx'
 
 const LeaguePage = lazy(() => import('./features/gamification/LeaguePage.tsx').then(m => ({ default: m.LeaguePage })))
 const MistakesPage = lazy(() => import('./features/gamification/MistakesPage.tsx').then(m => ({ default: m.MistakesPage })))
@@ -126,6 +127,10 @@ function AppRoutes() {
           )
         })}
         <Route path="/learn" element={<LearnHubPage />} />
+        <Route path="/learn/listening" element={<ListeningGuide />} />
+        <Route path="/learn/listening/:sectionId" element={<ListeningGuideSection />} />
+        <Route path="/learn/writing" element={<WritingGuide />} />
+        <Route path="/learn/writing/:sectionId" element={<WritingGuideSection />} />
         <Route path="/practise" element={<PractiseHubPage />} />
         <Route path="/admin" element={<AdminPage />} />
         <Route path="/league" element={<Suspense fallback={<Loading />}><LeaguePage /></Suspense>} />
