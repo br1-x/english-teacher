@@ -193,7 +193,7 @@ async def public(session: AsyncSession, user: User, duel: Duel) -> dict[str, Any
     own = _result(duel, role) if role != 'guest' else None
     both_done = bool(duel.challenger_result and duel.opponent_result)
     return {
-        'id': duel.id, 'role': role, 'expires_at': duel.expires_at.isoformat() + 'Z',
+        'id': duel.id, 'role': role, 'expires_at': duel.expires_at.replace(microsecond=0).isoformat() + 'Z',
         'expired': now_utc() > duel.expires_at,
         'challenger': {'name': names.get(duel.challenger_id), 'result': duel.challenger_result,
                        'finished': duel.challenger_result is not None},

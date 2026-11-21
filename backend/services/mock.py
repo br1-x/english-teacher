@@ -317,8 +317,8 @@ async def public_state(session: AsyncSession, attempt: MockAttempt) -> dict[str,
     current = now_utc()
     state: dict[str, Any] = {
         'id': attempt.id, 'stage': attempt.stage, 'created_at': attempt.created_at.isoformat() if attempt.created_at else None,
-        'server_now': current.isoformat() + 'Z', 'stages': list(STAGES), 'durations': DURATIONS,
-        'deadline': attempt.stage_deadline.isoformat() + 'Z' if attempt.stage in STAGES else None,
+        'server_now': current.replace(microsecond=0).isoformat() + 'Z', 'stages': list(STAGES), 'durations': DURATIONS,
+        'deadline': attempt.stage_deadline.replace(microsecond=0).isoformat() + 'Z' if attempt.stage in STAGES else None,
         'seconds_left': max(0, int((attempt.stage_deadline - current).total_seconds())) if attempt.stage in STAGES else 0,
         'draft': attempt.drafts.get(attempt.stage) or {}, 'content': None, 'result': attempt.result,
     }
