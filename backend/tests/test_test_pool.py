@@ -197,3 +197,46 @@ def test_pregenerate_is_idempotent_and_backs_off(tmp_path, monkeypatch):
     assert stats['placement']['C1'] == {'10': 2, '5': 2} and stats['grammar']['A1'] == 2
     # The single failure waited longer than the normal pacing interval.
     assert max(sleeps) > test_pool.INTERVAL_SECONDS
+
+
+def test_long_grammar_tests_are_stitched_from_pool_without_ai(monkeypatch):
+    calls = []
+    async def generate(skill, level, count, topic=None, **kwargs):
+        calls.append(count)
+        return exercise('grammar', count, level)
+    monkeypatch.setattr(grammar, 'generate_exercise', generate)
+    import routers.ai
+    monkeypatch.setattr(routers.ai, 'throttle_ai', lambda user_id: None)
+
+    def variant(tag):
+        payload = exercise('grammar', 10, 'B1')
+        for question in payload['questions']:
+            question['prompt'] = f'{tag} {question["prompt"]}'
+        return payload
+
+    async def scenario(session, user):
+        user.level = 'B1'
+        await session.commit()
+        for tag in 'ABC':
+            await test_pool.store(session, test_pool.GRAMMAR, 'B1', 'q10', test_pool.GRAMMAR_VERSION, variant(tag))
+        # A duplicate prompt inside the pool must not appear twice in one test.
+        duplicate = variant('A')
+        await test_pool.store(session, test_pool.GRAMMAR, 'B1', 'q10', test_pool.GRAMMAR_VERSION, duplicate)
+
+        long_test = await grammar.grammar_quick_test(grammar.QuickTestRequest(count=20), user, session)
+        assert calls == [] and long_test['total'] == 20 and '"answer"' not in json.dumps(long_test)
+        assert [q['id'] for q in long_test['questions']] == list(range(1, 21))
+        assert len({q['prompt'] for q in long_test['questions']}) == 20
+        payload = (await session.get(LearningAttempt, long_test['attempt_id'])).payload
+        assert len(payload['pool_ids']) == 2 and payload['pool_id'] == payload['pool_ids'][0]
+
+        result = await grammar.grammar_quick_test_submit(
+            long_test['attempt_id'], grammar.QuickTestSubmit(answers={str(i): 'am' for i in range(1, 21)}), user, session)
+        assert result['correct'] == 20 and result['total'] == 20
+
+        # Both merged variants count as seen, so the next test starts from an unseen one.
+        nxt = await grammar.grammar_quick_test(grammar.QuickTestRequest(count=10), user, session)
+        nxt_pool = (await session.get(LearningAttempt, nxt['attempt_id'])).payload['pool_id']
+        assert nxt_pool not in payload['pool_ids'] and calls == []
+
+    asyncio.run(database_scenario(scenario))

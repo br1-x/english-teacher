@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import asyncio
 import copy
+import json
 import logging
 from collections.abc import Awaitable, Callable, Iterator
 
@@ -57,23 +58,57 @@ async def count_variants(session, kind, level, key, version) -> int:
     )) or 0
 
 
+async def _last_used(session, user_id: int, attempt_kind: str) -> dict[int, object]:
+    """Pool item id -> when this learner last got it, including items merged into longer tests."""
+    rows = (await session.execute(
+        select(func.json_extract(LearningAttempt.payload, "$.pool_id"),
+               func.json_extract(LearningAttempt.payload, "$.pool_ids"),
+               LearningAttempt.created_at)
+        .where(LearningAttempt.user_id == user_id, LearningAttempt.kind == attempt_kind)
+    )).all()
+    used: dict[int, object] = {}
+    for pool_id, pool_ids, created in rows:
+        ids = json.loads(pool_ids) if isinstance(pool_ids, str) else (pool_ids or [])
+        for item_id in {pool_id, *ids} - {None}:
+            if item_id not in used or used[item_id] < created:
+                used[item_id] = created
+    return used
+
+
+async def pick_many(session, user_id: int, kind: str, level: str, key: str, version: int,
+                    attempt_kind: str, n: int) -> list[TestPoolItem]:
+    """Up to n variants: unseen ones first, then the ones taken longest ago."""
+    rows = await _rows(session, kind, level, key, version)
+    used = await _last_used(session, user_id, attempt_kind)
+    fresh = [row for row in rows if row.id not in used]
+    seen = sorted((row for row in rows if row.id in used), key=lambda row: (used[row.id], row.variant))
+    return (fresh + seen)[:n]
+
+
 async def pick(session, user_id: int, kind: str, level: str, key: str, version: int,
                attempt_kind: str) -> TestPoolItem | None:
     """A variant this learner has not taken yet, otherwise the one they took longest ago."""
-    rows = await _rows(session, kind, level, key, version)
-    if not rows:
-        return None
-    pool_id = func.json_extract(LearningAttempt.payload, "$.pool_id")
-    used = dict((await session.execute(
-        select(pool_id, func.max(LearningAttempt.created_at))
-        .where(LearningAttempt.user_id == user_id, LearningAttempt.kind == attempt_kind,
-               pool_id.is_not(None))
-        .group_by(pool_id)
-    )).all())
-    fresh = [row for row in rows if row.id not in used]
-    if fresh:
-        return fresh[0]
-    return min(rows, key=lambda row: (used[row.id], row.variant))
+    items = await pick_many(session, user_id, kind, level, key, version, attempt_kind, 1)
+    return items[0] if items else None
+
+
+def merge_variants(items: list[TestPoolItem], count: int) -> dict:
+    """One quick test from several pooled variants, renumbered, without repeated prompts."""
+    payload = private_copy(items[0])
+    questions, prompts = [], set()
+    for item in items:
+        for question in copy.deepcopy(item.payload["questions"]):
+            prompt = " ".join(str(question.get("prompt", "")).lower().split())
+            if prompt in prompts:
+                continue
+            prompts.add(prompt)
+            questions.append(({**question, "id": len(questions) + 1}, item.id))
+    chosen = questions[:count]
+    payload["questions"] = [question for question, _ in chosen]
+    # Only variants that actually contributed count as seen.
+    payload["pool_ids"] = list(dict.fromkeys(source for _, source in chosen))
+    payload["pool_id"] = payload["pool_ids"][0] if payload["pool_ids"] else payload["pool_id"]
+    return payload
 
 
 async def store(session, kind: str, level: str, key: str, version: int,
@@ -105,6 +140,15 @@ async def grammar_test(session, user, count: int,
                        generate: Callable[..., Awaitable[dict]],
                        on_live: Callable[[], None] | None = None) -> dict:
     """Grammar quick-test exercise for the learner's level, from the pool when possible."""
+    if count > GRAMMAR_SIZE and user.level in LEVELS:
+        # Longer tests are stitched from several pooled 10-question variants: no AI wait.
+        needed = -(-count // GRAMMAR_SIZE)
+        items = await pick_many(session, user.id, GRAMMAR, user.level, grammar_key(GRAMMAR_SIZE),
+                                GRAMMAR_VERSION, GRAMMAR, needed + 1)
+        if len(items) >= needed:
+            payload = merge_variants(items, count)
+            if len(payload["questions"]) >= count:
+                return payload
     key = grammar_key(count)
     item = None
     if user.level in LEVELS:

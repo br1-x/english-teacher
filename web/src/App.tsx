@@ -20,8 +20,10 @@
  * manzillarni backend asosiy marshrutga yo‘naltiradi.
  */
 
-import { lazy, Suspense, type ComponentType, type ReactNode } from 'react'
-import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom'
+import { lazy, Suspense, useEffect, type ComponentType, type ReactNode } from 'react'
+import { BrowserRouter, Link, Navigate, Route, Routes, useNavigate } from 'react-router-dom'
+import { setDeepLinkNavigator } from './native.ts'
+import { OpenInAppBanner } from './components/OpenInAppBanner.tsx'
 
 import { api } from './api/client.ts'
 import { DEFAULT_PATH, NAV_ITEMS } from './app/nav.ts'
@@ -74,7 +76,6 @@ const PAGES: Record<string, ComponentType> = {
   '/listening': ListeningPage,
   '/reading': ReadingPage,
   '/grammar': GrammarPage,
-  '/grammar-test': GrammarTestPage,
   '/vocabulary': VocabularyPage,
   '/writing': WritingPage,
 }
@@ -142,6 +143,7 @@ function AppRoutes() {
         <Route path="/learn/writing" element={<WritingGuide />} />
         <Route path="/learn/writing/:sectionId" element={<WritingGuideSection />} />
         <Route path="/practise" element={<PractiseHubPage />} />
+        <Route path="/grammar-test" element={<GrammarTestPage />} />
         <Route path="/admin" element={<AdminPage />} />
         <Route path="/league" element={<Suspense fallback={<Loading />}><LeaguePage /></Suspense>} />
         <Route path="/mistakes" element={<Suspense fallback={<Loading />}><MistakesPage /></Suspense>} />
@@ -211,6 +213,16 @@ function LearnerApp() {
   )
 }
 
+/** Lets app links (duels, shortcuts, notifications) navigate through the router. */
+function DeepLinkBridge() {
+  const navigate = useNavigate()
+  useEffect(() => {
+    setDeepLinkNavigator(path => navigate(path))
+    return () => setDeepLinkNavigator(null)
+  }, [navigate])
+  return null
+}
+
 export default function App() {
-  return <BrowserRouter><ConnectivityBanner /><AuthGate><LearnerApp /></AuthGate></BrowserRouter>
+  return <BrowserRouter><DeepLinkBridge /><OpenInAppBanner /><ConnectivityBanner /><AuthGate><LearnerApp /></AuthGate></BrowserRouter>
 }
