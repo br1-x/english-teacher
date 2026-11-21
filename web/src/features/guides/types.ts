@@ -24,6 +24,28 @@ export interface GuideBlock {
   tone?: "default" | "warn" | "tip"
 }
 
+/** Selfi moods a guide lesson step may use (all exist in components/mascot). */
+export type GuideMood = 'happy' | 'wave' | 'thinking' | 'celebrate' | 'sad' | 'teach' | 'point' | 'read' | 'write'
+  | 'listen' | 'idea' | 'confused' | 'surprised' | 'clap' | 'proud' | 'oops' | 'cheer'
+
+export interface GuideCheck { question: string; options: string[]; answer: string; explain: string }
+
+export interface GuideLessonStep {
+  mood: GuideMood
+  /** Selfi's bubble (Uzbek, short, friendly). */
+  say: string
+  title?: string
+  /** 1–3 sentences. */
+  body?: string
+  points?: string[]
+  examples?: GuideExample[]
+  mistake?: { wrong: string; right: string; why: string }
+  /** An inline mini-check. */
+  check?: GuideCheck
+}
+
+export interface GuideMistake { title: string; wrong?: string; right?: string; why: string; tip?: string }
+
 export interface GuideSection {
   id: string
   label: string
@@ -34,6 +56,10 @@ export interface GuideSection {
   blocks: GuideBlock[]
   /** Starter questions for the "Savol berish" box. */
   prompts: string[]
+  /** Selfi-led lesson for the "Dars" tab. */
+  lesson?: GuideLessonStep[]
+  /** This section's own common mistakes for the "Xatolar" tab. */
+  mistakes?: GuideMistake[]
 }
 
 export interface Guide {
