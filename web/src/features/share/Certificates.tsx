@@ -6,7 +6,9 @@ import { celebrate, toast } from '../../components/feedback.tsx'
 import { Button, EmptyState, ErrorBox, Panel, Skeleton } from '../../components/ui.tsx'
 import { useAsync } from '../../hooks/useAsync.ts'
 import { useAccount } from '../auth/AuthGate.tsx'
-import { certificateDate, renderCertificate, shareCertificate } from './certificate.ts'
+import { certificateDate, renderCertificate, shareCertificate, shareCertificateTo, telegramLinkShareUrl, type ShareTarget } from './certificate.ts'
+import { APP_LABEL } from '../../config/links.ts'
+import { openExternal } from '../../native.ts'
 
 function usePreview(certificate: CertificateInfo | null, name: string) {
   const [url, setUrl] = useState<string | null>(null)
@@ -22,17 +24,54 @@ function usePreview(certificate: CertificateInfo | null, name: string) {
   return url
 }
 
-function ShareCertificateButton({ certificate, name, className = '' }: { certificate: CertificateInfo; name: string; className?: string }) {
-  const [busy, setBusy] = useState(false)
-  async function share() {
-    setBusy(true)
+function ShareCertificateButton({ certificate, name }: { certificate: CertificateInfo; name: string; className?: string }) {
+  const [busy, setBusy] = useState<ShareTarget | 'other' | null>(null)
+  const [instagramHelp, setInstagramHelp] = useState(false)
+  const input = { name, title: certificate.title, subtitle: certificate.subtitle, date: certificate.date, kind: certificate.kind }
+
+  async function run(target: ShareTarget | 'other') {
+    setBusy(target)
     try {
-      const result = await shareCertificate({ name, title: certificate.title, subtitle: certificate.subtitle, date: certificate.date, kind: certificate.kind })
+      if (target === 'other') {
+        const result = await shareCertificate(input)
+        if (result === 'downloaded') toast('Sertifikat yuklab olindi', 'success', '🎓')
+        return
+      }
+      const { result, copied } = await shareCertificateTo(target, input)
+      if (target === 'instagram') {
+        setInstagramHelp(false)
+        toast(copied ? 'Havola nusxalandi: Link stikeriga qoʼying' : `Havolani qoʼlda yozing: ${APP_LABEL}`, copied ? 'success' : 'info', '🔗')
+      }
       if (result === 'downloaded') toast('Sertifikat yuklab olindi', 'success', '🎓')
     } catch (caught) { toast(caught instanceof Error ? caught.message : 'Ulashib boʼlmadi', 'error') }
-    finally { setBusy(false) }
+    finally { setBusy(null) }
   }
-  return <Button onClick={() => void share()} loading={busy} className={className}>Ulashish</Button>
+
+  if (instagramHelp) return <div className="space-y-3 rounded-2xl border border-line/15 bg-ink-950/60 p-4 text-left">
+    <p className="text-sm font-semibold text-mist-50">Instagram Story'ga havola bilan</p>
+    <ol className="list-decimal space-y-1 pl-5 text-xs leading-relaxed text-mist-300">
+      <li>«Davom etish» — havola nusxalanadi va ulashish oynasi ochiladi.</li>
+      <li>Instagram → <b>Story</b> ni tanlang.</li>
+      <li>Tepadagi stiker belgisi → <b>Link</b> stikeri.</li>
+      <li>Maydonni bosib turing → <b>Paste</b> (havola: {APP_LABEL}).</li>
+    </ol>
+    <div className="grid grid-cols-2 gap-2">
+      <Button onClick={() => void run('instagram')} loading={busy === 'instagram'}>Davom etish</Button>
+      <Button variant="outline" onClick={() => setInstagramHelp(false)}>Orqaga</Button>
+    </div>
+  </div>
+
+  return <div className="space-y-2">
+    <div className="grid grid-cols-3 gap-2">
+      <Button onClick={() => setInstagramHelp(true)} disabled={busy !== null} className="!bg-gradient-to-br from-fuchsia-500 via-rose-500 to-amber-400 text-white">Instagram</Button>
+      <Button onClick={() => void run('telegram')} loading={busy === 'telegram'} disabled={busy !== null && busy !== 'telegram'} className="!bg-sky-500 text-white">Telegram</Button>
+      <Button variant="outline" onClick={() => void run('other')} loading={busy === 'other'} disabled={busy !== null && busy !== 'other'}>Boshqa</Button>
+    </div>
+    <button type="button" onClick={() => void openExternal(telegramLinkShareUrl(input))}
+      className="w-full text-center text-[11px] text-mist-500 underline decoration-dotted underline-offset-4">
+      Telegram'ga rasmsiz, faqat matn va havola yuborish
+    </button>
+  </div>
 }
 
 function CertificateModal({ certificate, onClose }: { certificate: CertificateInfo; onClose: () => void }) {
@@ -51,10 +90,8 @@ function CertificateModal({ certificate, onClose }: { certificate: CertificateIn
       <p className="text-sm text-mist-400">{certificate.subtitle} · {certificateDate(certificate.date)}</p>
       {preview ? <img src={preview} alt={`${certificate.title} sertifikati`} className="w-full rounded-xl shadow-lg" />
         : <Skeleton className="aspect-[1600/1130] w-full rounded-xl" />}
-      <div className="grid grid-cols-2 gap-3">
-        <ShareCertificateButton certificate={certificate} name={account.name} />
-        <Button variant="outline" onClick={onClose}>Yopish</Button>
-      </div>
+      <ShareCertificateButton certificate={certificate} name={account.name} />
+      <Button variant="ghost" onClick={onClose} className="w-full">Yopish</Button>
     </div>
   </div>, document.body)
 }
@@ -114,8 +151,8 @@ export function CertificatesPage() {
             <p className="text-xs text-mist-500">{item.subtitle} · {certificateDate(item.date)}</p>
           </div>
         </div>
-        <div className="grid grid-cols-2 gap-2">
-          <Button variant="outline" onClick={() => setOpen(item)}>Koʼrish</Button>
+        <div className="space-y-2">
+          <Button variant="outline" onClick={() => setOpen(item)} className="w-full">Koʼrish</Button>
           <ShareCertificateButton certificate={item} name={account.name} />
         </div>
       </Panel>)}

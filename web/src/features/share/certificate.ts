@@ -1,5 +1,5 @@
 import * as native from '../../native.ts'
-import { APP_LABEL, TELEGRAM_CHANNEL_LABEL } from '../../config/links.ts'
+import { APP_LABEL, APP_URL, TELEGRAM_CHANNEL_LABEL } from '../../config/links.ts'
 import { shareText } from './share-card.ts'
 
 export interface CertificateInput {
@@ -104,6 +104,38 @@ export async function renderCertificate(input: CertificateInput): Promise<Blob> 
 }
 
 type ShareImage = (blob: Blob, text: string, fileName?: string) => Promise<'shared' | 'downloaded' | 'cancelled'>
+
+export type ShareTarget = 'instagram' | 'telegram'
+
+function certificateMessage(input: CertificateInput) {
+  return shareText(`SelfENG'da yangi natija: ${input.title}! 🎓`)
+}
+
+/** Telegram without a picture: always carries the text and the app link. */
+export function telegramLinkShareUrl(input: CertificateInput) {
+  const text = `SelfENG'da yangi natija: ${input.title}! 🎓 Ingliz tilini men bilan oʼrganing:`
+  return `https://t.me/share/url?url=${encodeURIComponent(APP_URL)}&text=${encodeURIComponent(text)}`
+}
+
+/**
+ * Instagram: stories ignore share text and third-party apps cannot add a link sticker,
+ * so the app link goes to the clipboard for the learner to paste into the Link sticker.
+ * Telegram: the picture with the message and link as its caption.
+ */
+export async function shareCertificateTo(target: ShareTarget, input: CertificateInput): Promise<{ result: 'shared' | 'downloaded' | 'cancelled'; copied: boolean }> {
+  const blob = await renderCertificate(input)
+  const copied = target === 'instagram' ? await native.copyText(APP_URL) : false
+  const text = target === 'instagram' ? APP_URL : certificateMessage(input)
+  if (target === 'telegram' && !native.isNative) {
+    const file = new File([blob], 'selfeng-sertifikat.png', { type: 'image/png' })
+    if (!navigator.canShare?.({ files: [file] })) {
+      await native.openExternal(telegramLinkShareUrl(input))
+      return { result: 'shared', copied }
+    }
+  }
+  const result = await native.shareImage(blob, text, 'selfeng-sertifikat.png')
+  return { result, copied }
+}
 
 export async function shareCertificate(input: CertificateInput): Promise<'shared' | 'downloaded'> {
   const blob = await renderCertificate(input)
