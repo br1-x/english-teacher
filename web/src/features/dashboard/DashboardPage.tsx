@@ -1,12 +1,14 @@
 import { Link } from 'react-router-dom'
 import { api } from '../../api/client.ts'
 import { NAV_ITEMS } from '../../app/nav.ts'
-import { IconArrowRight, IconBook, IconCheck, IconClock, IconFlame, IconSparkle, IconTarget, IconVocabulary } from '../../components/icons.tsx'
+import { IconArrowRight, IconBook, IconClock, IconVocabulary } from '../../components/icons.tsx'
 import { EmptyState, ErrorBox, Panel, SectionTitle, Skeleton } from '../../components/ui.tsx'
 import { useAsync } from '../../hooks/useAsync.ts'
 import { StudyPlanPanel } from '../progress/StudyPlanPanel.tsx'
 import { ProgressOverview } from '../progress/ProgressOverview.tsx'
 import { TodayGoal } from './TodayGoal.tsx'
+import { MascotBubble } from '../../components/mascot/Mascot.tsx'
+import '../shared/play.css'
 import { LeagueCard, QuestsCard, XpBar, useProgressRefresh } from '../gamification/widgets.tsx'
 
 function DashboardSkeleton() {
@@ -31,18 +33,12 @@ function DashboardSkeleton() {
   )
 }
 
+const PRACTICE_EMOJI: Record<string, [string, string]> = {
+  '/listening': ['🎧', '#ce82ff'], '/reading': ['📖', '#1cb0f6'], '/grammar': ['🧩', '#58cc02'], '/vocabulary': ['🔤', '#ff9600'], '/writing': ['✍️', '#ff4b4b'],
+}
+
 const NAMES: Record<string, string> = { grammar: 'Grammar', vocabulary: 'Vocabulary', reading: 'Reading', listening: 'Listening', writing: 'Writing' }
 const PATHS: Record<string, string> = { grammar: '/grammar', vocabulary: '/vocabulary', reading: '/reading', listening: '/listening', writing: '/writing', sentence_structure: '/grammar' }
-
-function Books() {
-  return <svg viewBox="0 0 240 210" className="h-full w-full" fill="none" aria-hidden="true">
-    <circle cx="128" cy="104" r="81" fill="currentColor" opacity=".04" /><circle cx="128" cy="104" r="101" stroke="currentColor" opacity=".08" />
-    <path d="m42 139 99 18 62-41-98-17-63 40Z" fill="#71967a" /><path d="m42 139 1 13 98 19 62-42v-13l-62 41-99-18Z" fill="#41664b" /><path d="m47 138 94 17 56-37v10l-56 36-94-17v-9Z" fill="#f1eddc" />
-    <path d="m51 112 89 18 54-40-90-16-53 38Z" fill="#d5bd85" /><path d="M51 112v13l89 18 54-40V90l-54 40-89-18Z" fill="#b29a63" /><path d="m56 111 84 17 48-35v9l-48 34-84-16v-9Z" fill="#f6f2df" />
-    <path d="m79 81 53 12 53-29-54-12-52 29Z" fill="#71967a" /><path d="M79 81v13l53 12 53-29V64l-53 29-53-12Z" fill="#43684c" /><path d="m84 81 48 10 47-26v8l-47 25-48-10v-7Z" fill="#f1eddc" />
-    <path d="M157 57c-1-18 4-32 18-41 5 15-1 29-18 41Z" fill="#6f9673" /><path d="M156 59c-16-1-26-9-29-23 15-1 25 8 29 23Z" fill="#92ad83" /><path d="m155 69 4-24" stroke="#43684c" strokeWidth="2" strokeLinecap="round" /><path d="M51 61v10m-5-5h10m140 85v10m-5-5h10" stroke="currentColor" opacity=".3" strokeWidth="1.5" />
-  </svg>
-}
 
 export function DashboardPage() {
   const summary = useAsync(() => api.progress.summary(), [])
@@ -66,27 +62,46 @@ export function DashboardPage() {
   const practice = NAV_ITEMS.filter(item => !['/today', '/tutor', '/profile', '/statistics'].includes(item.path))
   const skillList = skills.state.kind === 'ready' ? skills.state.data.filter(skill => NAMES[skill.skill]) : []
 
+  const act = activity.state.kind === 'ready' ? activity.state.data : null
+  const xpData = xp.state.kind === 'ready' ? xp.state.data : null
+  const due = data.vocabulary_due_today
+  const goalDone = act ? act.daily_goal_minutes > 0 && act.today_minutes >= act.daily_goal_minutes : false
+  const greeting = goalDone ? 'Bugungi maqsad bajarildi! Zoʼr ish — xohlasangiz yana biroz mashq qilamiz.'
+    : act && act.streak_days > 1 ? `${act.streak_days} kunlik seriyangiz bor — bugun ham uzmaylik!`
+    : 'Bugun ham maqsadingiz sari bir qadam tashlaymiz.'
+
   return <div className="animate-rise space-y-8">
-    <div className="flex flex-wrap items-end justify-between gap-3">
-      <div><p className="eyebrow mb-2 text-mist-500">Sizning o‘rganish yo‘lingiz</p><h2 className="text-3xl font-semibold tracking-tight text-mist-50 sm:text-4xl">Salom, {data.student_name}<span className="text-brand-400">.</span></h2><p className="mt-2 text-sm text-mist-500">Bugun ham maqsadingiz sari bir qadam tashlaymiz.</p></div>
-      <p className="flex items-center gap-2 rounded-full border border-line/10 bg-ink-900 px-4 py-2 text-xs capitalize text-mist-500"><IconClock className="size-3.5" />{date}</p>
-    </div>
-    <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1.85fr)_minmax(260px,1fr)]">
-      <section className="hero-panel relative flex min-h-64 overflow-hidden rounded-[1.5rem] p-6 sm:p-8">
-        <div className="relative z-10 flex max-w-[75%] flex-col items-start sm:max-w-[66%]">
-          <p className="eyebrow mb-4 flex items-center gap-2 opacity-65"><span className="size-1.5 rounded-full bg-current" />Bugungi asosiy e’tibor</p>
-          <h3 className="text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">{current?.title ?? 'Katta maqsadlar kichik qadamlardan boshlanadi.'}</h3>
-          <p className="mb-6 mt-3 text-sm leading-relaxed opacity-70">{current?.objectives[0] ?? 'Repetitor bilan bilimlaringizni mustahkamlang va bugungi mashg‘ulotingizni boshlang.'}</p>
-          <Link to={startPath} className="mt-auto inline-flex items-center gap-3 rounded-xl bg-brand-600 px-5 py-3 text-sm font-medium text-white transition hover:bg-brand-700">Darsni boshlash<IconArrowRight className="size-4" /></Link>
+    <section className="today-hero relative overflow-hidden rounded-3xl p-5 sm:p-8" style={{ background: 'var(--hero-bg, var(--color-ink-900))' }}>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="flex items-center gap-2 text-xs font-bold capitalize text-mist-500"><IconClock className="size-3.5" />{date}</p>
+        <div className="flex flex-wrap gap-2">
+          <span className="play-chip" data-tone="fire" title="Kunlik seriya">🔥 {act?.streak_days ?? '—'}</span>
+          <span className="play-chip" data-tone="xp" title="Bugungi XP">⚡ {xpData?.today_xp ?? 0} XP</span>
+          <span className="play-chip" data-tone="goal" title="Kunlik maqsad">🎯 {act ? `${act.today_minutes}/${act.daily_goal_minutes}` : '—'} daq</span>
         </div>
-        <div className="pointer-events-none absolute -right-8 bottom-3 h-48 w-48 opacity-65 sm:right-0 sm:h-56 sm:w-56 sm:opacity-100"><Books /></div>
-      </section>
-      <Panel className="flex flex-col justify-between gap-5 p-6">
-        <div className="flex items-center justify-between"><p className="eyebrow text-mist-500">{data.goal_type === 'english' ? 'Ingliz tili maqsadingiz' : 'IELTS maqsadingiz'}</p><IconTarget className="size-5 text-brand-300" /></div>
-        <div className="flex items-end gap-4"><div><p className="text-xs text-mist-500">Hozirgi taxmin</p><p className="mt-1 text-4xl font-semibold tracking-tight text-mist-50">{data.goal_type === 'english' ? data.level : data.estimated_band.toFixed(1)}</p></div><IconArrowRight className="mb-2 size-5 text-mist-600" /><div><p className="text-xs text-mist-500">Maqsad</p><p className="mt-1 text-4xl font-semibold tracking-tight text-brand-300">{data.goal_type === 'english' ? data.target_level : data.target_band.toFixed(1)}</p></div></div>
-        <div className="flex items-center gap-2 border-t border-line/10 pt-4 text-xs text-mist-500"><span className="rounded-md bg-brand-500/10 px-2 py-1 font-semibold text-brand-200">{data.level}</span><span>{data.days_until_exam === null ? 'O‘z sur’atingizda davom eting' : data.days_until_exam <= 0 ? 'Maqsad muddati yakunlangan' : data.days_until_exam === 1 ? 'Maqsad sanasi bugun' : `Maqsadgacha ${data.days_until_exam - 1} kun`}</span></div>
-      </Panel>
-    </div>
+      </div>
+      <MascotBubble mood={goalDone ? 'celebrate' : 'wave'} size={96} className="mt-5">
+        <p className="text-lg font-black text-mist-50">Salom, {data.student_name}!</p>
+        <p className="mt-1 text-sm font-semibold text-mist-400">{greeting}</p>
+      </MascotBubble>
+      <div className="mt-6 grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
+        <div className="min-w-0">
+          <p className="eyebrow text-brand-300">Bugungi asosiy eʼtibor</p>
+          <h2 className="mt-1 text-xl font-black leading-tight text-mist-50 sm:text-2xl">{current?.title ?? 'Katta maqsadlar kichik qadamlardan boshlanadi.'}</h2>
+          {current?.objectives[0] && <p className="mt-1 text-sm text-mist-400">{current.objectives[0]}</p>}
+        </div>
+        <div className="flex flex-col gap-3 sm:min-w-64">
+          <Link to={startPath} className="play-btn w-full">Davom etish</Link>
+          {due > 0 && <Link to="/vocabulary?tab=review" className="play-btn w-full" data-tone="ghost">🔁 {due} ta soʼz takrorlash</Link>}
+        </div>
+      </div>
+      <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-line/10 pt-4 text-xs font-bold text-mist-500">
+        <span className="rounded-lg bg-brand-500/15 px-2 py-1 text-brand-200">{data.level}</span>
+        <span>{data.goal_type === 'english' ? `Maqsad: ${data.target_level}` : `IELTS ${data.estimated_band.toFixed(1)} → ${data.target_band.toFixed(1)}`}</span>
+        <span aria-hidden="true">·</span>
+        <span>{data.days_until_exam === null ? 'Oʼz surʼatingizda' : data.days_until_exam <= 0 ? 'Maqsad muddati yakunlangan' : data.days_until_exam === 1 ? 'Maqsad sanasi bugun' : `Maqsadgacha ${data.days_until_exam - 1} kun`}</span>
+      </div>
+    </section>
     <TodayGoal state={activity.state} nextPath={data.vocabulary_due_today > 0 ? '/vocabulary?tab=review' : startPath} />
     <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1.85fr)_minmax(260px,1fr)]">
       <QuestsCard />
@@ -97,17 +112,19 @@ export function DashboardPage() {
     </div>
     <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
       {[
-        { label: 'Faol kunlar', value: `${activity.state.kind === 'ready' ? activity.state.data.days_active : '—'}`, unit: 'kun', icon: IconFlame, hint: 'Oxirgi 12 haftada' },
-        { label: 'Yechilgan testlar', value: `${data.tests_taken}`, unit: 'ta', icon: IconCheck, hint: data.tests_taken ? `O‘rtacha natija ${data.average_score.toFixed(1)}%` : 'Birinchi testingizni boshlang' },
-        { label: 'So‘zlar banki', value: `${data.vocabulary_total}`, unit: 'so‘z', icon: IconVocabulary, hint: `${data.vocabulary_mastered} ta o‘zlashtirilgan` },
-        { label: 'Yutuqlar', value: `${activity.state.kind === 'ready' ? activity.state.data.achievements.filter(a => a.unlocked).length : '—'}`, unit: `/ ${activity.state.kind === 'ready' ? activity.state.data.achievements.length : 12}`, icon: IconSparkle, hint: 'Profil sahifasida batafsil' },
-      ].map(stat => <Panel key={stat.label} className="p-4 sm:p-5"><div className="flex items-center justify-between gap-2"><p className="text-[11px] text-mist-500">{stat.label}</p><stat.icon className="size-4 shrink-0 text-brand-300" /></div><p className="mt-4 text-3xl font-semibold tracking-tight text-mist-50">{stat.value} <span className="text-xs font-normal tracking-normal text-mist-500">{stat.unit}</span></p><p className="mt-2 text-[10px] text-mist-600">{stat.hint}</p></Panel>)}
+        { label: 'Faol kunlar', value: `${act?.days_active ?? '—'}`, emoji: '📅', color: '#ff9600', hint: 'Oxirgi 12 haftada' },
+        { label: 'Testlar', value: `${data.tests_taken}`, emoji: '✅', color: '#58cc02', hint: data.tests_taken ? `Oʼrtacha ${data.average_score.toFixed(0)}%` : 'Birinchi testni boshlang' },
+        { label: 'Soʼzlar', value: `${data.vocabulary_total}`, emoji: '📚', color: '#1cb0f6', hint: `${data.vocabulary_mastered} ta oʼzlashtirilgan` },
+        { label: 'Yutuqlar', value: act ? `${act.achievements.filter(a => a.unlocked).length}/${act.achievements.length}` : '—', emoji: '🏆', color: '#ffc800', hint: 'Profilda batafsil' },
+      ].map((stat, index) => <div key={stat.label} className="play-stat play-pop bg-ink-900" style={{ ['--stat' as string]: stat.color, animationDelay: `${index * 70}ms` }}>
+        <b>{stat.label}</b><strong><span aria-hidden="true">{stat.emoji}</span>{stat.value}</strong><span className="text-center text-[11px] font-semibold text-mist-500">{stat.hint}</span>
+      </div>)}
     </div>
     <ProgressOverview />
     <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1.85fr)_minmax(260px,1fr)]">
       <div className="min-w-0 space-y-6">
         <section><SectionTitle title="Bugun nimani mashq qilamiz?" subtitle="Bir yo‘nalishni tanlang va mashg‘ulotga kirishing." /><div className="mt-5 grid gap-3 sm:grid-cols-2">
-          {practice.map(item => { const Icon = item.icon; return <Link key={item.path} to={item.path} className="panel dashboard-card flex items-center gap-4 rounded-2xl p-4"><span className={`grid size-11 shrink-0 place-items-center rounded-xl bg-mist-50/4 ${item.accent}`}><Icon className="size-5" /></span><span className="min-w-0 flex-1"><span className="block text-sm font-semibold text-mist-100">{item.label}</span><span className="mt-1 block text-[11px] leading-relaxed text-mist-500">{item.hint}</span></span><IconArrowRight className="size-4 shrink-0 text-mist-600" /></Link> })}
+          {practice.map(item => { const emoji = PRACTICE_EMOJI[item.path] ?? '✨'; return <Link key={item.path} to={item.path} className="play-card flex items-center gap-4 p-4" style={{ ['--tile' as string]: emoji[1] }}><span className="play-icon" aria-hidden="true">{emoji[0]}</span><span className="min-w-0 flex-1"><span className="block text-sm font-semibold text-mist-100">{item.label}</span><span className="mt-1 block text-[11px] leading-relaxed text-mist-500">{item.hint}</span></span><IconArrowRight className="size-4 shrink-0 text-mist-600" /></Link> })}
         </div></section>
         <Panel className="p-5 sm:p-6"><SectionTitle title="Oxirgi natijalar" subtitle="Har bir mashq — o‘sishingizning bir qismi." />
           {tests.state.kind === 'loading' && <div className="mt-4 space-y-3">{[0, 1, 2].map(i => <Skeleton key={i} className="h-12" />)}</div>}

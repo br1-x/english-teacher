@@ -2,7 +2,8 @@ import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { api, type XpSummary } from '../../api/client.ts'
 import { celebrate, toast } from '../../components/feedback.tsx'
-import { IconArrowRight, IconCheck } from '../../components/icons.tsx'
+import { IconArrowRight } from '../../components/icons.tsx'
+import '../shared/play.css'
 import { Panel, Skeleton } from '../../components/ui.tsx'
 import { useAsync } from '../../hooks/useAsync.ts'
 
@@ -63,37 +64,35 @@ export function QuestsCard() {
   if (state.kind === 'error') return null
   const completed = state.data.quests.filter(quest => quest.completed).length
   return (
-    <Panel className="p-5 sm:p-6">
+    <section className="play-card p-5 sm:p-6" aria-label="Kunlik vazifalar">
       <div className="flex items-center justify-between gap-2">
         <div>
-          <p className="eyebrow text-mist-500">Kunlik vazifalar</p>
-          <p className="mt-1 text-sm font-semibold text-mist-100">{state.data.all_completed ? 'Hammasi bajarildi! 🎉' : `${completed} / ${state.data.quests.length} bajarildi`}</p>
+          <p className="text-lg font-black text-mist-50">Kunlik vazifalar</p>
+          <p className="text-sm font-bold text-mist-500">{state.data.all_completed ? 'Hammasi bajarildi! 🎉' : `${completed} / ${state.data.quests.length} bajarildi`}</p>
         </div>
-        <span className="text-xs text-mist-500">Har kuni yangilanadi</span>
+        <span aria-hidden="true" className="text-4xl">{state.data.all_completed ? '🏆' : '🎁'}</span>
       </div>
-      <ul className="mt-4 space-y-2.5">
+      <ul className="mt-4 space-y-3">
         {state.data.quests.map(quest => {
           const percent = Math.round((quest.progress / quest.target) * 100)
           return (
             <li key={quest.id}>
-              <Link to={quest.path} className={`flex items-center gap-3 rounded-2xl border p-3 transition ${quest.completed ? 'border-ok-500/25 bg-ok-500/8' : 'border-line/10 hover:bg-mist-50/4'}`}>
-                <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-xl bg-mist-50/5 text-lg">{quest.completed ? <IconCheck className="size-5 text-ok-400" /> : quest.icon}</span>
+              <Link to={quest.path} className="play-card flex items-center gap-3 p-3" style={{ ['--tile' as string]: quest.completed ? '#58cc02' : '#ffc800' }}>
+                <span aria-hidden="true" className="play-icon">{quest.completed ? '✅' : quest.icon}</span>
                 <span className="min-w-0 flex-1">
-                  <span className={`block text-sm font-medium ${quest.completed ? 'text-mist-400 line-through decoration-mist-600' : 'text-mist-100'}`}>{quest.title}</span>
-                  <span className="mt-1.5 flex items-center gap-2">
-                    <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-mist-50/8">
-                      <span className={`block h-full rounded-full ${quest.completed ? 'bg-ok-400' : 'bg-brand-400'}`} style={{ width: `${percent}%` }} />
-                    </span>
-                    <span className="text-[11px] tabular-nums text-mist-500">{quest.progress}/{quest.target}</span>
+                  <span className={`block text-sm font-extrabold ${quest.completed ? 'text-mist-500 line-through decoration-mist-600' : 'text-mist-100'}`}>{quest.title}</span>
+                  <span className="mt-2 flex items-center gap-2">
+                    <span className="play-bar flex-1" data-tone={quest.completed ? undefined : 'gold'}><i style={{ width: `${percent}%` }} /></span>
+                    <span className="text-xs font-black tabular-nums text-mist-500">{quest.progress}/{quest.target}</span>
                   </span>
                 </span>
-                <span className={`shrink-0 rounded-lg px-2 py-1 text-[11px] font-bold ${quest.completed ? 'text-ok-400' : 'bg-amber-500/12 text-amber-300'}`}>+{quest.reward_xp}</span>
+                <span className="shrink-0 rounded-xl px-2 py-1 text-xs font-black text-amber-400">+{quest.reward_xp}</span>
               </Link>
             </li>
           )
         })}
       </ul>
-    </Panel>
+    </section>
   )
 }
 
