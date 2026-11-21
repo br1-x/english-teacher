@@ -1,12 +1,18 @@
-import { useEffect, useState } from 'react'
-import { api, type GrammarLesson, type GrammarPracticeFeedback } from '../../api/client.ts'
-import { AnswerChoices, StepRail } from '../../components/LearningUI.tsx'
+import { useCallback, useEffect, useState } from 'react'
+import { api, type GrammarDrillFeedback, type GrammarLesson, type GrammarPracticeFeedback, type GrammarPracticeProgress } from '../../api/client.ts'
+import { StepRail } from '../../components/LearningUI.tsx'
 import { Button, ErrorBox, FIELD_CLASS, Panel } from '../../components/ui.tsx'
 import { IconSpeaker } from '../../components/icons.tsx'
 import { AnswerFeedback } from '../../components/feedback.tsx'
 import '../shared/play.css'
 import { useTts } from '../tts/useTts.ts'
 import { LessonIntro } from './LessonIntro.tsx'
+import { DrillSession, readDrillStats } from './DrillSession.tsx'
+import { SentenceReveal, ThinkingBubble } from './SentenceReveal.tsx'
+import { ChoiceTiles, ResultScreen } from '../shared/Exercise.tsx'
+
+/** Mirrors backend XP['grammar']: credited when the topic's mastery test is passed. */
+const TOPIC_XP = 20
 
 const STEPS = ['Farqni topish', 'Yordamli mashq', 'O‘z gapingiz', 'Mustaqil sinov']
 
@@ -33,7 +39,16 @@ export function ActiveLesson({ lesson, onUpdate, onMastery, initialStage }: {
     if (initialStage != null || progress.discovery) return false
     try { return sessionStorage.getItem(introKey) !== 'done' } catch { return true }
   })
+  const drills = teaching.drills ?? []
+  // Drills (steps 3–5) run before the own-sentence step; they are optional and never gate mastery.
+  const [drillsOpen, setDrillsOpen] = useState(() => !progress.application && drills.some(d => !progress.drills_done?.[String(d.id)]))
+  const [drillFraction, setDrillFraction] = useState(0)
+  const [finished, setFinished] = useState(false)
+  const closeDrills = useCallback(() => { setDrillsOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }) }, [])
   const tts = useTts()
+  function drillProgress(next: GrammarPracticeProgress, id: number, result: GrammarDrillFeedback) {
+    onUpdate({ ...lesson, progress: { ...lesson.progress, ...next }, drill_feedback: { ...lesson.drill_feedback, [String(id)]: result } })
+  }
   useEffect(() => {
     try { sessionStorage.setItem(`selfeng-grammar-sentence-${lesson.attempt_id}`, sentence) }
     catch { /* Keep the current draft in memory if storage is unavailable. */ }
@@ -87,31 +102,34 @@ export function ActiveLesson({ lesson, onUpdate, onMastery, initialStage }: {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
   if (intro) return <LessonIntro teaching={teaching} title={lesson.title} onDone={finishIntro} />
-  const lessonPercent = Math.round(((stage === 1 ? 1 + guidedIndex / Math.max(1, teaching.guided.length) : stage) / 4) * 100)
+  const lessonPercent = Math.round(((stage === 1 ? 1 + guidedIndex / Math.max(1, teaching.guided.length) : stage === 2 && drillsOpen ? 2 + drillFraction * 0.7 : stage === 2 && progress.application ? 2.9 : stage) / 4) * 100)
+  if (finished) return <LessonFinish lesson={lesson} onMastery={onMastery} />
   return <div className="space-y-5">
     <div className="play-bar" role="progressbar" aria-label="Dars jarayoni" aria-valuenow={lessonPercent} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${Math.max(4, lessonPercent)}%` }} /></div>
     <StepRail steps={STEPS} current={stage} maxStep={maxStep} onSelect={move} disabled={busy} />
     {stage === 0 && <>
       <Panel className="space-y-6 p-5 sm:p-8"><div><p className="eyebrow text-brand-300">01 / Avval o‘zingiz payqang</p><h3 className="mt-3 text-xl font-semibold text-mist-50">Bu misollarda nima o‘zgargan?</h3><p className="mt-3 text-sm leading-7 text-mist-400">{teaching.discovery.context_uz}</p></div>
         <div className="grid gap-4 sm:grid-cols-2">{teaching.discovery.examples.map((example, index) => <div key={index} className="example-card"><div className="flex items-start justify-between gap-2"><p className="text-lg font-medium leading-8 text-mist-100">{example.en}</p><Button variant="ghost" aria-label={`${index + 1}-misolni tinglash`} loading={tts.loadingKey === `discovery-${index}`} onClick={() => void tts.speak(example.en, `discovery-${index}`)}><IconSpeaker className="size-4" /></Button></div><p className="mt-3 text-sm leading-6 text-mist-500">{example.uz}</p></div>)}</div>
-        <AnswerChoices id={`discovery-${question.id}`} prompt={question.prompt} options={question.options} value={discoveryChoice} disabled={busy || Boolean(feedback)} onChange={setDiscoveryChoice} />
+        <p className="ex-prompt">{question.prompt}</p><ChoiceTiles name={question.prompt} options={question.options} value={discoveryChoice} disabled={busy || Boolean(feedback)} onChange={setDiscoveryChoice} />
         {!feedback && <div className="space-y-3"><p className="text-xs text-mist-500">Bu taxmin uchun ball kamaymaydi. Farqni topib ko‘ring.</p><Button disabled={!choice} loading={busy} onClick={() => void check()}>Taxminimni tekshirish</Button></div>}
         {feedback && !sheet && <Feedback feedback={feedback} />}
       </Panel>
       {progress.discovery && <div id="lesson-rule" className="scroll-mt-24"><Panel className="space-y-5 p-5 sm:p-8"><p className="eyebrow text-brand-300">Endi farqning sababini ko‘ramiz</p><h3 className="text-xl font-semibold text-mist-50">Siz topgan qoida</h3><p className="text-base leading-8 text-mist-300">{teaching.usage_uz}</p><div className="formula-card"><span>Gap tuzilishi</span><p>{teaching.formula}</p></div><RuleDetails teaching={teaching} /><details className="rounded-xl border border-line/10 p-4"><summary className="text-sm font-medium text-mist-300">Yana misollar va odatiy xatolar</summary><div className="mt-5 space-y-4">{teaching.examples.map((item,index) => <div key={index} className="example-card"><p className="text-base text-mist-100">{item.en}</p><p className="mt-2 text-sm text-mist-500">{item.uz}</p><p className="mt-3 text-xs leading-6 text-brand-200">{item.note_uz}</p></div>)}{teaching.mistakes.map((item,index) => <div key={index} className="mistake-card"><p className="text-sm text-danger-400">✕ {item.wrong}</p><p className="mt-2 text-sm text-ok-400">✓ {item.right}</p><p className="mt-3 text-sm leading-7 text-mist-400">{item.why_uz}</p></div>)}{teaching.compare && <div className="lesson-note space-y-3"><p className="text-sm font-semibold text-mist-100">Solishtiring: {teaching.compare.topic}</p><p className="text-sm leading-7 text-mist-300">{teaching.compare.explanation_uz}</p>{teaching.compare.examples.map((item, index) => <p key={index} className="text-sm text-mist-200">{item.en} <span className="text-mist-500">— {item.uz}</span></p>)}</div>}</div></details>{teaching.ielts_tip_uz && <div className="rounded-xl border border-brand-500/25 bg-brand-500/8 p-4"><p className="eyebrow text-brand-300">IELTS maslahati</p><p className="mt-2 text-sm leading-7 text-mist-200">{teaching.ielts_tip_uz}</p></div>}<Button onClick={() => move(1)}>Birga mashq qilamiz →</Button></Panel></div>}
     </>}
     {stage === 1 && <Panel className="space-y-6 p-5 sm:p-8"><div><p className="eyebrow text-brand-300">02 / Yordam bilan qo‘llang · {guidedIndex + 1}/{teaching.guided.length}</p><h3 className="mt-3 text-xl font-semibold text-mist-50">{guidedIndex === 0 ? 'Birinchi misolni birga yechamiz' : 'Endi kamroq yordam bilan'}</h3><p className="mt-3 text-sm leading-7 text-mist-400">Adashsangiz, sababini tushuntiramiz. Bu mashq yakuniy ballga qo‘shilmaydi.</p></div>
-      <AnswerChoices id={`guided-${question.id}`} prompt={question.prompt} options={question.options} value={choice} disabled={busy || Boolean(progress.guided[String(question.id)])} onChange={setGuidedChoice} />
+      <p className="ex-prompt">{question.prompt}</p><ChoiceTiles name={question.prompt} options={question.options} value={choice} disabled={busy || Boolean(progress.guided[String(question.id)])} onChange={setGuidedChoice} />
       {!progress.guided[String(question.id)] && <div className="flex flex-wrap gap-3"><Button variant="outline" onClick={() => setHint(value => !value)}>{hint ? 'Yordamni yopish' : 'Kichik yordam kerak'}</Button><Button disabled={!choice} loading={busy} onClick={() => void check()}>Javobimni tekshirish</Button></div>}
       {hint && <div className="lesson-note"><p className="text-sm leading-7 text-mist-300">{teaching.guided[guidedIndex]!.hint_uz}</p></div>}
       {feedback && !sheet && <Feedback feedback={feedback} />}
       {progress.guided[String(question.id)] && !sheet && <Button onClick={nextGuided}>{guidedIndex < teaching.guided.length - 1 ? 'Yana bir yangi vaziyat →' : 'Endi o‘z gapingizni tuzing →'}</Button>}
       {feedback && !feedback.correct && !progress.guided[String(question.id)] && <p className="text-sm text-mist-500">Izohga tayanib, javobni o‘zgartiring va yana tekshiring.</p>}
     </Panel>}
-    {stage === 2 && <Panel className="space-y-6 p-5 sm:p-8"><div><p className="eyebrow text-brand-300">03 / Qoidani o‘z hayotingizga bog‘lang</p><h3 className="mt-3 text-xl font-semibold text-mist-50">Endi gapni o‘zingiz tuzing</h3><p className="mt-3 text-sm leading-7 text-mist-400">{teaching.production.context_uz}</p></div>
+    {stage === 2 && drillsOpen && <DrillSession lesson={lesson} onProgress={drillProgress} onDone={closeDrills} onPercent={setDrillFraction} />}
+    {stage === 2 && !drillsOpen && <Panel className="space-y-6 p-5 sm:p-8"><div><p className="eyebrow text-brand-300">03 / Qoidani o‘z hayotingizga bog‘lang</p><h3 className="mt-3 text-xl font-semibold text-mist-50">Endi gapni o‘zingiz tuzing</h3><p className="mt-3 text-sm leading-7 text-mist-400">{teaching.production.context_uz}</p></div>
       <form className="space-y-4" onSubmit={event => { event.preventDefault(); void apply() }}><label className="block space-y-3"><span className="text-base leading-7 text-mist-200">{teaching.production.prompt_uz}</span><textarea aria-label="Grammar uchun o‘z gapingiz" autoFocus rows={3} maxLength={1000} value={sentence} disabled={busy || progress.application} onChange={event => setSentence(event.target.value)} placeholder={teaching.production.starter || 'O‘zingiz bitta inglizcha gap yozing…'} className={FIELD_CLASS} /></label><p className="text-xs leading-6 text-mist-500">Namunadagi gapni ko‘chirmang. AI gapning ma’nosi va shu qoidaning ishlatilishini tekshiradi.</p>{!progress.application && <Button type="submit" loading={busy} disabled={sentence.trim().length < 3}>Gapimni tekshirish</Button>}</form>
-      {lesson.application_feedback && <div role="status" className={`space-y-3 rounded-xl p-5 ${lesson.application_feedback.correct ? 'bg-ok-500/10' : 'bg-warn-500/10'}`}><p className="text-sm leading-7 text-mist-200">{lesson.application_feedback.feedback_uz}</p><p className="text-sm font-medium text-mist-100">{lesson.application_feedback.improved_sentence}</p></div>}
-      {progress.application && <div className="space-y-3"><p className="text-sm text-ok-400">Qoidani o‘z gapingizda qo‘lladingiz. Endi yordamsiz tekshiramiz.</p><Button onClick={onMastery}>5 savollik mustaqil sinov →</Button></div>}
+      {busy && !lesson.application_feedback && <ThinkingBubble />}
+      {lesson.application_feedback && !busy && <div role="status" className="space-y-4"><SentenceReveal key={lesson.application_feedback.sentence} sentence={lesson.application_feedback.sentence} issues={lesson.application_feedback.issues ?? []} correct={lesson.application_feedback.correct} /><div className={`space-y-3 rounded-xl p-5 ${lesson.application_feedback.correct ? 'bg-ok-500/10' : 'bg-warn-500/10'}`}><p className="text-sm leading-7 text-mist-200">{lesson.application_feedback.feedback_uz}</p><p className="text-sm font-medium text-mist-100">{lesson.application_feedback.improved_sentence}</p></div></div>}
+      {progress.application && <div className="space-y-3"><p className="text-sm text-ok-400">Qoidani o‘z gapingizda qo‘lladingiz. Endi yordamsiz tekshiramiz.</p><Button onClick={() => { setFinished(true); window.scrollTo({ top: 0, behavior: 'smooth' }) }}>Darsni yakunlash →</Button></div>}
     </Panel>}
     {error && <ErrorBox message={error} />}
     {sheet && <AnswerFeedback status={sheet.correct ? 'correct' : 'wrong'}
@@ -140,4 +158,24 @@ function RuleDetails({ teaching }: { teaching: NonNullable<GrammarLesson['teachi
 
 function Feedback({ feedback }: { feedback: GrammarPracticeFeedback }) {
   return <div role="status" className={`space-y-2 rounded-xl p-5 ${feedback.correct ? 'bg-ok-500/10' : 'bg-warn-500/10'}`}><p className="text-sm font-medium text-mist-100">{feedback.correct ? 'To‘g‘ri payqadingiz!' : `Keling, farqni tushunamiz. To‘g‘ri javob: ${feedback.answer}`}</p><p className="text-sm leading-7 text-mist-300">{feedback.explanation_uz}</p></div>
+}
+
+/** Step 7: Selfi celebrates the lesson before the independent mastery test. */
+function LessonFinish({ lesson, onMastery }: { lesson: GrammarLesson; onMastery: () => void }) {
+  const stats = readDrillStats(lesson.attempt_id)
+  const practice = Object.values(lesson.practice_feedback)
+  const attempted = stats.attempted || practice.length
+  const firstTry = stats.attempted ? stats.firstTry : practice.filter(item => item.correct).length
+  const accuracy = attempted ? Math.round(firstTry / attempted * 100) : 100
+  const perfect = stats.attempted > 0 && stats.mistakes === 0 && Boolean(lesson.application_feedback?.correct)
+  return <ResultScreen mood="celebrate" title="Dars tugadi!" subtitle={lesson.title}
+    stats={[
+      { label: 'Aniqlik', value: `${accuracy}%`, emoji: '🎯', color: 'var(--color-ok-400)' },
+      { label: 'Mashqlar', value: `${firstTry}/${attempted}`, emoji: '✅', color: 'var(--color-brand-400)' },
+      { label: 'Sinovdan soʼng', value: `+${TOPIC_XP} XP`, emoji: '⚡', color: 'var(--color-gold-400, #f5b800)' },
+    ]}>
+    {perfect && <p><span className="lesson-badge">🏅 Mukammal dars</span></p>}
+    <p className="text-sm text-mist-400">Endi 5 savollik mustaqil sinov. Uni topshirsangiz, mavzu oʼzlashtirilgan hisoblanadi.</p>
+    <Button className="w-full" onClick={onMastery}>Mustaqil sinovni boshlash →</Button>
+  </ResultScreen>
 }
