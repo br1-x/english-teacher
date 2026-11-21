@@ -4,7 +4,7 @@ import './mascot.css'
 export const MOODS = [
   'happy', 'wave', 'thinking', 'celebrate', 'sad', 'sleep',
   'teach', 'point', 'read', 'write', 'listen', 'idea', 'confused', 'surprised',
-  'clap', 'dance', 'proud', 'streak', 'love', 'cheer', 'oops', 'run',
+  'clap', 'dance', 'proud', 'streak', 'love', 'cheer', 'oops', 'run', 'timer', 'search',
 ] as const
 export type MascotMood = typeof MOODS[number]
 export type MascotAnimation = 'idle' | 'bounce' | 'wiggle' | 'jump' | 'float' | 'spin' | 'shake' | 'none'
@@ -13,7 +13,7 @@ const DEFAULT_ANIMATION: Record<MascotMood, MascotAnimation> = {
   happy: 'idle', wave: 'idle', thinking: 'float', celebrate: 'jump', sad: 'float', sleep: 'float',
   teach: 'idle', point: 'bounce', read: 'idle', write: 'idle', listen: 'wiggle', idea: 'bounce',
   confused: 'wiggle', surprised: 'shake', clap: 'bounce', dance: 'wiggle', proud: 'bounce',
-  streak: 'bounce', love: 'float', cheer: 'jump', oops: 'shake', run: 'bounce',
+  streak: 'bounce', love: 'float', cheer: 'jump', oops: 'shake', run: 'bounce', timer: 'idle', search: 'idle',
 }
 
 const BODY = '#58cc5a'
@@ -41,6 +41,7 @@ const EYES: Record<MascotMood, { style: EyeStyle; look?: Look; brows?: 'sad' | '
   clap: { style: 'smile' }, dance: { style: 'smile' }, proud: { style: 'star' }, streak: { style: 'determined', brows: 'focus' },
   love: { style: 'heart' }, cheer: { style: 'star' }, oops: { style: 'open', look: { dx: -2, dy: 1 }, brows: 'worried' },
   run: { style: 'determined', look: { dx: 3, dy: 0 }, brows: 'focus' },
+  timer: { style: 'open', look: { dx: 4, dy: -2 }, brows: 'focus' }, search: { style: 'wide', look: { dx: 4, dy: 2 } },
 }
 
 function Heart({ x, y, s = 1, fill = RED }: { x: number; y: number; s?: number; fill?: string }) {
@@ -131,6 +132,8 @@ function Arms({ mood }: { mood: MascotMood }) {
     case 'streak': return <g><path d="M22 84q-14-2-10-18" {...ARM} /><path d="M98 84q14-2 10-18" {...ARM} /></g>
     case 'love': return <g><path d="M22 84q4 14 30 4" {...ARM} /><path d="M98 84q-4 14-30 4" {...ARM} /></g>
     case 'oops': return <g><path d={LEFT_DOWN} {...ARM} /><path d="M98 80q10-14-6-30" {...ARM} /></g>
+    case 'timer': return <g><path d={LEFT_DOWN} {...ARM} /><path d="M98 80q12-6 14-22" {...ARM} /></g>
+    case 'search': return <g><path d={LEFT_DOWN} {...ARM} /><path className="mascot-sweep" d="M98 82q14 2 18 12" {...ARM} /></g>
     case 'run': return <g className="mascot-swing"><path d="M22 84q-14-4-10-18" {...ARM} /><path d="M98 84q14 8 8 20" {...ARM} /></g>
     default: return <g><path d={LEFT_DOWN} {...ARM} /><path d={RIGHT_DOWN} {...ARM} /></g>
   }
@@ -203,6 +206,18 @@ function Front({ mood }: { mood: MascotMood }) {
     case 'streak': return <g className="mascot-flicker">
       <path d="M118 8c8 12 18 18 18 34 0 14-9 22-18 22s-18-8-18-22c0-10 6-14 10-22 1 6 4 8 8 8-2-8-2-14 0-20z" fill={ORANGE} />
       <path d="M118 30c5 6 10 10 10 18 0 7-4 11-10 11s-10-4-10-11c0-8 6-12 10-18z" fill={GOLD} />
+    </g>
+    case 'timer': return <g>
+      <rect x="114" y="22" width="8" height="6" rx="2" fill="#9aa4a0" />
+      <circle cx="118" cy="44" r="17" fill="#fff" stroke={RED} strokeWidth="4" />
+      <path d="M118 31v3M131 44h-3M118 57v-3M105 44h3" stroke="#c9d3cc" strokeWidth="2" strokeLinecap="round" />
+      <path d="M118 44v-10" stroke={INK} strokeWidth="3" strokeLinecap="round" className="mascot-tick" />
+      <circle cx="118" cy="44" r="2.5" fill={INK} />
+    </g>
+    case 'search': return <g className="mascot-sweep">
+      <circle cx="122" cy="98" r="13" fill="#e8f7ff" fillOpacity=".55" stroke={BLUE} strokeWidth="5" />
+      <path d="M131 107l10 10" stroke="#6b7f96" strokeWidth="7" strokeLinecap="round" />
+      <path d="M116 94a7 7 0 0 1 7-4" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" fill="none" />
     </g>
     case 'oops': return <path d="M96 36c4 6 6 9 6 12a6 6 0 0 1-12 0c0-3 2-6 6-12z" fill="#7ad7ff" stroke="#38a8d8" strokeWidth="1.5" className="mascot-drip" />
     default: return null

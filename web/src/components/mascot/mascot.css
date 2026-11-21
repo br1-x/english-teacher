@@ -84,3 +84,10 @@
 @media (prefers-reduced-motion: reduce) {
   .mascot *, .mascot { animation: none !important; }
 }
+
+/* Guide poses: a ticking stopwatch hand and a magnifier scanning a line of text. */
+.mascot-tick { transform-box: fill-box; transform-origin: 50% 100%; animation: mascot-tick 4s steps(8) infinite; }
+@keyframes mascot-tick { to { transform: rotate(360deg); } }
+.mascot-sweep { animation: mascot-sweep 2.4s ease-in-out infinite; }
+@keyframes mascot-sweep { 0%, 100% { transform: translateX(-10px); } 50% { transform: translateX(6px); } }
+@media (prefers-reduced-motion: reduce) { .mascot-tick, .mascot-sweep { animation: none; } }

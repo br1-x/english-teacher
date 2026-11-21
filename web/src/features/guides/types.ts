@@ -26,7 +26,7 @@ export interface GuideBlock {
 
 /** Selfi moods a guide lesson step may use (all exist in components/mascot). */
 export type GuideMood = 'happy' | 'wave' | 'thinking' | 'celebrate' | 'sad' | 'teach' | 'point' | 'read' | 'write'
-  | 'listen' | 'idea' | 'confused' | 'surprised' | 'clap' | 'proud' | 'oops' | 'cheer'
+  | 'listen' | 'idea' | 'confused' | 'surprised' | 'clap' | 'proud' | 'oops' | 'cheer' | 'timer' | 'search'
 
 export interface GuideCheck { question: string; options: string[]; answer: string; explain: string }
 
