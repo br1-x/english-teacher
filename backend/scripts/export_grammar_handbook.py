@@ -28,6 +28,7 @@ FORBIDDEN = {
 SIGNAL_KEYS = ("signal_words", "markers", "time_markers", "signal_words_en")
 COMPARE_KEYS = ("compare_with", "compare", "contrast", "compare_uz")
 IELTS_KEYS = ("ielts_tip_uz", "ielts_tip", "ielts_uz", "ielts_use_uz")
+NOTE_TITLES = {"forms": "Shakllar", "usage_cases_uz": "Qachon ishlatiladi: holatlar", "usage_cases": "Qachon ishlatiladi: holatlar"}
 KNOWN = {"objective_uz", "formula", "formulas", "usage_uz", "examples", "mistakes", "rule_uz",
          *SIGNAL_KEYS, *COMPARE_KEYS, *IELTS_KEYS, "teaching_version"}
 
@@ -120,7 +121,8 @@ def entry(topic: dict, payload: dict | None) -> dict:
         cleaned = scrub(value)
         body = text(cleaned) if cleaned is not None else ""
         if body:
-            extra.append({"title": key.removesuffix("_uz").replace("_", " ").capitalize(), "text": body})
+            title = NOTE_TITLES.get(key) or key.removesuffix("_uz").replace("_", " ").capitalize()
+            extra.append({"title": title, "text": body})
     result = {
         **base,
         "available": True,
