@@ -1,0 +1,9 @@
+.guide-tabs { position: sticky; z-index: 20; top: calc(env(safe-area-inset-top, 0px) + 4rem); }
+@media (min-width: 1024px) { .guide-tabs { top: calc(env(safe-area-inset-top, 0px) + 5rem); } }
+.guide-strike { position: relative; width: fit-content; }
+.guide-strike::after { content: ""; position: absolute; left: 0; right: 0; top: 52%; height: 2px; border-radius: 2px;
+  background: currentColor; transform-origin: left; animation: guide-strike .6s .2s ease-out both; }
+@keyframes guide-strike { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.guide-card { border: 2px solid var(--surface-border); border-bottom-width: 5px; transition: transform .15s ease; }
+.guide-card:active { transform: translateY(2px); }
+@media (prefers-reduced-motion: reduce) { .guide-strike::after { animation: none; } .guide-card { transition: none; } }

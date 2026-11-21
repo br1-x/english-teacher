@@ -1,8 +1,13 @@
+import { useState } from "react"
 import { Link, Navigate, useParams } from "react-router-dom"
+import { MascotBubble, type MascotMood } from "../../components/mascot/Mascot.tsx"
+import { Segmented } from "../../components/ui.tsx"
+import { GuideLesson, isLessonDone } from "./GuideLesson.tsx"
+import "./guides.css"
 import { IconArrowRight, IconLightbulb, IconSpeaker, IconWarning } from "../../components/icons.tsx"
 import { useTts } from "../tts/useTts.ts"
 import { AskBox } from "./AskBox.tsx"
-import type { Guide, GuideAccent, GuideBlock, GuideSection } from "./types.ts"
+import type { Guide, GuideAccent, GuideBlock, GuideMistake, GuideSection } from "./types.ts"
 
 const ACCENTS: Record<GuideAccent, { text: string; bg: string; card: string; border: string; dot: string; head: string }> = {
   brand: { text: "text-brand-300", bg: "bg-brand-500/15", card: "bg-brand-500/8 hover:bg-brand-500/14", border: "border-brand-500/25", dot: "bg-brand-400", head: "bg-brand-500/8" },
@@ -23,29 +28,48 @@ function guideContext(guide: Guide, section?: GuideSection) {
     "Savolga oʼzbek tilida, qisqa va aniq javob bering. Inglizcha misollarni inglizcha qoldiring."
 }
 
+const SKILL_MOOD: Record<Guide["id"], MascotMood> = { listening: "listen", reading: "search", writing: "write" }
+const SKILL_HELLO: Record<Guide["id"], string> = {
+  listening: "Quloqlarni tayyorlang! Har bir section'ni birga, darsdan boshlab oʼrganamiz.",
+  reading: "Matnni tez va aniq oʼqishni oʼrganamiz. Har passage'ning oʼz siri bor!",
+  writing: "Qalamni oling! Har bir task'ni qadamma-qadam tushuntiraman.",
+}
+
 export function GuideHubPage({ guide }: { guide: Guide }) {
+  const all = [...guide.sections, ...guide.extras]
+  const done = all.filter(section => section.lesson?.length && isLessonDone(guide, section)).length
+  const withLessons = all.filter(section => section.lesson?.length).length
   return (
-    <div className="animate-rise mx-auto max-w-3xl space-y-7 pb-4">
-      <header>
-        <p className="eyebrow text-mist-600">{guide.eyebrow}</p>
-        <h1 className="mt-1 text-2xl font-bold text-mist-50">{guide.title}</h1>
-        <p className="mt-2 max-w-prose text-sm leading-relaxed text-mist-400">{guide.intro}</p>
+    <div className="animate-rise mx-auto max-w-3xl space-y-6 pb-4">
+      <header className="space-y-4">
+        <div>
+          <p className="eyebrow text-mist-600">{guide.eyebrow}</p>
+          <h1 className="mt-1 text-2xl font-bold text-mist-50">{guide.title}</h1>
+          <p className="mt-2 max-w-prose text-sm leading-relaxed text-mist-400">{guide.intro}</p>
+        </div>
+        <MascotBubble mood={SKILL_MOOD[guide.id]} size={84}>
+          <p className="font-semibold">{SKILL_HELLO[guide.id]}</p>
+          {withLessons > 0 && <p className="mt-1 text-xs text-mist-400">Tugatilgan darslar: {done} / {withLessons}</p>}
+        </MascotBubble>
       </header>
 
       <div className={`grid gap-3 ${guide.sections.length > 2 ? "grid-cols-2" : "sm:grid-cols-2"}`}>
         {guide.sections.map(section => {
           const accent = ACCENTS[section.accent]
+          const finished = isLessonDone(guide, section)
           return (
             <Link key={section.id} to={section.id}
-              className={`group flex flex-col gap-3 rounded-2xl border border-line/10 ${accent.card} p-4 transition active:scale-[0.97] sm:p-5`}>
-              <span className={`grid size-11 place-items-center rounded-xl ${accent.bg} text-lg font-bold ${accent.text}`}>
+              className={`guide-card group relative flex flex-col gap-3 rounded-3xl ${accent.card} p-4 sm:p-5`}>
+              {finished && <span className="absolute right-3 top-3 grid size-7 place-items-center rounded-full bg-gold-400 text-sm font-black text-ink-950" aria-label="Dars tugatilgan">✓</span>}
+              <span className={`grid size-12 place-items-center rounded-2xl ${accent.bg} text-xl font-black ${accent.text}`}>
                 {sectionNumber(section)}
               </span>
               <span className="min-w-0">
-                <span className="block font-semibold text-mist-100">{section.label}</span>
-                <span className={`mt-0.5 block text-[11px] font-medium ${accent.text}`}>{section.eyebrow}</span>
+                <span className="block font-bold text-mist-50">{section.label}</span>
+                <span className={`mt-0.5 block text-[11px] font-semibold ${accent.text}`}>{section.eyebrow}</span>
                 <span className="mt-2 hidden text-xs leading-relaxed text-mist-400 sm:block">{section.summary}</span>
               </span>
+              {section.lesson?.length ? <span className="mt-auto text-[11px] font-semibold text-mist-500">{finished ? "Takrorlash" : `Dars · ${section.lesson.length} qadam`}</span> : null}
             </Link>
           )
         })}
@@ -57,13 +81,13 @@ export function GuideHubPage({ guide }: { guide: Guide }) {
           const accent = ACCENTS[section.accent]
           return (
             <Link key={section.id} to={section.id}
-              className="flex items-center gap-4 rounded-2xl border border-line/10 bg-ink-900 p-4 transition hover:bg-ink-800 active:scale-[0.99]">
-              <span className={`size-2.5 shrink-0 rounded-full ${accent.dot}`} aria-hidden="true" />
+              className="guide-card flex items-center gap-4 rounded-2xl bg-ink-900 p-4 hover:bg-ink-800">
+              <span className={`size-3 shrink-0 rounded-full ${accent.dot}`} aria-hidden="true" />
               <span className="min-w-0 flex-1">
-                <span className="block text-sm font-semibold text-mist-100">{section.label}</span>
+                <span className="block text-sm font-bold text-mist-100">{section.label}</span>
                 <span className="mt-0.5 block text-xs leading-relaxed text-mist-500">{section.summary}</span>
               </span>
-              <IconArrowRight className="size-4 shrink-0 text-mist-600" />
+              {isLessonDone(guide, section) ? <span className="text-sm font-black text-gold-400" aria-label="Dars tugatilgan">✓</span> : <IconArrowRight className="size-4 shrink-0 text-mist-600" />}
             </Link>
           )
         })}
@@ -74,18 +98,42 @@ export function GuideHubPage({ guide }: { guide: Guide }) {
   )
 }
 
+type GuideTab = "dars" | "qollanma" | "xatolar"
+
+function readTab(key: string): GuideTab | null {
+  try { const value = localStorage.getItem(key); return value === "dars" || value === "qollanma" || value === "xatolar" ? value : null }
+  catch { return null }
+}
+
 export function GuideSectionPage({ guide }: { guide: Guide }) {
   const { sectionId } = useParams()
   const all = [...guide.sections, ...guide.extras]
   const index = all.findIndex(section => section.id === sectionId)
   const section = all[index]
   if (!section) return <Navigate to={`/learn/${guide.id}`} replace />
+  return <SectionView key={section.id} guide={guide} section={section} next={all[index + 1]} />
+}
+
+function SectionView({ guide, section, next }: { guide: Guide; section: GuideSection; next?: GuideSection }) {
   const accent = ACCENTS[section.accent]
-  const next = all[index + 1]
+  const tabs: Array<{ value: GuideTab; label: string }> = [
+    ...(section.lesson?.length ? [{ value: "dars" as const, label: "Dars" }] : []),
+    { value: "qollanma", label: "Qoʼllanma" },
+    ...(section.mistakes?.length ? [{ value: "xatolar" as const, label: "Xatolar" }] : []),
+  ]
+  const tabKey = `selfeng-guide-tab:${guide.id}:${section.id}`
+  const [tab, setTabState] = useState<GuideTab>(() => {
+    const saved = readTab(tabKey)
+    return saved && tabs.some(t => t.value === saved) ? saved : tabs[0]!.value
+  })
+  const setTab = (value: GuideTab) => {
+    setTabState(value)
+    try { localStorage.setItem(tabKey, value) } catch { /* remembered for this visit */ }
+  }
 
   return (
-    <article key={section.id} className="animate-rise mx-auto max-w-3xl space-y-5 pb-4">
-      <header className={`rounded-3xl border ${accent.border} ${accent.head} p-5`}>
+    <article className="animate-rise mx-auto max-w-3xl space-y-4 pb-4">
+      <header className={`rounded-3xl border-2 ${accent.border} ${accent.head} p-5`}>
         <p className={`eyebrow ${accent.text}`}>{guide.title} · {section.eyebrow}</p>
         <h1 className="mt-1 text-2xl font-bold text-mist-50">{section.label}</h1>
         <p className="mt-2 max-w-prose text-sm leading-relaxed text-mist-300">{section.summary}</p>
@@ -101,14 +149,22 @@ export function GuideSectionPage({ guide }: { guide: Guide }) {
         )}
       </header>
 
-      {section.blocks.map(block => <Block key={block.title} block={block} accent={section.accent} />)}
+      {tabs.length > 1 && <div className="guide-tabs -mx-1 bg-ink-950/90 px-1 py-2 backdrop-blur-md">
+        <Segmented value={tab} onChange={setTab} options={tabs} />
+      </div>}
+
+      {tab === "dars" && <GuideLesson guide={guide} section={section} onShowMistakes={section.mistakes?.length ? () => setTab("xatolar") : undefined} />}
+      {tab === "qollanma" && <div className="space-y-4">
+        {section.blocks.map((block, i) => <Block key={block.title} block={block} accent={section.accent} number={i + 1} />)}
+      </div>}
+      {tab === "xatolar" && section.mistakes && <Mistakes mistakes={section.mistakes} />}
 
       {next && (
         <Link to={`/learn/${guide.id}/${next.id}`}
-          className="flex items-center justify-between gap-3 rounded-2xl border border-line/10 bg-ink-900 px-5 py-4 transition hover:bg-ink-800">
+          className="guide-card flex items-center justify-between gap-3 rounded-2xl bg-ink-900 px-5 py-4 hover:bg-ink-800">
           <span>
             <span className="block text-[11px] uppercase tracking-wider text-mist-500">Keyingi</span>
-            <span className="block text-sm font-semibold text-mist-100">{next.label}</span>
+            <span className="block text-sm font-bold text-mist-100">{next.label}</span>
           </span>
           <IconArrowRight className="size-4 text-mist-500" />
         </Link>
@@ -119,13 +175,32 @@ export function GuideSectionPage({ guide }: { guide: Guide }) {
   )
 }
 
-function Block({ block, accent }: { block: GuideBlock; accent: GuideAccent }) {
+function Mistakes({ mistakes }: { mistakes: GuideMistake[] }) {
+  return <div className="space-y-3">
+    <MascotBubble mood="oops" size={72}><p className="font-semibold">Koʼpchilik shu yerlarda ball yoʼqotadi. Siz yoʼqotmang!</p></MascotBubble>
+    {mistakes.map((mistake, i) => (
+      <section key={mistake.title} className="guide-card animate-rise space-y-2 rounded-3xl bg-ink-900 p-5" style={{ animationDelay: `${Math.min(i, 6) * 60}ms` }}>
+        <h2 className="flex items-center gap-2 font-bold text-mist-50">
+          <span className="grid size-7 shrink-0 place-items-center rounded-full bg-rose-500/15 text-xs font-black text-rose-300">{i + 1}</span>
+          {mistake.title}
+        </h2>
+        {mistake.wrong && <p lang="en" className="guide-strike text-sm font-semibold text-rose-300">{mistake.wrong}</p>}
+        {mistake.right && <p lang="en" className="text-sm font-bold text-ok-400">✓ {mistake.right}</p>}
+        <p className="text-sm leading-6 text-mist-300">{mistake.why}</p>
+        {mistake.tip && <p className="rounded-2xl bg-brand-500/10 px-4 py-2.5 text-sm font-medium text-brand-200">💡 {mistake.tip}</p>}
+      </section>
+    ))}
+  </div>
+}
+
+function Block({ block, accent, number }: { block: GuideBlock; accent: GuideAccent; number?: number }) {
   const tone = block.tone === "warn"
     ? "border-rose-500/25 bg-rose-500/5"
     : block.tone === "tip" ? "border-brand-500/20 bg-brand-500/5" : "border-line/10 bg-ink-900"
   return (
-    <section className={`space-y-3 rounded-3xl border ${tone} p-5`}>
-      <h2 className="flex items-center gap-2 font-semibold text-mist-50">
+    <section className={`guide-card space-y-3 rounded-3xl ${tone} p-5`}>
+      <h2 className="flex items-center gap-2 font-bold text-mist-50">
+        {number !== undefined && !block.tone && <span className={`grid size-7 shrink-0 place-items-center rounded-full ${ACCENTS[accent].bg} text-xs font-black ${ACCENTS[accent].text}`}>{number}</span>}
         {block.tone === "tip" && <IconLightbulb className="size-4 text-brand-300" />}
         {block.tone === "warn" && <IconWarning className="size-4 text-rose-300" />}
         {block.title}

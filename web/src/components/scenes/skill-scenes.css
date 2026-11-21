@@ -1,0 +1,23 @@
+.skill-bg { fill: color-mix(in srgb, var(--section-accent, #58cc5a) 12%, transparent); }
+.skill-note { animation: skill-note 2.6s ease-in-out infinite; }
+.skill-note-2 { animation-delay: 1.1s; }
+@keyframes skill-note { 0%, 100% { transform: translateY(0); opacity: 1; } 50% { transform: translateY(-8px); opacity: .55; } }
+.skill-wave path { transform-box: fill-box; transform-origin: center; animation: skill-wave 1s ease-in-out infinite; }
+.skill-wave path:nth-child(2) { animation-delay: .2s; }
+.skill-wave path:nth-child(3) { animation-delay: .4s; }
+@keyframes skill-wave { 0%, 100% { transform: scaleY(.5); } 50% { transform: scaleY(1); } }
+.skill-magnifier { animation: skill-scan 3.2s ease-in-out infinite; }
+@keyframes skill-scan { 0%, 100% { transform: translate(-6px, -14px); } 50% { transform: translate(4px, 14px); } }
+.skill-highlight { stroke-dasharray: 40; animation: skill-mark 3.2s ease-in-out infinite; }
+@keyframes skill-mark { 0% { stroke-dashoffset: 40; } 40%, 100% { stroke-dashoffset: 0; } }
+.skill-pen { animation: skill-pen 1.6s ease-in-out infinite; }
+@keyframes skill-pen { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-10px, 2px); } }
+.skill-ink { stroke-dasharray: 60; animation: skill-ink 3s linear infinite; }
+@keyframes skill-ink { 0% { stroke-dashoffset: 60; } 60%, 100% { stroke-dashoffset: 0; } }
+.skill-bars rect { transform-box: fill-box; transform-origin: bottom; animation: skill-grow 2.8s ease-out infinite; }
+.skill-bars rect:nth-child(2) { animation-delay: .25s; }
+.skill-bars rect:nth-child(3) { animation-delay: .5s; }
+@keyframes skill-grow { 0% { transform: scaleY(.2); } 40%, 100% { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .skill-scene * { animation: none !important; }
+}

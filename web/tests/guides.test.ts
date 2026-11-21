@@ -37,3 +37,27 @@ test("listening guide teaches question analysis and paraphrase", () => {
   const ids = LISTENING_GUIDE.extras.map(s => s.id)
   assert.ok(ids.includes("analysis") && ids.includes("paraphrase"))
 })
+
+for (const guide of [LISTENING_GUIDE, READING_GUIDE, WRITING_GUIDE]) {
+  test(`${guide.id} guide lessons and mistakes are well formed`, () => {
+    const moods = new Set(["happy", "wave", "thinking", "celebrate", "sad", "teach", "point", "read", "write", "listen",
+      "idea", "confused", "surprised", "clap", "proud", "oops", "cheer", "timer", "search"])
+    for (const section of [...guide.sections, ...guide.extras]) {
+      for (const [i, step] of (section.lesson ?? []).entries()) {
+        const where = `${guide.id}/${section.id} step ${i + 1}`
+        assert.ok(moods.has(step.mood), `${where}: unknown mood ${step.mood}`)
+        assert.ok(step.say.trim(), `${where}: Selfi must say something`)
+        if (step.check) {
+          assert.ok(step.check.options.length >= 2, `${where}: check needs options`)
+          assert.equal(new Set(step.check.options).size, step.check.options.length, `${where}: duplicate options`)
+          assert.ok(step.check.options.includes(step.check.answer), `${where}: answer must be one of the options`)
+          assert.ok(step.check.explain.trim(), `${where}: check needs an explanation`)
+        }
+        if (step.mistake) assert.ok(step.mistake.wrong && step.mistake.right && step.mistake.why, `${where}: incomplete mistake`)
+      }
+      for (const mistake of section.mistakes ?? []) {
+        assert.ok(mistake.title.trim() && mistake.why.trim(), `${guide.id}/${section.id}: mistake needs title and why`)
+      }
+    }
+  })
+}
