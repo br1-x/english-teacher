@@ -18,6 +18,7 @@ from models import GrammarProgress, GrammarSharedLesson, LearningAttempt, User, 
 from services.ai_exercises import generate_exercise, public_questions
 from services.daily_vocabulary import user_lock
 from services.grammar_course import TOPICS, BY_ID
+from services import test_pool
 from services.ollama_client import ollama, OllamaError
 from prompts import load_json_object
 
@@ -281,12 +282,10 @@ async def grammar_quick_test(
 ):
     async with user_lock(user.id):
         from routers.ai import throttle_ai
-        throttle_ai(user.id)
         try:
-            exercise = await generate_exercise(
-                'grammar', user.level, req.count,
-                topic='Mixed grammar quick test: varied tenses and structures',
-            )
+            # Umumiy pooldan beriladi; AI faqat pool bo'sh bo'lganda chaqiriladi.
+            exercise = await test_pool.grammar_test(
+                session, user, req.count, generate_exercise, on_live=lambda: throttle_ai(user.id))
         except OllamaError as exc:
             raise HTTPException(503, str(exc)) from exc
         attempt_id = str(__import__('uuid').uuid4())
@@ -300,7 +299,7 @@ async def grammar_quick_test(
             'attempt_id': attempt_id,
             'level': user.level,
             'questions': public_questions(exercise['questions']),
-            'total': req.count,
+            'total': len(exercise['questions']),
         }
 
 

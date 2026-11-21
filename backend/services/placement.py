@@ -7,7 +7,7 @@ from sqlalchemy import select
 from crud import check_answer
 from models import LearningAttempt
 from services.ai_exercises import LEVELS, generate_exercise, public_questions
-from services import tts
+from services import test_pool, tts
 from services.content.generate import save_listening_audio
 
 TITLES = {'grammar': 'Grammatika', 'reading': 'O‘qish', 'listening': 'Tinglash'}
@@ -55,25 +55,15 @@ def measured_level(stats, selected):
     return result
 
 
-async def prepare(session, user, level: str, listening_count: int, refresh: bool = False):
-    attempt = None
-    if not refresh:
-        candidates = (await session.scalars(select(LearningAttempt).where(
-            LearningAttempt.user_id == user.id, LearningAttempt.kind == 'placement',
-            LearningAttempt.level == level, LearningAttempt.result.is_(None)
-        ).order_by(LearningAttempt.created_at.desc()).limit(10))).all()
-        attempt = next((a for a in candidates if a.payload['listening_count'] == listening_count and a.payload.get('calibration_version') == CALIBRATION_VERSION), None)
-    if attempt is None:
-        attempt = LearningAttempt(id=uuid.uuid4().hex, user_id=user.id, kind='placement', level=level,
-            payload={'exercises': [], 'listening_count': listening_count, 'calibration_version': CALIBRATION_VERSION})
-        session.add(attempt)
-        await session.commit()
-    # Provayder token limitini birdan uch so‘rov bilan to‘ldirmaymiz.
-    # Har tayyor bo‘lim yoziladi: uzilishdan keyin faqat yetishmagani yaratiladi.
-    for skill, count, topic in [('grammar', 20, 'Balanced placement grammar test'),
-                               ('reading', 5, 'An original short reading assessment'),
-                               ('listening', listening_count, 'An original listening assessment')]:
-        exercises = attempt.payload['exercises']
+def _sections(listening_count):
+    return [('grammar', 20, 'Balanced placement grammar test'),
+            ('reading', 5, 'An original short reading assessment'),
+            ('listening', listening_count, 'An original listening assessment')]
+
+
+async def generate_sections(level, listening_count, exercises, on_section=None):
+    """Yetishmagan bo‘limlarni yaratadi; har tayyor bo‘limdan keyin `on_section` chaqiriladi."""
+    for skill, count, topic in _sections(listening_count):
         if any(e['skill'] == skill for e in exercises):
             continue
         exercise = await generate_exercise(skill, level, count, topic, question_levels=question_level_schedule(level, skill, count))
@@ -83,16 +73,65 @@ async def prepare(session, user, level: str, listening_count: int, refresh: bool
             question['id'] = offset
             if question.get('level') not in LEVELS:
                 raise HTTPException(502, 'Savol darajasi ko‘rsatilmagan. Testni qayta yarating.')
-        attempt.payload = {**attempt.payload, 'exercises': [*exercises, exercise]}
+        exercises = [*exercises, exercise]
+        if on_section:
+            await on_section(exercises)
+    return exercises
+
+
+async def generate_audio(level, exercises):
+    script = next(e['material'] for e in exercises if e['skill'] == 'listening')
+    try:
+        audio, _, _ = await tts.synthesize(script, lang='en', rate='-15%' if level in ('A1', 'A2') else '+0%')
+    except tts.TTSError as exc:
+        raise HTTPException(503, 'Listening audiosi yaratilmay qoldi. Qayta urining — tayyor test saqlangan.') from exc
+    return f'/api/content/listening/audio/{save_listening_audio(audio)}'
+
+
+def pool_payload(payload):
+    return {key: payload[key] for key in ('exercises', 'audio_url', 'listening_count', 'calibration_version')}
+
+
+async def generate_pool_payload(level, listening_count):
+    """Umumiy pool uchun to‘liq test: uchala bo‘lim va bir marta yaratilgan audio."""
+    exercises = await generate_sections(level, listening_count, [])
+    return {'exercises': exercises, 'audio_url': await generate_audio(level, exercises),
+            'listening_count': listening_count, 'calibration_version': CALIBRATION_VERSION}
+
+
+async def prepare(session, user, level: str, listening_count: int, refresh: bool = False):
+    attempt = None
+    if not refresh:
+        candidates = (await session.scalars(select(LearningAttempt).where(
+            LearningAttempt.user_id == user.id, LearningAttempt.kind == 'placement',
+            LearningAttempt.level == level, LearningAttempt.result.is_(None)
+        ).order_by(LearningAttempt.created_at.desc()).limit(10))).all()
+        attempt = next((a for a in candidates if a.payload['listening_count'] == listening_count and a.payload.get('calibration_version') == CALIBRATION_VERSION), None)
+    key = test_pool.placement_key(listening_count)
+    if attempt is None:
+        # Avval umumiy pooldan: o‘quvchi hali olmagan variant, AI chaqirilmaydi.
+        item = await test_pool.pick(session, user.id, test_pool.PLACEMENT, level, key, CALIBRATION_VERSION, 'placement')
+        payload = test_pool.private_copy(item) if item else {
+            'exercises': [], 'listening_count': listening_count, 'calibration_version': CALIBRATION_VERSION}
+        attempt = LearningAttempt(id=uuid.uuid4().hex, user_id=user.id, kind='placement', level=level, payload=payload)
+        session.add(attempt)
         await session.commit()
+    if attempt.payload.get('pool_id'):
+        return attempt
+
+    # Pool bo‘sh: jonli yaratish. Provayder token limitini birdan uch so‘rov bilan to‘ldirmaymiz.
+    # Har tayyor bo‘lim yoziladi: uzilishdan keyin faqat yetishmagani yaratiladi.
+    async def save(exercises):
+        attempt.payload = {**attempt.payload, 'exercises': exercises}
+        await session.commit()
+    await generate_sections(level, listening_count, attempt.payload['exercises'], save)
     if not attempt.payload.get('audio_url'):
-        script = next(e['material'] for e in attempt.payload['exercises'] if e['skill'] == 'listening')
-        try:
-            audio, _, _ = await tts.synthesize(script, lang='en', rate='-15%' if level in ('A1', 'A2') else '+0%')
-        except tts.TTSError as exc:
-            raise HTTPException(503, 'Listening audiosi yaratilmay qoldi. Qayta urining — tayyor test saqlangan.') from exc
-        filename = save_listening_audio(audio)
-        attempt.payload = {**attempt.payload, 'audio_url': f'/api/content/listening/audio/{filename}'}
+        attempt.payload = {**attempt.payload, 'audio_url': await generate_audio(level, attempt.payload['exercises'])}
+        await session.commit()
+    # Keyingi o‘quvchilar shu testni AI siz oladi.
+    item = await test_pool.store(session, test_pool.PLACEMENT, level, key, CALIBRATION_VERSION, pool_payload(attempt.payload))
+    if item:
+        attempt.payload = {**attempt.payload, 'pool_id': item.id}
         await session.commit()
     return attempt
 

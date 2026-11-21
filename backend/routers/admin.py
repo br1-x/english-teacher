@@ -17,6 +17,7 @@ from models import (
     WritingSubmission,
 )
 from services.grammar_course import TOPICS
+from services import test_pool
 
 router = APIRouter(prefix="/api/admin", tags=["admin"])
 
@@ -59,6 +60,7 @@ async def overview(
             "cached": grammar_cache_count,
             "total": len(TOPICS),
         },
+        "test_pool_coverage": await test_pool.coverage(session),
     }
 
 

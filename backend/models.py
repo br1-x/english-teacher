@@ -862,3 +862,29 @@ class GameScore(Base):
         UniqueConstraint("user_id", "session", name="uq_game_session"),
         Index("ix_game_scores_user_game", "user_id", "game"),
     )
+
+
+# =============================================================================
+#  SHARED TEST POOL — pre-generated placement and grammar tests
+# =============================================================================
+
+
+class TestPoolItem(Base):
+    """A complete AI-generated test shared by all learners; answer keys never leave the server.
+
+    `variant_key` separates shapes inside a level (placement listening 5 vs 10 questions,
+    grammar quick-test size). Learners get a private copy in `LearningAttempt`.
+    """
+    __tablename__ = "test_pool"
+    __test__ = False
+    id: Mapped[int] = mapped_column(primary_key=True)
+    kind: Mapped[str] = mapped_column(String(20))
+    level: Mapped[str] = mapped_column(String(4))
+    variant_key: Mapped[str] = mapped_column(String(20))
+    version: Mapped[int] = mapped_column(Integer)
+    variant: Mapped[int] = mapped_column(Integer)
+    payload: Mapped[dict] = mapped_column(JSON)
+    created_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now(), nullable=False)
+    __table_args__ = (
+        UniqueConstraint("kind", "level", "variant_key", "version", "variant", name="uq_test_pool_variant"),
+    )

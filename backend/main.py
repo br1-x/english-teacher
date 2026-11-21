@@ -55,6 +55,7 @@ from deps import get_current_user
 from fastapi import Depends
 from services import stt
 from services.grammar_pregenerate import pregenerate_missing
+from services import test_pool
 from services.ollama_client import ollama
 
 # =============================================================================
@@ -136,6 +137,12 @@ async def _prepare_ollama() -> None:
 # =============================================================================
 
 
+async def _pregenerate_content() -> None:
+    """Grammar darslari, keyin umumiy test pooli — provayderga bitta navbat bilan."""
+    await pregenerate_missing(SessionLocal)
+    await test_pool.pregenerate(SessionLocal)
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     """Ilova ishga tushganda va to'xtaganda bajariladigan amallar."""
@@ -159,7 +166,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     background: list[asyncio.Task[Any]] = [
         asyncio.create_task(_prepare_ollama()),
         asyncio.create_task(stt.warm_up()),
-        asyncio.create_task(pregenerate_missing(SessionLocal)),
+        asyncio.create_task(_pregenerate_content()),
     ]
     app.state.background_tasks = background
 
