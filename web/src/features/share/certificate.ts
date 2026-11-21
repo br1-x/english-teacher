@@ -1,5 +1,5 @@
 import * as native from '../../native.ts'
-import { TELEGRAM_CHANNEL_LABEL } from '../../config/links.ts'
+import { APP_LABEL, TELEGRAM_CHANNEL_LABEL } from '../../config/links.ts'
 import { shareText } from './share-card.ts'
 
 export interface CertificateInput {
@@ -91,6 +91,13 @@ export async function renderCertificate(input: CertificateInput): Promise<Blob> 
   ctx.textAlign = 'right'
   ctx.fillStyle = gold
   ctx.fillText(TELEGRAM_CHANNEL_LABEL, WIDTH - 240, 960)
+  // Instagram drops the share text, so the download link must be part of the picture.
+  ctx.textAlign = 'center'
+  ctx.fillStyle = '#ffffff'
+  ctx.font = font(700, 30)
+  ctx.globalAlpha = 0.8
+  ctx.fillText(`Ilovani yuklab oling: ${APP_LABEL}`, WIDTH / 2, 1020)
+  ctx.globalAlpha = 1
 
   return await new Promise<Blob>((resolve, reject) =>
     canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('Rasm tayyorlanmadi.')), 'image/png'))

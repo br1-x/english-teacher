@@ -1,5 +1,5 @@
 import * as native from '../../native.ts'
-import { TELEGRAM_CHANNEL_LABEL, TELEGRAM_CHANNEL_URL } from '../../config/links.ts'
+import { APP_LABEL, APP_URL, TELEGRAM_CHANNEL_LABEL, TELEGRAM_CHANNEL_URL } from '../../config/links.ts'
 
 export interface ShareCardInput {
   /** Big symbol at the top, e.g. 🔥 or 🏆. */
@@ -72,14 +72,20 @@ export async function renderShareCard(input: ShareCardInput): Promise<Blob> {
   ctx.globalAlpha = 1
 
   ctx.fillStyle = 'rgba(255,255,255,0.12)'
-  ctx.fillRect(0, SIZE - 120, SIZE, 120)
+  ctx.fillRect(0, SIZE - 150, SIZE, 150)
   ctx.fillStyle = '#ffffff'
   ctx.textAlign = 'left'
   ctx.font = font(700, 36)
-  ctx.fillText(input.name.slice(0, 28), 60, SIZE - 60)
+  ctx.fillText(input.name.slice(0, 28), 60, SIZE - 102)
   ctx.textAlign = 'right'
   ctx.font = font(800, 36)
-  ctx.fillText(TELEGRAM_CHANNEL_LABEL, SIZE - 60, SIZE - 60)
+  ctx.fillText(TELEGRAM_CHANNEL_LABEL, SIZE - 60, SIZE - 102)
+  // Instagram drops the share text, so the download link must be part of the picture.
+  ctx.textAlign = 'center'
+  ctx.font = font(700, 30)
+  ctx.globalAlpha = 0.85
+  ctx.fillText(`Ilovani yuklab oling: ${APP_LABEL}`, SIZE / 2, SIZE - 44)
+  ctx.globalAlpha = 1
 
   return await new Promise<Blob>((resolve, reject) =>
     canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('Rasm tayyorlanmadi.')), 'image/png'))
@@ -89,7 +95,7 @@ type ShareImage = (blob: Blob, text: string) => Promise<'shared' | 'downloaded' 
 
 /** Share text that always carries the channel link. */
 export function shareText(message: string) {
-  return `${message}\n\nSelfENG bilan ingliz tilini o‘rganing: ${TELEGRAM_CHANNEL_URL}`
+  return `${message}\n\nSelfENG bilan ingliz tilini o‘rganing:\n📲 Ilova: ${APP_URL}\n📢 Kanal: ${TELEGRAM_CHANNEL_URL}`
 }
 
 /** Native share sheet in the APK; Web Share or a download in the browser. */
