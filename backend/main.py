@@ -51,6 +51,7 @@ from routers import auth as auth_router
 from routers import admin as admin_router
 from routers import achievements as achievements_router
 from routers import gamification as gamification_router
+from routers import mock as mock_router
 from deps import get_current_user
 from fastapi import Depends
 from services import stt
@@ -298,6 +299,7 @@ app.include_router(grammar_router.router, dependencies=[Depends(get_current_user
 app.include_router(admin_router.router)
 app.include_router(achievements_router.router, dependencies=[Depends(get_current_user)])
 app.include_router(gamification_router.router, dependencies=[Depends(get_current_user)])
+app.include_router(mock_router.router, dependencies=[Depends(get_current_user)])
 
 
 # =============================================================================

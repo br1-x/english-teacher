@@ -888,3 +888,56 @@ class TestPoolItem(Base):
     __table_args__ = (
         UniqueConstraint("kind", "level", "variant_key", "version", "variant", name="uq_test_pool_variant"),
     )
+
+
+# =============================================================================
+#  MOCK EXAM, DUELS AND CERTIFICATES (migration 0017)
+# =============================================================================
+
+
+class MockAttempt(Base):
+    """A full mock exam (Listening -> Reading -> Writing Task 2) timed on the server.
+
+    `payload` holds the content with answer keys and never leaves the server as is;
+    `drafts` autosaves answers per stage and `sections` keeps graded stages.
+    """
+    __tablename__ = "mock_attempts"
+    id: Mapped[str] = mapped_column(String(40), primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    stage: Mapped[str] = mapped_column(String(12), default="listening")
+    payload: Mapped[dict] = mapped_column(JSON)
+    drafts: Mapped[dict] = mapped_column(JSON, default=dict)
+    sections: Mapped[dict] = mapped_column(JSON, default=dict)
+    stage_deadline: Mapped[dt.datetime] = mapped_column(DateTime)
+    result: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    created_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now(), nullable=False)
+    completed_at: Mapped[dt.datetime | None] = mapped_column(DateTime, nullable=True)
+    __table_args__ = (Index("ix_mock_attempts_user_created", "user_id", "created_at"),)
+
+
+class Duel(Base):
+    """A "60 soniya" challenge: both players get the same rounds; scores are computed on the server."""
+    __tablename__ = "duels"
+    id: Mapped[str] = mapped_column(String(24), primary_key=True)
+    challenger_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    opponent_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=True, index=True)
+    items: Mapped[list] = mapped_column(JSON)
+    challenger_started_at: Mapped[dt.datetime | None] = mapped_column(DateTime, nullable=True)
+    opponent_started_at: Mapped[dt.datetime | None] = mapped_column(DateTime, nullable=True)
+    challenger_result: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    opponent_result: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    winner_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    expires_at: Mapped[dt.datetime] = mapped_column(DateTime)
+    created_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now(), nullable=False)
+
+
+class Certificate(Base):
+    """A reached level (XP level or CEFR level); `seen_at` is set once the learner has seen the card."""
+    __tablename__ = "certificates"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    kind: Mapped[str] = mapped_column(String(12))
+    value: Mapped[str] = mapped_column(String(12))
+    seen_at: Mapped[dt.datetime | None] = mapped_column(DateTime, nullable=True)
+    created_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now(), nullable=False)
+    __table_args__ = (UniqueConstraint("user_id", "kind", "value", name="uq_certificate"),)
