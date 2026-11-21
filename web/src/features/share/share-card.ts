@@ -58,7 +58,8 @@ export async function renderShareCard(input: ShareCardInput): Promise<Blob> {
   ctx.globalAlpha = 0.85
   ctx.fillText('SelfENG', SIZE / 2, 110)
   ctx.globalAlpha = 1
-  ctx.font = `200px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`
+  try { await document.fonts?.load('200px SelfEmoji', input.emoji) } catch { /* system emoji then */ }
+  ctx.font = `200px SelfEmoji, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`
   ctx.fillText(input.emoji, SIZE / 2, 340)
   ctx.font = font(900, 132)
   ctx.fillStyle = glow
