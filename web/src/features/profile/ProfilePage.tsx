@@ -6,7 +6,7 @@ import { ErrorBox, Skeleton } from '../../components/ui.tsx'
 import { useAsync } from '../../hooks/useAsync.ts'
 import { useTheme } from '../../hooks/useTheme.ts'
 import {
-  IconFlame, IconClock, IconTrendUp, IconLogOut, IconSun, IconMoon,
+  IconLogOut, IconSun, IconMoon,
   IconEdit, IconGoal, IconArrowRight, IconChart,
 } from '../../components/icons.tsx'
 import { IconTelegram } from '../../components/icons-brand.tsx'
@@ -22,6 +22,7 @@ import { NotificationSettings } from './NotificationSettings.tsx'
 import { useHaptics } from '../../hooks/useHaptics.ts'
 import { XpBar, useProgressRefresh } from '../gamification/widgets.tsx'
 import { ShareButton } from '../share/ShareButton.tsx'
+import '../shared/play.css'
 
 type IconType = React.ComponentType<React.SVGProps<SVGSVGElement>>
 
@@ -60,16 +61,6 @@ function AvatarUpload({ name, userId }: { name: string; userId: string }) {
         : <span className="flex size-full items-center justify-center text-2xl font-bold text-brand-200">{initials}</span>}
       <span className="absolute inset-x-0 bottom-0 bg-black/45 py-1 text-center text-[9px] text-white/80">Tahrirlash</span>
     </button>
-  )
-}
-
-function StatChip({ icon: Icon, value, label, tone }: { icon: IconType; value: string | number; label: string; tone: string }) {
-  return (
-    <div className="flex flex-1 flex-col items-center gap-1 rounded-2xl border border-line/10 bg-ink-900 px-2 py-4 text-center">
-      <Icon className={`size-5 ${tone}`} />
-      <p className="text-lg font-bold tabular-nums text-mist-50">{value}</p>
-      <p className="text-[11px] leading-tight text-mist-500">{label}</p>
-    </div>
   )
 }
 
@@ -214,20 +205,20 @@ export function ProfilePage() {
 
   return (
     <div className="animate-rise mx-auto max-w-lg space-y-5 pb-4">
-      <section className="relative overflow-hidden rounded-3xl border border-line/10 bg-ink-900 p-5">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 size-48 rounded-full bg-brand-500/15 blur-3xl" />
+      <section className="relative overflow-hidden rounded-3xl p-5" style={{ background: 'var(--hero-bg, var(--color-ink-900))' }}>
+        <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 size-48 rounded-full bg-brand-500/20 blur-3xl" />
         <div className="relative flex items-center gap-4">
           <AvatarUpload name={data.name} userId={account?.username ?? 'user'} />
           <div className="min-w-0 flex-1">
-            <h2 className="truncate text-xl font-bold text-mist-50">{data.name}</h2>
+            <h2 className="truncate text-2xl font-black text-mist-50">{data.name}</h2>
             <p className="mt-0.5 truncate text-xs text-mist-500">{goalLabel}</p>
             <div className="mt-2 flex flex-wrap gap-1.5">
-              <span className="rounded-full bg-brand-500/15 px-2.5 py-1 text-[11px] font-semibold text-brand-200">{data.level}</span>
-              {streak > 0 && <span className="rounded-full bg-orange-500/15 px-2.5 py-1 text-[11px] font-semibold text-orange-300">🔥 {streak} kun</span>}
-              {unlocked > 0 && <span className="rounded-full bg-amber-500/15 px-2.5 py-1 text-[11px] font-semibold text-amber-300">🏆 {unlocked}</span>}
+              <span className="play-chip !px-2.5 !py-1 !text-xs">🎓 {data.level}</span>
+              {streak > 0 && <span className="play-chip !px-2.5 !py-1 !text-xs">🔥 {streak} kun</span>}
+              {unlocked > 0 && <span className="play-chip !px-2.5 !py-1 !text-xs">🏆 {unlocked}</span>}
               {activity && <span title="Haftasiga bitta oʼtkazib yuborilgan kun seriyani buzmaydi"
-                className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${activity.freeze_available ? 'bg-sky-500/15 text-sky-300' : 'bg-mist-50/6 text-mist-500'}`}>
-                ❄️ {activity.freeze_available ? 'muzlatish tayyor' : 'muzlatish ishlatildi'}</span>}
+                className={`play-chip !px-2.5 !py-1 !text-xs ${activity.freeze_available ? '' : 'opacity-60'}`}>
+                ❄️ {activity.freeze_available ? 'muzlatish tayyor' : 'ishlatildi'}</span>}
             </div>
           </div>
         </div>
@@ -251,11 +242,15 @@ export function ProfilePage() {
         </section>
       )}
 
-      <div className="flex gap-3">
-        <StatChip icon={IconFlame} value={streak} label={`kun seriya · eng uzuni ${activity?.best_streak ?? streak}`} tone="text-orange-300" />
-        <StatChip icon={IconClock} value={`${todayMinutes}/${goalMinutes}`} label="bugun, daqiqa" tone="text-brand-300" />
-        <StatChip icon={IconTrendUp} value={isIelts && estimatedBand > 0 ? estimatedBand.toFixed(1) : data.level}
-          label={isIelts ? 'taxminiy band' : 'daraja'} tone="text-sky-300" />
+      <div className="grid grid-cols-3 gap-3">
+        {[
+          { label: 'Seriya', value: `${streak}`, emoji: '🔥', color: '#aa6400', hint: `eng uzuni ${activity?.best_streak ?? streak}` },
+          { label: 'Bugun', value: `${todayMinutes}/${goalMinutes}`, emoji: '⏱️', color: '#398401', hint: 'daqiqa' },
+          { label: isIelts ? 'Band' : 'Daraja', value: isIelts && estimatedBand > 0 ? estimatedBand.toFixed(1) : data.level, emoji: '📈', color: '#137cae', hint: isIelts ? 'taxminiy' : 'hozirgi' },
+        ].map((stat, index) => <div key={stat.label} className="play-stat play-pop bg-ink-900" style={{ ['--stat' as string]: stat.color, animationDelay: `${index * 80}ms` }}>
+          <b>{stat.label}</b><strong className="!text-lg"><span aria-hidden="true">{stat.emoji}</span>{stat.value}</strong>
+          <span className="text-center text-[11px] font-semibold text-mist-500">{stat.hint}</span>
+        </div>)}
       </div>
 
       <Card title="Faoliyat" aside={activity && <span className="text-xs text-mist-500">{activity.days_active} faol kun</span>}>
