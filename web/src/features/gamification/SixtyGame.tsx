@@ -10,6 +10,9 @@ import { localImageFor } from '../vocabulary/local-images.ts'
 import { ShareButton } from '../share/ShareButton.tsx'
 import { attemptId } from './MistakesPage.tsx'
 import { GAME_SECONDS, gameWords, multiplier, nextRound, OPTIONS, pointsFor, type GameWord, type Round } from './sixty.ts'
+import { Mascot } from '../../components/mascot/Mascot.tsx'
+import { ResultScreen } from '../shared/Exercise.tsx'
+import '../shared/play.css'
 
 interface Totals { score: number; correct: number; wrong: number; combo: number; bestCombo: number }
 const EMPTY: Totals = { score: 0, correct: 0, wrong: 0, combo: 0, bestCombo: 0 }
@@ -74,8 +77,8 @@ function Playing({ words, onFinish }: { words: GameWord[]; onFinish: (totals: To
           <span className="-mt-1 text-[9px]">{totals.combo} ketma-ket</span>
         </div>
       </div>
-      <div className="h-1.5 overflow-hidden rounded-full bg-mist-50/8">
-        <div className={`h-full rounded-full transition-[width] duration-200 ${urgent ? 'bg-danger-400' : 'bg-brand-400'}`} style={{ width: `${(left / GAME_SECONDS) * 100}%` }} />
+      <div className="play-bar" data-tone={urgent ? undefined : 'gold'} aria-hidden="true">
+        <i style={{ width: `${(left / GAME_SECONDS) * 100}%`, ...(urgent ? { background: '#d33e3e' } : {}) }} />
       </div>
       <Panel className="relative space-y-4 overflow-hidden p-6 text-center">
         {pop && <span className="animate-rise pointer-events-none absolute right-5 top-4 text-lg font-black text-amber-300">+{pop}</span>}
@@ -85,9 +88,9 @@ function Playing({ words, onFinish }: { words: GameWord[]; onFinish: (totals: To
       </Panel>
       <div className="grid grid-cols-2 gap-3">
         {round.options.map(option => {
-          const state = !picked ? '' : option === round.answer ? 'border-ok-400 bg-ok-500/15 text-ok-400' : option === picked ? 'border-danger-400 bg-danger-500/15 text-danger-400' : 'opacity-50'
-          return <button key={option} type="button" onClick={() => choose(option)} disabled={picked !== null}
-            className={`min-h-16 rounded-2xl border border-line/15 bg-ink-900 px-3 py-4 text-sm font-semibold text-mist-100 transition active:scale-[0.97] ${state}`}>{option}</button>
+          const state = !picked ? 'idle' : option === round.answer ? 'right' : option === picked ? 'wrong' : 'idle'
+          return <button key={option} type="button" onClick={() => choose(option)} disabled={picked !== null} data-state={state}
+            className={`ex-tile min-h-16 justify-center !px-3 text-center text-base ${picked && state === 'idle' ? 'opacity-50' : ''}`}>{option}</button>
         })}
       </div>
     </div>
@@ -140,41 +143,38 @@ export function SixtyGame() {
 
   const best = stats.state.kind === 'ready' ? stats.state.data.best_score : 0
   if (phase === 'done') return (
-    <div className="animate-rise mx-auto max-w-md space-y-4 text-center">
-      <Panel className="space-y-4 p-7">
-        <p className="text-5xl" aria-hidden="true">{saved?.record ? '🏆' : '⏱️'}</p>
-        <p className="eyebrow text-mist-500">{saved?.record ? 'Yangi rekord!' : 'Vaqt tugadi'}</p>
-        <p className="text-6xl font-black tabular-nums text-mist-50">{totals.score}</p>
-        <div className="grid grid-cols-3 gap-2 text-sm">
-          <div className="rounded-xl bg-mist-50/5 p-3"><p className="font-bold text-ok-400">{totals.correct}</p><p className="text-[11px] text-mist-500">toʼgʼri</p></div>
-          <div className="rounded-xl bg-mist-50/5 p-3"><p className="font-bold text-danger-400">{totals.wrong}</p><p className="text-[11px] text-mist-500">xato</p></div>
-          <div className="rounded-xl bg-mist-50/5 p-3"><p className="font-bold text-amber-300">{totals.bestCombo}</p><p className="text-[11px] text-mist-500">eng uzun combo</p></div>
-        </div>
-        {saving && <p role="status" className="text-xs text-mist-500">Natija saqlanmoqda…</p>}
-        {saved && <p className="text-xs text-mist-500">Rekord: {saved.best_score} · oʼyinlar: {saved.games_played} · +{saved.xp_awarded} XP</p>}
-        {saveError && <div className="space-y-2"><p role="alert" className="text-sm text-danger-400">{saveError}</p><Button variant="outline" onClick={() => void save(totals)}>Qayta saqlash</Button></div>}
-        <div className="flex flex-wrap justify-center gap-3">
-          <Button onClick={start}>Yana oʼynash</Button>
-          <Link to="/game/duels" className="inline-flex items-center rounded-xl bg-amber-400/10 px-4 py-2.5 text-xs font-semibold text-amber-200 hover:bg-amber-400/20">⚔️ Duelga chaqirish</Link>
-          {saved?.record && <ShareButton className="bg-amber-400/15 px-4 py-2.5 text-amber-200 hover:bg-amber-400/25"
-            card={{ emoji: '⚡', headline: String(totals.score), title: '60 soniya oʼyinida rekord', subtitle: `${totals.correct} ta soʼz · ${totals.bestCombo} ketma-ket`, name: account.name, accent: 'gold' }}
-            message={`SelfENG "60 soniya" oʼyinida ${totals.score} ball toʼpladim!`} />}
-        </div>
-      </Panel>
-    </div>
+    <ResultScreen mood={saved?.record || totals.correct >= 10 ? 'celebrate' : totals.correct > 0 ? 'happy' : 'sad'}
+      title={saved?.record ? 'Yangi rekord!' : 'Vaqt tugadi!'}
+      subtitle={<span className="text-5xl font-black tabular-nums text-mist-50">{totals.score} <span className="text-base text-mist-500">ball</span></span>}
+      stats={[
+        { label: 'Toʼgʼri', value: `${totals.correct}`, emoji: '✅', color: '#398401' },
+        { label: 'Combo', value: `${totals.bestCombo}`, emoji: '🔥', color: '#aa6400' },
+        { label: 'XP', value: saved ? `+${saved.xp_awarded}` : '…', emoji: '⚡', color: '#8e6f00' },
+      ]}>
+      {saving && <p role="status" className="text-sm font-bold text-mist-500">Natija saqlanmoqda…</p>}
+      {saved && <p className="text-sm font-bold text-mist-500">🏆 Rekord: {saved.best_score} · oʼyinlar: {saved.games_played}</p>}
+      {saveError && <div className="space-y-2"><p role="alert" className="text-sm text-danger-400">{saveError}</p><Button variant="outline" onClick={() => void save(totals)}>Qayta saqlash</Button></div>}
+      <div className="grid gap-3 sm:grid-cols-2">
+        <button type="button" className="play-btn" onClick={start}>Yana oʼynash</button>
+        <Link to="/game/duels" className="play-btn" data-tone="ghost">⚔️ Duelga chaqirish</Link>
+      </div>
+      {saved?.record && <ShareButton className="mx-auto bg-amber-400/15 px-4 py-2.5 text-amber-200 hover:bg-amber-400/25"
+        card={{ emoji: '⚡', headline: String(totals.score), title: '60 soniya oʼyinida rekord', subtitle: `${totals.correct} ta soʼz · ${totals.bestCombo} ketma-ket`, name: account.name, accent: 'gold' }}
+        message={`SelfENG "60 soniya" oʼyinida ${totals.score} ball toʼpladim!`} />}
+    </ResultScreen>
   )
 
   return (
     <div className="animate-rise mx-auto max-w-md space-y-4">
       <Panel className="space-y-5 p-7 text-center">
-        <p className="text-5xl" aria-hidden="true">⚡</p>
-        <h2 className="text-2xl font-bold text-mist-50">60 soniya</h2>
+        <Mascot mood="wave" size={110} className="mx-auto" />
+        <h2 className="text-3xl font-black text-mist-50">⚡ 60 soniya</h2>
         <p className="text-sm leading-relaxed text-mist-400">Oʼz lugʼatingizdagi soʼzlarning juftini toping. Ketma-ket 3 ta toʼgʼri javob ballni ikki baravar qiladi — ×5 gacha.</p>
         <div className="grid grid-cols-2 gap-3 text-sm">
           <div className="rounded-2xl bg-mist-50/5 p-3"><p className="text-xl font-bold tabular-nums text-amber-300">{best}</p><p className="text-[11px] text-mist-500">rekordingiz</p></div>
           <div className="rounded-2xl bg-mist-50/5 p-3"><p className="text-xl font-bold tabular-nums text-mist-50">{words.length}</p><p className="text-[11px] text-mist-500">soʼz oʼyinda</p></div>
         </div>
-        <Button onClick={start} className="w-full py-3.5 text-base">Boshlash</Button>
+        <button type="button" className="play-btn w-full" onClick={start}>Boshlash</button>
         <Link to="/game/duels" className="block text-sm font-semibold text-brand-300">⚔️ Doʼstni duelga chaqirish →</Link>
       </Panel>
     </div>

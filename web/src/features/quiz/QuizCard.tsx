@@ -25,6 +25,8 @@ import { useHaptics } from '../../hooks/useHaptics.ts'
 import { HintButton, type HintContext } from '../coach/HintButton.tsx'
 import { checkAnswer } from './grade.ts'
 import { AnswerMark, QuestionView, formatAnswer } from './QuestionView.tsx'
+import { Mascot } from '../../components/mascot/Mascot.tsx'
+import '../shared/play.css'
 
 /** Bitta savolning bahosi. */
 interface Detail {
@@ -387,16 +389,14 @@ export function QuizCard({
           }`}
         >
           <div className="flex items-center gap-3">
-            <span className="text-2xl">
-              {percent >= 90 ? '🏆' : passed ? '👍' : '💪'}
-            </span>
-            <div className="min-w-0">
-              <p
-                className={`text-sm font-semibold ${
-                  passed ? 'text-ok-400' : 'text-warn-400'
-                }`}
-              >
-                {correctCount} / {total} to'g'ri · {percent}%
+            <Mascot mood={percent >= 90 ? 'celebrate' : passed ? 'happy' : 'thinking'} size={64} className="shrink-0" />
+            <div className="min-w-0 flex-1">
+              <p className="text-lg font-black text-mist-50">
+                {percent >= 90 ? 'Ajoyib!' : passed ? 'Yaxshi natija!' : 'Yana bir urinib koʼramiz'}
+              </p>
+              <p className="mt-1 flex flex-wrap gap-2">
+                <span className="play-chip">✅ {correctCount}/{total}</span>
+                <span className="play-chip">🎯 {percent}%</span>
               </p>
               <p className="text-xs text-mist-500">
                 {saving && 'Natija saqlanmoqda…'}
@@ -415,11 +415,15 @@ export function QuizCard({
       <div className="flex flex-wrap items-center gap-2 border-t border-line/10 px-4 py-3">
         {!submitted ? (
           <>
-            <Button onClick={() => void handleCheck()} disabled={answeredCount === 0} title="Ctrl+Enter">
+            <button type="button" className="play-btn" onClick={() => void handleCheck()} disabled={answeredCount === 0} title="Ctrl+Enter">
               Tekshirish
-            </Button>
-            <span className="text-xs text-mist-600">
-              {answeredCount}/{questions.length} javob berildi
+            </button>
+            <span className="play-bar min-w-24 flex-1" role="progressbar" aria-label="Javob berilgan savollar"
+              aria-valuemin={0} aria-valuemax={questions.length} aria-valuenow={answeredCount}>
+              <i style={{ width: `${questions.length ? Math.max(4, answeredCount / questions.length * 100) : 0}%` }} />
+            </span>
+            <span className="text-xs font-black tabular-nums text-mist-500">
+              {answeredCount}/{questions.length}
             </span>
           </>
         ) : (
