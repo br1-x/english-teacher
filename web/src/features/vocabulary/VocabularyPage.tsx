@@ -43,6 +43,7 @@ import { formatDue } from '../../lib/date.ts'
 import { useTts } from '../tts/useTts.ts'
 import { VocabularySuggestions } from './VocabularySuggestions.tsx'
 import { ReviewSession } from './ReviewSession.tsx'
+import { TopicSets } from './TopicSets.tsx'
 
 /** Holat -> rang. Kalitlar `crud` dagi qiymatlar bilan bir xil. */
 const STATUS_STYLES: Record<string, { label: string; tone: 'brand' | 'warn' | 'accent' | 'ok' }> = {
@@ -228,8 +229,9 @@ function BankTab({ onAdded }: { onAdded: () => void }) {
 
 export function VocabularyPage() {
   const [params, setParams] = useSearchParams()
-  const tab = params.get('tab') === 'review' ? 'review' : params.get('tab') === 'bank' ? 'bank' : 'learn'
-  const setTab = (value: 'learn' | 'review' | 'bank') => setParams(value === 'learn' ? {} : { tab: value })
+  const raw = params.get('tab') ?? (params.get('view') === 'review' ? 'review' : null)
+  const tab = raw === 'review' || raw === 'bank' || raw === 'topics' ? raw : 'learn'
+  const setTab = (value: 'learn' | 'review' | 'bank' | 'topics') => setParams(value === 'learn' ? {} : { tab: value })
   const [dueKey, setDueKey] = useState(0)
 
   const due = useAsync(() => api.progress.vocabularyDue(20), [dueKey])
@@ -245,6 +247,7 @@ export function VocabularyPage() {
         options={[
           { value: 'learn', label: 'Bugungi dars' },
           { value: 'review', label: 'Xotirani sinash' },
+          { value: 'topics', label: 'IELTS mavzular' },
           { value: 'bank', label: 'So‘zlarim' },
         ]}
       />
@@ -264,6 +267,8 @@ export function VocabularyPage() {
             />
           )}
         </>
+      ) : tab === 'topics' ? (
+        <TopicSets onAdded={() => setDueKey(key => key + 1)} />
       ) : (
         <BankTab onAdded={() => setDueKey(key => key + 1)} />
       )}
