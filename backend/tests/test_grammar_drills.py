@@ -26,7 +26,7 @@ def raw_drills():
         dict(kind='order', translation_uz='Biz uyda emasmiz.', answer="We aren't at home.", distractors=['isn\'t', 'am'],
              explanation_uz='We bilan are not.'),
         dict(kind='gap', sentence='My brother ___ tall.', hint='(be)', answer='is', explanation_uz='Birlik: is.'),
-        dict(kind='gap', sentence='You ___ not late.', answer='are', explanation_uz='You bilan are.'),
+        dict(kind='gap', sentence='You ___ not late.', hint='(be)', answer='are', explanation_uz='You bilan are.'),
     ]
 
 
@@ -54,6 +54,7 @@ def test_quality_gate_rejects_bad_drills():
         lambda r: [*r[:4], r[4] | {'sentence': 'My ___ brother ___ tall.'}, r[5]],  # two blanks
         lambda r: [*r[:4], r[4] | {'answer': 'is very very tall indeed'}, r[5]],     # gap answer too long
         lambda r: [r[0], r[0], *r[2:]],                                  # duplicate
+        lambda r: [*r[:5], {k: v for k, v in r[5].items() if k != 'hint'}],  # gap without hint
         lambda r: [r[0] | {'explanation_uz': 'Past Simple ham toʼgʼri, lekin bu yaxshiroq.'}, *r[1:]],  # hedged key
         lambda r: [r[0] | {'options': ['The cat is its.', 'It is the cat.'], 'answer': 'It is the cat.'}, *r[1:]],  # not a minimal pair
     ]
@@ -179,7 +180,7 @@ def test_generate_drills_retries_after_a_failed_blind_check(monkeypatch):
     async def chat(messages, **kwargs):
         return next(replies)
 
-    async def verify(drills, topic=''):
+    async def verify(drills, topic='', strict=False):
         return next(verdicts)
 
     monkeypatch.setattr(grammar_drills.ollama, 'chat', chat)
@@ -196,3 +197,17 @@ def test_blind_check_flags_wrong_and_ambiguous_items(monkeypatch):
 
     monkeypatch.setattr(grammar_drills.ollama, 'chat', chat)
     assert asyncio.run(grammar_drills.verify_drills(drills)) == [3, 6]
+
+
+def test_background_generation_does_not_save_unchecked_drills(monkeypatch):
+    async def chat(messages, **kwargs):
+        if 'strict English examiner' in messages[0]['content']:
+            raise grammar_drills.OllamaError('busy', status=429, transient=True)
+        return json.dumps({'drills': raw_drills()})
+
+    monkeypatch.setattr(grammar_drills.ollama, 'chat', chat)
+    with pytest.raises(grammar_drills.OllamaError):
+        asyncio.run(grammar_drills.generate_drills('To be', 'A1', exercise()['teaching']))
+    # Outside background generation an unavailable check is skipped, as for lessons.
+    drills = grammar_drills.validate_drills(raw_drills())
+    assert asyncio.run(grammar_drills.verify_drills(drills)) == []

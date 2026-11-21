@@ -130,9 +130,9 @@ def validate_drills(raw, seed: str = '') -> list[dict]:
                 raise ValueError(f'{index}-drill: boʼsh joy javobi 1-4 soʼz boʼlsin.')
             alternatives = [_text(a, 60) for a in row.get('alternatives') or [] if isinstance(a, str) and a.strip()]
             hint = row.get('hint')
-            drill = dict(kind=kind, sentence=sentence, answer=answer, alternatives=alternatives)
-            if isinstance(hint, str) and hint.strip():
-                drill['hint'] = _text(hint, 80)
+            if not isinstance(hint, str) or not hint.strip():
+                raise ValueError(f'{index}-drill: boʼsh joy uchun hint kerak, masalan "(go)".')
+            drill = dict(kind=kind, sentence=sentence, answer=answer, alternatives=alternatives, hint=_text(hint, 80))
             key = normalize(sentence)
         if key in seen:
             raise ValueError(f'{index}-drill takrorlangan.')
@@ -228,7 +228,8 @@ def _prompt(title: str, level: str, teaching: dict, guidance: str) -> str:
         'only for other genuinely correct orders (usually none). '
         'gap: one blank that only the target form can fill; give the base word as hint like "(go)" when the '
         'learner must change a form; the answer must be unambiguous - if two forms are correct, list the other '
-        'in alternatives. All explanation_uz and prompt_uz/translation_uz text is Uzbek (Latin script). '
+        'in alternatives; hint is required for every gap drill. Never write a sentence that is grammatical but '
+        'meaningless (e.g. "We have four days today"). All explanation_uz and prompt_uz/translation_uz text is Uzbek (Latin script). '
         'Each drill must contain a context clue (a time word, signal word or second clause) that makes only one '
         'form correct in BOTH British and American English; avoid pairs where both are acceptable (e.g. Present '
         'Perfect vs Past Simple without a clear time marker). If you would need to say another answer is also '
@@ -246,8 +247,12 @@ def _prompt(title: str, level: str, teaching: dict, guidance: str) -> str:
     return text, json.dumps(dict(topic=title, level=level, rule=summary), ensure_ascii=False)
 
 
-async def verify_drills(drills: list[dict], topic: str = '') -> list[int]:
-    """Blind pass: the model solves the drills without keys; returns ids that look wrong or ambiguous."""
+async def verify_drills(drills: list[dict], topic: str = '', strict: bool = False) -> list[int]:
+    """Blind pass: the model solves the drills without keys; returns ids that look wrong or ambiguous.
+
+    With strict (background generation), an unavailable or unreadable check raises instead of passing,
+    so unchecked drills are retried later rather than saved.
+    """
     blind = {}
     for drill in drills:
         if drill['kind'] == 'choose':
@@ -271,10 +276,14 @@ async def verify_drills(drills: list[dict], topic: str = '') -> list[int]:
             {'role': 'user', 'content': json.dumps(dict(topic=topic, items=blind), ensure_ascii=False)},
         ], temperature=0.0, num_predict=1200)
     except OllamaError as exc:
+        if strict:
+            raise
         logger.warning('Drill key check skipped: %s', type(exc).__name__)
         return []
     result = load_json_object(raw or '')
     if not isinstance(result, dict) or not isinstance(result.get('answers'), dict):
+        if strict:
+            raise ValueError('Drill key check returned an unreadable reply.')
         logger.warning('Drill key check skipped: unreadable verifier reply')
         return []
     by_id = {str(d['id']): d for d in drills}
@@ -298,7 +307,7 @@ async def generate_drills(title: str, level: str, teaching: dict, guidance: str 
         payload = load_json_object(raw or '')
         try:
             drills = validate_drills(payload.get('drills') if isinstance(payload, dict) else None, seed or title)
-            disputed = await verify_drills(drills, title)
+            disputed = await verify_drills(drills, title, strict=True)
             if disputed:
                 raise ValueError('Drill key check failed for ids ' + ', '.join(map(str, disputed)) +
                                  ': rewrite them so exactly one answer is correct.')
