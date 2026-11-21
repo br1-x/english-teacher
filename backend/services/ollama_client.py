@@ -33,15 +33,27 @@ logger = logging.getLogger(__name__)
 _RETRYABLE_HTTP_STATUS = {502, 503, 529}
 _RETRY_DELAY = 1.5
 _THINK_BLOCK = re.compile(r'<think>.*?</think>', re.DOTALL)
-_FALLBACK_COOLDOWN = 120.0
+_FALLBACK_COOLDOWN = 30.0  # when a rate limit gives no Retry-After
+_MAX_WAIT_FOR_PROVIDER = 10.0
+BUSY_MESSAGE = "AI hozir juda band. Bir daqiqadan so'ng qayta urinib ko'ring."
+
+
+def _retry_after(response: httpx.Response) -> float | None:
+    value = response.headers.get('retry-after', '')
+    try:
+        return max(0.0, float(value))
+    except ValueError:
+        return None
 
 
 class OllamaError(RuntimeError):
     """Tanlangan LLM provayderi bilan aloqa xatosi."""
 
-    def __init__(self, message: str, *, status: int | None = None, transient: bool = False) -> None:
+    def __init__(self, message: str, *, status: int | None = None, transient: bool = False,
+                 retry_after: float | None = None) -> None:
         super().__init__(message)
         self.status = status
+        self.retry_after = retry_after
         # Rate limits, gateway errors and dropped connections: worth trying another provider.
         self.transient = transient or status == 429 or (status is not None and status >= 500)
 
@@ -341,7 +353,7 @@ class OllamaClient:
                     ) as resp:
                         if resp.status_code >= 400:
                             body = (await resp.aread()).decode("utf-8", "replace")
-                            raise OllamaError(self._api_error(resp, body), status=resp.status_code)
+                            raise OllamaError(self._api_error(resp, body), status=resp.status_code, retry_after=_retry_after(resp))
                         async for line in resp.aiter_lines():
                             line = line.strip()
                             if not line or not line.startswith("data:"):
@@ -453,7 +465,7 @@ class OllamaClient:
                                 logger.warning("%s %s, %.1fs dan so'ng qayta urinilmoqda", self.provider_label, resp.status_code, _RETRY_DELAY)
                                 await asyncio.sleep(_RETRY_DELAY)
                                 continue
-                            raise OllamaError(self._api_error(resp, resp.text), status=resp.status_code)
+                            raise OllamaError(self._api_error(resp, resp.text), status=resp.status_code, retry_after=_retry_after(resp))
                         data = resp.json()
                         if data.get('error'):
                             raise OllamaError(f"{self.provider_label} API xatosi: {str(data['error'])[:400]}")
@@ -551,15 +563,15 @@ class OllamaClient:
 
 
 class FallbackClient(OllamaClient):
-    """Configured provider first; on failure the same request goes to LLM_FALLBACK_PROVIDER.
+    """Every configured provider is tried before a learner sees an error.
 
-    After a rate limit or outage the primary is skipped for a short cooldown so a busy
-    provider is not hammered while learners wait.
+    A provider that rate-limits is deprioritised only for as long as it asked (Retry-After),
+    never skipped outright: when the backup is also busy, the primary is tried again.
     """
 
     def __init__(self) -> None:
         super().__init__()
-        self._skip_primary_until = 0.0
+        self._busy_until: dict[str, float] = {}
 
     def fallback(self) -> OllamaClient | None:
         name = (settings.llm_fallback_provider or '').strip().lower()
@@ -569,44 +581,77 @@ class FallbackClient(OllamaClient):
             return None
         return OllamaClient(provider=name)
 
-    def _primary_cooling(self) -> bool:
-        return time.monotonic() < self._skip_primary_until
+    def _clients(self) -> list[OllamaClient]:
+        """Primary and backup, the ones not known to be rate-limited first."""
+        clients: list[OllamaClient] = [self]
+        backup = self.fallback()
+        if backup:
+            clients.append(backup)
+        now = time.monotonic()
+        return sorted(clients, key=lambda c: (self._busy_until.get(c.provider, 0.0) > now,
+                                              self._busy_until.get(c.provider, 0.0)))
 
-    def _failed(self, exc: OllamaError, backup: OllamaClient) -> None:
+    def _note_failure(self, client: OllamaClient, exc: OllamaError) -> None:
         if exc.transient:
-            self._skip_primary_until = time.monotonic() + _FALLBACK_COOLDOWN
-        logger.warning("%s ishlamadi (%s); %s ga o'tildi", self.provider_label, exc, backup.provider_label)
+            wait = exc.retry_after if exc.retry_after is not None else _FALLBACK_COOLDOWN
+            self._busy_until[client.provider] = time.monotonic() + wait
+        logger.warning("%s ishlamadi (%s); keyingi provayder sinab ko'riladi", client.provider_label, exc)
+
+    def _wait_before_retry(self, errors: list[OllamaError]) -> float | None:
+        """Seconds until the soonest provider is free again, if short enough to wait."""
+        waits = [e.retry_after for e in errors if e.transient and e.retry_after is not None]
+        if len(errors) < 2 or len(waits) != len(errors):
+            return None
+        soonest = min(waits)
+        return soonest if soonest <= _MAX_WAIT_FOR_PROVIDER else None
+
+    @staticmethod
+    def _final_error(errors: list[OllamaError]) -> OllamaError:
+        last = errors[-1]
+        if len(errors) > 1 and all(e.transient for e in errors):
+            return OllamaError(BUSY_MESSAGE, status=last.status, transient=True, retry_after=last.retry_after)
+        return last
 
     async def chat(self, messages, **kwargs) -> str:
-        backup = self.fallback()
-        if backup and self._primary_cooling():
-            return await backup.chat(messages, **kwargs)
-        try:
-            return await OllamaClient.chat(self, messages, **kwargs)
-        except OllamaError as exc:
-            if not backup:
-                raise
-            self._failed(exc, backup)
-            return await backup.chat(messages, **kwargs)
+        errors: list[OllamaError] = []
+        for round_ in range(2):
+            for client in self._clients():
+                try:
+                    if client is self:
+                        return await OllamaClient.chat(self, messages, **kwargs)
+                    return await client.chat(messages, **kwargs)
+                except OllamaError as exc:
+                    errors.append(exc)
+                    self._note_failure(client, exc)
+            wait = self._wait_before_retry(errors[-len(self._clients()):]) if round_ == 0 else None
+            if wait is None:
+                break
+            await asyncio.sleep(wait)
+        raise self._final_error(errors)
 
     async def chat_stream(self, messages, **kwargs) -> AsyncIterator[str]:
-        backup = self.fallback()
-        if backup and self._primary_cooling():
-            async for piece in backup.chat_stream(messages, **kwargs):
-                yield piece
-            return
-        started = False
-        try:
-            async for piece in OllamaClient.chat_stream(self, messages, **kwargs):
-                started = True
-                yield piece
-        except OllamaError as exc:
-            # Once text reached the learner, switching models mid-answer would garble it.
-            if not backup or started:
-                raise
-            self._failed(exc, backup)
-            async for piece in backup.chat_stream(messages, **kwargs):
-                yield piece
+        errors: list[OllamaError] = []
+        for round_ in range(2):
+            for client in self._clients():
+                started = False
+                try:
+                    stream = OllamaClient.chat_stream(self, messages, **kwargs) if client is self \
+                        else client.chat_stream(messages, **kwargs)
+                    async for piece in stream:
+                        started = True
+                        yield piece
+                    return
+                except OllamaError as exc:
+                    # Once text reached the learner, switching models mid-answer would garble it.
+                    if started:
+                        raise
+                    errors.append(exc)
+                    self._note_failure(client, exc)
+            wait = self._wait_before_retry(errors[-len(self._clients()):]) if round_ == 0 else None
+            if wait is None:
+                break
+            await asyncio.sleep(wait)
+        raise self._final_error(errors)
 
 
 # Yagona umumiy nusxa — har bir so'rovda yangi klient yaratmaslik uchun.

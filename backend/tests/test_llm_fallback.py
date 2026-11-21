@@ -105,3 +105,62 @@ def test_groq_reasoning_is_hidden(monkeypatch):
 
     transport(monkeypatch, respond)
     assert asyncio.run(FallbackClient().chat([{"role": "user", "content": "Hi"}])) == "Javob"
+
+
+def test_busy_backup_sends_the_request_back_to_the_primary(monkeypatch):
+    """Production case: Intern 429 (retry in 4s), then Groq 429 — Intern must be tried again."""
+    configure(monkeypatch)
+    state = {'intern_busy': True, 'groq_busy': False}
+    hosts = []
+
+    def respond(request):
+        hosts.append(request.url.host)
+        if request.url.host == "discovery-api.intern-ai.org.cn":
+            if state['intern_busy']:
+                return httpx.Response(429, text="busy", headers={"retry-after": "60"})
+            return answer_sse_or_json(request, "Intern javobi")
+        if state['groq_busy']:
+            return httpx.Response(429, text="busy", headers={"retry-after": "42"})
+        return groq_reply(request)
+
+    transport(monkeypatch, respond)
+    client = FallbackClient()
+    assert asyncio.run(client.chat([{"role": "user", "content": "Hi"}])) == "Groq javobi"
+    state.update(intern_busy=False, groq_busy=True)
+    # Groq is tried first (Intern asked for 60s), fails, and the request goes back to Intern.
+    assert asyncio.run(client.chat([{"role": "user", "content": "Hi"}])) == "Intern javobi"
+    assert hosts[-2:] == ["api.groq.com", "discovery-api.intern-ai.org.cn"]
+
+
+def test_both_briefly_busy_waits_once_then_succeeds(monkeypatch):
+    configure(monkeypatch)
+    slept, calls = [], {"n": 0}
+
+    async def fake_sleep(seconds):
+        slept.append(seconds)
+
+    monkeypatch.setattr(module.asyncio, "sleep", fake_sleep)
+
+    def respond(request):
+        calls["n"] += 1
+        if calls["n"] <= 2:
+            return httpx.Response(429, text="busy", headers={"retry-after": "3"})
+        return answer_sse_or_json(request, "Keyin ishladi")
+
+    transport(monkeypatch, respond)
+    assert asyncio.run(FallbackClient().chat([{"role": "user", "content": "Hi"}])) == "Keyin ishladi"
+    assert 3.0 in slept
+
+
+def test_both_long_busy_shows_a_plain_message(monkeypatch):
+    configure(monkeypatch)
+    transport(monkeypatch, lambda request: httpx.Response(429, text="busy", headers={"retry-after": "42"}))
+    with pytest.raises(OllamaError) as caught:
+        asyncio.run(FallbackClient().chat([{"role": "user", "content": "Hi"}]))
+    assert str(caught.value) == module.BUSY_MESSAGE and "Groq" not in str(caught.value)
+
+
+def answer_sse_or_json(request, content):
+    if json.loads(request.content).get("stream"):
+        return sse(content)
+    return httpx.Response(200, json={"choices": [{"message": {"content": content}}]})
