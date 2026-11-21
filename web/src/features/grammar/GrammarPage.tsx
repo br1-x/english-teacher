@@ -2,19 +2,19 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { OFFLINE_MESSAGE, SERVER_DOWN_MESSAGE } from '../../api/auth-fetch.ts'
 import { celebrate, notifyProgress } from '../../components/feedback.tsx'
-import { api, type Difficulty, type GrammarCurriculum, type GrammarGrade, type GrammarLesson, type GrammarTopic } from '../../api/client.ts'
-import { Button, Chip, EmptyState, ErrorBox, FIELD_CLASS, Loading, Panel, Segmented } from '../../components/ui.tsx'
-import { AnswerChoices, LearningHero, QuestionMap, StepRail } from '../../components/LearningUI.tsx'
-import { IconArrowLeft, IconArrowRight, IconGrammar } from '../../components/icons.tsx'
+import { api, type GrammarCurriculum, type GrammarGrade, type GrammarLesson, type GrammarTopic } from '../../api/client.ts'
+import { Button, Chip, ErrorBox, Loading, Panel } from '../../components/ui.tsx'
+import { AnswerChoices, QuestionMap, StepRail } from '../../components/LearningUI.tsx'
+import { IconArrowLeft } from '../../components/icons.tsx'
 import { useAsync } from '../../hooks/useAsync.ts'
 import { ActiveLesson } from './ActiveLesson.tsx'
+import { GrammarPath } from './GrammarPath.tsx'
 import { HandbookList } from './HandbookPage.tsx'
 import { loadHandbook } from './handbook.ts'
 
 const isNetworkError = (message: string) => message === OFFLINE_MESSAGE || message === SERVER_DOWN_MESSAGE
 const HANDBOOK_LINK = 'inline-flex items-center gap-2 rounded-xl border border-line/15 px-4 py-2 text-sm font-medium text-mist-200 transition hover:bg-mist-50/5'
 
-const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'] as const
 const LEVEL_NAMES = { A1: 'Poydevor', A2: 'Kundalik muloqot', B1: 'Mustaqil fikr', B2: 'Murakkab tuzilmalar', C1: 'Erkin va aniq ifoda' }
 
 export function GrammarPage() {
@@ -41,9 +41,6 @@ function OfflineGrammar({ onRetry }: { onRetry: () => void }) {
 
 function Course({ initial }: { initial: GrammarCurriculum }) {
   const [course, setCourse] = useState(initial)
-  const [filter, setFilter] = useState<Difficulty>(initial.level)
-  const [status, setStatus] = useState<'all' | 'pending' | 'completed'>('all')
-  const [query, setQuery] = useState('')
   const [params, setParams] = useSearchParams()
   const topicId = params.get('topic')
   const selected = course.topics.find(topic => topic.id === topicId)
@@ -153,21 +150,28 @@ function Course({ initial }: { initial: GrammarCurriculum }) {
     </div>
   }
 
-  const levelTopics = course.topics.filter(topic => topic.level === filter)
-  const filtered = levelTopics.filter(topic => (status === 'all' || (status === 'completed' ? topic.completed : !topic.completed)) && topic.title.toLocaleLowerCase().includes(query.toLocaleLowerCase().trim()))
+  const percent = Math.round(course.completed / course.total * 100)
   return <div className="animate-rise space-y-7">
-    <LearningHero eyebrow="Grammar studio" title="Qoidani yodlamang. Uni ishlating." description="Misoldan qoidani o‘zingiz toping. Yordam bilan mashq qiling, o‘z gapingizni tuzing va yordamsiz sinovdan o‘ting. Har javobingizdan keyin keyingi qadam aniq bo‘ladi."
-      aside={<span className="learning-orbit" aria-hidden="true"><IconGrammar className="size-10" /></span>}>
-      <div className="flex flex-wrap items-center gap-4">{next && <Button onClick={() => open(next)}>{course.completed > 0 ? 'O‘qishni davom ettirish' : 'Birinchi darsni boshlash'}<IconArrowRight className="size-4" /></Button>}<Link to="/grammar/handbook" className={HANDBOOK_LINK}>Qoidalar kitobi</Link><span className="text-sm text-mist-400">{next?.title || 'Barcha mavzular yakunlangan!'}</span></div>
-    </LearningHero>
-    <div className="learning-stats"><div><span>Hozirgi darajangiz</span><strong>{course.level}</strong></div><div><span>O‘zlashtirilgan darslar</span><strong>{course.completed}<small> / {course.total}</small></strong></div><div><span>Kursdagi o‘sish</span><strong>{Math.round(course.completed / course.total * 100)}<small>%</small></strong></div></div>
-    <section className="space-y-5" aria-label="Grammatika kursi">
-      <div className="flex flex-wrap items-end justify-between gap-4"><div><p className="eyebrow text-brand-300">Sizning yo‘l xaritangiz</p><h2 className="mt-2 text-2xl font-semibold text-mist-50">Bir darsdan keyingisiga</h2></div><p className="text-sm text-mist-500">Istalgan mavzuni ochishingiz mumkin.</p></div>
-      <div className="level-tabs">{LEVELS.map(level => <button type="button" key={level} aria-pressed={filter === level} onClick={() => setFilter(level)}><strong>{level}</strong><span>{LEVEL_NAMES[level]}</span><small>{course.topics.filter(topic => topic.level === level && topic.completed).length}/{course.topics.filter(topic => topic.level === level).length} dars</small></button>)}</div>
-      <div className="flex flex-wrap items-center justify-between gap-3"><Segmented value={status} onChange={setStatus} options={[{ value: 'all', label: 'Barcha darslar' }, { value: 'pending', label: 'O‘rganiladigan' }, { value: 'completed', label: 'O‘zlashtirilgan' }]} /><input aria-label="Grammatika mavzusini qidirish" type="search" placeholder="Mavzuni qidirish…" value={query} onChange={event => setQuery(event.target.value)} className={`${FIELD_CLASS} sm:max-w-64`} /></div>
-      <div className="grid gap-3 md:grid-cols-2">{filtered.map(topic => <button type="button" key={topic.id} onClick={() => open(topic)} className="course-card group" data-completed={topic.completed}>
-        <span className="course-number">{topic.completed ? '✓' : String(levelTopics.indexOf(topic) + 1).padStart(2, '0')}</span><span className="min-w-0 flex-1"><span className="block text-base font-medium text-mist-100">{topic.title}</span><span className="mt-2 block text-xs text-mist-500">{topic.completed ? `O‘zlashtirilgan · ${topic.best_score}%` : topic.best_score > 0 ? `Qayta mashq · ${topic.best_score}%` : 'Farqni topish · mashq · o‘z gapingiz · sinov'}{next?.id === topic.id && ' · Tavsiya etiladi'}</span></span><IconArrowRight className="size-4 shrink-0 text-mist-500 transition group-hover:text-brand-300" /></button>)}</div>
-      {filtered.length === 0 && <Panel><EmptyState icon={<IconGrammar className="size-5" />} title="Mos mavzu topilmadi" hint="Qidiruv matnini o’zgartiring yoki boshqa filtr tanlang." /></Panel>}
+    <section className="relative overflow-hidden rounded-3xl p-5 sm:p-7" style={{ background: 'var(--hero-bg, var(--color-ink-900))' }}>
+      <div className="flex items-center gap-4">
+        <div className="min-w-0 flex-1">
+          <p className="eyebrow text-brand-300">Grammatika yoʼli</p>
+          <h1 className="mt-1 text-2xl font-black text-mist-50 sm:text-3xl">{next ? next.title : 'Barcha mavzular yakunlangan!'}</h1>
+          <p className="mt-1 text-sm font-semibold text-mist-400">{next ? `${next.level} · ${LEVEL_NAMES[next.level]}` : 'Ajoyib natija — istalgan darsni takrorlang.'}</p>
+        </div>
+      </div>
+      <div className="mt-4 flex flex-wrap gap-2 text-sm font-extrabold">
+        <span className="rounded-full bg-mist-50/8 px-3 py-1.5 text-mist-100">🎯 {course.level} daraja</span>
+        <span className="rounded-full bg-mist-50/8 px-3 py-1.5 text-mist-100">👑 {course.completed}/{course.total} dars</span>
+        <span className="rounded-full bg-mist-50/8 px-3 py-1.5 text-mist-100">📈 {percent}%</span>
+      </div>
+      {next && <button type="button" onClick={() => open(next)} className="gp-hero-go mt-5">{course.completed > 0 ? 'Davom etish' : 'Birinchi darsni boshlash'}</button>}
     </section>
+    <nav className="gp-quick" aria-label="Grammatika boʼlimlari">
+      <Link to="/grammar/handbook"><span aria-hidden="true">📖</span>Qoidalar kitobi</Link>
+      <Link to="/grammar-test"><span aria-hidden="true">📝</span>Grammar test</Link>
+      <Link to="/mistakes"><span aria-hidden="true">🧠</span>Xatolar daftari</Link>
+    </nav>
+    <GrammarPath course={course} nextId={next?.id ?? null} onOpen={open} />
   </div>
 }
