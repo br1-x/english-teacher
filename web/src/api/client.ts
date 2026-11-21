@@ -448,7 +448,16 @@ export interface WritingSubmissionOut {
   title: string
   word_count: number
   band_estimate: number | null
+  /** Mezon kaliti -> band; eski yozuvlarda `null`. */
+  criteria?: Record<string, number | null> | null
   created_at: string
+}
+
+/** `POST /api/writing/submissions/{id}/improve` — saqlanmaydigan yaxshilangan variant. */
+export interface WritingImproved {
+  id: number
+  improved: string
+  changes: Array<{ from: string; to: string; why_uz: string }>
 }
 
 /** `GET /api/writing/submissions/{id}` — to'liq yozuv. */
@@ -1098,6 +1107,9 @@ export const api = {
 
     submission: (id: number) =>
       get<WritingSubmissionDetail>(`/api/writing/submissions/${id}`),
+
+    improve: (id: number) =>
+      post<WritingImproved>(`/api/writing/submissions/${id}/improve`, {}),
   },
 
   /* ===========================================================================

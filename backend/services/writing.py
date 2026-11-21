@@ -382,3 +382,54 @@ def _examples(value: Any) -> list[dict[str, str]]:
             }
         )
     return examples
+
+
+# =============================================================================
+#  Yaxshilangan variant (tarixdagi ish uchun, alohida so'rov)
+# =============================================================================
+
+IMPROVE_MAX_CHANGES = 8
+
+
+def build_improve_prompt(*, prompt: str, body: str, task_type: str, target_band: float | None) -> tuple[str, str]:
+    """Learner's own text, rewritten one band higher while keeping their ideas."""
+    task_label = "Task 1 (Academic)" if task_type == "task1" else "Task 2"
+    goal = target_band if target_band else 7.0
+    system = (
+        "You are an experienced IELTS Writing examiner and teacher for Uzbek learners. "
+        "You rewrite a learner's answer so it would score about one band higher, "
+        "keeping the learner's ideas, structure and length. You never invent new arguments."
+    )
+    user = f"""IELTS Writing {task_label}.
+Task: {prompt or "(no task prompt supplied)"}
+Target band: {goal}
+
+Learner's answer:
+<<<
+{body}
+>>>
+
+Return ONLY a JSON object:
+{{"improved": "<the full improved answer, same paragraphs, roughly the same length>",
+  "changes": [{{"from": "<short original phrase>", "to": "<improved phrase>", "why_uz": "<one short reason in Uzbek>"}}]}}
+List at most {IMPROVE_MAX_CHANGES} of the most instructive changes (grammar, vocabulary, linking, task response).
+Keep the same paragraphs separated by blank lines. Uzbek text must be in Latin script."""
+    return system, user
+
+
+def parse_improved(raw: str, original: str) -> dict[str, Any] | None:
+    """Model JSON -> {improved, changes}; None if nothing usable came back."""
+    data = load_json_object(raw)
+    if not isinstance(data, dict):
+        return None
+    improved = str(data.get("improved") or "").strip()
+    if len(improved.split()) < max(20, len(original.split()) // 3):
+        return None
+    changes = []
+    for item in data.get("changes") or []:
+        if not isinstance(item, dict):
+            continue
+        before, after = str(item.get("from") or "").strip(), str(item.get("to") or "").strip()
+        if before and after and before != after:
+            changes.append({"from": before, "to": after, "why_uz": str(item.get("why_uz") or "").strip()})
+    return {"improved": improved, "changes": changes[:IMPROVE_MAX_CHANGES]}

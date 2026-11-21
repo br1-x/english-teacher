@@ -46,6 +46,7 @@ from database import get_session
 from deps import get_current_user
 from models import User, WritingSubmission
 from schemas import (
+    WritingImproveResponse,
     WritingSubmissionDetail,
     WritingSubmissionOut,
     WritingSubmitRequest,
@@ -86,6 +87,12 @@ def _bands_from_row(row: WritingSubmission) -> dict[str, float | None]:
     return {
         key: getattr(row, column) for key, column in writing.CRITERIA_COLUMNS.items()
     }
+
+
+def _criteria_or_none(row: WritingSubmission) -> dict[str, float | None] | None:
+    """Mezonlar ajratilmagan eski yozuvlar uchun None."""
+    criteria = _bands_from_row(row)
+    return criteria if any(v is not None for v in criteria.values()) else None
 
 
 async def _chat(system: str, prompt: str, temperature: float) -> str:
@@ -265,6 +272,7 @@ async def writing_submissions(
             title=_submission_title(row.prompt),
             word_count=row.word_count,
             band_estimate=row.band_estimate,
+            criteria=_criteria_or_none(row),
             created_at=str(row.created_at),
         )
         for row in rows
@@ -310,3 +318,26 @@ async def writing_submission(
         criteria_labels=writing.criteria_labels(),
         created_at=str(row.created_at),
     )
+
+
+@router.post(
+    "/submissions/{submission_id}/improve",
+    response_model=WritingImproveResponse,
+    summary="Saqlangan ishning yaxshilangan varianti",
+)
+async def writing_improve(
+    submission_id: int,
+    user: User = Depends(get_current_user),
+    session: AsyncSession = Depends(get_session),
+) -> WritingImproveResponse:
+    """O'quvchining o'z matni bir band yuqoriroq darajada qayta yoziladi (saqlanmaydi)."""
+    row = await get_writing_submission(session, submission_id=submission_id, user_id=user.id)
+    if row is None:
+        raise HTTPException(status_code=404, detail="Bunday yozma ish topilmadi.")
+    system, prompt = writing.build_improve_prompt(
+        prompt=row.prompt, body=row.body, task_type=row.task_type, target_band=user.target_band,
+    )
+    parsed = writing.parse_improved(await _chat(system, prompt, FEEDBACK_TEMPERATURE), row.body)
+    if parsed is None:
+        raise HTTPException(status_code=502, detail="Yaxshilangan variant tayyorlanmadi. Qayta urinib koʻring.")
+    return WritingImproveResponse(id=row.id, **parsed)

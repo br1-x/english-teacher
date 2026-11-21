@@ -762,7 +762,25 @@ class WritingSubmissionOut(BaseModel):
     title: str = Field(description="Vazifa matnining boshi yoki '(vazifasiz)'.")
     word_count: int
     band_estimate: float | None = None
+    # Mezon kaliti -> band; tarix grafigida mezonlar chizig'i uchun.
+    criteria: dict[str, float | None] | None = None
     created_at: str
+
+
+class WritingImproveChange(BaseModel):
+    from_text: str = Field(alias="from")
+    to: str
+    why_uz: str = ""
+
+    model_config = {"populate_by_name": True}
+
+
+class WritingImproveResponse(BaseModel):
+    """Saqlangan ishning yaxshilangan varianti (saqlanmaydi, har safar so'raladi)."""
+
+    id: int
+    improved: str
+    changes: list[WritingImproveChange]
 
 
 class WritingSubmissionDetail(BaseModel):

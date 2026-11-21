@@ -60,6 +60,7 @@ import { formatDateTime as formatDate } from '../../lib/date.ts'
 import { MessageText } from '../chat/MessageText.tsx'
 import { VocabularySuggestions } from '../vocabulary/VocabularySuggestions.tsx'
 import { FeedbackReport } from './FeedbackReport.tsx'
+import { ImprovedVersion, WritingTrendChart } from './WritingHistoryParts.tsx'
 
 const DIFFICULTIES: Array<{ value: Difficulty; label: string }> = [
   { value: 'A2', label: 'A2' },
@@ -473,62 +474,11 @@ function CriteriaTable({
   )
 }
 
-function BandProgressChart({
-  entries,
-}: {
-  entries: Array<{ band_estimate: number | null; task_type: string }>
-}) {
-  const points = [...entries]
-    .reverse()
-    .filter((e): e is { band_estimate: number; task_type: string } => e.band_estimate !== null)
-  if (points.length < 2) return null
-
-  const W = 400, H = 96
-  const PL = 22, PR = 22, PT = 8, PB = 4
-  const cw = W - PL - PR
-  const ch = H - PT - PB
-
-  function px(i: number) { return PL + (i / (points.length - 1)) * cw }
-  function py(b: number) { return PT + ch * (1 - b / 9) }
-
-  const linePath = points
-    .map((p, i) => `${i === 0 ? 'M' : 'L'}${px(i).toFixed(1)},${py(p.band_estimate).toFixed(1)}`)
-    .join(' ')
-
-  return (
-    <div className="mt-5 space-y-1.5">
-      <p className="text-xs font-medium text-mist-500">Band dinamikasi</p>
-      <div className="overflow-hidden rounded-xl border border-line/10 bg-ink-950/20 p-3">
-        <svg viewBox={`0 0 ${W} ${H}`} className="w-full" style={{ height: 80 }} aria-hidden="true">
-          {[0, 3, 6, 9].map((b) => (
-            <line key={b} x1={PL} y1={py(b)} x2={W - PR} y2={py(b)} stroke="rgba(255,255,255,0.05)" strokeWidth="1" />
-          ))}
-          <line x1={PL} y1={py(7)} x2={W - PR} y2={py(7)} stroke="rgba(100,210,120,0.3)" strokeWidth="1" strokeDasharray="4 3" />
-          <path d={linePath} fill="none" stroke="rgba(130,170,255,0.6)" strokeWidth="1.75" strokeLinejoin="round" strokeLinecap="round" />
-          {points.map((p, i) => (
-            <circle
-              key={i}
-              cx={px(i)}
-              cy={py(p.band_estimate)}
-              r={3}
-              fill={p.band_estimate >= 7 ? 'rgba(80,210,100,0.9)' : p.band_estimate >= 5.5 ? 'rgba(230,160,45,0.9)' : 'rgba(230,80,70,0.9)'}
-            />
-          ))}
-          {[0, 6, 9].map((b) => (
-            <text key={b} x={PL - 3} y={py(b) + 3} textAnchor="end" fontSize="7" fill="rgba(255,255,255,0.3)">{b}</text>
-          ))}
-          <text x={W - PR + 2} y={py(7) + 3} fontSize="7" fill="rgba(100,210,120,0.5)">7</text>
-        </svg>
-      </div>
-    </div>
-  )
-}
-
 function HistoryTab({ reloadKey }: { reloadKey: number }) {
   const [selectedId, setSelectedId] = useState<number | null>(null)
 
   const list = useAsync(
-    () => api.writing.submissions(20),
+    () => api.writing.submissions(50),
     [reloadKey],
   )
 
@@ -545,9 +495,7 @@ function HistoryTab({ reloadKey }: { reloadKey: number }) {
           subtitle="Har bir tekshirilgan ish saqlanadi — band o'sishini kuzatish mumkin."
         />
 
-        {list.state.kind === 'ready' && list.state.data.length >= 2 && (
-          <BandProgressChart entries={list.state.data} />
-        )}
+        {list.state.kind === 'ready' && <WritingTrendChart entries={list.state.data} />}
 
         {list.state.kind === 'loading' && (
           <p className="mt-4 text-sm text-mist-500">Yuklanmoqda…</p>
@@ -671,6 +619,8 @@ function HistoryTab({ reloadKey }: { reloadKey: number }) {
                   Bu ish mezonlar jadvali qo'shilishidan oldin saqlangan.
                 </p>
               )}
+
+              <ImprovedVersion id={detail.state.data.id} body={detail.state.data.body} />
             </div>
           )}
         </Panel>
