@@ -27,7 +27,7 @@
 
 .gp-track { position: relative; display: flex; flex-direction: column; align-items: center; gap: 22px; padding: 34px 0 26px; }
 .gp-step { position: relative; display: flex; justify-content: center; width: 100%; }
-.gp-step[data-current] { margin-top: 34px; }
+.gp-step[data-current] { margin-top: 46px; }
 .gp-node {
   --node: var(--unit); --node-dark: var(--unit-dark);
   position: relative; display: grid; place-items: center; width: 74px; height: 68px; border-radius: 50%;

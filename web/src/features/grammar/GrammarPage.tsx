@@ -9,6 +9,7 @@ import { IconArrowLeft } from '../../components/icons.tsx'
 import { useAsync } from '../../hooks/useAsync.ts'
 import { ActiveLesson } from './ActiveLesson.tsx'
 import { GrammarPath } from './GrammarPath.tsx'
+import { Mascot } from '../../components/mascot/Mascot.tsx'
 import { HandbookList } from './HandbookPage.tsx'
 import { loadHandbook } from './handbook.ts'
 
@@ -159,6 +160,7 @@ function Course({ initial }: { initial: GrammarCurriculum }) {
           <h1 className="mt-1 text-2xl font-black text-mist-50 sm:text-3xl">{next ? next.title : 'Barcha mavzular yakunlangan!'}</h1>
           <p className="mt-1 text-sm font-semibold text-mist-400">{next ? `${next.level} · ${LEVEL_NAMES[next.level]}` : 'Ajoyib natija — istalgan darsni takrorlang.'}</p>
         </div>
+        <Mascot mood={next ? 'wave' : 'celebrate'} size={84} className="shrink-0" />
       </div>
       <div className="mt-4 flex flex-wrap gap-2 text-sm font-extrabold">
         <span className="rounded-full bg-mist-50/8 px-3 py-1.5 text-mist-100">🎯 {course.level} daraja</span>
@@ -172,6 +174,6 @@ function Course({ initial }: { initial: GrammarCurriculum }) {
       <Link to="/grammar-test"><span aria-hidden="true">📝</span>Grammar test</Link>
       <Link to="/mistakes"><span aria-hidden="true">🧠</span>Xatolar daftari</Link>
     </nav>
-    <GrammarPath course={course} nextId={next?.id ?? null} onOpen={open} />
+    <GrammarPath course={course} nextId={next?.id ?? null} onOpen={open} mascot={<Mascot mood="happy" size={64} />} />
   </div>
 }
