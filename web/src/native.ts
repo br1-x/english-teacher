@@ -3,22 +3,24 @@ import comboSound from './assets/sounds/combo.wav'
 import correctSound from './assets/sounds/correct.wav'
 import levelupSound from './assets/sounds/levelup.wav'
 import wrongSound from './assets/sounds/wrong.wav'
-import { authFetch } from './api/auth-fetch.ts'
+import { apiUrl, authFetch } from './api/auth-fetch.ts'
 
 export const isNative = Capacitor.isNativePlatform()
 
 type Listener = (online: boolean) => void
 const listeners = new Set<Listener>()
-let online = typeof navigator === 'undefined' ? true : navigator.onLine
-let serverReachable = true
+// Only real server answers decide connectivity: navigator.onLine and the Network plugin
+// misreport on some Android WebViews (VPN, proxy, cold start), so they merely trigger a probe.
+let reachable = true
+let probeTimer: ReturnType<typeof setTimeout> | undefined
+let probing: Promise<void> | null = null
 
 function emit() {
-  const value = online && serverReachable
-  listeners.forEach(fn => fn(value))
+  listeners.forEach(fn => fn(reachable))
 }
 
 export function isOnline() {
-  return online && serverReachable
+  return reachable
 }
 
 export function onConnectivity(fn: Listener) {
@@ -26,18 +28,37 @@ export function onConnectivity(fn: Listener) {
   return () => { listeners.delete(fn) }
 }
 
-/** authFetch reports whether the backend answered, so a dead server also shows the banner. */
-export function reportServerReachable(reachable: boolean) {
-  if (serverReachable === reachable) return
-  serverReachable = reachable
+function setReachable(value: boolean) {
+  if (!value) scheduleProbe()
+  if (reachable === value) return
+  reachable = value
+  if (value) clearTimeout(probeTimer)
   emit()
 }
 
-function setOnline(value: boolean) {
-  if (online === value) return
-  online = value
-  if (value) serverReachable = true
-  emit()
+/** authFetch reports whether the backend answered, so a dead server also shows the banner. */
+export function reportServerReachable(value: boolean) {
+  setReachable(value)
+}
+
+/** Asks the backend directly; safe to call often, concurrent calls share one request. */
+export function probeConnectivity(): Promise<void> {
+  probing ??= (async () => {
+    try {
+      const response = await fetch(apiUrl('/api/live'), { cache: 'no-store', credentials: 'omit' })
+      setReachable(response.status < 502)
+    } catch {
+      setReachable(false)
+    } finally {
+      probing = null
+    }
+  })()
+  return probing
+}
+
+function scheduleProbe() {
+  clearTimeout(probeTimer)
+  probeTimer = setTimeout(() => { void probeConnectivity() }, 8000)
 }
 
 async function initNative() {
@@ -51,7 +72,7 @@ async function initNative() {
   await App.addListener('appUrlOpen', ({ url }) => { openDeepLink(url) })
   const launch = await App.getLaunchUrl()
   if (launch?.url) openDeepLink(launch.url)
-  await App.addListener('resume', () => { void refreshSmartReminder() })
+  await App.addListener('resume', () => { void refreshSmartReminder(); void probeConnectivity() })
 
   const { LocalNotifications } = await import('@capacitor/local-notifications')
   await LocalNotifications.addListener('localNotificationActionPerformed', action => {
@@ -76,9 +97,7 @@ async function initNative() {
   await paintStatusBar()
   window.addEventListener('selfeng-theme-change', () => { void paintStatusBar() })
 
-  const status = await Network.getStatus()
-  setOnline(status.connected)
-  await Network.addListener('networkStatusChange', s => setOnline(s.connected))
+  await Network.addListener('networkStatusChange', () => { void probeConnectivity() })
 
   await SplashScreen.hide({ fadeOutDuration: 250 })
   void refreshSmartReminder()
@@ -92,9 +111,14 @@ function registerServiceWorker() {
 }
 
 export function bootPlatform() {
-  window.addEventListener('online', () => setOnline(true))
-  window.addEventListener('offline', () => setOnline(false))
-  if (isNative) void initNative().catch(() => { /* plugins missing in a stale build */ })
+  window.addEventListener('online', () => { void probeConnectivity() })
+  window.addEventListener('offline', () => { void probeConnectivity() })
+  if (isNative) {
+    void initNative()
+      .catch(() => { /* plugins missing in a stale build */ })
+      // launchAutoHide is off, so the splash must close even if a plugin call failed.
+      .finally(() => { void import('@capacitor/splash-screen').then(m => m.SplashScreen.hide()).catch(() => {}) })
+  }
   else registerServiceWorker()
 }
 

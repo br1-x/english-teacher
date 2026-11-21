@@ -24,7 +24,6 @@ export async function authFetch(input: RequestInfo | URL, init: RequestInit = {}
   headers.set('X-SelfENG-Request', '1')
   // The native app bundles its assets, so API calls need the absolute backend origin.
   const url = typeof input === 'string' && input.startsWith('/') && API_BASE ? API_BASE + input : input
-  if (typeof navigator !== 'undefined' && navigator.onLine === false) throw new NetworkError(true)
   let response: Response
   try {
     response = await fetch(url, { ...init, headers, credentials: API_BASE ? 'include' : 'same-origin' })
