@@ -726,15 +726,38 @@ export interface GrammarLesson {
     signal_words?: string[]
     compare?: { topic: string; explanation_uz: string; examples: { en: string; uz: string }[] }
     ielts_tip_uz?: string
+    /* drills v1: optional Duolingo-style practice; absent until generated */
+    drills?: GrammarDrill[]
   } | null
   teaching_version?: number
+  drills_version?: number
   progress: GrammarPracticeProgress
   practice_feedback: Record<string, GrammarPracticeFeedback>
+  /** Latest result per drill id, for resuming a lesson. */
+  drill_feedback?: Record<string, GrammarDrillFeedback>
   application_feedback?: GrammarApplicationFeedback | null
 }
-export interface GrammarPracticeProgress { discovery: boolean; guided: Record<string, boolean>; application: boolean }
+export interface GrammarPracticeProgress {
+  discovery: boolean; guided: Record<string, boolean>; application: boolean
+  /** Drill id -> solved. Drills are optional and never gate mastery. */
+  drills_done?: Record<string, boolean>
+}
+export type GrammarDrill =
+  | { id: number; kind: 'choose'; prompt_uz: string; options: string[] }
+  | { id: number; kind: 'order'; translation_uz: string; tokens: string[] }
+  | { id: number; kind: 'gap'; sentence: string; hint?: string }
+export interface GrammarDrillFeedback {
+  correct: boolean; given: string; answer: string; explanation_uz: string
+  /** order drills: indexes (in the learner's token order) that are misplaced or wrong. */
+  wrong_positions?: number[]
+}
+export interface GrammarSentenceIssue { text: string; fix: string; explanation_uz: string }
 export interface GrammarPracticeFeedback { correct: boolean; given: string; answer: string; explanation_uz: string; progress?: GrammarPracticeProgress }
-export interface GrammarApplicationFeedback { correct: boolean; sentence: string; feedback_uz: string; improved_sentence: string; progress?: GrammarPracticeProgress }
+export interface GrammarApplicationFeedback {
+  correct: boolean; sentence: string; feedback_uz: string; improved_sentence: string; progress?: GrammarPracticeProgress
+  /** Wrong parts of the learner's sentence (exact substrings), with fixes. */
+  issues?: GrammarSentenceIssue[]
+}
 export interface TutorSuggestion {
   id: string; skill: string; title: string; reason: string; prompt: string
 }
@@ -881,6 +904,7 @@ export const api = {
 
   grammar: {
     practice: (topicId: string, body: { attempt_id: string; stage: 'discovery' | 'guided'; question_id: number; answer: string }) => post<GrammarPracticeFeedback & { progress: GrammarPracticeProgress }>(`/api/grammar/${topicId}/practice`, body),
+    drill: (topicId: string, body: { attempt_id: string; drill_id: number; answer: string }) => post<GrammarDrillFeedback & { progress: GrammarPracticeProgress }>(`/api/grammar/${topicId}/drill`, body),
     apply: (topicId: string, body: { attempt_id: string; sentence: string }) => post<GrammarApplicationFeedback & { progress: GrammarPracticeProgress }>(`/api/grammar/${topicId}/apply`, body),
     curriculum: () => get<GrammarCurriculum>('/api/grammar/curriculum'),
     lesson: (topicId: string, refresh = false) => post<GrammarLesson>(`/api/grammar/${topicId}/lesson`, { refresh }),
