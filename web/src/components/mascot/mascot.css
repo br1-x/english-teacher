@@ -1,15 +1,59 @@
-.mascot-body { transform-origin: 60px 114px; animation: mascot-bob 3.2s ease-in-out infinite; }
-.mascot-celebrate .mascot-body { animation: mascot-jump 0.9s ease-in-out infinite; }
-.mascot-blink { transform-origin: 60px 60px; animation: mascot-blink 4.6s infinite; }
-.mascot-wave { transform-origin: 96px 86px; animation: mascot-wave 1.2s ease-in-out infinite; }
+.mascot { overflow: visible; }
+.mascot-body { transform-origin: 60px 114px; transform-box: view-box; }
+.mascot-anim-idle { animation: mascot-bob 3.2s ease-in-out infinite; }
+.mascot-anim-bounce { animation: mascot-bounce 1.1s ease-in-out infinite; }
+.mascot-anim-jump { animation: mascot-jump .9s ease-in-out infinite; }
+.mascot-anim-wiggle { animation: mascot-wiggle 1.4s ease-in-out infinite; }
+.mascot-anim-float { animation: mascot-float 3.6s ease-in-out infinite; }
+.mascot-anim-spin { transform-origin: 60px 68px; animation: mascot-spin 3.2s cubic-bezier(.5,0,.3,1) infinite; }
+.mascot-anim-shake { animation: mascot-shake 1.8s ease-in-out infinite; }
+.mascot-anim-none { animation: none; }
+.mascot-blink { transform-origin: 60px 60px; transform-box: view-box; animation: mascot-blink 4.6s infinite; }
+
+.mascot-wave { transform-origin: 98px 82px; transform-box: view-box; animation: mascot-wave 1.2s ease-in-out infinite; }
+.mascot-nudge { animation: mascot-nudge 1s ease-in-out infinite; }
+.mascot-scribble { transform-origin: 100px 100px; transform-box: view-box; animation: mascot-scribble .5s ease-in-out infinite alternate; }
+.mascot-clap { transform-origin: 60px 86px; transform-box: view-box; animation: mascot-clap .45s ease-in-out infinite alternate; }
+.mascot-swing { transform-origin: 60px 84px; transform-box: view-box; animation: mascot-swing .5s ease-in-out infinite alternate; }
+.mascot-leaf { transform-origin: 62px 18px; transform-box: view-box; animation: mascot-wiggle .8s ease-in-out infinite; }
 .mascot-zzz { animation: mascot-zzz 2.4s ease-in-out infinite; }
-.mascot-sparkle { animation: mascot-twinkle 1.1s ease-in-out infinite; }
+.mascot-delay { animation-delay: .8s; }
+.mascot-sparkle, .mascot-shine { animation: mascot-twinkle 1.1s ease-in-out infinite; }
+.mascot-pulse { transform-origin: 60px 60px; transform-box: view-box; animation: mascot-pulse 1.1s ease-in-out infinite; }
+.mascot-flicker { transform-origin: 60px 100px; transform-box: view-box; animation: mascot-flicker .7s ease-in-out infinite alternate; }
+.mascot-speed { animation: mascot-speed .6s linear infinite; }
+.mascot-notes { animation: mascot-notes 1.6s ease-in-out infinite; }
+.mascot-glow { animation: mascot-twinkle 1.6s ease-in-out infinite; }
+.mascot-wobble { transform-origin: 110px 20px; transform-box: view-box; animation: mascot-wiggle 1.2s ease-in-out infinite; }
+.mascot-pop { transform-origin: 110px 22px; transform-box: view-box; animation: mascot-pop 1.8s ease-in-out infinite; }
+.mascot-rise { animation: mascot-rise 2.2s ease-in-out infinite; }
+.mascot-confetti { animation: mascot-confetti 1.4s ease-in-out infinite; }
+.mascot-drip { animation: mascot-drip 1.8s ease-in-out infinite; }
+
 @keyframes mascot-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
-@keyframes mascot-jump { 0%, 100% { transform: translateY(0) scale(1, 1); } 40% { transform: translateY(-8px) scale(.97, 1.03); } 70% { transform: translateY(0) scale(1.04, .96); } }
+@keyframes mascot-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes mascot-jump { 0%, 100% { transform: translateY(0) scale(1, 1); } 40% { transform: translateY(-10px) scale(.97, 1.03); } 70% { transform: translateY(0) scale(1.05, .95); } }
+@keyframes mascot-wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+@keyframes mascot-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes mascot-spin { 0%, 70% { transform: rotate(0); } 100% { transform: rotate(360deg); } }
+@keyframes mascot-shake { 0%, 60%, 100% { transform: translateX(0); } 65%, 75%, 85% { transform: translateX(-3px); } 70%, 80%, 90% { transform: translateX(3px); } }
 @keyframes mascot-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
 @keyframes mascot-wave { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-18deg); } }
+@keyframes mascot-nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
+@keyframes mascot-scribble { from { transform: rotate(-5deg); } to { transform: rotate(6deg); } }
+@keyframes mascot-clap { from { transform: scaleX(1); } to { transform: scaleX(.9); } }
+@keyframes mascot-swing { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
 @keyframes mascot-zzz { 0%, 100% { opacity: .3; transform: translateY(2px); } 50% { opacity: 1; transform: translateY(-4px); } }
-@keyframes mascot-twinkle { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
+@keyframes mascot-twinkle { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+@keyframes mascot-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+@keyframes mascot-flicker { from { transform: scale(1, 1); } to { transform: scale(1.04, .96); } }
+@keyframes mascot-speed { from { transform: translateX(6px); opacity: 1; } to { transform: translateX(-8px); opacity: .2; } }
+@keyframes mascot-notes { 0%, 100% { transform: translateY(0); opacity: 1; } 50% { transform: translateY(-6px); opacity: .6; } }
+@keyframes mascot-pop { 0%, 70%, 100% { transform: scale(1); } 80% { transform: scale(1.3); } }
+@keyframes mascot-rise { 0% { transform: translateY(4px); opacity: .3; } 50% { opacity: 1; } 100% { transform: translateY(-8px); opacity: .3; } }
+@keyframes mascot-confetti { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+@keyframes mascot-drip { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+
 .mascot-bubble.bubble-left::before {
   content: ''; position: absolute; left: -9px; bottom: 18px; width: 14px; height: 14px;
   background: inherit; border-left: inherit; border-bottom: inherit; transform: rotate(45deg); border-radius: 0 0 0 3px;
@@ -18,6 +62,25 @@
   content: ''; position: absolute; top: -9px; left: calc(50% - 7px); width: 14px; height: 14px;
   background: inherit; border-left: inherit; border-top: inherit; transform: rotate(45deg); border-radius: 3px 0 0 0;
 }
+/* Thought: rounded cloud with trailing dots instead of a pointer. */
+.mascot-bubble.bubble-thought { border-radius: 1.75rem; border-style: dashed; }
+.mascot-bubble.bubble-thought::before {
+  transform: none; width: 10px; height: 10px; border: 2px solid var(--surface-border, rgba(127,127,127,.3)); border-radius: 999px;
+  background: inherit;
+}
+.mascot-bubble.bubble-thought.bubble-left::before { left: -16px; bottom: 10px; }
+.mascot-bubble.bubble-thought::after {
+  content: ''; position: absolute; width: 6px; height: 6px; border-radius: 999px; background: var(--color-mist-500, #8a9);
+  opacity: .5;
+}
+.mascot-bubble.bubble-thought.bubble-left::after { left: -26px; bottom: 4px; }
+.mascot-bubble.bubble-thought.bubble-up::after { top: -20px; left: calc(50% - 3px); }
+/* Shout: bold accent border, slight tilt, punchy text. */
+.mascot-bubble.bubble-shout {
+  border-width: 3px; border-color: var(--section-accent, #58cc5a); font-weight: 800; transform: rotate(-1.5deg);
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--section-accent, #58cc5a) 55%, transparent);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .mascot-body, .mascot-blink, .mascot-wave, .mascot-zzz, .mascot-sparkle { animation: none !important; }
+  .mascot *, .mascot { animation: none !important; }
 }
