@@ -8,9 +8,9 @@ import { FeedbackHost } from './feedback.tsx'
 import { MilestoneWatcher } from './MilestoneWatcher.tsx'
 
 function backRoute(pathname: string): { path: string; label: string } | null {
-  const guide = pathname.match(/^\/learn\/(listening|writing)(\/[^/]+)?\/?$/)
+  const guide = pathname.match(/^\/learn\/(listening|reading|writing)(\/[^/]+)?\/?$/)
   if (guide) return guide[2]
-    ? { path: `/learn/${guide[1]}`, label: guide[1] === 'listening' ? 'Listening' : 'Writing' }
+    ? { path: `/learn/${guide[1]}`, label: ({ listening: 'Listening', reading: 'Reading', writing: 'Writing' } as Record<string, string>)[guide[1]!]! }
     : { path: '/learn', label: 'O‘rganish' }
   if (['/grammar', '/vocabulary', '/tutor'].some(p => pathname === p || pathname.startsWith(p + '/')))
     return { path: '/learn', label: 'O‘rganish' }

@@ -37,7 +37,7 @@ export interface GuideSection {
 }
 
 export interface Guide {
-  id: "listening" | "writing"
+  id: "listening" | "reading" | "writing"
   title: string
   eyebrow: string
   intro: string

@@ -146,6 +146,15 @@ export const LISTENING_GUIDE: Guide = {
           ],
         },
         {
+          title: "Paraphrase misollari",
+          text: "Section 3 da savoldagi fikr audioda boshqa soʼzlar bilan aytiladi:",
+          examples: [
+            { en: "Q: The tutor thinks the topic is too broad. → Audio: You might want to narrow it down a bit.", uz: "too broad → narrow it down: tutor mavzuni toraytirishni maslahat beryapti.", speak: "You might want to narrow it down a bit." },
+            { en: "Q: The questionnaire was poorly designed. → Audio: Some of the questions were really confusing.", uz: "poorly designed → confusing questions.", speak: "Some of the questions were really confusing." },
+          ],
+          note: "Batafsil: «Sinonim va paraphrase» boʼlimi.",
+        },
+        {
           title: "Maslahatlar",
           tone: "tip",
           items: [
@@ -195,6 +204,15 @@ export const LISTENING_GUIDE: Guide = {
           ],
         },
         {
+          title: "Paraphrase misollari",
+          text: "Note completion'da boʼshliq atrofidagi soʼzlar audioda sinonim bilan aytiladi:",
+          examples: [
+            { en: "Notes: The species is threatened by ____. → Audio: The biggest danger these birds face is habitat loss.", uz: "threatened by → the biggest danger. Javob: habitat loss.", speak: "The biggest danger these birds face is habitat loss." },
+            { en: "Notes: The method was first used in ____. → Audio: This technique was originally developed in Japan.", uz: "first used → originally developed. Javob: Japan.", speak: "This technique was originally developed in Japan." },
+          ],
+          note: "Batafsil: «Sinonim va paraphrase» boʼlimi.",
+        },
+        {
           title: "Maslahatlar",
           tone: "tip",
           items: [
@@ -213,6 +231,179 @@ export const LISTENING_GUIDE: Guide = {
     },
   ],
   extras: [
+    {
+      id: "analysis",
+      label: "Savolni tahlil qilish",
+      eyebrow: "Audio boshlanishidan oldin",
+      summary: "Javobni eshitishdan oldin topishga tayyorlanish: koʼrsatma, kalit soʼzlar, javob turi va sinonimlarni oldindan taxmin qilish.",
+      accent: "violet",
+      facts: [
+        { label: "Tayyorgarlik", value: "Har section oldidan ≈ 30 soniya" },
+        { label: "Tekshirish", value: "Section oxirida ≈ 30 soniya" },
+        { label: "Qoida", value: "Oʼqing → belgilang → taxmin qiling" },
+      ],
+      blocks: [
+        {
+          title: "5 qadamlik tahlil",
+          items: [
+            "1. Koʼrsatmani oʼqing: «NO MORE THAN TWO WORDS AND/OR A NUMBER», «Choose TWO letters». Soʼz chegarasini belgilab qoʼying.",
+            "2. Sarlavha va mavzuni oʼqing: kim gapiradi, qayerda, nima haqida? Bu kontekstni oldindan beradi.",
+            "3. Har savoldagi kalit soʼzlarni belgilang (highlight): ism, sana, joy, raqam va asosiy fikr soʼzlari.",
+            "4. Javob turini taxmin qiling: ism? raqam? sana? noun yoki verb? birlik yoki koʼplik?",
+            "5. Fikr soʼzlarining sinonimini oʼylab qoʼying: audioda aynan oʼsha soʼz kamdan-kam aytiladi.",
+          ],
+        },
+        {
+          title: "Javob turini taxmin qilish",
+          text: "Boʼshliq oldi va keyingi soʼzlar javobning grammatik turini aytib beradi:",
+          examples: [
+            { en: "The hotel is located near the ____.", uz: "«the» dan keyin noun keladi (joy nomi): station, beach, river." },
+            { en: "Cost per person: £____", uz: "£ belgisi bor, demak javob raqam (narx): 45, 12.50." },
+            { en: "Students must ____ their forms by Friday.", uz: "«must» dan keyin feʼl asosiy shaklda: submit, return." },
+            { en: "The museum is closed on ____.", uz: "Kun yoki sana: Mondays, 25 December." },
+            { en: "The main problem was the lack of ____.", uz: "«of» dan keyin noun, koʼpincha sanalmaydigan: funding, space, time." },
+          ],
+        },
+        {
+          title: "Qaysi soʼzni belgilash kerak?",
+          text: "Ikki xil kalit soʼz bor. Audioda oʼzgarmaydigan soʼzlar (ism, raqam, sana, joy nomi) sizga «hozir shu savol» deb signal beradi. Fikr soʼzlari (cheap, popular, problem) esa paraphrase qilinadi, ularning sinonimini kuting.",
+          note: "Listening mashqida savol matnini bosib turing va suring: kalit soʼzlar sariq rangda belgilanadi.",
+        },
+        {
+          title: "Audio paytida",
+          tone: "tip",
+          items: [
+            "Savollar tartib bilan keladi, shuning uchun bir vaqtda 2 savolni kuzating: hozirgi va keyingisi.",
+            "Javobni eshitgan zahoti qisqa yozing, toʼliq va toza yozishni tekshirish vaqtiga qoldiring.",
+            "Spiker «but», «actually», «sorry», «in fact» desa, javob oʼzgaryapti: diqqat qiling.",
+            "Bitta javobni oʼtkazib yuborsangiz, keyingi savolning kalit soʼzini qidiring, orqaga qaytmang.",
+          ],
+        },
+        {
+          title: "Oxirgi 30 soniya",
+          items: [
+            "Spelling va koʼplik (-s) ni tekshiring.",
+            "Soʼz chegarasini tekshiring: «TWO WORDS» boʼlsa, 3 ta soʼz xato hisoblanadi.",
+            "Javob gap ichiga grammatik jihatdan mos tushishini tekshiring.",
+            "Boʼsh qoldirmang: notoʼgʼri javob uchun ball olinmaydi, taxmin esa ball olib kelishi mumkin.",
+          ],
+        },
+      ],
+      prompts: [
+        "Savolni 30 soniyada qanday tahlil qilaman?",
+        "Gap-fill da javob turini qanday taxmin qilaman?",
+        "Qaysi soʼzlarni highlight qilish kerak?",
+      ],
+    },
+    {
+      id: "paraphrase",
+      label: "Sinonim va paraphrase",
+      eyebrow: "Section 3 · Section 4",
+      summary: "Savoldagi soʼz audioda boshqa soʼz bilan aytiladi. Section 3 va 4 da eng koʼp ball shu yerda yoʼqotiladi.",
+      accent: "sky",
+      facts: [
+        { label: "Eng koʼp", value: "Section 3 va 4" },
+        { label: "Savol turlari", value: "MCQ, matching, summary" },
+        { label: "Qoida", value: "Maʼno bir xil, soʼz boshqa" },
+      ],
+      blocks: [
+        {
+          title: "Paraphrase nima?",
+          text: "Savol qogʼozidagi gap audioda boshqa soʼzlar bilan aytiladi: sinonim, boshqa soʼz turkumi (noun ↔ verb), inkor orqali yoki butun gapni qayta tuzib. Section 1 da javob deyarli aynan eshitiladi, Section 3–4 da esa deyarli har doim paraphrase boʼladi.",
+          examples: [
+            { en: "Q: The course is too expensive. → Audio: I just can't afford the fees.", uz: "expensive → can't afford: gap butunlay qayta tuzilgan.", speak: "I just can't afford the fees." },
+            { en: "Q: Numbers have increased. → Audio: There's been a significant rise.", uz: "increase (verb) → rise (noun): soʼz turkumi oʼzgardi.", speak: "There's been a significant rise." },
+            { en: "Q: It is not difficult. → Audio: It's fairly straightforward.", uz: "not difficult → straightforward: inkor oʼrniga sinonim.", speak: "It's fairly straightforward." },
+          ],
+        },
+        {
+          title: "Koʼp uchraydigan sinonimlar",
+          table: {
+            head: ["Savolda", "Audioda", "Maʼnosi"],
+            rows: [
+              ["important", "crucial, vital, essential, key", "muhim"],
+              ["problem", "issue, difficulty, drawback, challenge", "muammo"],
+              ["advantage", "benefit, upside, plus", "afzallik"],
+              ["increase", "rise, grow, go up, climb", "oshish"],
+              ["decrease", "fall, drop, decline, go down", "kamayish"],
+              ["cheap", "inexpensive, affordable, low-cost", "arzon"],
+              ["expensive", "costly, pricey, can't afford", "qimmat"],
+              ["difficult", "challenging, tough, demanding", "qiyin"],
+              ["easy", "straightforward, simple, manageable", "oson"],
+              ["help", "assist, support, aid", "yordam bermoq"],
+              ["show", "demonstrate, illustrate, reveal", "koʼrsatmoq"],
+              ["use", "employ, utilise, make use of", "foydalanmoq"],
+              ["change", "alter, modify, adapt", "oʼzgartirmoq"],
+              ["enough", "sufficient, adequate", "yetarli"],
+              ["about (raqam)", "approximately, roughly, around", "taxminan"],
+              ["start", "begin, launch, set up, commence", "boshlamoq"],
+              ["need", "require, call for", "kerak boʼlmoq"],
+              ["choose", "select, opt for, decide on", "tanlamoq"],
+              ["money", "funding, budget, finance", "pul, mablagʼ"],
+              ["old", "ancient, historic, traditional", "eski"],
+              ["new", "recent, modern, latest", "yangi"],
+              ["often", "frequently, regularly, commonly", "tez-tez"],
+            ],
+          },
+        },
+        {
+          title: "Section 4 maʼruza iboralari",
+          table: {
+            head: ["Savolda", "Audioda", "Maʼnosi"],
+            rows: [
+              ["research shows", "studies indicate, evidence suggests, findings reveal", "tadqiqot koʼrsatadi"],
+              ["because", "due to, owing to, as a result of", "sababli"],
+              ["so", "therefore, consequently, as a result", "shuning uchun"],
+              ["cause", "lead to, result in, give rise to", "sabab boʼlmoq"],
+              ["at first", "initially, originally", "dastlab"],
+              ["nowadays", "currently, at present", "hozirgi kunda"],
+              ["rare", "uncommon, scarce", "kam uchraydigan"],
+              ["harmful", "damaging, detrimental", "zararli"],
+              ["people", "individuals, the public, the population", "odamlar"],
+              ["most", "the majority of, the bulk of", "koʼpchilik"],
+            ],
+          },
+        },
+        {
+          title: "Section 3: fikr paraphrase qilinadi",
+          examples: [
+            { en: "Q: The student found the data collection boring. → Audio: Honestly, gathering all those figures was pretty tedious.", uz: "found boring → pretty tedious; data collection → gathering figures.", speak: "Honestly, gathering all those figures was pretty tedious." },
+            { en: "Q: The tutor suggests reducing the sample size. → Audio: Why not cut down the number of participants?", uz: "suggests → Why not…; reduce → cut down; sample size → number of participants.", speak: "Why not cut down the number of participants?" },
+            { en: "Q: They agree the presentation needs more visuals. → Audio: We both feel it's lacking images and charts.", uz: "needs more → lacking; visuals → images and charts.", speak: "We both feel it's lacking images and charts." },
+          ],
+        },
+        {
+          title: "Section 4: gap-fill atrofi paraphrase",
+          examples: [
+            { en: "Notes: Early settlers used the plant as a ____. → Audio: The first people to live there relied on it mainly as a medicine.", uz: "early settlers → the first people to live there; used as → relied on it as. Javob: medicine.", speak: "The first people to live there relied on it mainly as a medicine." },
+            { en: "Notes: Population fell because of ____. → Audio: The decline was largely due to pollution.", uz: "fell → decline; because of → due to. Javob: pollution.", speak: "The decline was largely due to pollution." },
+          ],
+          note: "Qoida: boʼshliq atrofidagi gap paraphrase qilinadi, lekin javob soʼzi odatda audioda aynan aytilgan shaklda yoziladi.",
+        },
+        {
+          title: "Aynan oʼsha soʼz eshitilsa, ehtiyot boʼling",
+          tone: "warn",
+          text: "Savoldagi soʼz audioda aynan takrorlansa, bu koʼpincha chalgʼituvchi variant (distractor) boʼladi. Toʼgʼri javob odatda sinonim bilan aytiladi.",
+          examples: [
+            { en: "Options: A the library · B the café · C the lab. Audio: I thought about the library, but it's always packed, so let's meet in the café.", uz: "«library» aynan aytildi, lekin rad etildi. Javob: B.", speak: "I thought about the library, but it's always packed, so let's meet in the café." },
+          ],
+        },
+        {
+          title: "Qanday mashq qilish",
+          tone: "tip",
+          items: [
+            "Har bir Listening testidan keyin transcript'ni oching va savol ↔ audio juftliklarini toping.",
+            "Yangi sinonim juftliklarini lugʼatga saqlang: transcript'da soʼzni bosing, keyin «Lugʼatga».",
+            "Haftada bitta Section 4 maʼruzasini transcript bilan tinglab, signal soʼzlarni belgilang.",
+          ],
+        },
+      ],
+      prompts: [
+        "Section 3 da paraphrase'ni qanday tanib olaman?",
+        "«Increase» soʼzining sinonimlarini misollar bilan bering",
+        "Distractor bilan toʼgʼri javobni qanday ajrataman?",
+      ],
+    },
     {
       id: "overview",
       label: "Umumiy maʼlumot",

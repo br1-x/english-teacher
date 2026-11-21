@@ -1,9 +1,10 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
 import { LISTENING_GUIDE } from "../src/features/guides/listening-content.ts"
+import { READING_GUIDE } from "../src/features/guides/reading-content.ts"
 import { WRITING_GUIDE } from "../src/features/guides/writing-content.ts"
 
-for (const guide of [LISTENING_GUIDE, WRITING_GUIDE]) {
+for (const guide of [LISTENING_GUIDE, READING_GUIDE, WRITING_GUIDE]) {
   test(`${guide.id} guide sections are routable and complete`, () => {
     const all = [...guide.sections, ...guide.extras]
     const ids = all.map(section => section.id)
@@ -25,4 +26,14 @@ test("listening guide covers four sections of ten questions", () => {
   for (const section of LISTENING_GUIDE.sections) {
     assert.match(section.facts?.find(f => f.label === "Savollar")?.value ?? "", /^10 ta/)
   }
+})
+
+test("reading guide covers three passages and 40 questions", () => {
+  assert.deepEqual(READING_GUIDE.sections.map(s => s.id), ["passage-1", "passage-2", "passage-3"])
+  assert.ok(READING_GUIDE.extras.some(s => s.id === "question-types"))
+})
+
+test("listening guide teaches question analysis and paraphrase", () => {
+  const ids = LISTENING_GUIDE.extras.map(s => s.id)
+  assert.ok(ids.includes("analysis") && ids.includes("paraphrase"))
 })

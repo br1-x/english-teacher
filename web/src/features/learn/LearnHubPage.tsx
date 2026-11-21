@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import type { ComponentType, SVGProps } from 'react'
-import { IconGrammar, IconTutor, IconVocabulary, IconArrowRight, IconListening, IconWriting } from '../../components/icons.tsx'
+import { IconGrammar, IconTutor, IconVocabulary, IconArrowRight, IconListening, IconReading, IconWriting } from '../../components/icons.tsx'
 
 interface HubItem {
   path: string
@@ -48,6 +48,15 @@ const ITEMS: HubItem[] = [
     accent: 'text-amber-300',
     glow: 'bg-amber-500/8 hover:bg-amber-500/14',
     iconBg: 'bg-amber-500/15',
+  },
+  {
+    path: '/learn/reading',
+    label: 'Reading',
+    hint: 'Passage 1–3, 11 xil savol turi, False va Not Given farqi, skimming, vaqt rejasi va ball jadvali',
+    Icon: IconReading,
+    accent: 'text-rose-300',
+    glow: 'bg-rose-500/8 hover:bg-rose-500/14',
+    iconBg: 'bg-rose-500/15',
   },
   {
     path: '/learn/writing',
