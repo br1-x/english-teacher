@@ -102,6 +102,8 @@ def test_practice_cannot_reveal_a_repeated_mastery_question(monkeypatch):
     calls = []
 
     async def chat(messages, **kwargs):
+        if 'strict English examiner' in messages[0]['content']:
+            return '{}'  # Answer-key verifier: unreadable reply means the check is skipped.
         calls.append(messages)
         return json.dumps(next(responses))
 

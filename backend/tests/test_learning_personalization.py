@@ -29,6 +29,8 @@ def teaching():
 def test_grammar_generation_requires_usable_teaching_and_repairs(monkeypatch):
     calls = []
     async def chat(messages, **kwargs):
+        if 'strict English examiner' in messages[0]['content']:
+            return '{}'  # Answer-key verifier reply that is skipped.
         calls.append(messages)
         payload = exercise()
         payload.pop('teaching')

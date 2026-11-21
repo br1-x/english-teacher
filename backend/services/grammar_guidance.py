@@ -20,7 +20,10 @@ GUIDANCE: dict[str, str] = {
         "(quickly, today, here, very); also Pronoun (olmosh: I, she, it), Preposition (predlog: in, on, at) "
         "and Conjunction (bog'lovchi: and, but, because). Use one sentence and label every word in it, "
         "e.g. 'My little sister runs quickly in the park.' Forms: one row per part of speech "
-        "(label, what it answers, examples). Mistakes: adjective used as adverb (He runs quick), "
+        "(label, what it answers, examples). An adjective can also stand after be/look (She is happy), so never "
+        "say adjectives always come with a noun. In identification questions only one option may be of the "
+        "asked type (do not offer 'outside' and 'happily' together when asking for the adverb). "
+        "Mistakes: adjective used as adverb (He runs quick), "
         "adjective with plural -s (beautifuls flowers), missing verb (She happy). "
         "Compare with: adjective vs adverb. No tense rules here."
     ),

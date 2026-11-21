@@ -75,6 +75,8 @@ def test_generator_retries_until_quality_gate_passes(monkeypatch):
     calls = []
 
     async def chat(messages, **kwargs):
+        if 'strict English examiner' in messages[0]['content']:
+            return '{}'
         calls.append(messages)
         return json.dumps(next(responses))
 
@@ -88,6 +90,8 @@ def test_guidance_reaches_the_prompt_and_quick_tests_skip_the_lesson_schema(monk
     systems = []
 
     async def chat(messages, **kwargs):
+        if 'strict English examiner' in messages[0]['content']:
+            return '{}'
         systems.append(messages[0]['content'])
         return json.dumps(payload())
 
@@ -210,3 +214,47 @@ def test_quick_test_pool_requests_questions_without_a_lesson():
     user = SimpleNamespace(id=1, level='Z9')  # Not a pool level: generated live, not stored.
     result = asyncio.run(test_pool.grammar_test(Session(), user, 5, generate))
     assert seen.get('lesson') is False and len(result['questions']) == 5
+
+
+def keyed_answers(lesson_payload, override=None):
+    answers = {f'guided-{index}': q['answer'] for index, q in enumerate(lesson_payload['teaching']['guided'], 1)}
+    answers.update({f'mastery-{index}': q['answer'] for index, q in enumerate(lesson_payload['questions'], 1)})
+    answers.update(override or {})
+    return answers
+
+
+def test_blind_key_check_sends_a_wrong_key_back_for_repair(monkeypatch):
+    verifier_replies = iter([
+        {'answers': keyed_answers(payload(), {'mastery-3': 'is'}), 'ambiguous': []},
+        {'answers': keyed_answers(payload()), 'ambiguous': []},
+    ])
+    calls = []
+
+    async def chat(messages, **kwargs):
+        if 'strict English examiner' in messages[0]['content']:
+            items = json.loads(messages[1]['content'])
+            assert all('answer' not in item for item in items.values())  # Blind: no key is sent.
+            return json.dumps(next(verifier_replies))
+        calls.append(messages)
+        return json.dumps(payload())
+
+    monkeypatch.setattr(ai_exercises.ollama, 'chat', chat)
+    lesson = asyncio.run(ai_exercises.generate_exercise('grammar', 'A1', 5, 'To be'))
+    assert len(calls) == 2 and lesson['teaching_version'] == 3
+    assert 'mastery-3' in calls[1][1]['content']
+
+
+def test_ambiguous_items_are_flagged_and_provider_errors_do_not_block(monkeypatch):
+    item = {'prompt': 'I ___ my phone, so I cannot call you.', 'options': ['lost', 'have lost'], 'answer': 'have lost'}
+
+    async def ambiguous(messages, **kwargs):
+        return json.dumps({'answers': {'mastery-1': 'have lost'}, 'ambiguous': ['mastery-1']})
+
+    monkeypatch.setattr(ai_exercises.ollama, 'chat', ambiguous)
+    assert asyncio.run(ai_exercises.verify_answer_keys({'mastery-1': item})) == ['mastery-1']
+
+    async def down(messages, **kwargs):
+        raise ai_exercises.OllamaError('429 Too Many Requests')
+
+    monkeypatch.setattr(ai_exercises.ollama, 'chat', down)
+    assert asyncio.run(ai_exercises.verify_answer_keys({'mastery-1': item})) == []
