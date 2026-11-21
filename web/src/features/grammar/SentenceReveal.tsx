@@ -11,9 +11,10 @@ export function SentenceReveal({ sentence, issues, correct }: { sentence: string
   return <div className="space-y-4">
     <p className="drill-reveal" aria-label={sentence}>
       {pieces.map((piece, i) => piece.issue !== null
-        ? <button key={i} type="button" className={`drill-word is-issue ${open === piece.issue ? 'is-open' : ''}`}
-          style={{ animationDelay: `${i * 90}ms` }} onClick={() => setOpen(piece.issue)}>{piece.text}</button>
-        : <span key={i} className="drill-word" style={{ animationDelay: `${i * 90}ms` }}>{piece.text}</span>)}
+        // Whitespace stays outside the word: inline buttons drop trailing spaces.
+        ? <span key={i}><button type="button" className={`drill-word is-issue ${open === piece.issue ? 'is-open' : ''}`}
+          style={{ animationDelay: `${i * 90}ms` }} onClick={() => setOpen(piece.issue)}>{piece.text.trimEnd()}</button>{piece.text.slice(piece.text.trimEnd().length)}</span>
+        : <span key={i}><span className="drill-word" style={{ animationDelay: `${i * 90}ms` }}>{piece.text.trimEnd()}</span>{piece.text.slice(piece.text.trimEnd().length)}</span>)}
     </p>
     {issue && <div className="drill-issue animate-rise">
       <p className="text-sm"><span className="font-semibold text-danger-400 line-through">{issue.text}</span> → <span className="font-bold text-ok-400">{issue.fix}</span></p>

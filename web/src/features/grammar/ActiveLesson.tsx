@@ -102,7 +102,7 @@ export function ActiveLesson({ lesson, onUpdate, onMastery, initialStage }: {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
   if (intro) return <LessonIntro teaching={teaching} title={lesson.title} onDone={finishIntro} />
-  const lessonPercent = Math.round(((stage === 1 ? 1 + guidedIndex / Math.max(1, teaching.guided.length) : stage === 2 && drillsOpen ? 2 + drillFraction * 0.7 : stage === 2 && progress.application ? 2.9 : stage) / 4) * 100)
+  const lessonPercent = Math.round(((stage === 1 ? 1 + guidedIndex / Math.max(1, teaching.guided.length) : stage === 2 && drillsOpen ? 2 + drillFraction * 0.7 : stage === 2 && progress.application ? 2.9 : stage === 2 && drills.length ? 2.7 : stage) / 4) * 100)
   if (finished) return <LessonFinish lesson={lesson} onMastery={onMastery} />
   return <div className="space-y-5">
     <div className="play-bar" role="progressbar" aria-label="Dars jarayoni" aria-valuenow={lessonPercent} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${Math.max(4, lessonPercent)}%` }} /></div>
@@ -134,7 +134,7 @@ export function ActiveLesson({ lesson, onUpdate, onMastery, initialStage }: {
     {error && <ErrorBox message={error} />}
     {sheet && <AnswerFeedback status={sheet.correct ? 'correct' : 'wrong'}
       title={stage === 0 && !sheet.correct ? 'Yaqin keldingiz!' : undefined}
-      detail={<>{!sheet.correct && <b className="block">Toʼgʼri javob: {sheet.answer}</b>}{sheet.explanation_uz}</>}
+      detail={<>{!sheet.correct && <b className="block">{stage === 0 ? `Toʼgʼri javob: ${sheet.answer}` : sheet.answer}</b>}{sheet.explanation_uz}</>}
       continueLabel={stage === 0 ? 'Qoidani koʼrish' : sheet.correct ? (guidedIndex < teaching.guided.length - 1 ? 'Davom etish' : 'Oʼz gapimni tuzaman') : 'Qayta urinish'}
       onContinue={continueAfterSheet} />}
     {tts.error && <p role="alert" className="text-sm text-danger-400">{tts.error}</p>}
@@ -172,10 +172,10 @@ function LessonFinish({ lesson, onMastery }: { lesson: GrammarLesson; onMastery:
     stats={[
       { label: 'Aniqlik', value: `${accuracy}%`, emoji: '🎯', color: 'var(--color-ok-400)' },
       { label: 'Mashqlar', value: `${firstTry}/${attempted}`, emoji: '✅', color: 'var(--color-brand-400)' },
-      { label: 'Sinovdan soʼng', value: `+${TOPIC_XP} XP`, emoji: '⚡', color: 'var(--color-gold-400, #f5b800)' },
+      { label: 'Mukofot', value: `+${TOPIC_XP}`, emoji: '⚡', color: 'var(--color-gold-400, #f5b800)' },
     ]}>
     {perfect && <p><span className="lesson-badge">🏅 Mukammal dars</span></p>}
-    <p className="text-sm text-mist-400">Endi 5 savollik mustaqil sinov. Uni topshirsangiz, mavzu oʼzlashtirilgan hisoblanadi.</p>
+    <p className="text-sm text-mist-400">+{TOPIC_XP} XP mustaqil sinovdan oʼtganda qoʼshiladi. Endi 5 savollik mustaqil sinov. Uni topshirsangiz, mavzu oʼzlashtirilgan hisoblanadi.</p>
     <Button className="w-full" onClick={onMastery}>Mustaqil sinovni boshlash →</Button>
   </ResultScreen>
 }

@@ -127,7 +127,7 @@ export function DrillSession({ lesson, onProgress, onDone, onPercent }: {
     <div className={`drill-mascot ${mood === 'celebrate' ? 'is-jump' : ''}`}>
       <MascotBubble mood={mood} size={84} align="left">
         <p className="text-base font-semibold leading-7 text-mist-50">{say}</p>
-        {mood === 'sad' && sheet && <p className="mt-1 text-xs text-mist-400">Belgilangan joyga qarang.</p>}
+        {mood === 'sad' && sheet && drill.kind === 'order' && shake.length > 0 && <p className="mt-1 text-xs text-mist-400">Qizil bloklarga qarang.</p>}
       </MascotBubble>
     </div>
 
@@ -144,7 +144,7 @@ export function DrillSession({ lesson, onProgress, onDone, onPercent }: {
     {error && <ErrorBox message={error} />}
     {!sheet && <Button className="w-full" disabled={!ready} loading={busy} onClick={() => void check()}>Tekshirish</Button>}
     {sheet && <AnswerFeedback status={sheet.correct ? 'correct' : 'wrong'}
-      detail={<>{!sheet.correct && <b className="block">Toʼgʼri javob: {sheet.answer}</b>}{sheet.explanation_uz}</>}
+      detail={<>{!sheet.correct && <b className="block">{sheet.answer}</b>}{sheet.explanation_uz}</>}
       onContinue={advance} />}
   </div>
 }
