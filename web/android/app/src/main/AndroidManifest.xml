@@ -29,6 +29,16 @@
                 <data android:scheme="selfeng" />
             </intent-filter>
 
+            <!-- Verified app links: duel invites open the installed app instead of the browser. -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:host="selfeng.duckdns.org" />
+                <data android:pathPrefix="/game/duel" />
+            </intent-filter>
+
             <meta-data
                 android:name="android.app.shortcuts"
                 android:resource="@xml/shortcuts" />

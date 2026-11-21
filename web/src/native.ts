@@ -133,21 +133,40 @@ const DEEP_LINKS: Record<string, string> = {
   lesson: '/vocabulary', review: '/vocabulary?view=review', game: '/game', today: '/today',
 }
 
-/** Maps an incoming app URL to an in-app route and navigates without a reload. */
-export function openDeepLink(url: string) {
+type Navigate = (path: string) => void
+let navigateInApp: Navigate | null = null
+let pendingDeepLink: string | null = null
+
+/** The router registers its navigate() so deep links change routes the React way. */
+export function setDeepLinkNavigator(navigate: Navigate | null) {
+  navigateInApp = navigate
+  if (navigate && pendingDeepLink) {
+    const target = pendingDeepLink
+    pendingDeepLink = null
+    navigate(target)
+  }
+}
+
+/** Route for an incoming app URL: shortcut names (selfeng://review) or real paths (/game/duel/ID). */
+export function deepLinkTarget(url: string): string | null {
   let path: string
   if (url.startsWith('/')) path = url
   else try {
     const parsed = new URL(url)
     path = parsed.protocol === 'https:' || parsed.protocol === 'http:'
       ? parsed.pathname + parsed.search
-      : '/' + (parsed.host + parsed.pathname).replace(/^\/+|\/+$/g, '')
-  } catch { return }
-  const key = path.replace(/^\//, '').split(/[/?]/)[0] ?? ''
-  const target = DEEP_LINKS[key] ?? (path.startsWith('/') ? path : '/today')
-  if (window.location.pathname + window.location.search === target) return
-  window.history.pushState({}, '', target)
-  window.dispatchEvent(new PopStateEvent('popstate'))
+      : '/' + (parsed.host + parsed.pathname).replace(/^\/+|\/+$/g, '') + parsed.search
+  } catch { return null }
+  const exact = path.replace(/^\/+|\/+$/g, '')
+  return DEEP_LINKS[exact] ?? (path.startsWith('/') ? path : '/today')
+}
+
+/** Maps an incoming app URL to an in-app route and navigates without a reload. */
+export function openDeepLink(url: string) {
+  const target = deepLinkTarget(url)
+  if (!target || window.location.pathname + window.location.search === target) return
+  if (navigateInApp) navigateInApp(target)
+  else pendingDeepLink = target
 }
 
 /* ------------------------------------------------------------------ */

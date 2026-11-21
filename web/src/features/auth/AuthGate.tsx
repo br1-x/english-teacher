@@ -20,6 +20,23 @@ const FEATURES = [
   { emoji: '✍️', label: 'IELTS Mashq' },
 ]
 
+const RETURN_KEY = 'selfeng-after-login'
+
+/** A duel link or deep link opened while signed out should open after login, not Today. */
+function rememberReturnPath(path: string) {
+  if (path === '/' || path.startsWith('/today')) return
+  try { sessionStorage.setItem(RETURN_KEY, path) } catch { /* private mode */ }
+}
+
+function takeReturnPath() {
+  try {
+    const path = sessionStorage.getItem(RETURN_KEY)
+    sessionStorage.removeItem(RETURN_KEY)
+    if (path && path.startsWith('/') && !path.startsWith('//')) return path
+  } catch { /* private mode */ }
+  return '/today'
+}
+
 export function AuthGate({ children }: { children: ReactNode }) {
   const [account, setAccount] = useState<Account | null>(null)
   const [loading, setLoading] = useState(true)
@@ -89,7 +106,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
   )
 
   if (account) {
-    if (authPage) return <Navigate to="/today" replace />
+    if (authPage) return <Navigate to={takeReturnPath()} replace />
     return (
       <AccountContext.Provider value={account}>
         {error && <ErrorBox message={error} />}
@@ -98,7 +115,10 @@ export function AuthGate({ children }: { children: ReactNode }) {
     )
   }
 
-  if (!authPage && !error) return <Navigate to="/login" replace />
+  if (!authPage && !error) {
+    rememberReturnPath(location.pathname + location.search)
+    return <Navigate to="/login" replace />
+  }
 
   const inputClass = 'mt-2 w-full rounded-xl border border-line/15 bg-ink-950 px-4 py-3 text-sm text-mist-100 outline-none focus:border-brand-400 transition'
 

@@ -440,6 +440,19 @@ async def legacy_spa_path(request: Request, path: str) -> RedirectResponse:
     return _legacy_spa_redirect(request, path)
 
 
+# Android App Links: lets duel invite links open the installed app (release signing key).
+_ASSET_LINKS = [{
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {"namespace": "android_app", "package_name": "uz.selfeng.app",
+               "sha256_cert_fingerprints": ["F7:C3:3B:62:B4:C4:A6:58:7D:6D:66:60:85:AC:80:3C:A7:1A:9F:46:1E:8E:BB:AB:FB:7D:C8:FE:4E:98:76:20"]},
+}]
+
+
+@app.api_route("/.well-known/assetlinks.json", methods=["GET", "HEAD"], include_in_schema=False)
+async def asset_links() -> JSONResponse:
+    return JSONResponse(_ASSET_LINKS, headers={"Cache-Control": "public, max-age=3600"})
+
+
 @app.api_route("/selfeng.apk", methods=["GET", "HEAD"], include_in_schema=False)
 async def download_apk() -> Response:
     apk = Path("/app/frontend/selfeng.apk")
