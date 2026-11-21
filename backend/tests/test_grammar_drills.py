@@ -54,6 +54,8 @@ def test_quality_gate_rejects_bad_drills():
         lambda r: [*r[:4], r[4] | {'sentence': 'My ___ brother ___ tall.'}, r[5]],  # two blanks
         lambda r: [*r[:4], r[4] | {'answer': 'is very very tall indeed'}, r[5]],     # gap answer too long
         lambda r: [r[0], r[0], *r[2:]],                                  # duplicate
+        lambda r: [r[0] | {'explanation_uz': 'Past Simple ham toʼgʼri, lekin bu yaxshiroq.'}, *r[1:]],  # hedged key
+        lambda r: [r[0] | {'options': ['The cat is its.', 'It is the cat.'], 'answer': 'It is the cat.'}, *r[1:]],  # not a minimal pair
     ]
     for make in cases:
         with pytest.raises(ValueError):
@@ -177,7 +179,7 @@ def test_generate_drills_retries_after_a_failed_blind_check(monkeypatch):
     async def chat(messages, **kwargs):
         return next(replies)
 
-    async def verify(drills):
+    async def verify(drills, topic=''):
         return next(verdicts)
 
     monkeypatch.setattr(grammar_drills.ollama, 'chat', chat)
