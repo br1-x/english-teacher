@@ -1,4 +1,5 @@
 import { useEffect, useImperativeHandle, useRef, useState, type Ref } from 'react'
+import { apiUrl } from '../../api/auth-fetch.ts'
 
 export interface AudioPlayerHandle { seek: (start: number, end?: number) => void }
 export function audioTime(seconds: number) {
@@ -40,7 +41,7 @@ export function AudioPlayer({ src, title, ref, onTimeChange }: {
     return () => element?.pause()
   }, [src])
   return <div className="listening-player">
-    <audio ref={audio} src={src} preload="metadata" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} onError={() => setError('Audio yuklanmadi. Ulanishni tekshirib qayta oching.')}
+    <audio ref={audio} src={apiUrl(src)} preload="metadata" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} onError={() => setError('Audio yuklanmadi. Ulanishni tekshirib qayta oching.')}
       onLoadedMetadata={e => {
         setDuration(e.currentTarget.duration)
         const pending = pendingSeek.current

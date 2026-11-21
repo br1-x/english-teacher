@@ -1,5 +1,5 @@
 /* SelfENG service worker — browser build only. API traffic is never cached. */
-const VERSION = 'selfeng-v1'
+const VERSION = 'selfeng-v2'
 const SHELL = `${VERSION}-shell`
 const RUNTIME = `${VERSION}-runtime`
 const CORE = ['/', '/theme-boot.js', '/selfeng-mark.svg', '/manifest.webmanifest', '/icons/icon-192.png']
@@ -35,6 +35,8 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url)
   if (url.origin !== self.location.origin) return
   if (url.pathname.startsWith('/api/') || url.pathname === '/selfeng.apk' || url.pathname === '/sw.js') return
+  // Media streams use Range requests; the Cache API cannot store partial (206) responses.
+  if (request.headers.has('range') || request.destination === 'audio' || request.destination === 'video') return
 
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
@@ -54,7 +56,7 @@ self.addEventListener('fetch', event => {
       const cached = await caches.match(request)
       if (cached) return cached
       const response = await fetch(request)
-      if (response.ok) (await caches.open(RUNTIME)).put(request, response.clone())
+      if (response.status === 200) (await caches.open(RUNTIME)).put(request, response.clone()).catch(() => {})
       return response
     })())
     return
@@ -63,7 +65,7 @@ self.addEventListener('fetch', event => {
   event.respondWith((async () => {
     try {
       const response = await fetch(request)
-      if (response.ok) (await caches.open(RUNTIME)).put(request, response.clone())
+      if (response.status === 200) (await caches.open(RUNTIME)).put(request, response.clone()).catch(() => {})
       return response
     } catch {
       return (await caches.match(request)) || Response.error()

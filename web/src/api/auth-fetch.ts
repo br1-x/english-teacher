@@ -14,6 +14,11 @@ export class NetworkError extends Error {
   }
 }
 
+/** Resolves a server path for elements that load URLs themselves (audio, img). */
+export function apiUrl(path: string): string {
+  return path.startsWith('/') && !path.startsWith('//') && API_BASE ? API_BASE + path : path
+}
+
 export async function authFetch(input: RequestInfo | URL, init: RequestInit = {}): Promise<Response> {
   const headers = new Headers(init.headers)
   headers.set('X-SelfENG-Request', '1')
