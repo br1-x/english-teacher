@@ -8,7 +8,6 @@ import { useAsync } from '../../hooks/useAsync.ts'
 import { useTts } from '../tts/useTts.ts'
 import { WordPicture } from './WordPicture.tsx'
 import { TypingPractice } from './TypingPractice.tsx'
-import { StepRail } from '../../components/LearningUI.tsx'
 
 type Result = DailyVocabularyLesson & { correct: boolean; feedback_uz: string; improved_sentence: string }
 const STEPS = ['Ma’no', 'Talaffuz', 'So‘zni yozish', 'Misolni yozish', 'O‘z gapingiz']
@@ -35,13 +34,11 @@ function LessonQueue({ initial, onReload, onCompleted }: { initial: DailyVocabul
       setExtendError(caught instanceof Error ? caught.message : String(caught))
     } finally { setExtending(null) }
   }
-  return <div className="space-y-5">
-    <Panel className="space-y-4 p-5 sm:p-6">
-      <div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="text-xl font-semibold text-mist-50">Bugungi {lesson.goal} ta so‘z</h2><p className="mt-2 text-sm text-mist-500">So‘zlar avtomatik tanlanib, bankka qo‘shiladi. Har birini besh bosqichda mashq qilasiz.</p></div><span className="rounded-xl bg-brand-500/10 px-4 py-2 text-lg font-semibold text-brand-200">{lesson.completed} / {lesson.goal}</span></div>
-      <div role="progressbar" aria-label="Kunlik so‘z mashqlari" aria-valuemin={0} aria-valuemax={lesson.goal} aria-valuenow={lesson.completed} className="h-2 overflow-hidden rounded-full bg-mist-50/5"><div className="h-full bg-brand-400 transition-all" style={{ width: `${Math.min(100, lesson.completed / lesson.goal * 100)}%` }} /></div>
-      <p className="text-sm text-mist-400">Kunlik reja: {Math.min(lesson.completed, lesson.planned_goal)} / {lesson.planned_goal}{lesson.goal > lesson.planned_goal && ` · qo‘shimcha mashqlar: ${Math.max(0, lesson.completed - lesson.planned_goal)} / ${lesson.goal - lesson.planned_goal}`}</p>
-      <p className="text-xs text-mist-500">{lesson.day} · Kun Toshkent vaqti bilan yangilanadi. Natijangiz avtomatik saqlanadi.</p>
-    </Panel>
+  return <div className="space-y-3">
+    <div className="space-y-1.5" title={`${lesson.day} · Kun Toshkent vaqti bilan yangilanadi`}>
+      <div className="flex items-center justify-between text-xs"><span className="font-semibold text-mist-300">Bugungi soʼzlar</span><span className="font-bold text-brand-200">{lesson.completed} / {lesson.goal}{lesson.goal > lesson.planned_goal && <span className="font-normal text-mist-500"> · reja {lesson.planned_goal}</span>}</span></div>
+      <div role="progressbar" aria-label="Kunlik so‘z mashqlari" aria-valuemin={0} aria-valuemax={lesson.goal} aria-valuenow={lesson.completed} className="h-2.5 overflow-hidden rounded-full bg-mist-50/8"><div className="h-full rounded-full bg-brand-400 transition-all" style={{ width: `${Math.min(100, lesson.completed / lesson.goal * 100)}%` }} /></div>
+    </div>
     {card ? <WordLesson key={card.id} card={card} day={lesson.day} onNext={next => { setLesson(next); onCompleted?.(); if (next.completed > lesson.completed) notifyProgress(); if (lesson.cards.length > 0 && next.cards.length === 0) { celebrate('complete'); toast(`Bugungi ${next.completed} ta so‘z bajarildi!`, 'success', '🎉') } }} onReload={onReload} /> : <Panel className="space-y-5 p-7">
       <IconCheck className="size-9 text-ok-400" />
       <h3 className="text-xl font-semibold text-mist-50">Bugungi {lesson.completed} ta so‘z mashqi bajarildi!</h3>
@@ -111,12 +108,21 @@ function WordLesson({ card, day, onNext, onReload }: {
     finally { setBusy(false) }
   }
   return <Panel className="overflow-hidden">
-    <div className="border-b border-line/10 p-4 sm:p-5"><StepRail steps={STEPS} current={step} onSelect={index => { tts.stop(); setStep(index); setResult(null) }} disabled={busy || Boolean(result?.correct)} /></div>
-    <div className="mx-auto max-w-3xl space-y-6 p-5 sm:p-8">
-      <p className="eyebrow text-brand-300">{step + 1}-qadam / {STEP_HINTS[step]}</p>
-      <div className="flex flex-wrap items-start justify-between gap-3"><div><h3 className="text-4xl font-semibold tracking-tight text-mist-50">{card.word}</h3><p className="mt-2 text-xl text-brand-200">{card.translation_uz}</p></div><div className="flex flex-wrap gap-2">{card.level && <span className="rounded-full bg-brand-500/10 px-3 py-1.5 text-xs font-medium text-brand-200">{card.level} mashqi</span>}{card.part_of_speech && <span className="rounded-full border border-line/15 px-3 py-1.5 text-xs text-mist-500">{card.part_of_speech}</span>}</div></div>
-      <div className="space-y-2"><Button variant="outline" loading={rerolling} disabled={busy || Boolean(result?.correct)} onClick={() => void reroll()}><IconRefresh className="size-4" />Boshqa so‘z — reroll</Button><p className="text-xs leading-6 text-mist-500">Bu so‘zni o‘rganmoqchi emasmisiz? Almashtirsangiz, u avtomatik dars va takrorlashda boshqa chiqmaydi.</p></div>
-      {step === 0 && <><div className="grid items-center gap-6 sm:grid-cols-2"><WordPicture word={card.word} meaning={card.definition_en || card.example_en || ''} /><div className="space-y-4"><div className="example-card"><p className="eyebrow text-mist-500">Ma’nosi</p><p className="mt-3 text-base leading-7 text-mist-200">{card.definition_en || card.translation_uz}</p></div>{card.example_en && <div><p className="eyebrow text-mist-500">Hayotiy misol</p><p className="mt-3 text-sm leading-7 text-mist-300">{card.example_en}</p></div>}</div></div><Button onClick={advance}>Talaffuzni o‘rganish →</Button></>}
+    <div className="flex items-center gap-3 border-b border-line/10 px-4 py-2.5">
+      <div className="flex flex-1 gap-1" role="tablist" aria-label="Soʼz bosqichlari">{STEPS.map((label, index) => <button key={label} type="button" role="tab" aria-selected={index === step} aria-label={label} title={label}
+        disabled={busy || Boolean(result?.correct)} onClick={() => { tts.stop(); setStep(index); setResult(null) }}
+        className={`h-2 flex-1 rounded-full transition-colors ${index === step ? 'bg-brand-400' : index < step ? 'bg-brand-400/50' : 'bg-mist-50/10'}`} />)}</div>
+      <span className="shrink-0 text-xs font-semibold text-mist-400">{step + 1}/{STEPS.length} · {STEPS[step]}</span>
+    </div>
+    <div className="mx-auto max-w-3xl space-y-4 p-4 sm:space-y-6 sm:p-8">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0"><h3 className="break-words text-3xl font-bold tracking-tight text-mist-50 sm:text-4xl">{card.word}</h3><p className="mt-1 text-lg text-brand-200">{card.translation_uz}</p>
+          <div className="mt-1.5 flex flex-wrap gap-1.5">{card.level && <span className="rounded-full bg-brand-500/10 px-2 py-0.5 text-[11px] font-medium text-brand-200">{card.level}</span>}{card.part_of_speech && <span className="rounded-full border border-line/15 px-2 py-0.5 text-[11px] text-mist-500">{card.part_of_speech}</span>}</div></div>
+        <Button variant="outline" loading={rerolling} disabled={busy || Boolean(result?.correct)} onClick={() => void reroll()} aria-label="Boshqa soʼz (reroll)"
+          title="Bu soʼzni oʼrganmoqchi emasmisiz? Almashtirsangiz, u boshqa chiqmaydi." className="shrink-0 !px-3"><IconRefresh className="size-4" /></Button>
+      </div>
+      <p className="eyebrow text-brand-300">{STEP_HINTS[step]}</p>
+      {step === 0 && <><div className="grid items-center gap-3 sm:grid-cols-2 sm:gap-6"><WordPicture word={card.word} meaning={card.definition_en || card.example_en || ''} /><div className="space-y-2.5"><p className="text-sm leading-6 text-mist-200">{card.definition_en || card.translation_uz}</p>{card.example_en && <p className="border-l-2 border-brand-400/50 pl-3 text-sm italic leading-6 text-mist-400">{card.example_en}</p>}</div></div><Button className="w-full sm:w-auto" onClick={advance}>Talaffuzni o‘rganish →</Button></>}
       {step === 1 && <><p className="font-mono text-2xl text-mist-300">{entry?.phonetic || card.phonetic || 'Talaffuzni tinglang'}</p><p className="text-sm text-mist-500">Avval so‘zni oxirigacha tinglang. Keyin ovoz chiqarib aytib ko‘ring.</p>{[['BrE', entry?.br_audio], ['AmE', entry?.us_audio]].map(([label, url]) => url && <label key={label} className="block space-y-1 text-xs text-mist-500"><span>Wisdom · {label}</span><audio controls preload="none" src={url} onPlay={tts.stop} onEnded={() => setHeard(true)} className="h-10 w-full" /></label>)}<div className="flex flex-wrap gap-3"><Button variant="outline" loading={tts.loadingKey === 'pronunciation'} onClick={() => void tts.speak(card.word, 'pronunciation')}><IconSpeaker className="size-4" />{tts.speakingKey === 'pronunciation' ? 'To‘xtatish' : 'Talaffuzni eshitish'}</Button><Button disabled={!heard} onClick={advance}>Endi so‘zni yozamiz</Button></div>{heard && <p className="text-sm text-ok-400">Talaffuz tinglandi.</p>}</>}
       {step === 2 && <><TypingPractice target={card.word} value={word} onChange={setWord} onFinished={advance} /><Button disabled={!word.trim() || norm(word) !== norm(card.word)} onClick={advance}>Namunaviy gapga o‘tish</Button></>}
       {step === 3 && <><p className="text-sm text-mist-500">Endi namunaviy gapni Monkeytype kabi harfma-harf yozing.</p><Button variant="ghost" onClick={() => void tts.speak(target, 'example')}><IconSpeaker className="size-4" />Gapni eshitish</Button><TypingPractice key="example" target={target} value={example} onChange={setExample} onFinished={advance} /><Button disabled={!target || norm(example) !== norm(target)} onClick={advance}>O‘zim gap tuzaman</Button></>}

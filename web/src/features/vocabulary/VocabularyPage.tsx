@@ -16,7 +16,6 @@
 import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { DailyLesson } from './DailyLesson.tsx'
-import { LearningHero } from '../../components/LearningUI.tsx'
 
 import { api, type VocabularyCard } from '../../api/client.ts'
 import {
@@ -237,17 +236,18 @@ export function VocabularyPage() {
   const due = useAsync(() => api.progress.vocabularyDue(20), [dueKey])
 
   return (
-    <div className="animate-rise space-y-5">
-      <LearningHero eyebrow="Vocabulary lab" title="So‘zni bilishdan — uni ishlatishgacha." description="Ma’noni tushuning, talaffuzni tinglang va o‘z gapingizni tuzing. Takrorlash vaqti kelganda esa xotirangizni yana sinaymiz." aside={<span className="learning-orbit" aria-hidden="true"><IconVocabulary className="size-10" /></span>}>
-        <div className="flex flex-wrap gap-3 text-xs text-mist-400"><span className="rounded-full border border-line/15 px-3 py-2">01 · Yangi so‘z</span><span className="rounded-full border border-line/15 px-3 py-2">02 · Faol mashq</span><span className="rounded-full border border-line/15 px-3 py-2">03 · Oraliq takrorlash</span>{due.state.kind === 'ready' && <button type="button" onClick={() => setTab('review')} className="rounded-full bg-brand-500/15 px-3 py-2 text-brand-200">{due.state.data.length === 20 ? '20+' : due.state.data.length} ta so‘z takrorlashda →</button>}</div>
-      </LearningHero>
+    <div className="animate-rise space-y-3">
+      <div className="flex items-center justify-between gap-3">
+        <h1 className="text-xl font-bold text-mist-50">Vocabulary</h1>
+        {due.state.kind === 'ready' && due.state.data.length > 0 && <button type="button" onClick={() => setTab('review')} className="rounded-full bg-brand-500/15 px-3 py-1.5 text-xs font-semibold text-brand-200">{due.state.data.length === 20 ? '20+' : due.state.data.length} ta takrorlash →</button>}
+      </div>
       <Segmented
         value={tab}
         onChange={setTab}
         options={[
-          { value: 'learn', label: 'Bugungi dars' },
-          { value: 'review', label: 'Xotirani sinash' },
-          { value: 'topics', label: 'IELTS mavzular' },
+          { value: 'learn', label: 'Bugun' },
+          { value: 'review', label: 'Takrorlash' },
+          { value: 'topics', label: 'IELTS' },
           { value: 'bank', label: 'So‘zlarim' },
         ]}
       />
