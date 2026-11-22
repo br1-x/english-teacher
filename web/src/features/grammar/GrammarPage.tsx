@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { OFFLINE_MESSAGE, SERVER_DOWN_MESSAGE } from '../../api/auth-fetch.ts'
 import { celebrate, notifyProgress } from '../../components/feedback.tsx'
 import { api, type GrammarCurriculum, type GrammarGrade, type GrammarLesson, type GrammarTopic } from '../../api/client.ts'
@@ -7,7 +7,7 @@ import { Button, Chip, ErrorBox, Loading, Panel, ProgressRing } from '../../comp
 import { IconArrowLeft } from '../../components/icons.tsx'
 import { useAsync } from '../../hooks/useAsync.ts'
 import { ActiveLesson } from './ActiveLesson.tsx'
-import { GrammarPath } from './GrammarPath.tsx'
+import { GrammarPath, isLevelLocked, LEVELS, levelTestPath } from './GrammarPath.tsx'
 import { Mascot } from '../../components/mascot/Mascot.tsx'
 import { ChoiceTiles, ExerciseShell, ResultScreen } from '../shared/Exercise.tsx'
 import { HandbookList } from './HandbookPage.tsx'
@@ -57,7 +57,11 @@ function Course({ initial }: { initial: GrammarCurriculum }) {
   const [error, setError] = useState<string | null>(null)
   const [reviewing, setReviewing] = useState(false)
   const requestId = useRef(0)
-  const pending = course.topics.filter(topic => !topic.completed)
+  const navigate = useNavigate()
+  // Lessons in locked levels wait for the level test, so they are never "next".
+  const pending = course.topics.filter(topic => !topic.completed && !isLevelLocked(course, topic.level))
+  const gate = course.levels ? LEVELS.find(level => isLevelLocked(course, level)) ?? null : null
+  const gateFrom = gate ? LEVELS[LEVELS.indexOf(gate) - 1] ?? null : null
   const next = pending.find(topic => topic.id === course.next_topic_id) || pending.find(topic => topic.level === course.level) || pending[0]
 
   async function load(id: string, refresh = false) {
@@ -85,7 +89,7 @@ function Course({ initial }: { initial: GrammarCurriculum }) {
     finally { if (mine === requestId.current) setLoading(false) }
   }
   useEffect(() => {
-    if (topicId && course.topics.some(topic => topic.id === topicId)) void load(topicId)
+    if (topicId && course.topics.some(topic => topic.id === topicId && !isLevelLocked(course, topic.level))) void load(topicId)
     return () => { requestId.current += 1 }
     // Topic changes own the request; grading updates the course separately.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -151,6 +155,7 @@ function Course({ initial }: { initial: GrammarCurriculum }) {
         ]}>
         <div className="grid gap-3 sm:grid-cols-2">
           {result.completed && next ? <button type="button" className="play-btn" onClick={() => open(next)}>Keyingi dars</button>
+            : result.completed && gate ? <button type="button" className="play-btn" onClick={() => navigate(levelTestPath(gate))}>{gateFrom} daraja testi</button>
             : <button type="button" className="play-btn" disabled={saving} onClick={() => void load(selected.id, true)}>Yangi sinov</button>}
           <button type="button" className="play-btn" data-tone="ghost" onClick={() => { setReviewing(true); setQuestionIndex(0) }}>Javoblarni koʼrish</button>
           <button type="button" className="play-btn sm:col-span-2" data-tone="ghost" onClick={back}>Grammar yoʼliga</button>
@@ -198,8 +203,9 @@ function Course({ initial }: { initial: GrammarCurriculum }) {
       <div className="flex items-center gap-4">
         <div className="min-w-0 flex-1">
           <p className="eyebrow text-brand-300">Grammatika yoʼli</p>
-          <h1 className="mt-1 text-2xl font-black text-mist-50 sm:text-3xl">{next ? next.title : 'Barcha mavzular yakunlangan!'}</h1>
-          <p className="mt-1 text-sm font-semibold text-mist-400">{next ? `${next.level} · ${LEVEL_NAMES[next.level]}` : 'Ajoyib natija — istalgan darsni takrorlang.'}</p>
+          <h1 className="mt-1 text-2xl font-black text-mist-50 sm:text-3xl">{next ? next.title : gate ? `${gateFrom} daraja testi` : 'Barcha mavzular yakunlangan!'}</h1>
+          <p className="mt-1 text-sm font-semibold text-mist-400">{next ? `${next.level} · ${LEVEL_NAMES[next.level]}`
+            : gate ? `${gateFrom} darslari tugadi. Testdan oʼting va ${gate} darajasini oching.` : 'Ajoyib natija — istalgan darsni takrorlang.'}</p>
         </div>
         {/* Selfi lives on the path beside the current lesson; one companion per screen. */}
         <ProgressRing value={percent} size={84} tone="gold" className="shrink-0" label={`${percent}% yakunlangan`}><span className="text-lg font-black text-mist-50">{percent}%</span></ProgressRing>
@@ -208,7 +214,8 @@ function Course({ initial }: { initial: GrammarCurriculum }) {
         <span className="rounded-full bg-mist-50/8 px-3 py-1.5 text-mist-100">🎯 {course.level} daraja</span>
         <span className="rounded-full bg-mist-50/8 px-3 py-1.5 text-mist-100">👑 {course.completed}/{course.total} dars</span>
       </div>
-      {next && <button type="button" onClick={() => open(next)} className="gp-hero-go mt-5">{course.completed > 0 ? 'Davom etish' : 'Birinchi darsni boshlash'}</button>}
+      {next ? <button type="button" onClick={() => open(next)} className="gp-hero-go mt-5">{course.completed > 0 ? 'Davom etish' : 'Birinchi darsni boshlash'}</button>
+        : gate && <button type="button" onClick={() => navigate(levelTestPath(gate))} className="gp-hero-go mt-5">Daraja testini boshlash</button>}
     </section>
     <nav className="gp-quick" aria-label="Grammatika boʼlimlari">
       <Link to="/grammar/handbook"><span aria-hidden="true">📖</span>Qoidalar kitobi</Link>

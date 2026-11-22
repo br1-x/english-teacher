@@ -34,6 +34,7 @@ import { DashboardPage } from './features/dashboard/DashboardPage.tsx'
 import { TutorPage } from './features/chat/TutorPage.tsx'
 import { GrammarPage } from './features/grammar/GrammarPage.tsx'
 import { GrammarTestPage } from './features/grammar/GrammarTestPage.tsx'
+import { LevelTestPage } from './features/grammar/LevelTestPage.tsx'
 import { HandbookPage } from './features/grammar/HandbookPage.tsx'
 import { ListeningPage } from './features/listening/ListeningPage.tsx'
 import { OnboardingFlow } from './features/onboarding/OnboardingFlow.tsx'
@@ -135,6 +136,7 @@ function AppRoutes() {
           )
         })}
         <Route path="/learn" element={<LearnHubPage />} />
+        <Route path="/grammar/level-test/:targetLevel" element={<LevelTestPage />} />
         <Route path="/grammar/handbook" element={<HandbookPage />} />
         <Route path="/grammar/handbook/:topicId" element={<HandbookPage />} />
         <Route path="/learn/listening" element={<ListeningGuide />} />

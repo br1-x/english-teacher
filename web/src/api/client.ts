@@ -706,8 +706,23 @@ export interface DailyVocabularyLesson {
 export interface GrammarTopic {
   id: string; title: string; level: Difficulty; order: number; completed: boolean; best_score: number
 }
+export interface GrammarLevelStatus {
+  level: Difficulty; status: 'passed' | 'unlocked' | 'locked'
+  topics_done: number; topics_total: number; test_passed: boolean; best_test_percent: number
+}
 export interface GrammarCurriculum {
   topics: GrammarTopic[]; level: Difficulty; next_topic_id: string | null; completed: number; total: number
+  /** Level locks; missing on servers older than the level tests (then nothing is hard-locked). */
+  unlocked_level?: Difficulty; levels?: GrammarLevelStatus[]
+}
+export interface GrammarTestQuestion { id: number; prompt: string; options: string[]; kind: string }
+export interface GrammarTestDetail { id: number; prompt: string; options: string[]; answer: string; given: string; correct: boolean }
+export interface GrammarLevelTest {
+  attempt_id: string; target_level: Difficulty; covers: string[]; questions: GrammarTestQuestion[]; total: number; pass_percent: number
+}
+export interface GrammarLevelTestResult {
+  correct: number; total: number; percent: number; passed: boolean; pass_percent: number
+  target_level: Difficulty; unlocked_level: Difficulty; details: GrammarTestDetail[]; xp_awarded?: number
 }
 export interface GrammarLesson {
   attempt_id: string; topic_id: string; title: string; level: Difficulty
@@ -914,6 +929,9 @@ export const api = {
       '/api/grammar/quick-test', { count }),
     quickTestSubmit: (attemptId: string, answers: Record<string, string>) => post<{ correct: number; total: number; percent: number; details: Array<{ id: number; prompt: string; options: string[]; answer: string; given: string; correct: boolean }> }>(
       `/api/grammar/quick-test/${attemptId}/submit`, { answers }),
+    levelTest: (targetLevel: string) => post<GrammarLevelTest>('/api/grammar/level-test', { target_level: targetLevel }),
+    levelTestSubmit: (attemptId: string, answers: Record<string, string>) => post<GrammarLevelTestResult>(
+      `/api/grammar/level-test/${attemptId}/submit`, { answers }),
   },
 
   health: () => get<HealthResponse>('/api/health'),
