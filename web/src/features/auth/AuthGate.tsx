@@ -222,11 +222,6 @@ export function AuthGate({ children }: { children: ReactNode }) {
 }
 
 
-const SIGNUP_STEPS = [
-  { title: 'Kanalga obuna boʼling', text: 'Bot obunani tugma orqali tekshiradi' },
-  { title: 'Raqamingizni tasdiqlang', text: 'Faqat oʼzingizning +998 raqamingiz' },
-  { title: 'Ism, login va parol', text: 'Bot login va parolingizni yuboradi' },
-]
 
 /** Sign-up lives in the @selfengapp bot: channel subscription, own Uzbek phone, then name, login and password. */
 function TelegramSignup({ onLogin }: { onLogin: () => void }) {
@@ -238,17 +233,6 @@ function TelegramSignup({ onLogin }: { onLogin: () => void }) {
         </span>
         <h2 className="mt-3 text-lg font-bold text-mist-50">Telegram orqali roʼyxatdan oʼting</h2>
         <p className="mt-1 text-xs leading-relaxed text-mist-400">1 daqiqa · <span className="font-semibold text-sky-300">@{TELEGRAM_BOT_NAME}</span> boti</p>
-        <ol className="mt-4 space-y-2.5 text-left">
-          {SIGNUP_STEPS.map((step, index) => (
-            <li key={step.title} className="flex items-start gap-3">
-              <span className="grid size-6 shrink-0 place-items-center rounded-full bg-[#2AABEE] text-xs font-black text-white">{index + 1}</span>
-              <span className="min-w-0">
-                <span className="block text-sm font-semibold text-mist-100">{step.title}</span>
-                <span className="block text-xs text-mist-500">{step.text}</span>
-              </span>
-            </li>
-          ))}
-        </ol>
         <ExternalLink href={`${TELEGRAM_BOT_URL}?start=register`}
           className="mt-5 flex w-full items-center justify-center gap-2 rounded-2xl border-b-4 border-[#1c8fd0] bg-[#2AABEE] px-4 py-3.5 text-sm font-black uppercase tracking-wide text-white transition hover:brightness-110 active:translate-y-0.5 active:border-b-2">
           <IconTelegram className="size-5" />Telegram botni ochish
