@@ -10,6 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from crud import get_current_plan_day
 from models import DailyQuest, DailyVocabulary, Mistake, SkillStat, TestResult, User, WritingSubmission
+from services import mistakes
 from services.engagement import day_bounds, daily_minutes
 from services.study_clock import study_day
 from services.xp import award
@@ -39,7 +40,7 @@ async def ensure_quests(session: AsyncSession, user: User, today: dt.date) -> li
         return list(existing)
     skill = await _focus_skill(session, user, today)
     open_mistakes = await session.scalar(select(func.count(Mistake.id)).where(
-        Mistake.user_id == user.id, Mistake.resolved_at.is_(None))) or 0
+        Mistake.user_id == user.id, Mistake.resolved_at.is_(None), mistakes.visible())) or 0
     minutes = max(10, min(30, round((user.daily_study_minutes or 30) / 3 / 5) * 5))
     plan = [('words', 5), (f'skill:{skill}', 1), ('mistakes', 3) if open_mistakes >= 3 else ('minutes', minutes)]
     for kind, target in plan:

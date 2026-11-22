@@ -14,6 +14,14 @@ from models import Mistake
 RESOLVE_AFTER = 2
 SECRET_KEYS = {'answer', 'explanation_uz', 'explanation', 'evidence'}
 SOURCES = {'grammar', 'vocabulary', 'reading', 'listening', 'writing', 'speaking'}
+# Listening questions only make sense with their audio, so they never enter the notebook.
+# Older Listening rows stay in the table but are hidden from every notebook query.
+EXCLUDED_SOURCES = ("listening",)
+
+
+def visible():
+    """Filter for notebook rows the learner can see and practise."""
+    return Mistake.source.not_in(EXCLUDED_SOURCES)
 
 
 def _now() -> dt.datetime:
@@ -32,6 +40,8 @@ def public_question(question: dict[str, Any]) -> dict[str, Any]:
 async def record_mistakes(session: AsyncSession, user_id: int, skill: str, questions: list[dict[str, Any]]) -> None:
     """Add (or reopen) wrongly answered questions. The caller commits."""
     source = skill if skill in SOURCES else 'quiz'
+    if source in EXCLUDED_SOURCES:
+        return
     for question in questions:
         if question.get('answer') in (None, '', [], {}) or not question.get('prompt') or not question.get('kind'):
             continue
@@ -54,12 +64,12 @@ def serialize(row: Mistake) -> dict[str, Any]:
 
 
 async def notebook(session: AsyncSession, user_id: int, limit: int = 100) -> dict[str, Any]:
-    rows = (await session.scalars(select(Mistake).where(Mistake.user_id == user_id, Mistake.resolved_at.is_(None))
+    rows = (await session.scalars(select(Mistake).where(Mistake.user_id == user_id, Mistake.resolved_at.is_(None), visible())
                                   .order_by(Mistake.correct_streak.desc(), Mistake.updated_at.desc()).limit(limit))).all()
     counts = dict((await session.execute(select(Mistake.source, func.count(Mistake.id)).where(
-        Mistake.user_id == user_id, Mistake.resolved_at.is_(None)).group_by(Mistake.source))).all())
+        Mistake.user_id == user_id, Mistake.resolved_at.is_(None), visible()).group_by(Mistake.source))).all())
     resolved = await session.scalar(select(func.count(Mistake.id)).where(
-        Mistake.user_id == user_id, Mistake.resolved_at.is_not(None))) or 0
+        Mistake.user_id == user_id, Mistake.resolved_at.is_not(None), visible())) or 0
     return {'items': [serialize(row) for row in rows], 'open': sum(counts.values()), 'resolved': int(resolved),
             'by_source': {key: int(value) for key, value in counts.items()}}
 
@@ -68,7 +78,7 @@ async def answer_mistake(session: AsyncSession, user_id: int, mistake_id: int, g
     """Grade one re-practice answer. Repeating the same `attempt` returns the stored result unchanged."""
     from crud import check_answer
 
-    row = await session.scalar(select(Mistake).where(Mistake.id == mistake_id, Mistake.user_id == user_id))
+    row = await session.scalar(select(Mistake).where(Mistake.id == mistake_id, Mistake.user_id == user_id, visible()))
     if row is None:
         return None
     if row.last_attempt != attempt:

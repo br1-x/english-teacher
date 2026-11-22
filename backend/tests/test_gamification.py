@@ -98,6 +98,24 @@ QUESTION = {'id': 1, 'kind': 'multiple_choice', 'prompt': 'She ___ to school.', 
             'answer': 'goes', 'explanation_uz': 'He/she bilan -s qo‘shiladi.'}
 
 
+def test_listening_mistakes_never_reach_the_notebook():
+    async def check(session, user, other):
+        listening = {"skill": "listening", "questions": [{**QUESTION, "prompt": "The speaker ___ at nine."}]}
+        await save_test_result(session, user, payload=listening, user_answers={"1": "go"})
+        assert await session.scalar(select(func.count(Mistake.id))) == 0
+        # Rows saved before the rule are hidden from listing, counts, quests and re-practice.
+        old = Mistake(user_id=user.id, source="listening", fingerprint="old-listening", question=QUESTION,
+                      times_wrong=1, correct_streak=0)
+        session.add(old)
+        await save_test_result(session, user, payload={"skill": "grammar", "questions": [QUESTION]}, user_answers={"1": "go"})
+        await session.commit()
+        book = await notebook_service.notebook(session, user.id)
+        assert book["open"] == 1 and book["by_source"] == {"grammar": 1}
+        assert all(item["source"] != "listening" for item in book["items"])
+        assert await notebook_service.answer_mistake(session, user.id, old.id, "goes", "attempt-l") is None
+    asyncio.run(scenario(check))
+
+
 def test_wrong_answers_enter_notebook_and_leave_after_two_correct():
     async def check(session, user, other):
         payload = {'skill': 'grammar', 'questions': [QUESTION, {**QUESTION, 'id': 2, 'prompt': 'They ___ here.', 'answer': 'are'}]}
