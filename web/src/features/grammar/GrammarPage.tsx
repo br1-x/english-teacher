@@ -3,7 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { OFFLINE_MESSAGE, SERVER_DOWN_MESSAGE } from '../../api/auth-fetch.ts'
 import { celebrate, notifyProgress } from '../../components/feedback.tsx'
 import { api, type GrammarCurriculum, type GrammarGrade, type GrammarLesson, type GrammarTopic } from '../../api/client.ts'
-import { Button, Chip, ErrorBox, Loading, Panel, ProgressRing } from '../../components/ui.tsx'
+import { Button, ErrorBox, Loading, Panel, ProgressRing } from '../../components/ui.tsx'
 import { IconArrowLeft } from '../../components/icons.tsx'
 import { useAsync } from '../../hooks/useAsync.ts'
 import { ActiveLesson } from './ActiveLesson.tsx'
@@ -12,9 +12,9 @@ import { Mascot } from '../../components/mascot/Mascot.tsx'
 import { ChoiceTiles, ExerciseShell, ResultScreen } from '../shared/Exercise.tsx'
 import { HandbookList } from './HandbookPage.tsx'
 import { loadHandbook } from './handbook.ts'
+import { useLessonFocus } from '../../app/lesson-mode.ts'
 
 const isNetworkError = (message: string) => message === OFFLINE_MESSAGE || message === SERVER_DOWN_MESSAGE
-const HANDBOOK_LINK = 'inline-flex items-center gap-2 rounded-xl border border-line/15 px-4 py-2 text-sm font-medium text-mist-200 transition hover:bg-mist-50/5'
 
 const LEVEL_NAMES = { A1: 'Poydevor', A2: 'Kundalik muloqot', B1: 'Mustaqil fikr', B2: 'Murakkab tuzilmalar', C1: 'Erkin va aniq ifoda' }
 
@@ -58,6 +58,7 @@ function Course({ initial }: { initial: GrammarCurriculum }) {
   const [reviewing, setReviewing] = useState(false)
   const requestId = useRef(0)
   const navigate = useNavigate()
+  useLessonFocus(Boolean(selected) && !isLevelLocked(course, selected?.level ?? ''))
   // Lessons in locked levels wait for the level test, so they are never "next".
   const pending = course.topics.filter(topic => !topic.completed && !isLevelLocked(course, topic.level))
   const gate = course.levels ? LEVELS.find(level => isLevelLocked(course, level)) ?? null : null
@@ -185,9 +186,17 @@ function Course({ initial }: { initial: GrammarCurriculum }) {
         {error && <ErrorBox message={error} />}
       </ExerciseShell>
     }
-    return <div className="animate-rise mx-auto max-w-5xl space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3"><Button variant="ghost" disabled={saving} onClick={back}><IconArrowLeft className="size-4" />Kursga qaytish</Button><div className="flex flex-wrap items-center gap-2"><Link to={`/grammar/handbook/${selected.id}`} className={HANDBOOK_LINK}>Qoidani oʼqish</Link><Chip tone="brand">{selected.level} · {LEVEL_NAMES[selected.level]}</Chip></div></div>
-      <div className="lesson-heading"><p className="eyebrow text-brand-300">Grammar studio / {String(selected.order + 1).padStart(2, '0')}-dars</p><h2>{selected.title}</h2><p>{teaching?.objective_uz || 'Misoldagi farqni toping, yordam bilan mashq qiling va o‘z fikringizni ifodalang.'}</p></div>
+    return <div className="animate-rise mx-auto max-w-3xl space-y-4">
+      {/* One compact row instead of a page heading: the lesson itself starts right under it. */}
+      <div className="lesson-topbar">
+        <button type="button" disabled={saving} onClick={back} aria-label="Kursga qaytish" className="lesson-topbar-back"><IconArrowLeft className="size-5" /></button>
+        <div className="min-w-0 flex-1">
+          <p className="eyebrow truncate text-brand-300">{selected.level} · {String(selected.order + 1).padStart(2, '0')}-dars</p>
+          <h2 className="truncate text-base font-black text-mist-50 sm:text-lg">{selected.title}</h2>
+        </div>
+        <Link to={`/grammar/handbook/${selected.id}`} className="lesson-topbar-rule" aria-label="Qoidani oʼqish" title="Qoidani oʼqish"><span aria-hidden="true">📖</span><span className="hidden sm:inline">Qoida</span></Link>
+      </div>
+      {!lesson && <p className="text-sm leading-7 text-mist-400">{teaching?.objective_uz || 'Misoldagi farqni toping, yordam bilan mashq qiling va o‘z fikringizni ifodalang.'}</p>}
       {loading && <Panel className="p-6"><Loading label="Siz uchun qoida, misollar va yangi sinov tayyorlanmoqda…" /><p className="pb-4 text-center text-xs text-mist-500">Dars tayyor bo‘lgach avtomatik ochiladi.</p></Panel>}
       {error && <ErrorBox message={error} onRetry={!lesson ? () => void load(selected.id) : undefined} />}
       {error && isNetworkError(error) && <p className="text-sm text-mist-400">Mashq qilish uchun internet kerak. <Link to={`/grammar/handbook/${selected.id}`} className="text-brand-300 underline">Qoidani oflayn oʼqing</Link></p>}

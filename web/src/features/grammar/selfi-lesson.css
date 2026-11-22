@@ -23,3 +23,18 @@
 @media (prefers-reduced-motion: reduce) {
   .sl-in-rise, .sl-in-left, .sl-in-right, .sl-in-pop, .sl-chip, .sl-fix, .sl-strike::after { animation: none; }
 }
+
+/* Lesson mode: one compact top row, and the step buttons stay at the bottom within thumb reach. */
+.lesson-topbar { display: flex; align-items: center; gap: .75rem; padding-bottom: .75rem; border-bottom: 2px solid var(--surface-border); }
+.lesson-topbar-back { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; flex-shrink: 0; border-radius: .9rem; color: var(--color-mist-400); border: 2px solid var(--surface-border); border-bottom-width: 4px; }
+.lesson-topbar-back:hover { color: var(--color-mist-100); }
+.lesson-topbar-back:active { transform: translateY(2px); border-bottom-width: 2px; }
+.lesson-topbar-rule { display: inline-flex; align-items: center; gap: .4rem; flex-shrink: 0; border-radius: .9rem; padding: .45rem .7rem; font-size: .8rem; font-weight: 800; color: var(--color-mist-200); border: 2px solid var(--surface-border); border-bottom-width: 4px; }
+.lesson-actions { position: sticky; bottom: 0; z-index: 10; margin-inline: -1.25rem; padding: 1.25rem 1.25rem calc(env(safe-area-inset-bottom, 0px) + .9rem);
+  background: linear-gradient(to bottom, transparent, var(--color-ink-950) 45%); }
+@media (min-width: 1024px) { .lesson-actions { position: static; margin-inline: 0; padding: 0; background: none; } }
+/* Phones: the lesson column fills the screen so the buttons rest at the bottom, not mid-screen. */
+@media (max-width: 1023px) {
+  .lesson-stage { display: flex; flex-direction: column; min-height: calc(100dvh - env(safe-area-inset-top, 0px) - 10.5rem); }
+  .lesson-stage > .lesson-actions { margin-top: auto; }
+}

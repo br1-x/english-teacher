@@ -166,13 +166,13 @@ export function LessonIntro({ lesson, onDone, onDrill }: {
       <div className="text-base leading-8 text-mist-200">{step.say}</div>
       <TalkBody step={step} speak={speak} loading={tts.loadingKey} />
     </section>)}
-    <div className="grid grid-cols-2 gap-3">
+    <div className="lesson-actions grid grid-cols-2 gap-3">
       <Button variant="outline" onClick={() => setSummary(false)}>Selfi bilan davom</Button>
       <Button onClick={() => { tts.stop(); onDone() }}>Mashqqa oʼtamiz</Button>
     </div>
   </div>
 
-  if (index < 0) return <div className="lesson-intro animate-rise space-y-6">
+  if (index < 0) return <div className="lesson-intro lesson-stage animate-rise space-y-6">
     <div className="sl-scene">
       <TopicScene topicId={lesson.topic_id} size={220} />
       <Mascot mood="wave" size={110} className="sl-scene-mascot" />
@@ -185,7 +185,7 @@ export function LessonIntro({ lesson, onDone, onDrill }: {
       <p className="text-xs font-semibold uppercase tracking-wider text-mist-500">Vaziyat</p>
       <p className="mt-2 text-sm leading-7 text-mist-200">{teaching.discovery.context_uz}</p>
     </div>}
-    <Button className="w-full" onClick={() => go(0)}>Boshladik!</Button>
+    <div className="lesson-actions"><Button className="w-full" onClick={() => go(0)}>Boshladik!</Button></div>
     <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs text-mist-500">
       <button type="button" onClick={() => setSummary(true)} className="underline underline-offset-4">Hammasini bir sahifada koʼrish</button>
       <button type="button" onClick={() => { tts.stop(); onDone() }} className="underline underline-offset-4">Qoidani bilaman — mashqqa oʼtish</button>
@@ -197,7 +197,7 @@ export function LessonIntro({ lesson, onDone, onDrill }: {
   const locked = step.type === 'check' && !answered.has(step.key) && !lesson.drill_feedback?.[String(step.drill.id)]
   const percent = Math.round((index + 1) / steps.length * 100)
   const section = step.type === 'talk' ? step.section : 'Tekshiruv'
-  return <div className="space-y-5">
+  return <div className="lesson-stage space-y-5">
     <div className="flex items-center gap-3">
       <div className="play-bar flex-1" role="progressbar" aria-label="Tushuntirish" aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${Math.max(4, percent)}%` }} /></div>
       <span className="text-xs font-bold text-mist-500">{index + 1}/{steps.length}</span>
@@ -209,7 +209,7 @@ export function LessonIntro({ lesson, onDone, onDrill }: {
           <TalkBody step={step} speak={speak} loading={tts.loadingKey} /></>
         : <QuickCheck step={step} lesson={lesson} onResult={(id, result) => { setAnswered(old => new Set(old).add(step.key)); onDrill(id, result) }} />}
     </div>
-    <div className="grid grid-cols-2 gap-3">
+    <div className="lesson-actions grid grid-cols-2 gap-3">
       <Button variant="outline" onClick={() => go(index - 1)}>Orqaga</Button>
       <Button disabled={locked} onClick={() => last ? (tts.stop(), onDone()) : go(index + 1)}>{last ? 'Mashqqa oʼtamiz' : 'Keyingisi'}</Button>
     </div>

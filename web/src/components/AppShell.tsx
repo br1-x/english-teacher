@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { findNavItem } from '../app/nav.ts'
 import { SECTION_BAR, SECTION_HOME, sectionFor } from '../app/sections.ts'
+import { useLessonMode } from '../app/lesson-mode.ts'
 import { IconArrowLeft, IconEye } from './icons.tsx'
 import { StatChips } from './StatChips.tsx'
 import { BottomNav } from './BottomNav.tsx'
@@ -29,6 +30,9 @@ export function AppShell() {
   const location = useLocation()
   const navigate = useNavigate()
   const [focused, setFocused] = useState(false)
+  const lesson = useLessonMode()
+  // A running lesson hides the menus like focus mode does, so the lesson fills the screen.
+  const bare = focused || lesson
   const current = findNavItem(location.pathname)
   const today = location.pathname === '/today'
   const back = backRoute(location.pathname)
@@ -59,7 +63,7 @@ export function AppShell() {
     <>
       <div className="flex min-h-screen">
         <a href="#main-content" className="sr-only z-50 rounded-xl bg-brand-600 p-3 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Kontentga o‘tish</a>
-        {!focused && <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 border-r-2 border-[var(--surface-border)] bg-ink-950 lg:block"><Sidebar /></aside>}
+        {!bare && <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 border-r-2 border-[var(--surface-border)] bg-ink-950 lg:block"><Sidebar /></aside>}
         <div className="min-w-0 flex-1">
           <header style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }} className="section-header sticky top-0 z-30 box-content flex h-16 items-center gap-3 px-5 backdrop-blur-md lg:h-20 lg:px-10">
             {!focused && back && (
@@ -95,7 +99,7 @@ export function AppShell() {
             )}
             <StatChips />
           </header>
-          <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-[1440px] px-5 pt-7 pb-28 outline-none lg:px-10 lg:pt-9 lg:pb-9">
+          <main id="main-content" tabIndex={-1} className={`mx-auto w-full max-w-[1440px] px-5 outline-none lg:px-10 ${lesson ? 'pt-3 pb-6 lg:pt-5' : 'pt-7 pb-28 lg:pt-9 lg:pb-9'}`}>
             <div key={location.pathname} className="animate-rise motion-reduce:animate-none"><Outlet /></div>
           </main>
           <footer className="mx-5 mb-20 hidden flex-wrap justify-between gap-2 border-t border-line/10 py-5 text-[10px] text-mist-600 lg:mb-0 lg:mx-10 lg:flex">
@@ -104,7 +108,7 @@ export function AppShell() {
           </footer>
         </div>
       </div>
-      {!focused && <BottomNav />}
+      {!bare && <BottomNav />}
       <FeedbackHost />
       <MilestoneWatcher />
     </>
