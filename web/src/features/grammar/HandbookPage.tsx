@@ -6,6 +6,8 @@ import { useAsync } from "../../hooks/useAsync.ts"
 import { useOnline } from "../../components/ConnectivityBanner.tsx"
 import { useTts } from "../tts/useTts.ts"
 import { loadHandbook, searchHandbook, type HandbookLevel, type HandbookTopic } from "./handbook.ts"
+import { MascotBubble } from "../../components/mascot/Mascot.tsx"
+import { useHaptics } from "../../hooks/useHaptics.ts"
 
 const LEVELS: HandbookLevel[] = ["A1", "A2", "B1", "B2", "C1"]
 const LEVEL_NAMES: Record<HandbookLevel, string> = {
@@ -128,14 +130,9 @@ function HandbookTopicView({ topic, topics }: { topic: HandbookTopic; topics: Ha
       {topic.mistakes?.length ? (
         <section className="space-y-2" aria-label="Koʼp uchraydigan xatolar">
           <h2 className="flex items-center gap-2 px-1 text-sm font-semibold text-mist-100"><IconWarning className="size-4 text-amber-400" />Koʼp uchraydigan xatolar</h2>
+          <p className="px-1 text-xs text-mist-500">Har bir gapda bitta xato bor. Avval oʼzingiz toping, keyin bosib tekshiring.</p>
           <ul className="space-y-2">
-            {topic.mistakes.map(item => (
-              <li key={item.wrong} className="rounded-2xl border border-line/10 bg-ink-900 px-4 py-3 text-sm">
-                <p lang="en" className="text-danger-400 line-through decoration-danger-400/60">{item.wrong}</p>
-                <p lang="en" className="mt-1 font-medium text-ok-400">{item.right}</p>
-                {item.why && <p className="mt-1 text-xs leading-relaxed text-mist-400">{item.why}</p>}
-              </li>
-            ))}
+            {topic.mistakes.map(item => <SpotMistake key={`${topic.id}-${item.wrong}`} item={item} />)}
           </ul>
         </section>
       ) : null}
@@ -148,7 +145,7 @@ function HandbookTopicView({ topic, topics }: { topic: HandbookTopic; topics: Ha
       {topic.notes?.map(note => <Block key={note.title} title={note.title}>{note.text}</Block>)}
 
       <Panel className="flex flex-wrap items-center justify-between gap-3 p-4">
-        <p className="text-xs text-mist-400">{online ? "Qoidani mashq bilan mustahkamlang." : "Mashq qilish uchun internet kerak. Qoidani oflayn oʼqishingiz mumkin."}</p>
+        <MascotBubble mood={online ? "point" : "read"} size={56} className="w-full min-w-0 sm:w-auto sm:flex-1">{online ? "Oʼqidingizmi? Endi 5 daqiqalik mashq bilan mustahkamlaymiz!" : "Mashq qilish uchun internet kerak. Qoidani oflayn oʼqishingiz mumkin."}</MascotBubble>
         {online && <Link to={`/grammar?topic=${topic.id}`} className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-brand-500">Mashq qilish<IconArrowRight className="size-4" /></Link>}
       </Panel>
 
@@ -157,6 +154,26 @@ function HandbookTopicView({ topic, topics }: { topic: HandbookTopic; topics: Ha
         {next ? <Link to={`/grammar/handbook/${next.id}`} className="rounded-2xl border border-line/10 p-3 text-right text-xs text-mist-400 hover:bg-mist-50/5"><IconArrowRight className="mb-1 ml-auto size-4" />{next.title}</Link> : <span />}
       </nav>
     </article>
+  )
+}
+
+/** A common mistake as a tiny "find the error" game: the wrong sentence first, the fix on tap. */
+function SpotMistake({ item }: { item: NonNullable<HandbookTopic["mistakes"]>[number] }) {
+  const [open, setOpen] = useState(false)
+  const haptics = useHaptics()
+  return (
+    <li>
+      <button type="button" aria-expanded={open} onClick={() => { if (!open) haptics.tap(); setOpen(value => !value) }}
+        className="w-full rounded-2xl border-2 border-line/10 border-b-4 bg-ink-900 px-4 py-3 text-left text-sm transition active:translate-y-0.5">
+        <p lang="en" className={open ? "text-danger-400 line-through decoration-danger-400/60" : "font-medium text-mist-100"}>{item.wrong}</p>
+        {open
+          ? <div className="animate-rise">
+              <p lang="en" className="mt-1 font-medium text-ok-400">{item.right}</p>
+              {item.why && <p className="mt-1 text-xs leading-relaxed text-mist-400">{item.why}</p>}
+            </div>
+          : <p className="mt-1.5 text-xs font-semibold text-amber-300">Xatoni topdingizmi? Bosib tekshiring</p>}
+      </button>
+    </li>
   )
 }
 
