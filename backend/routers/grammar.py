@@ -120,14 +120,16 @@ async def curriculum(user: User = Depends(get_current_user), session: AsyncSessi
     topics = [{**topic, 'completed': bool(records.get(topic['id']) and records[topic['id']].completed_at),
                'best_score': records[topic['id']].best_score if topic['id'] in records else 0}
               for topic in TOPICS]
-    pending = [topic for topic in topics if not topic['completed']]
+    levels = await grammar_levels.level_summary(session, user)
+    open_index = grammar_levels.level_index(levels["unlocked_level"])
+    # Never recommend a lesson in a level that is still locked behind a level test.
+    pending = [topic for topic in topics if not topic['completed'] and grammar_levels.level_index(topic['level']) <= open_index]
     recommended = next((topic for topic in pending if topic['level'] == user.level), pending[0] if pending else None)
     plan = await session.scalar(select(StudyPlanDay).where(StudyPlanDay.user_id == user.id, StudyPlanDay.is_completed.is_(False)).order_by(StudyPlanDay.day_number).limit(1))
     planned_ids = (plan.tasks or {}).get('grammar_topic_ids', []) if plan else []
     recommended = next((topic for topic in pending if topic['id'] in planned_ids), recommended)
     return dict(topics=topics, level=user.level, next_topic_id=recommended['id'] if recommended else None,
-                completed=sum(topic['completed'] for topic in topics), total=len(topics),
-                **await grammar_levels.level_summary(session, user))
+                completed=sum(topic['completed'] for topic in topics), total=len(topics), **levels)
 
 
 @router.post('/{topic_id}/lesson')
@@ -489,11 +491,13 @@ async def level_test_submit(attempt_id: str, req: LevelTestSubmit, user: User = 
         percent = round(correct / total * 100, 1) if total else 0.0
         passed = percent >= grammar_levels.PASS_PERCENT
         target = attempt.payload["target_level"]
+        xp_awarded = 0
         if passed:
             await grammar_levels.record_pass(session, user.id, attempt.payload["covers"], percent)
-            await xp.award(session, user.id, "level_test", target, grammar_levels.PASS_XP, study_day())
+            if await xp.award(session, user.id, "level_test", target, grammar_levels.PASS_XP, study_day()):
+                xp_awarded = grammar_levels.PASS_XP
         result = dict(correct=correct, total=total, percent=percent, passed=passed,
-                      pass_percent=grammar_levels.PASS_PERCENT, target_level=target,
+                      pass_percent=grammar_levels.PASS_PERCENT, target_level=target, xp_awarded=xp_awarded,
                       unlocked_level=await grammar_levels.unlocked_level(session, user), details=details)
         attempt.result = result
         await session.commit()

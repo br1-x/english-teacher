@@ -56,6 +56,7 @@ def test_checkpoint_hides_keys_covers_the_level_and_is_idempotent(monkeypatch):
         assert len({q["topic_id"] for q in test["questions"]}) == 12, "spread across topics"
         first = await submit(session, user, test)
         assert first["passed"] and first["percent"] == 100 and first["unlocked_level"] == "A2"
+        assert first["xp_awarded"] == grammar_levels.PASS_XP
         assert len(first["details"]) == 12 and all(d["correct"] for d in first["details"])
         again = await submit(session, user, test, right=False)
         assert again == first
@@ -159,4 +160,18 @@ def test_short_cache_falls_back_to_the_pool(monkeypatch):
         test = await start(session, user, "A2")
         assert calls == ["A1"] and test["total"] == 12
         assert (await submit(session, user, test))["passed"]
+    asyncio.run(database_scenario(scenario))
+
+
+def test_next_lesson_is_never_in_a_locked_level(monkeypatch):
+    no_ai(monkeypatch)
+    async def scenario(session, user):
+        user.level = "A1"
+        for topic in TOPICS:
+            if topic["level"] == "A1":
+                session.add(GrammarProgress(user_id=user.id, topic_id=topic["id"], best_score=100,
+                                            completed_at=__import__("datetime").datetime.now()))
+        await session.commit()
+        summary = await grammar.curriculum(user, session)
+        assert summary["unlocked_level"] == "A1" and summary["next_topic_id"] is None
     asyncio.run(database_scenario(scenario))
