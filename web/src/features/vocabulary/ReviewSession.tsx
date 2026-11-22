@@ -2,12 +2,14 @@
 import { useEffect, useState } from 'react'
 import { api, type VocabularyCard } from '../../api/client.ts'
 import { Button, FIELD_CLASS, Panel } from '../../components/ui.tsx'
-import { IconCheck, IconSpeaker, IconRefresh } from '../../components/icons.tsx'
+import { IconSpeaker, IconRefresh } from '../../components/icons.tsx'
 import { formatDue } from '../../lib/date.ts'
 import { useTts } from '../tts/useTts.ts'
 import { WordPicture } from './WordPicture.tsx'
 import { StepRail } from '../../components/LearningUI.tsx'
 import { FlipCard } from '../../components/ui/flip-card.tsx'
+import { MascotBubble } from '../../components/mascot/Mascot.tsx'
+import { celebrate } from '../../components/feedback.tsx'
 import '../shared/play.css'
 
 type Stage = 'recall' | 'sentence' | 'reinforce'
@@ -25,13 +27,26 @@ export function ReviewSession({ cards, onFinished }: { cards: VocabularyCard[]; 
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [log, setLog] = useState<Log[]>([])
+  // Consecutive words recalled from memory; survives between cards so a streak feels earned.
+  const [combo, setCombo] = useState(0)
+  const [recalledCount, setRecalledCount] = useState(0)
   const tts = useTts()
   const card = cards[index]
 
   function resetCard() {
     setStage('recall'); setTyped(''); setRecalled(null); setSentence(''); setFeedback(null); setError(null)
   }
-  useEffect(() => { setIndex(0); setLog([]); resetCard() }, [cards])
+  useEffect(() => { setIndex(0); setLog([]); setCombo(0); setRecalledCount(0); resetCard() }, [cards])
+
+  function checkRecall() {
+    if (!card || !typed.trim() || recalled !== null) return
+    const ok = normalize(typed) === normalize(card.word)
+    setRecalled(ok)
+    if (ok) {
+      setRecalledCount(value => value + 1)
+      setCombo(value => { const next = value + 1; if (next % 3 === 0) celebrate('streak'); return next })
+    } else setCombo(0)
+  }
 
   async function checkSentence() {
     if (!card || busy || sentence.trim().length < 3) return
@@ -55,7 +70,11 @@ export function ReviewSession({ cards, onFinished }: { cards: VocabularyCard[]; 
   }
 
   if (!card) return <Panel className="space-y-5 p-6">
-    <IconCheck className="size-8 text-brand-300" />
+    <MascotBubble mood={log.length ? (recalledCount === log.length ? 'proud' : 'celebrate') : 'sleep'} size={76}>
+      {log.length
+        ? <><b className="text-mist-50">{recalledCount === log.length ? 'Mukammal! Hammasini xotiradan topdingiz.' : 'Zoʼr ish! Takrorlash tugadi.'}</b><br /><span className="text-mist-400">{log.length} ta soʼzdan {recalledCount} tasini oʼzingiz esladingiz.</span></>
+        : <><b className="text-mist-50">Hozircha takrorlash yoʼq</b><br /><span className="text-mist-400">Soʼzlar dam olyapti — vaqti kelganda shu yerda kutib turaman.</span></>}
+    </MascotBubble>
     <h2 className="text-xl font-semibold text-mist-50">{log.length ? `${log.length} ta so‘z mashq qilindi!` : 'Takrorlash navbati bo‘sh'}</h2>
     <p className="text-sm leading-relaxed text-mist-500">{log.length ? 'Eslash, gap tuzish va talaffuz mashqi yakunlandi.' : '“Bugungi dars” bo‘limida yangi so‘zlarni o‘rganing yoki “So‘zlarim” orqali so‘z qo‘shing. Takrorlash vaqti kelganda ular shu yerda ko‘rinadi.'}</p>
     {log.length > 0 && <ul className="divide-y divide-line/10">{log.map((entry, i) => <li key={i} className="flex flex-wrap justify-between gap-2 py-3 text-sm"><span className="text-mist-100">{entry.word}</span><span className="text-xs text-mist-500">{entry.quality < 3 ? 'Qayta mashq: ' : 'Keyingi takrorlash: '}{formatDue(entry.dueAt)}</span></li>)}</ul>}
@@ -71,9 +90,11 @@ export function ReviewSession({ cards, onFinished }: { cards: VocabularyCard[]; 
     <div className="space-y-5 p-5 sm:p-7">
       {stage === 'recall' && <>
         <div><p className="eyebrow text-mist-500">Ma’nosini o‘qing va inglizchasini yozing</p><p className="mt-3 text-2xl font-semibold text-mist-50">{card.translation_uz || card.definition_en || 'Bu kartada tarjima yo‘q. Javobni ochib, so‘zni o‘rganing.'}</p></div>
-        <form className="space-y-4" onSubmit={event => { event.preventDefault(); if (typed.trim() && recalled === null) setRecalled(normalize(typed) === normalize(card.word)) }}>
+        <form className="space-y-4" onSubmit={event => { event.preventDefault(); checkRecall() }}>
           <label className="block text-sm text-mist-400">Inglizcha so‘z yoki birikma<input key={`${card.id}-recall`} autoFocus autoComplete="off" autoCorrect="off" autoCapitalize="none" spellCheck={false} disabled={recalled !== null} value={typed} onChange={event => setTyped(event.target.value)} className={`${FIELD_CLASS} mt-2`} placeholder="Xotirangizdan yozing…" /></label>
-          {recalled === null ? <div className="flex flex-wrap gap-2"><Button type="submit" disabled={!typed.trim()}>Javobni tekshirish</Button><Button type="button" variant="ghost" onClick={() => setRecalled(false)}>Eslay olmadim</Button></div> : <div aria-live="polite" className="space-y-3"><p className={recalled ? 'text-ok-400' : 'text-warn-400'}>{recalled ? 'To‘g‘ri esladingiz!' : `To‘g‘ri javob: ${card.word}`}</p><Button type="button" onClick={() => setStage('sentence')}>Endi gap tuzamiz</Button></div>}
+          {recalled === null ? <div className="flex flex-wrap gap-2"><Button type="submit" disabled={!typed.trim()}>Javobni tekshirish</Button><Button type="button" variant="ghost" onClick={() => setRecalled(false)}>Eslay olmadim</Button></div> : <div aria-live="polite" className="space-y-3"><MascotBubble mood={recalled ? (combo >= 3 ? 'streak' : 'cheer') : 'oops'} size={64}>{recalled
+            ? <><b className={combo >= 3 ? 'text-orange-300' : 'text-ok-400'}>{combo >= 3 ? `🔥 ${combo} ta ketma-ket!` : 'Toʼgʼri esladingiz!'}</b><br /><span className="text-mist-400">{combo >= 3 ? 'Xotirangiz qizib ketdi, toʼxtamang!' : 'Endi uni oʼz gapingizda ishlatamiz.'}</span></>
+            : <><span className="text-mist-400">Toʼgʼri javob: </span><b className="text-mist-50">{card.word}</b><br /><span className="text-mist-400">Hechqisi yoʼq — takrorlash aynan shuning uchun.</span></>}</MascotBubble><Button type="button" onClick={() => setStage('sentence')}>Endi gap tuzamiz</Button></div>}
         </form>
       </>}
       {stage === 'sentence' && <>
