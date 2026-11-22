@@ -30,6 +30,7 @@ from typing import Any
 
 from sqlalchemy import (
     JSON,
+    BigInteger,
     Boolean,
     Date,
     DateTime,
@@ -119,6 +120,9 @@ class User(Base):
 
     # --- Admin belgisi ---
     is_admin: Mapped[bool] = mapped_column(Boolean, server_default="0", nullable=False)
+    # Telegram sign-up (@selfengapp, migration 0020): the linked Telegram user and the confirmed Uzbek phone.
+    telegram_id: Mapped[int | None] = mapped_column(BigInteger, unique=True, index=True, nullable=True)
+    phone: Mapped[str | None] = mapped_column(String(16), unique=True, index=True, nullable=True)
 
     created_at: Mapped[dt.datetime] = mapped_column(
         DateTime, server_default=func.now(), nullable=False
@@ -955,3 +959,12 @@ class Certificate(Base):
     seen_at: Mapped[dt.datetime | None] = mapped_column(DateTime, nullable=True)
     created_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now(), nullable=False)
     __table_args__ = (UniqueConstraint("user_id", "kind", "value", name="uq_certificate"),)
+
+
+class TelegramSignup(Base):
+    """An unfinished sign-up or /reset conversation with the Telegram bot (one row per Telegram user)."""
+    __tablename__ = "telegram_signups"
+    telegram_id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    step: Mapped[str] = mapped_column(String(24))
+    data: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    updated_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now(), onupdate=func.now(), nullable=False)

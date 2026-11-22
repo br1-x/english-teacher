@@ -169,6 +169,9 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         asyncio.create_task(stt.warm_up()),
         asyncio.create_task(_pregenerate_content()),
     ]
+    if settings.telegram_bot_token:
+        from services.telegram_bot import run_bot
+        background.append(asyncio.create_task(run_bot(settings.telegram_bot_token)))
     app.state.background_tasks = background
 
     yield  # <-- ilova shu yerda ishlaydi

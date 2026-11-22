@@ -114,6 +114,8 @@ async def issue_session(session: AsyncSession, user: User, request: Request, res
 @router.post('/register', response_model=Account, status_code=201)
 async def register(body: Registration, request: Request, response: Response,
                    session: AsyncSession = Depends(get_session)):
+    if not settings.web_registration:
+        raise HTTPException(403, f"Roʼyxatdan oʼtish Telegram bot orqali: @{settings.telegram_bot_username}")
     throttle(request)
     user = User(name=body.name, username=body.username,
                 password_hash=await asyncio.to_thread(hash_password, body.password),

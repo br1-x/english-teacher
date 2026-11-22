@@ -5,7 +5,7 @@ import { Brand } from '../../components/Brand.tsx'
 import { Button, ErrorBox, Loading } from '../../components/ui.tsx'
 import { ExternalLink } from '../../components/ExternalLink.tsx'
 import { IconTelegram } from '../../components/icons-brand.tsx'
-import { TELEGRAM_CHANNEL_URL } from '../../config/links.ts'
+import { TELEGRAM_BOT_NAME, TELEGRAM_BOT_URL, TELEGRAM_CHANNEL_URL } from '../../config/links.ts'
 
 const AccountContext = createContext<Account | null>(null)
 export function useAccount(): Account {
@@ -171,7 +171,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
             ))}
           </div>
           <div className="p-6">
-            <form key={register ? 'register' : 'login'} onSubmit={event => void submit(event)} className="space-y-4">
+            {register ? <TelegramSignup onLogin={() => switchTab('login')} /> : <form key="login" onSubmit={event => void submit(event)} className="space-y-4">
               {register && (
                 <label className="block text-sm text-mist-300">
                   Ismingiz
@@ -201,7 +201,12 @@ export function AuthGate({ children }: { children: ReactNode }) {
               <Button type="submit" disabled={busy || !authPage} className="w-full mt-2">
                 {busy ? 'Kutilmoqda…' : register ? 'Roʼyxatdan oʼtish' : 'Kirish'}
               </Button>
-            </form>
+              <p className="text-center text-xs text-mist-500">
+                Login yoki parolni unutdingizmi?{' '}
+                <ExternalLink href={TELEGRAM_BOT_URL} className="font-semibold text-sky-300 hover:underline">@{TELEGRAM_BOT_NAME}</ExternalLink>
+                {' '}botiga <b className="text-mist-300">/reset</b> yozing.
+              </p>
+            </form>}
           </div>
         </div>
         <ExternalLink href={TELEGRAM_CHANNEL_URL}
@@ -212,6 +217,48 @@ export function AuthGate({ children }: { children: ReactNode }) {
           SelfENG · Shaxsiy IELTS maydoni
         </p>
       </div>
+    </div>
+  )
+}
+
+
+const SIGNUP_STEPS = [
+  { title: 'Kanalga obuna boʼling', text: 'Bot obunani tugma orqali tekshiradi' },
+  { title: 'Raqamingizni tasdiqlang', text: 'Faqat oʼzingizning +998 raqamingiz' },
+  { title: 'Ism, login va parol', text: 'Bot login va parolingizni yuboradi' },
+]
+
+/** Sign-up lives in the @selfengapp bot: channel subscription, own Uzbek phone, then name, login and password. */
+function TelegramSignup({ onLogin }: { onLogin: () => void }) {
+  return (
+    <div className="space-y-5">
+      <div className="rounded-2xl border-2 border-[#2AABEE] bg-[#2AABEE]/10 p-5 text-center shadow-[0_0_0_4px_rgba(42,171,238,0.08)]">
+        <span className="mx-auto grid size-16 place-items-center rounded-full bg-[#2AABEE] shadow-lg shadow-[#2AABEE]/30">
+          <IconTelegram className="size-9 text-white" />
+        </span>
+        <h2 className="mt-3 text-lg font-bold text-mist-50">Telegram orqali roʼyxatdan oʼting</h2>
+        <p className="mt-1 text-xs leading-relaxed text-mist-400">1 daqiqa · <span className="font-semibold text-sky-300">@{TELEGRAM_BOT_NAME}</span> boti</p>
+        <ol className="mt-4 space-y-2.5 text-left">
+          {SIGNUP_STEPS.map((step, index) => (
+            <li key={step.title} className="flex items-start gap-3">
+              <span className="grid size-6 shrink-0 place-items-center rounded-full bg-[#2AABEE] text-xs font-black text-white">{index + 1}</span>
+              <span className="min-w-0">
+                <span className="block text-sm font-semibold text-mist-100">{step.title}</span>
+                <span className="block text-xs text-mist-500">{step.text}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+        <ExternalLink href={`${TELEGRAM_BOT_URL}?start=register`}
+          className="mt-5 flex w-full items-center justify-center gap-2 rounded-2xl border-b-4 border-[#1c8fd0] bg-[#2AABEE] px-4 py-3.5 text-sm font-black uppercase tracking-wide text-white transition hover:brightness-110 active:translate-y-0.5 active:border-b-2">
+          <IconTelegram className="size-5" />Telegram botni ochish
+        </ExternalLink>
+      </div>
+      <p className="text-center text-xs leading-relaxed text-mist-500">
+        Roʼyxatdan oʼtgach, shu yerga qayting va{' '}
+        <button type="button" onClick={onLogin} className="font-semibold text-brand-300 hover:underline">Kirish</button>
+        {' '}orqali login va parolingiz bilan kiring.
+      </p>
     </div>
   )
 }

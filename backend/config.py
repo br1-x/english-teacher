@@ -144,6 +144,18 @@ class Settings(BaseSettings):
     cors_origins: str = ""
     auth_cookie_secure: bool = False  # Set true behind HTTPS.
     auth_session_days: int = 7
+    # Tests and local setups may keep the web form; production signs up through the Telegram bot.
+    web_registration: bool = True
+
+    # --------------------------------------------------------------- Telegram
+    # @selfengapp: sign-up (channel subscription + own Uzbek phone), /reset and the hidden admin /status.
+    # The bot polls only when the token is set; run a single backend worker.
+    telegram_bot_token: str = ""
+    telegram_bot_username: str = "selfengapp"
+    telegram_channel: str = "@IELTSwithSelf"
+    # Comma separated Telegram user/chat IDs allowed to use /status.
+    telegram_admin_ids: str = ""
+    public_site_url: str = "https://selfeng.duckdns.org"
 
     # ------------------------------------------------------------------ Admin
     # Vergul bilan ajratilgan email ro'yxati. Bu email bilan tizimga kirgan
