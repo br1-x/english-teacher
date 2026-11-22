@@ -229,6 +229,45 @@ export function IconLock(props: IconProps) {
   )
 }
 
+/** Duel — crossed swords. */
+export function IconSwords(props: IconProps) {
+  return (
+    <Toy {...props}>
+      <path d="M3.5 3.5 15 15" stroke={C.greyLight} strokeWidth={3} strokeLinecap="round" />
+      <path d="M20.5 3.5 9 15" stroke={C.grey} strokeWidth={3} strokeLinecap="round" />
+      <path d="M12.5 17.5 17.5 12.5M6.5 12.5l5 5" stroke={C.goldDark} strokeWidth={2.6} strokeLinecap="round" />
+      <path d="m16.3 16.3 4 4M7.7 16.3l-4 4" stroke={C.red} strokeWidth={3} strokeLinecap="round" />
+      <path d="M4.6 4.6 9 9" stroke={C.white} strokeWidth={1} strokeLinecap="round" opacity={0.8} />
+    </Toy>
+  )
+}
+
+/** Test — clipboard with a tick. */
+export function IconQuiz(props: IconProps) {
+  return (
+    <Toy {...props}>
+      <rect x="4" y="4" width="16" height="18" rx="3.2" fill={C.purpleDark} />
+      <rect x="4" y="3.5" width="16" height="17" rx="3.2" fill={C.purple} />
+      <rect x="6.6" y="6.6" width="10.8" height="11.4" rx="1.6" fill={C.white} />
+      <rect x="8.5" y="1.8" width="7" height="3.8" rx="1.5" fill={C.grey} />
+      <path d="m8.8 12.4 2.1 2.1 4.3-4.4" stroke={C.green} strokeWidth={2.3} strokeLinecap="round" strokeLinejoin="round" />
+    </Toy>
+  )
+}
+
+/** Mistakes notebook — notebook with a cross. */
+export function IconNotebook(props: IconProps) {
+  return (
+    <Toy {...props}>
+      <rect x="5" y="3" width="15" height="19" rx="3" fill={C.redDark} />
+      <rect x="5" y="2.5" width="15" height="18" rx="3" fill={C.red} />
+      <path d="M8 2.5v18" stroke={C.redDark} strokeWidth={1.6} />
+      <path d="M3.5 6.5h3M3.5 11.5h3M3.5 16.5h3" stroke={C.greyLight} strokeWidth={1.8} strokeLinecap="round" />
+      <path d="m11.5 8.5 5 5M16.5 8.5l-5 5" stroke={C.white} strokeWidth={2.4} strokeLinecap="round" />
+    </Toy>
+  )
+}
+
 /** Profile — person. */
 export function IconPerson(props: IconProps) {
   return (

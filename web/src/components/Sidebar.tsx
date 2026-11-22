@@ -1,15 +1,30 @@
 import { NavLink } from 'react-router-dom'
+import type { ComponentType, SVGProps } from 'react'
 import { Brand } from './Brand.tsx'
+import {
+  IconBook, IconChart, IconClock, IconGoal, IconGrammar, IconListening, IconNotebook, IconPerson,
+  IconQuiz, IconReading, IconSwords, IconTarget, IconTutor, IconVocabulary, IconWriting,
+} from './icons.tsx'
 import { useAsync } from '../hooks/useAsync.ts'
 import { api } from '../api/client.ts'
 import { LEARN_ITEMS } from '../features/learn/LearnHubPage.tsx'
 import { PRACTISE_ITEMS } from '../features/practise/PractiseHubPage.tsx'
 
-type SideItem = { path: string; label: string; emoji: string; short?: string }
+type SideItem = { path: string; label: string; short?: string }
+
+// Duolingo-style colour icons; every hub path needs one here (the sidebar falls back to Target).
+const ICONS: Record<string, ComponentType<SVGProps<SVGSVGElement>>> = {
+  '/today': IconTarget,
+  '/grammar': IconGrammar, '/tutor': IconTutor, '/vocabulary': IconVocabulary, '/grammar/handbook': IconBook,
+  '/learn/listening': IconListening, '/learn/reading': IconReading, '/learn/writing': IconWriting,
+  '/practise/mock': IconGoal, '/game': IconClock, '/game/duels': IconSwords, '/grammar-test': IconQuiz,
+  '/listening': IconListening, '/reading': IconReading, '/writing': IconWriting, '/mistakes': IconNotebook,
+  '/statistics': IconChart, '/profile': IconPerson,
+}
 
 // Same groups and order as the bottom tabs and their hub pages, so desktop shows every section.
 const GROUPS: { title?: string; items: SideItem[] }[] = [
-  { items: [{ path: '/today', label: 'Bugun', emoji: '📅' }] },
+  { items: [{ path: '/today', label: 'Bugun' }] },
   {
     title: 'Oʼrganish',
     items: LEARN_ITEMS.map(item => ({ ...item, label: item.path.startsWith('/learn/') ? `${item.label} qoʼllanma` : item.label })),
@@ -18,8 +33,8 @@ const GROUPS: { title?: string; items: SideItem[] }[] = [
   {
     title: 'Natijalar',
     items: [
-      { path: '/statistics', label: 'Statistika', emoji: '📈' },
-      { path: '/profile', label: 'Profil', emoji: '🎓' },
+      { path: '/statistics', label: 'Statistika' },
+      { path: '/profile', label: 'Profil' },
     ],
   },
 ]
@@ -28,7 +43,7 @@ const GROUPS: { title?: string; items: SideItem[] }[] = [
 const EXACT = new Set(['/grammar', '/game'])
 
 const linkClass = ({ isActive }: { isActive: boolean }) =>
-  `flex items-center gap-2.5 rounded-xl border-2 px-2.5 py-1 text-[13px] font-bold transition ${isActive
+  `flex items-center gap-3 rounded-xl border-2 px-2.5 py-0.5 text-[12.5px] font-extrabold uppercase tracking-wide transition ${isActive
     ? 'border-brand-400 bg-brand-400/12 text-brand-300'
     : 'border-transparent text-mist-400 hover:bg-mist-50/5 hover:text-mist-50'}`
 
@@ -45,14 +60,17 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           <div key={group.title ?? index}>
             {group.title && <p className="eyebrow px-2.5 pb-0.5 pt-2.5 text-mist-600">{group.title}</p>}
             <ul className="space-y-0.5">
-              {group.items.map(item => (
-                <li key={item.path}>
+              {group.items.map(item => {
+                const Icon = ICONS[item.path] ?? IconTarget
+                return <li key={item.path}>
                   <NavLink to={item.path} end={EXACT.has(item.path)} onClick={onNavigate} title={item.short} className={linkClass}>
-                    <span aria-hidden="true" className="w-6 shrink-0 text-center text-base leading-none">{item.emoji}</span>
-                    <span className="min-w-0 flex-1 truncate">{item.label}</span>
+                    {({ isActive }) => <>
+                      <Icon className={`size-6 shrink-0 transition ${isActive ? 'scale-110' : 'saturate-[.85]'}`} />
+                      <span className="min-w-0 flex-1 truncate">{item.label}</span>
+                    </>}
                   </NavLink>
                 </li>
-              ))}
+              })}
             </ul>
           </div>
         ))}
