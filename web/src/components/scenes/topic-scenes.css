@@ -1,6 +1,6 @@
 .topic-scene { overflow: visible; color: var(--color-mist-200, #4b4b4b); }
 .topic-scene * { transform-box: view-box; }
-.topic-scene text { font-family: 'SelfEmoji', 'Nunito', system-ui, sans-serif; }
+.topic-scene text { font-family: var(--font-sans); }
 .ts-spin { transform-origin: 80px 50px; animation: ts-spin 3s linear infinite; }
 .ts-spin-slow { transform-origin: 80px 50px; animation: ts-spin 18s linear infinite; }
 .ts-slide-x { animation: ts-slide-x 4s ease-in-out infinite; }

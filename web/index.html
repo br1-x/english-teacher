@@ -17,10 +17,11 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
     <style>
-      #boot-splash { position: fixed; inset: 0; z-index: 2147483000; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      #boot-splash { display: none; }
+      :root[data-launch='app'] #boot-splash { position: fixed; inset: 0; z-index: 2147483000; display: flex; flex-direction: column; align-items: center; justify-content: center;
         overflow: hidden; color: #fff9e9; font-family: 'Nunito', ui-rounded, system-ui, -apple-system, 'Segoe UI', sans-serif;
         background: radial-gradient(120% 80% at 50% 36%, #28603f 0%, #173726 42%, #0c1611 100%); transition: opacity .42s ease, transform .42s ease; }
-      #boot-splash.bs-out { opacity: 0; transform: scale(1.06); pointer-events: none; }
+      :root[data-launch='app'] #boot-splash.bs-out { opacity: 0; transform: scale(1.06); pointer-events: none; }
       .bs-stage { position: relative; display: grid; place-items: center; width: 220px; height: 220px; }
       .bs-ring { position: absolute; inset: 30px; border-radius: 50%; border: 2px solid rgba(189, 219, 165, .45); animation: bs-ring 2.4s ease-out infinite; }
       .bs-ring + .bs-ring { animation-delay: .8s; } .bs-ring + .bs-ring + .bs-ring { animation-delay: 1.6s; }
@@ -39,8 +40,8 @@
       .bs-tag { margin-top: 12px; font-size: 14px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(255, 249, 233, .78); animation: bs-fade .5s ease 1s both; }
       .bs-bar { position: absolute; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 56px); width: 132px; height: 6px; margin-left: -66px; border-radius: 6px;
         background: rgba(255, 249, 233, .12); overflow: hidden; animation: bs-fade .5s ease .9s both; }
-      .bs-bar::after { content: ""; position: absolute; top: 0; bottom: 0; left: -45%; width: 45%; border-radius: 6px; background: linear-gradient(90deg, #58cc5a, #bddba5);
-        animation: bs-load 1.1s ease-in-out infinite; }
+      .bs-bar::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 100%; border-radius: 6px; background: linear-gradient(90deg, #58cc5a, #bddba5);
+        transform-origin: left; animation: bs-load 3.1s cubic-bezier(.4, .1, .3, 1) .2s both; }
       @keyframes bs-pop { 0% { opacity: 0; transform: scale(.3) translateY(30px); } 100% { opacity: 1; transform: none; } }
       @keyframes bs-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
       @keyframes bs-wave { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-16deg); } }
@@ -50,12 +51,12 @@
       @keyframes bs-float { 0%, 100% { opacity: 0; transform: translateY(8px) rotate(-6deg); } 30%, 70% { opacity: 1; } 50% { transform: translateY(-10px) rotate(6deg); } }
       @keyframes bs-rise { 0% { opacity: 0; transform: translateY(18px) scale(.8); } 100% { opacity: 1; transform: none; } }
       @keyframes bs-fade { from { opacity: 0; } to { opacity: 1; } }
-      @keyframes bs-load { 0% { left: -45%; } 100% { left: 100%; } }
+      @keyframes bs-load { from { transform: scaleX(0); } to { transform: scaleX(1); } }
       @media (prefers-reduced-motion: reduce) { #boot-splash *, #boot-splash *::after { animation: none !important; } }
     </style>
   </head>
   <body>
-    <!-- Launch splash for the APK and home-screen (standalone) apps; plain browsers drop it before first paint. -->
+    <!-- Launch splash for the APK and home-screen apps; theme-boot.js sets data-launch="app" (no inline script: CSP). -->
     <div id="boot-splash" role="status" aria-label="SelfENG yuklanmoqda">
       <div class="bs-stage">
         <div class="bs-halo"></div><div class="bs-ring"></div><div class="bs-ring"></div><div class="bs-ring"></div>
@@ -66,16 +67,6 @@
       <p class="bs-tag">Har kuni bir qadam</p>
       <div class="bs-bar"></div>
     </div>
-    <script>
-      (function () {
-        var splash = document.getElementById("boot-splash")
-        var cap = window.Capacitor
-        var native = !!(cap && cap.isNativePlatform && cap.isNativePlatform())
-        var standalone = navigator.standalone === true || !!(window.matchMedia && window.matchMedia("(display-mode: standalone)").matches)
-        if (native || standalone) window.__bootSplashAt = Date.now()
-        else splash.remove()
-      })()
-    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

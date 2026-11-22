@@ -1,5 +1,5 @@
 /* SelfENG service worker — browser build only. API traffic is never cached. */
-const VERSION = 'selfeng-v5'
+const VERSION = 'selfeng-v6'
 const SHELL = `${VERSION}-shell`
 const RUNTIME = `${VERSION}-runtime`
 const CORE = ['/', '/theme-boot.js', '/selfeng-mark.svg', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/apple-touch-icon.png']

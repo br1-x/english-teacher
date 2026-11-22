@@ -168,8 +168,14 @@ html { scrollbar-gutter: stable; }
 body {
   margin: 0; min-width: 320px; min-height: 100vh;
   background: var(--color-ink-950); color: var(--color-mist-200);
-  font-family: 'SelfEmoji', 'Nunito', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+/* Browsers without CBDT colour fonts (set by theme-boot.js) skip SelfEmoji and use system emoji. */
+:root[data-emoji='system'] {
+  --font-sans: 'Nunito', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-reading: Georgia, 'Times New Roman', serif;
 }
 button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; }
 button:not(:disabled), summary { cursor: pointer; }
@@ -230,7 +236,7 @@ button:not(:disabled), summary { cursor: pointer; }
 
 .hero-panel { background: var(--hero-bg); color: var(--hero-text); }
 .eyebrow { font-size: .65rem; line-height: 1.5; font-weight: 650; letter-spacing: .16em; text-transform: uppercase; }
-.reading-text { font-family: 'SelfEmoji', Georgia, 'Times New Roman', serif; font-size: var(--reading-size, 1.075rem); line-height: 1.95; }
+.reading-text { font-family: var(--font-reading, 'SelfEmoji', Georgia, 'Times New Roman', serif); font-size: var(--reading-size, 1.075rem); line-height: 1.95; }
 .dashboard-card { transition: border-color .2s, transform .2s; }
 .dashboard-card:hover { border-color: var(--color-brand-400); transform: translateY(-2px); }
 :root[data-theme='light'] :is(.text-rose-300,.text-rose-400) { color: #ae4f63; }

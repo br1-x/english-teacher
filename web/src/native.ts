@@ -114,12 +114,13 @@ function registerServiceWorker() {
   })
 }
 
-const SPLASH_MIN_MS = 1700
+const SPLASH_MIN_MS = 3300
 
 /** Fades out the animated launch splash from index.html once its intro has played. */
 export function hideBootSplash() {
   const splash = document.getElementById('boot-splash')
   if (!splash) return
+  if (document.documentElement.dataset.launch !== 'app') { splash.remove(); return }
   const shownAt = (window as Window & { __bootSplashAt?: number }).__bootSplashAt ?? 0
   window.setTimeout(() => {
     splash.classList.add('bs-out')
