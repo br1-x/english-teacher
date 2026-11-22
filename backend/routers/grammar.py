@@ -19,7 +19,8 @@ from services.ai_exercises import SERVABLE_TEACHING_VERSIONS, generate_exercise,
 from services.grammar_guidance import guidance_for
 from services.daily_vocabulary import user_lock
 from services.grammar_course import TOPICS, BY_ID
-from services import grammar_drills, test_pool
+from services import grammar_drills, grammar_levels, test_pool, xp
+from services.study_clock import study_day
 from services.ollama_client import ollama, OllamaError
 from prompts import load_json_object
 
@@ -125,7 +126,8 @@ async def curriculum(user: User = Depends(get_current_user), session: AsyncSessi
     planned_ids = (plan.tasks or {}).get('grammar_topic_ids', []) if plan else []
     recommended = next((topic for topic in pending if topic['id'] in planned_ids), recommended)
     return dict(topics=topics, level=user.level, next_topic_id=recommended['id'] if recommended else None,
-                completed=sum(topic['completed'] for topic in topics), total=len(topics))
+                completed=sum(topic['completed'] for topic in topics), total=len(topics),
+                **await grammar_levels.level_summary(session, user))
 
 
 @router.post('/{topic_id}/lesson')
@@ -427,3 +429,72 @@ async def grammar_quick_test_submit(
     attempt.result = result
     await session.commit()
     return result
+
+
+# ── Grammar level tests (checkpoint and jump) ───────────────────────────────
+
+class LevelTestRequest(BaseModel):
+    target_level: str = Field(pattern="^(A2|B1|B2|C1)$")
+
+
+class LevelTestSubmit(BaseModel):
+    answers: dict[str, str]
+
+
+@router.post("/level-test", summary="Daraja testi: keyingi darajani ochish yoki sakrab oʼtish")
+async def level_test(req: LevelTestRequest, user: User = Depends(get_current_user),
+                     session: AsyncSession = Depends(get_session)):
+    async with user_lock(user.id):
+        unlocked = await grammar_levels.unlocked_level(session, user)
+        start, target = grammar_levels.level_index(unlocked), grammar_levels.level_index(req.target_level)
+        if target <= start:
+            raise HTTPException(400, f"{req.target_level} darajasi allaqachon ochiq.")
+        covers = list(grammar_levels.LEVELS[start:target])
+        from routers.ai import throttle_ai
+        try:
+            questions = await grammar_levels.build_test(
+                session, user, covers, generate_exercise, on_live=lambda: throttle_ai(user.id))
+        except OllamaError as exc:
+            raise HTTPException(503, str(exc)) from exc
+        if not questions:
+            raise HTTPException(503, "Test savollari hozircha tayyor emas. Birozdan soʼng urinib koʼring.")
+        attempt = LearningAttempt(
+            id=str(uuid.uuid4()), user_id=user.id, kind=grammar_levels.ATTEMPT_KIND, level=req.target_level,
+            payload=dict(target_level=req.target_level, covers=covers, questions=questions))
+        session.add(attempt)
+        await session.commit()
+        return dict(attempt_id=attempt.id, target_level=req.target_level, covers=covers,
+                    questions=public_questions(questions), total=len(questions),
+                    pass_percent=grammar_levels.PASS_PERCENT)
+
+
+@router.post("/level-test/{attempt_id}/submit", summary="Daraja testini yuborish")
+async def level_test_submit(attempt_id: str, req: LevelTestSubmit, user: User = Depends(get_current_user),
+                            session: AsyncSession = Depends(get_session)):
+    async with user_lock(user.id):
+        attempt = await session.scalar(select(LearningAttempt).where(
+            LearningAttempt.id == attempt_id, LearningAttempt.user_id == user.id,
+            LearningAttempt.kind == grammar_levels.ATTEMPT_KIND))
+        if not attempt:
+            raise HTTPException(404, "Test topilmadi.")
+        if attempt.result:
+            return attempt.result
+        questions = attempt.payload["questions"]
+        details = [dict(id=q["id"], prompt=q["prompt"], options=q.get("options", []), answer=q["answer"],
+                        given=req.answers.get(str(q["id"]), ""),
+                        correct=check_answer(q.get("kind", "multiple_choice"), req.answers.get(str(q["id"]), ""), q["answer"]))
+                   for q in questions]
+        correct = sum(d["correct"] for d in details)
+        total = len(questions)
+        percent = round(correct / total * 100, 1) if total else 0.0
+        passed = percent >= grammar_levels.PASS_PERCENT
+        target = attempt.payload["target_level"]
+        if passed:
+            await grammar_levels.record_pass(session, user.id, attempt.payload["covers"], percent)
+            await xp.award(session, user.id, "level_test", target, grammar_levels.PASS_XP, study_day())
+        result = dict(correct=correct, total=total, percent=percent, passed=passed,
+                      pass_percent=grammar_levels.PASS_PERCENT, target_level=target,
+                      unlocked_level=await grammar_levels.unlocked_level(session, user), details=details)
+        attempt.result = result
+        await session.commit()
+        return result

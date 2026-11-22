@@ -381,6 +381,18 @@ class GrammarProgress(Base):
     __table_args__ = (UniqueConstraint("user_id", "topic_id", name="uq_grammar_user_topic"),)
 
 
+class GrammarLevelPass(Base):
+    """A grammar path level the learner proved with a level test (checkpoint or jump)."""
+    __tablename__ = "grammar_level_passes"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    level: Mapped[str] = mapped_column(String(4))
+    score: Mapped[float] = mapped_column(Float, default=0)
+    mode: Mapped[str] = mapped_column(String(16))
+    passed_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now())
+    __table_args__ = (UniqueConstraint("user_id", "level", name="uq_grammar_level_pass"),)
+
+
 class DailyVocabulary(Base):
     """Server-side daily assignments; a word counts once after all exercises."""
 
