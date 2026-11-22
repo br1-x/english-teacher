@@ -114,7 +114,24 @@ function registerServiceWorker() {
   })
 }
 
+const SPLASH_MIN_MS = 1700
+
+/** Fades out the animated launch splash from index.html once its intro has played. */
+export function hideBootSplash() {
+  const splash = document.getElementById('boot-splash')
+  if (!splash) return
+  const shownAt = (window as Window & { __bootSplashAt?: number }).__bootSplashAt ?? 0
+  window.setTimeout(() => {
+    splash.classList.add('bs-out')
+    window.setTimeout(() => splash.remove(), 450)
+  }, Math.max(0, SPLASH_MIN_MS - (Date.now() - shownAt)))
+}
+
 export function bootPlatform() {
+  if (isNative) {
+    // The animated HTML splash is already painted underneath, so drop the static native one at once.
+    void import('@capacitor/splash-screen').then(m => m.SplashScreen.hide({ fadeOutDuration: 200 })).catch(() => {})
+  }
   window.addEventListener('online', () => { void probeConnectivity() })
   window.addEventListener('offline', () => { void probeConnectivity() })
   if (isNative) {

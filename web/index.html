@@ -15,8 +15,67 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="SelfENG" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+    <style>
+      #boot-splash { position: fixed; inset: 0; z-index: 2147483000; display: flex; flex-direction: column; align-items: center; justify-content: center;
+        overflow: hidden; color: #fff9e9; font-family: 'Nunito', ui-rounded, system-ui, -apple-system, 'Segoe UI', sans-serif;
+        background: radial-gradient(120% 80% at 50% 36%, #28603f 0%, #173726 42%, #0c1611 100%); transition: opacity .42s ease, transform .42s ease; }
+      #boot-splash.bs-out { opacity: 0; transform: scale(1.06); pointer-events: none; }
+      .bs-stage { position: relative; display: grid; place-items: center; width: 220px; height: 220px; }
+      .bs-ring { position: absolute; inset: 30px; border-radius: 50%; border: 2px solid rgba(189, 219, 165, .45); animation: bs-ring 2.4s ease-out infinite; }
+      .bs-ring + .bs-ring { animation-delay: .8s; } .bs-ring + .bs-ring + .bs-ring { animation-delay: 1.6s; }
+      .bs-halo { position: absolute; inset: 22px; border-radius: 50%; background: radial-gradient(circle, rgba(120, 220, 120, .38) 0%, rgba(88, 204, 90, .12) 45%, transparent 70%);
+        animation: bs-halo 2.4s ease-in-out infinite; }
+      .bs-selfi { position: relative; width: 150px; height: auto; overflow: visible; animation: bs-pop .8s cubic-bezier(.34, 1.56, .64, 1) both; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .35)); }
+      .bs-selfi .mascot-body { transform-origin: 60px 114px; transform-box: view-box; animation: bs-bob 2.6s ease-in-out .8s infinite; }
+      .bs-selfi .mascot-wave { transform-origin: 98px 82px; transform-box: view-box; animation: bs-wave 1.1s ease-in-out .7s infinite; }
+      .bs-selfi .mascot-blink { transform-origin: 60px 60px; transform-box: view-box; animation: bs-blink 3.4s 1.2s infinite; }
+      .bs-float { position: absolute; font-weight: 800; color: rgba(189, 219, 165, .5); animation: bs-float 3.2s ease-in-out infinite; }
+      .bs-f1 { left: 4px; top: 40px; font-size: 22px; } .bs-f2 { right: 0; top: 26px; font-size: 18px; animation-delay: .9s; color: rgba(255, 200, 0, .55); }
+      .bs-f3 { left: 18px; bottom: 34px; font-size: 16px; animation-delay: 1.6s; } .bs-f4 { right: 12px; bottom: 50px; font-size: 20px; animation-delay: 2.2s; color: rgba(28, 176, 246, .55); }
+      .bs-word { margin-top: 6px; display: flex; font-size: 40px; font-weight: 900; letter-spacing: -.02em; line-height: 1; }
+      .bs-word span { display: inline-block; animation: bs-rise .55s cubic-bezier(.34, 1.56, .64, 1) both; }
+      .bs-word .bs-eng { color: #8fe08a; }
+      .bs-tag { margin-top: 12px; font-size: 14px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(255, 249, 233, .78); animation: bs-fade .5s ease 1s both; }
+      .bs-bar { position: absolute; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 56px); width: 132px; height: 6px; margin-left: -66px; border-radius: 6px;
+        background: rgba(255, 249, 233, .12); overflow: hidden; animation: bs-fade .5s ease .9s both; }
+      .bs-bar::after { content: ""; position: absolute; top: 0; bottom: 0; left: -45%; width: 45%; border-radius: 6px; background: linear-gradient(90deg, #58cc5a, #bddba5);
+        animation: bs-load 1.1s ease-in-out infinite; }
+      @keyframes bs-pop { 0% { opacity: 0; transform: scale(.3) translateY(30px); } 100% { opacity: 1; transform: none; } }
+      @keyframes bs-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+      @keyframes bs-wave { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-16deg); } }
+      @keyframes bs-blink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+      @keyframes bs-ring { 0% { opacity: .9; transform: scale(.7); } 100% { opacity: 0; transform: scale(1.45); } }
+      @keyframes bs-halo { 0%, 100% { opacity: .7; transform: scale(.95); } 50% { opacity: 1; transform: scale(1.05); } }
+      @keyframes bs-float { 0%, 100% { opacity: 0; transform: translateY(8px) rotate(-6deg); } 30%, 70% { opacity: 1; } 50% { transform: translateY(-10px) rotate(6deg); } }
+      @keyframes bs-rise { 0% { opacity: 0; transform: translateY(18px) scale(.8); } 100% { opacity: 1; transform: none; } }
+      @keyframes bs-fade { from { opacity: 0; } to { opacity: 1; } }
+      @keyframes bs-load { 0% { left: -45%; } 100% { left: 100%; } }
+      @media (prefers-reduced-motion: reduce) { #boot-splash *, #boot-splash *::after { animation: none !important; } }
+    </style>
   </head>
   <body>
+    <!-- Launch splash for the APK and home-screen (standalone) apps; plain browsers drop it before first paint. -->
+    <div id="boot-splash" role="status" aria-label="SelfENG yuklanmoqda">
+      <div class="bs-stage">
+        <div class="bs-halo"></div><div class="bs-ring"></div><div class="bs-ring"></div><div class="bs-ring"></div>
+        <span class="bs-float bs-f1">Aa</span><span class="bs-float bs-f2">&#9733;</span><span class="bs-float bs-f3">ABC</span><span class="bs-float bs-f4">?</span>
+        <svg viewBox="-12 -8 152 136" class="bs-selfi" aria-hidden="true" overflow="visible"><ellipse cx="60" cy="122" rx="30" ry="5" fill="#000" opacity=".12" class="mascot-shadow"/><g class="mascot-body mascot-anim-idle"><path d="M60 14c-4-12-18-16-26-10 8 2 14 8 18 14z" fill="#2f9d3a"/><path d="M62 16c6-14 22-16 30-8-10 1-18 6-24 13z" fill="#4cbb4f"/><path d="M60 22c-28 0-42 20-42 46 0 28 18 46 42 46s42-18 42-46c0-26-14-46-42-46z" fill="#58cc5a"/><path d="M60 114c24 0 42-18 42-46 0-4-.4-8-1.2-11.6C98 86 82 104 60 104S22 86 19.2 56.4C18.4 60 18 64 18 68c0 28 18 46 42 46z" fill="#3fa443"/><ellipse cx="60" cy="92" rx="22" ry="15" fill="#d7f7c8"/><ellipse cx="40" cy="36" rx="9" ry="5" fill="#fff" opacity=".35" transform="rotate(-30 40 36)"/><g><g class="mascot-blink"><ellipse cx="46" cy="60" rx="10" ry="12" fill="#fff"/><ellipse cx="74" cy="60" rx="10" ry="12" fill="#fff"/><circle cx="47" cy="61" r="6" fill="#1b2b20"/><circle cx="75" cy="61" r="6" fill="#1b2b20"/><circle cx="49" cy="58" r="2.2" fill="#fff"/><circle cx="77" cy="58" r="2.2" fill="#fff"/></g></g><g fill="#ff8fa3" opacity=".7"><ellipse cx="34" cy="74" rx="6" ry="4"/><ellipse cx="86" cy="74" rx="6" ry="4"/></g><path d="M50 77q10 9 20 0" stroke="#1b2b20" stroke-width="4" stroke-linecap="round" fill="none"/><g><path d="M22 84q-12 4-12 16" stroke="#3fa443" stroke-width="10" stroke-linecap="round" fill="none"/><path class="mascot-wave" d="M98 80q14-8 14-26" stroke="#3fa443" stroke-width="10" stroke-linecap="round" fill="none"/></g></g></svg>
+      </div>
+      <div class="bs-word" aria-hidden="true"><span style="animation-delay:0.45s">S</span><span style="animation-delay:0.52s">e</span><span style="animation-delay:0.59s">l</span><span style="animation-delay:0.66s">f</span><span class="bs-eng" style="animation-delay:0.73s">E</span><span class="bs-eng" style="animation-delay:0.80s">N</span><span class="bs-eng" style="animation-delay:0.87s">G</span></div>
+      <p class="bs-tag">Har kuni bir qadam</p>
+      <div class="bs-bar"></div>
+    </div>
+    <script>
+      (function () {
+        var splash = document.getElementById("boot-splash")
+        var cap = window.Capacitor
+        var native = !!(cap && cap.isNativePlatform && cap.isNativePlatform())
+        var standalone = navigator.standalone === true || !!(window.matchMedia && window.matchMedia("(display-mode: standalone)").matches)
+        if (native || standalone) window.__bootSplashAt = Date.now()
+        else splash.remove()
+      })()
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

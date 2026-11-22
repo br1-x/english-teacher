@@ -2,7 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 
 import App from './App.tsx'
-import { bootPlatform } from './native.ts'
+import { bootPlatform, hideBootSplash } from './native.ts'
 import './index.css'
 
 bootPlatform()
@@ -19,3 +19,4 @@ createRoot(container).render(
     <App />
   </StrictMode>,
 )
+requestAnimationFrame(() => hideBootSplash())
