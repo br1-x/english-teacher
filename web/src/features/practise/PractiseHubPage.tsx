@@ -1,6 +1,6 @@
 import { PlayHub, type PlayHubItem } from '../shared/PlayHub.tsx'
 
-const ITEMS: PlayHubItem[] = [
+export const PRACTISE_ITEMS: PlayHubItem[] = [
   {
     path: '/practise/mock',
     label: 'Mock test',
@@ -77,6 +77,6 @@ const ITEMS: PlayHubItem[] = [
 ]
 
 export function PractiseHubPage() {
-  return <PlayHub eyebrow="Amaliyot maydoni" title="Mashqlar" mood="thinking" items={ITEMS}
+  return <PlayHub eyebrow="Amaliyot maydoni" title="Mashqlar" mood="thinking" items={PRACTISE_ITEMS}
     bubble={<><b className="font-black text-mist-50">Koʼnikma — muntazam mashq bilan!</b><br /><span className="text-mist-400">Mock test bilan darajangizni tekshirib koʼring.</span></>} />
 }

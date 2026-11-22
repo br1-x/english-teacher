@@ -59,7 +59,7 @@ export function AppShell() {
     <>
       <div className="flex min-h-screen">
         <a href="#main-content" className="sr-only z-50 rounded-xl bg-brand-600 p-3 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Kontentga o‘tish</a>
-        {!focused && <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 border-r-2 border-[var(--surface-border)] bg-ink-950 lg:block"><Sidebar /></aside>}
+        {!focused && <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 border-r-2 border-[var(--surface-border)] bg-ink-950 lg:block"><Sidebar /></aside>}
         <div className="min-w-0 flex-1">
           <header style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }} className="section-header sticky top-0 z-30 box-content flex h-16 items-center gap-3 px-5 backdrop-blur-md lg:h-20 lg:px-10">
             {!focused && back && (
