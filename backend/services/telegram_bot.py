@@ -597,6 +597,8 @@ async def run_bot(token: str) -> None:
     """Long-poll getUpdates forever; one bad update never stops the bot."""
     from database import SessionLocal
 
+    # httpx logs every request URL at INFO, and Bot API URLs contain the token.
+    logging.getLogger("httpx").setLevel(logging.WARNING)
     api = TelegramApi(token)
     bot = SignupBot(api, SessionLocal)
     offset: int | None = None
