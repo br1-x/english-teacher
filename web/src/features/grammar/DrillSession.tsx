@@ -5,7 +5,7 @@ import { MascotBubble, type MascotMood } from '../../components/mascot/Mascot.ts
 import { Button, ErrorBox } from '../../components/ui.tsx'
 import { playSound } from '../../native.ts'
 import { ChoiceTiles } from '../shared/Exercise.tsx'
-import { answerText, createBank, firstWordHint, isPlaced, place, unplace, type WordBank } from './word-bank.ts'
+import { answerText, createBank, firstWordHint, isPlaced, orderFeedback, orderHint, place, unplace, type OrderFeedback, type WordBank } from './word-bank.ts'
 import './drills.css'
 
 const IDLE_MS = 20_000
@@ -121,18 +121,23 @@ export function DrillSession({ lesson, onProgress, onDone, onPercent }: {
   const hint = drill.kind === 'gap' ? drill.hint || lesson.teaching?.formula
     : drill.kind === 'choose' ? lesson.teaching?.formula : null
   const firstHint = drill.kind === 'order' && hintShown ? firstWordHint(bank) : null
+  // Order drills: align the built sentence with the (closest) right one to say exactly which blocks are off.
+  const order = drill.kind === 'order' && sheet && !sheet.correct
+    ? orderFeedback(bank.placed.map(i => bank.tokens[i]!), sheet.answer) : null
+  const marks = drill.kind === 'order' && sheet
+    ? (order ? order.learnerOk : bank.placed.map(() => true)) : null
 
   return <div className="drill-screen space-y-6">
     <p className="drill-eyebrow">{round === 'retry' ? 'Xatolar ustida' : drill.kind === 'order' ? 'Gapni tuzing' : drill.kind === 'gap' ? 'Toʼldiring' : 'Toʼgʼrisini tanlang'}</p>
     <div className={`drill-mascot ${mood === 'celebrate' ? 'is-jump' : ''}`}>
       <MascotBubble mood={mood} size={84} align="left">
         <p className="text-base font-semibold leading-7 text-mist-50">{say}</p>
-        {mood === 'sad' && sheet && drill.kind === 'order' && shake.length > 0 && <p className="mt-1 text-xs text-mist-400">Qizil bloklarga qarang.</p>}
+        {mood === 'sad' && order && order.learnerOk.some(ok => !ok) && <p className="mt-1 text-xs text-mist-400">Qizil bloklar oʼz joyida emas, yashillari toʼgʼri.</p>}
       </MascotBubble>
     </div>
 
     {drill.kind === 'choose' && <ChoiceTiles name={drill.prompt_uz} options={drill.options} value={choice} onChange={setChoice} disabled={Boolean(sheet) || busy} />}
-    {drill.kind === 'order' && <WordBankBoard bank={bank} onChange={setBank} disabled={Boolean(sheet) || busy} shake={shake} hintIndex={firstHint} />}
+    {drill.kind === 'order' && <WordBankBoard bank={bank} onChange={setBank} disabled={Boolean(sheet) || busy} shake={shake} marks={marks} hintIndex={firstHint} />}
     {drill.kind === 'gap' && <GapSentence sentence={drill.sentence} value={gap} onChange={setGap} disabled={Boolean(sheet) || busy} onSubmit={() => void check()} />}
 
     {idle && !sheet && !hintShown && <Button variant="outline" onClick={() => setHintShown(true)} className="w-full">💡 Maslahat kerakmi?</Button>}
@@ -142,16 +147,34 @@ export function DrillSession({ lesson, onProgress, onDone, onPercent }: {
     {drill.kind === 'gap' && drill.hint && !hintShown && !sheet && <button type="button" className="drill-chip" onClick={() => setHintShown(true)}>💡 Yordam</button>}
 
     {error && <ErrorBox message={error} />}
-    {!sheet && <Button className="w-full" disabled={!ready} loading={busy} onClick={() => void check()}>Tekshirish</Button>}
-    {sheet && <AnswerFeedback status={sheet.correct ? 'correct' : 'wrong'}
-      detail={<>{!sheet.correct && <b className="block">{sheet.answer}</b>}{sheet.explanation_uz}</>}
-      onContinue={advance} />}
+    {!sheet && <div className="lesson-actions"><Button className="w-full" disabled={!ready} loading={busy} onClick={() => void check()}>Tekshirish</Button></div>}
+    {sheet && (order
+      ? <AnswerFeedback status="wrong" title="Toʼgʼri tartib:" detail={<OrderFix feedback={order} explanation={sheet.explanation_uz} />} onContinue={advance} />
+      : <AnswerFeedback status={sheet.correct ? 'correct' : 'wrong'}
+        detail={<>{!sheet.correct && <b className="block">{sheet.answer}</b>}{sheet.explanation_uz}</>}
+        onContinue={advance} />)}
   </div>
 }
 
+/** The right sentence with the blocks to fix highlighted, plus what exactly went wrong. */
+function OrderFix({ feedback, explanation }: { feedback: OrderFeedback; explanation: string }) {
+  const hints = orderHint(feedback)
+  // Local drills explain with «Toʼgʼri tartib: …», which only repeats the sentence shown above.
+  const why = explanation && !explanation.startsWith('Toʼgʼri tartib') ? explanation : ''
+  return <>
+    <span className="drill-fix-line">
+      {feedback.target.map((word, index) => <span key={index} className={word.ok ? undefined : 'drill-fix'}>{word.text}</span>)}
+    </span>
+    {hints.map(line => <span key={line} className="block">{line}</span>)}
+    {why && <span className="block font-medium opacity-90">{why}</span>}
+  </>
+}
+
 /** Pool of token blocks and the answer line; blocks fly between them (FLIP). */
-function WordBankBoard({ bank, onChange, disabled, shake, hintIndex }: {
-  bank: WordBank; onChange: (bank: WordBank) => void; disabled: boolean; shake: number[]; hintIndex: number | null
+function WordBankBoard({ bank, onChange, disabled, shake, marks, hintIndex }: {
+  bank: WordBank; onChange: (bank: WordBank) => void; disabled: boolean; shake: number[]
+  /** After checking: per answer-line block, true = in place (green), false = wrong (red). */
+  marks: boolean[] | null; hintIndex: number | null
 }) {
   const board = useRef<HTMLDivElement>(null)
   const from = useRef<{ index: number; rect: DOMRect } | null>(null)
@@ -180,7 +203,7 @@ function WordBankBoard({ bank, onChange, disabled, shake, hintIndex }: {
     <div className="drill-answer" aria-label="Sizning gapingiz">
       {bank.placed.length === 0 && <span className="drill-placeholder">Soʼzlarni bosing…</span>}
       {bank.placed.map((index, position) => <button key={index} type="button" data-token={index} disabled={disabled}
-        className={`drill-token ${shake.includes(position) ? 'is-wrong' : ''}`}
+        className={`drill-token ${marks ? (marks[position] ? 'is-right' : 'is-wrong') : shake.includes(position) ? 'is-wrong' : ''}`}
         onClick={event => move(index, event.currentTarget, unplace(bank, position))}>{bank.tokens[index]}</button>)}
     </div>
     <div className="drill-pool" aria-label="Soʼzlar">

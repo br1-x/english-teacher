@@ -11,6 +11,9 @@
 .drill-token:disabled { cursor: default; }
 .drill-token.is-ghost { color: transparent; background: color-mix(in srgb, var(--color-mist-500) 18%, transparent); border-color: transparent; }
 .drill-token.is-hint { border-color: var(--color-gold-400, #f5b800); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-gold-400, #f5b800) 35%, transparent); }
+.drill-token.is-right { color: var(--color-ok-400); border-color: var(--color-ok-400); background: color-mix(in srgb, var(--color-ok-500, #58cc02) 12%, var(--color-ink-900)); }
+.drill-fix-line { display: flex; flex-wrap: wrap; gap: .1rem .35rem; margin-bottom: .2rem; font-size: 1rem; font-weight: 800; color: var(--color-mist-50); }
+.drill-fix { border-radius: .4rem; padding: 0 .3rem; color: #fff; background: var(--color-ok-500, #58a700); box-shadow: 0 2px 0 color-mix(in srgb, #000 25%, transparent); }
 .drill-token.is-wrong { color: var(--color-danger-400); border-color: var(--color-danger-400); background: color-mix(in srgb, var(--color-danger-500) 12%, var(--color-ink-900)); animation: drill-shake .45s ease; }
 @keyframes drill-shake { 0%,100% { transform: none; } 20%,60% { transform: translateX(-6px); } 40%,80% { transform: translateX(6px); } }
 

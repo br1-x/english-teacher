@@ -68,7 +68,10 @@ def test_grading_normalises_and_reports_wrong_positions():
     assert grammar_drills.grade(drills[3], 'i am a student')['correct']
     wrong = grammar_drills.grade(drills[3], 'I is a student')
     assert not wrong['correct'] and wrong['wrong_positions'] == [1] and wrong['answer'] == 'I am a student'
-    assert grammar_drills.grade(drills[3], 'a student I am')['wrong_positions'] == [0, 1, 2, 3]
+    # Only the blocks outside the longest in-order run are wrong, not everything after the first slip.
+    assert grammar_drills.grade(drills[3], 'a student I am')['wrong_positions'] == [0, 1]
+    assert grammar_drills.grade(drills[3], 'I a am student')['wrong_positions'] == [1]
+    assert grammar_drills.grade(drills[3], 'am I a student')['wrong_positions'] == [0]
     # Contractions and curly apostrophes are equivalent to the full form.
     assert grammar_drills.grade(drills[4], 'We are not at home')['correct']
     assert grammar_drills.grade(drills[4], 'We aren’t at home.')['correct']
@@ -217,3 +220,12 @@ def test_background_generation_does_not_save_unchecked_drills(monkeypatch):
     # Outside background generation an unavailable check is skipped, as for lessons.
     drills = grammar_drills.validate_drills(raw_drills())
     assert asyncio.run(grammar_drills.verify_drills(drills)) == []
+
+
+def test_wrong_order_is_compared_with_the_closest_valid_alternative():
+    drill = dict(kind="order", answer="Yesterday I went home", alternatives=["I went home yesterday"],
+                 explanation_uz="izoh", tokens=["Yesterday", "I", "went", "home"])
+    verdict = grammar_drills.grade(drill, "I home went yesterday")
+    assert not verdict["correct"] and verdict["answer"] == "I went home yesterday"
+    assert verdict["wrong_positions"] == [1]
+    assert grammar_drills.grade(drill, "Yesterday went I home")["answer"] == "Yesterday I went home"

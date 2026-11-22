@@ -156,6 +156,25 @@ def _gap_filled(drill: dict, answer: str) -> str:
     return drill['sentence'].replace(BLANK, answer.strip(), 1)
 
 
+def _lcs_kept(learner: list[str], target: list[str]) -> set[int]:
+    """Learner positions that belong to a longest common subsequence with the target order."""
+    rows, cols = len(learner), len(target)
+    table = [[0] * (cols + 1) for _ in range(rows + 1)]
+    for i in range(rows - 1, -1, -1):
+        for j in range(cols - 1, -1, -1):
+            table[i][j] = table[i + 1][j + 1] + 1 if learner[i] == target[j] else max(table[i + 1][j], table[i][j + 1])
+    kept, i, j = set(), 0, 0
+    while i < rows and j < cols:
+        if learner[i] == target[j]:
+            kept.add(i)
+            i, j = i + 1, j + 1
+        elif table[i + 1][j] >= table[i][j + 1]:
+            i += 1
+        else:
+            j += 1
+    return kept
+
+
 def grade(drill: dict, given: str) -> dict:
     """Server-side verdict for one drill; crud.check_answer decides correctness."""
     kind = drill['kind']
@@ -167,8 +186,11 @@ def grade(drill: dict, given: str) -> dict:
         correct = check_answer('fill_blank', normalize(given), [normalize(e) for e in expected])
         if not correct:
             learner = [_token_key(t) for t in tokenize(given)]
-            target = [_token_key(t) for t in tokenize(drill['answer'])]
-            wrong_positions = [i for i, token in enumerate(learner) if i >= len(target) or token != target[i]]
+            # Align with the closest valid order: blocks in the longest common subsequence are in place,
+            # so one misplaced word no longer turns every later block red.
+            kept, closest = max(((_lcs_kept(learner, [_token_key(t) for t in tokenize(e)]), e) for e in expected),
+                                key=lambda pair: len(pair[0]))
+            wrong_positions = [i for i in range(len(learner)) if i not in kept]
     else:
         expected = [drill['answer'], *drill.get('alternatives', [])]
         # Whole-sentence comparison makes contractions safe ("don't" vs "do not").
@@ -177,6 +199,8 @@ def grade(drill: dict, given: str) -> dict:
     result = dict(correct=correct, given=given, answer=drill['answer'], explanation_uz=drill['explanation_uz'])
     if kind == 'order':
         result['wrong_positions'] = [] if correct else wrong_positions
+        if not correct and closest != drill['answer']:
+            result['answer'] = closest
     return result
 
 
