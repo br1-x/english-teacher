@@ -133,16 +133,16 @@ function SectionView({ guide, section, next }: { guide: Guide; section: GuideSec
 
   return (
     <article className="animate-rise mx-auto max-w-3xl space-y-4 pb-4">
-      <header className={`rounded-3xl border-2 ${accent.border} ${accent.head} p-5`}>
+      <header className={`rounded-3xl border-2 ${accent.border} ${accent.head} p-4 sm:p-5`}>
         <p className={`eyebrow ${accent.text}`}>{guide.title} · {section.eyebrow}</p>
-        <h1 className="mt-1 text-2xl font-bold text-mist-50">{section.label}</h1>
-        <p className="mt-2 max-w-prose text-sm leading-relaxed text-mist-300">{section.summary}</p>
+        <h1 className="mt-1 text-xl font-bold text-mist-50 sm:text-2xl">{section.label}</h1>
+        <p className="mt-1.5 max-w-prose text-sm leading-relaxed text-mist-300">{section.summary}</p>
         {section.facts && (
-          <dl className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
+          <dl className="mt-3 flex flex-wrap gap-1.5">
             {section.facts.map(fact => (
-              <div key={fact.label} className="rounded-2xl bg-ink-900/70 px-3 py-2.5">
-                <dt className="text-[10px] font-medium uppercase tracking-wider text-mist-500">{fact.label}</dt>
-                <dd className="mt-0.5 text-sm font-semibold text-mist-100">{fact.value}</dd>
+              <div key={fact.label} className="flex gap-1 rounded-full bg-ink-900/70 px-2.5 py-1 text-[11px]">
+                <dt className="text-mist-500">{fact.label}:</dt>
+                <dd className="font-semibold text-mist-100">{fact.value}</dd>
               </div>
             ))}
           </dl>

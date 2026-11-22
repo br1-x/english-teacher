@@ -118,7 +118,7 @@ export function GuideLesson({ guide, section, onShowMistakes }: {
       </div>
 
       {checked !== null && step.check && (
-        <AnswerFeedback status={checked ? "correct" : "wrong"} detail={step.check.explain}
+        <AnswerFeedback status={checked ? "correct" : "wrong"} title={checked ? undefined : "Yana bir oʼylab koʼring"} detail={step.check.explain}
           continueLabel={checked ? "Davom etish" : "Yana urinib koʼrish"}
           onContinue={() => { if (checked) go(index + 1); else { setChecked(null); setChoice("") } }} />
       )}
