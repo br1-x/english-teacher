@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Daily: consistent SQLite backup -> zip -> send to the admin Telegram chat -> delete the local copies
+# Every 6 hours: consistent SQLite backup -> zip -> send to the admin Telegram chat -> delete the local copies
 # once Telegram confirms delivery. If sending fails, the .db stays in data/backups (backup-db.sh keeps 14).
 #
 # Needs ~/.selfeng-monitor.env with TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID (same bot as /status).
-# Install (cron, 02:15 UTC = 07:15 Tashkent):
-#   15 2 * * * /home/ubuntu/selfeng/scripts/server/backup-to-telegram.sh >> /home/ubuntu/selfeng-backup.log 2>&1
+# Install (cron, every 6 hours: 07:15, 13:15, 19:15, 01:15 Tashkent):
+#   15 2,8,14,20 * * * /home/ubuntu/selfeng/scripts/server/backup-to-telegram.sh >> /home/ubuntu/selfeng-backup.log 2>&1
 set -euo pipefail
 
 ENV_FILE="${ENV_FILE:-$HOME/.selfeng-monitor.env}"
