@@ -43,7 +43,8 @@ Copy `.env.example` to `.env` and configure an AI provider before starting.
 Ollama is optional and requires `--profile ollama`; Groq and Mistral use API keys.
 The app is at `/`; legacy `/app/...` URLs redirect to root routes. There is no legacy frontend.
 Speaking Part 1 (`/practise/speaking`, `routers/speaking.py`) reuses the shared TTS and Whisper
-transcription services; keep them shared with Listening.
+transcription services; keep them shared with Listening. Transcription (`services/stt.py`) uses Groq
+Whisper by default with local faster-whisper as the fallback.
 
 For native (non-Docker) development see `docs/SETUP.md#native-development-without-docker`.
 API docs are at `http://localhost:8000/docs` when the backend is running.

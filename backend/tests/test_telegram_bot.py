@@ -292,3 +292,37 @@ def test_web_registration_can_be_closed(monkeypatch):
     with pytest.raises(HTTPException) as error:
         asyncio.run(auth.register(body, None, None, None))
     assert error.value.status_code == 403 and "@selfengapp" in error.value.detail
+
+
+def test_status_stt_line_reports_provider_counters_and_errors(monkeypatch):
+    from services import stt
+    monkeypatch.setattr(stt, "status", lambda: {
+        "provider": "groq", "model": "whisper-large-v3-turbo", "groq_configured": True,
+        "groq_cooldown_seconds": 42, "last_backend": "local", "groq_ok": 7, "groq_failed": 2,
+        "fallbacks": 3, "last_error": "HTTP 429 <rate limit> " + "x" * 200}, raising=False)
+    line = tb.stt_status_line()
+    assert line.startswith("⚠️ STT: groq whisper-large-v3-turbo")
+    assert "Groq kaliti bor" in line and "pauzada 42 s" in line
+    assert "ok 7 / xato 2 / fallback 3" in line and "oxirgi: local" in line
+    assert "HTTP 429" in line and len(line) < 260
+
+    report = "🖥 <b>SelfENG server holati</b>\n\nAI row\n\n📦 backend v1"
+    merged = tb.add_stt_line(report, line)
+    assert merged.index("STT") < merged.index("📦") and "&lt;rate limit&gt;" in merged
+
+    monkeypatch.setattr(stt, "status", lambda: {
+        "provider": "local", "model": "small", "groq_configured": False, "groq_cooldown_seconds": 0,
+        "last_backend": None, "groq_ok": 0, "groq_failed": 0, "fallbacks": 0, "last_error": None})
+    assert tb.stt_status_line() == "🎙 STT: local small · ok 0 / xato 0 / fallback 0"
+
+
+def test_status_stt_line_without_status_function(monkeypatch):
+    from services import stt
+    monkeypatch.delattr(stt, "status", raising=False)
+    assert tb.stt_status_line() == "⚠️ STT: nomaʼlum"
+
+    def broken():
+        raise RuntimeError("boom")
+    monkeypatch.setattr(stt, "status", broken, raising=False)
+    assert tb.stt_status_line() == "⚠️ STT: nomaʼlum"
+    assert tb.add_stt_line("title\n\nbody\n", "⚠️ STT: nomaʼlum").endswith("body\n⚠️ STT: nomaʼlum")

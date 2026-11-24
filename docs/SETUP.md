@@ -146,8 +146,8 @@ MISTRAL_API_KEY=replace_with_your_key
 MISTRAL_MODEL=mistral-small-latest
 ```
 
-Choose a different available chat model if necessary. The Groq fields are unused
-when Mistral is selected.
+Choose a different available chat model if necessary. `GROQ_MODEL` is unused
+when Mistral is selected; `GROQ_API_KEY` is still used for speech-to-text.
 
 ### OpenRouter
 
@@ -228,6 +228,15 @@ docker compose --profile ollama up -d --build backend
 If you change `OLLAMA_MODEL`, pull that model instead. Compose connects the
 backend to `http://ollama:11434`; no host Ollama installation is needed for this
 option. CPU inference can be slow, especially while generating assessments.
+
+### Speech-to-text
+
+Speaking and Listening transcribe audio with Groq's hosted Whisper
+(`STT_PROVIDER=groq`, `GROQ_STT_MODEL=whisper-large-v3-turbo`,
+`GROQ_STT_TIMEOUT=60`). It reuses `GROQ_API_KEY`, whichever `LLM_PROVIDER` you
+choose. When the key is missing, Groq returns an error or a rate limit is hit,
+the backend falls back to the local faster-whisper model set by `WHISPER_MODEL`.
+Set `STT_PROVIDER=local` to keep recordings on your own server.
 
 ### Apply configuration changes
 

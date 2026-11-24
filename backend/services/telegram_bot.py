@@ -579,6 +579,42 @@ def parse_ids(value: str | None) -> set[int]:
     return ids
 
 
+def stt_status_line() -> str:
+    """One plain-text "🎙 STT" line for /status; never raises (stt.status may not exist yet)."""
+    try:
+        from services import stt
+        status_fn = getattr(stt, "status", None)
+        info = status_fn() if callable(status_fn) else None
+    except Exception:  # noqa: BLE001
+        info = None
+    if not isinstance(info, dict):
+        return "⚠️ STT: nomaʼlum"
+    provider, model = info.get("provider") or "?", info.get("model") or "?"
+    parts = [f"{provider} {model}"]
+    if provider == "groq":
+        parts.append("Groq kaliti bor" if info.get("groq_configured") else "Groq kaliti yoʼq")
+    cooldown = int(info.get("groq_cooldown_seconds") or 0)
+    if cooldown > 0:
+        parts.append(f"Groq pauzada {cooldown} s")
+    parts.append(f"ok {int(info.get('groq_ok') or 0)} / xato {int(info.get('groq_failed') or 0)} / "
+                 f"fallback {int(info.get('fallbacks') or 0)}")
+    if info.get("last_backend"):
+        parts.append(f"oxirgi: {info['last_backend']}")
+    error = str(info.get("last_error") or "").strip()
+    if error:
+        parts.append("xato: " + (error[:80] + "…" if len(error) > 80 else error))
+    warn = (provider == "groq" and not info.get("groq_configured")) or cooldown > 0 or bool(error)
+    return f"{'⚠️' if warn else '🎙'} STT: " + " · ".join(parts)
+
+
+def add_stt_line(text: str, line: str) -> str:
+    """Insert the escaped STT line after the AI rows (before the 📦 versions line when present)."""
+    escaped = html.escape(line, quote=False)
+    if "\n\n📦" in text:
+        return text.replace("\n\n📦", f"\n{escaped}\n\n📦", 1)
+    return text.rstrip("\n") + "\n" + escaped
+
+
 async def collect_status() -> str:
     """Same report as the old host bot, gathered from inside the backend container."""
     from services import system_status
@@ -604,10 +640,11 @@ async def collect_status() -> str:
                                                           return_exceptions=True)
     if isinstance(host, BaseException):
         return f"❌ Server holatini oʼqib boʼlmadi: {h(type(host).__name__)}"
-    return system_status.format_status(
+    text = system_status.format_status(
         host, backend if isinstance(backend, dict) else {"ok": False},
         frontend if isinstance(frontend, dict) else {"ok": False},
         inner if isinstance(inner, dict) else None)
+    return add_stt_line(text, stt_status_line())
 
 
 # --------------------------------------------------------------------------- polling

@@ -345,7 +345,7 @@ export function SpeakingPage() {
             {sending ? <div role="status" className="space-y-3 py-4">
               <Mascot mood="thinking" size={84} className="mx-auto" />
               <p className="text-base font-black text-mist-50">Selfi javobingizni tinglayapti…</p>
-              <p className="text-xs font-semibold text-mist-500">Ovoz matnga aylantirilmoqda va AI baholamoqda. {question.part === 2 ? 'Uzun javob uchun bu 30–90 soniya olishi mumkin.' : 'Bu 10–30 soniya olishi mumkin.'}</p>
+              <p className="text-xs font-semibold text-mist-500">Ovoz matnga aylantirilmoqda va AI baholamoqda. Bu 5–20 soniya olishi mumkin.</p>
             </div> : recording ? <div className="space-y-4">
               <p className="text-sm font-black text-mist-100">Yozuvingiz tayyor · {clock(recording.seconds)}</p>
               <audio controls src={recording.url} className="w-full" />
@@ -379,7 +379,7 @@ export function SpeakingPage() {
             </div>}
             {error && <ErrorBox message={error} />}
           </div>}
-      <p className="text-center text-[11px] leading-relaxed text-mist-600">Yozuv faqat baholash uchun serverga yuboriladi va saqlanmaydi — matni va bahosi tarixingizda qoladi.</p>
+      <p className="text-center text-[11px] leading-relaxed text-mist-600">Yozuv faqat baholash uchun nutqni matnga aylantirish xizmatimizga (Groq) yuboriladi va saqlanmaydi — matni va bahosi tarixingizda qoladi.</p>
     </div>
   }
 

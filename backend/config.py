@@ -94,6 +94,11 @@ class Settings(BaseSettings):
     whisper_compute_type: str = "int8"
     # Bo'sh qiymat = tilni avtomatik aniqlash.
     whisper_language: str | None = None
+    # Speech-to-text backend: "groq" (hosted Whisper via GROQ_API_KEY, falls back to the local
+    # model on errors or rate limits) or "local" (faster-whisper in this container only).
+    stt_provider: str = "groq"
+    groq_stt_model: str = "whisper-large-v3-turbo"
+    groq_stt_timeout: float = 60.0
 
     # ---------------------------------------------------------------- edge-tts
     tts_voice_uz: str = "uz-UZ-SardorNeural"
