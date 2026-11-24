@@ -62,8 +62,15 @@ export interface MockOverview {
   history: { id: number; overall_band: number | null; created_at: string; bands: Record<string, number> }[]
 }
 
-export interface ShadowingSet { id: string; level: string; title: string; emoji: string; sentences: { index: number; text: string; best: number | null }[] }
-export interface ShadowingSets { sets: ShadowingSet[]; speeds: { id: string; label: string; rate: string }[]; max_seconds: number; pass_accuracy: number }
+export interface ShadowingSet {
+  id: string; level: string; title: string; emoji: string; sentences: { index: number; text: string; best: number | null }[]
+  /** AI-written set on the learner's own topic; `subtitle` is the AI's English title. */
+  custom?: boolean; subtitle?: string
+}
+export interface ShadowingSets {
+  sets: ShadowingSet[]; custom: ShadowingSet[]; levels: string[]; custom_per_day: number
+  speeds: { id: string; label: string; rate: string }[]; max_seconds: number; pass_accuracy: number
+}
 export interface ShadowingResult {
   item_id: string; sentence: string; transcript: string
   words: { text: string; ok: boolean }[]; missed: string[]; extra: string[]; accuracy: number
@@ -111,6 +118,10 @@ async function json<T>(response: Response): Promise<T> {
 const get = <T,>(path: string) => authFetch(path, { headers: { Accept: 'application/json' } }).then(r => json<T>(r))
 const post = <T,>(path: string) => authFetch(path, { method: 'POST', headers: { Accept: 'application/json' } }).then(r => json<T>(r))
 /** Raw audio body (webm/ogg/m4a/wav), like the Part 1–3 upload. */
+const sendJson = <T,>(method: string, path: string, body?: unknown) => authFetch(path, {
+  method, headers: { Accept: 'application/json', ...(body === undefined ? {} : { 'Content-Type': 'application/json' }) },
+  ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+}).then(r => json<T>(r))
 const postAudio = <T,>(path: string, audio: Blob) => authFetch(path, {
   method: 'POST',
   headers: { Accept: 'application/json', 'Content-Type': audio.type || 'application/octet-stream' },
@@ -144,6 +155,8 @@ export const mockApi = {
 
 export const shadowingApi = {
   sets: () => get<ShadowingSets>('/api/speaking/shadowing'),
+  createCustom: (topic: string, level: string) => sendJson<ShadowingSet>('POST', '/api/speaking/shadowing/custom', { topic, level }),
+  deleteCustom: (setId: string) => sendJson<{ ok: boolean }>('DELETE', `/api/speaking/shadowing/custom/${encodeURIComponent(setId)}`),
   submit: (setId: string, index: number, attempt: string, audio: Blob) =>
     postAudio<ShadowingResult>(`/api/speaking/shadowing/attempts?set=${encodeURIComponent(setId)}&index=${index}&attempt=${encodeURIComponent(attempt)}`, audio),
 }

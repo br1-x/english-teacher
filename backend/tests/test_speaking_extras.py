@@ -13,7 +13,7 @@ from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
 from database import Base, get_session
 from deps import get_current_user
-from models import SpeakingMockSession, SpeakingPracticeAttempt, User, XpEvent
+from models import ShadowingCustomSet, SpeakingMockSession, SpeakingPracticeAttempt, User, XpEvent
 from routers import speaking as speaking_router
 from routers import speaking_mock as mock_router
 from routers import speaking_practice as practice_router
@@ -233,6 +233,74 @@ def test_shadowing_scores_words_awards_xp_once_per_day_and_is_idempotent(tmp_pat
             other = (await client.get("/api/speaking/shadowing", headers={"X-User": "2"})).json()
             assert next(s for s in other["sets"] if s["id"] == "a2-daily")["sentences"][2]["best"] is None
             assert (await post_audio(client, "/api/speaking/shadowing/attempts?set=nope&index=0&attempt=shadow-0009")).status_code == 404
+    asyncio.run(run())
+
+
+CUSTOM_REPLY = json.dumps({"title": "Freight rate talks", "sentences": [
+    "Could you give us a better rate if we commit to ten loads a month?",
+    "Our budget for this route is around two thousand dollars.",
+    "What is included in the price, apart from transport?",
+    "We need the goods to arrive in Tashkent by Friday.",
+    "I am afraid that rate is higher than we expected.",
+    "Can you confirm the pickup time in writing?",
+    "Can you confirm the pickup time in writing?",
+    "Bad <b>html</b> sentence that should be dropped here.",
+    42,
+    "Let us agree on the terms and sign the contract tomorrow",
+]})
+
+
+def test_parse_custom_keeps_clean_unique_sentences():
+    parsed = shadowing.parse_custom(CUSTOM_REPLY)
+    assert parsed["title"] == "Freight rate talks" and len(parsed["sentences"]) == 7
+    assert parsed["sentences"][-1].endswith("tomorrow.")
+    assert shadowing.parse_custom('{"sentences": ["Too few.", "Only two here."]}') is None
+    assert shadowing.parse_custom("not json") is None
+    assert shadowing.parse_custom_id("u12") == 12 and shadowing.parse_custom_id("a2-daily") is None
+    assert shadowing.parse_custom_id("u0") is None
+
+
+def test_custom_shadowing_topic_is_private_and_practisable(tmp_path, monkeypatch):
+    async def run():
+        async with client_for(tmp_path, monkeypatch, chat=lambda prompt: CUSTOM_REPLY,
+                              transcript="Our budget for this route is around two thousand dollars") as (client, factory, calls, heard):
+            made = await client.post("/api/speaking/shadowing/custom",
+                                     json={"topic": "  Negotiation with   logistics broker ", "level": "B2"})
+            assert made.status_code == 200
+            data = made.json()
+            assert data["title"] == "Negotiation with logistics broker" and data["custom"] and data["level"] == "B2"
+            assert len(data["sentences"]) == 7 and "logistics broker" in calls["prompts"][0]
+            set_id = data["id"]
+            listed = (await client.get("/api/speaking/shadowing")).json()
+            assert [s["id"] for s in listed["custom"]] == [set_id]
+            assert (await client.get("/api/speaking/shadowing", headers={"X-User": "2"})).json()["custom"] == []
+            url = f"/api/speaking/shadowing/attempts?set={set_id}&index=1&attempt="
+            scored = (await post_audio(client, url + "custom-0001")).json()
+            assert scored["accuracy"] == 100 and scored["xp_awarded"] == shadowing.XP_PER_SENTENCE
+            assert (await post_audio(client, url + "custom-0002", user=2)).status_code == 404
+            assert (await post_audio(client, f"/api/speaking/shadowing/attempts?set={set_id}&index=9&attempt=custom-0003")).status_code == 404
+            listed = (await client.get("/api/speaking/shadowing")).json()
+            assert listed["custom"][0]["sentences"][1]["best"] == 100
+            assert (await client.post("/api/speaking/shadowing/custom", json={"topic": "x", "level": "B2"})).status_code == 422
+            assert (await client.post("/api/speaking/shadowing/custom", json={"topic": "Shopping", "level": "Z9"})).status_code == 422
+            assert (await client.delete(f"/api/speaking/shadowing/custom/{set_id}", headers={"X-User": "2"})).status_code == 404
+            assert (await client.delete(f"/api/speaking/shadowing/custom/{set_id}")).json() == {"ok": True}
+            async with factory() as session:
+                assert await session.scalar(select(func.count(ShadowingCustomSet.id))) == 0
+    asyncio.run(run())
+
+
+def test_custom_shadowing_daily_limit_and_ai_failure(tmp_path, monkeypatch):
+    monkeypatch.setattr(shadowing, "CUSTOM_PER_DAY", 1)
+
+    async def run():
+        replies = iter(["nonsense", "still nonsense", CUSTOM_REPLY])
+        async with client_for(tmp_path, monkeypatch, chat=lambda prompt: next(replies)) as (client, factory, calls, heard):
+            body = {"topic": "Airport check-in", "level": "A2"}
+            assert (await client.post("/api/speaking/shadowing/custom", json=body)).status_code == 502
+            assert (await client.post("/api/speaking/shadowing/custom", json=body)).status_code == 200
+            assert (await client.post("/api/speaking/shadowing/custom", json=body)).status_code == 429
+            assert calls["llm"] == 3
     asyncio.run(run())
 
 

@@ -20,7 +20,8 @@ const ICONS: Record<string, ComponentType<SVGProps<SVGSVGElement>>> = {
   '/learn/listening': IconListening, '/learn/reading': IconReading, '/learn/writing': IconWriting,
   '/practise/mock': IconGoal, '/game': IconClock, '/game/duels': IconSwords, '/grammar-test': IconQuiz,
   '/listening': IconListening, '/reading': IconReading, '/writing': IconWriting, '/mistakes': IconNotebook,
-  '/practise/speaking': IconMic, '/game/pictures': IconPicture, '/practise/reading-tests': IconBook,
+  '/practise/speaking': IconMic, '/practise/speaking/mock': IconMic, '/practise/speaking/shadowing': IconListening,
+  '/practise/speaking/picture': IconPicture, '/game/pictures': IconPicture, '/practise/reading-tests': IconBook,
   '/practise/reading-weekly': IconFlame, '/practise/question-types': IconQuiz, '/practise/skimming': IconEye,
   '/practise/reading-challenges': IconSwords, '/practise/dictation': IconSpeaker, '/practise/paraphrase': IconSparkle,
   '/practise/collocations': IconLightbulb,
@@ -45,7 +46,7 @@ const GROUPS: { title?: string; items: SideItem[] }[] = [
 ]
 
 // These paths are prefixes of other items (/grammar/handbook, /game/duels), so they match exactly.
-const EXACT = new Set(['/grammar', '/game'])
+const EXACT = new Set(['/grammar', '/game', '/practise/speaking'])
 
 const linkClass = ({ isActive }: { isActive: boolean }) =>
   `flex items-center gap-3 rounded-xl border-2 px-2.5 py-0.5 text-[12.5px] font-extrabold uppercase tracking-wide transition ${isActive

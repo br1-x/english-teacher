@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { celebrate, notifyProgress, toast } from '../../components/feedback.tsx'
 import { ErrorBox, Skeleton } from '../../components/ui.tsx'
 import { Mascot, MascotBubble } from '../../components/mascot/Mascot.tsx'
@@ -153,49 +153,133 @@ function Drill({ set, speeds, maxSeconds, pass, onBack, onScore }: {
   </div>
 }
 
+const TOPIC_IDEAS = ['Negotiation with a logistics broker', 'Shifokor qabulida', 'Job interview for a developer', 'Hotel check-in', 'Complaining about a delayed order']
+
+function SetCard({ set, pass, position, onOpen, onDelete }: {
+  set: ShadowingSet; pass: number; position: number; onOpen: () => void; onDelete?: () => void
+}) {
+  const done = set.sentences.filter(s => (s.best ?? 0) >= pass).length
+  return <div className="play-card play-pop relative flex items-center gap-3 p-3.5 transition hover:-translate-y-0.5" style={{ animationDelay: `${Math.min(position, 12) * 40}ms` }}>
+    <button type="button" onClick={onOpen} className="absolute inset-0 rounded-[inherit]" aria-label={`${set.title} toʼplamini ochish`} />
+    <span className="play-icon pointer-events-none" aria-hidden="true">{set.emoji}</span>
+    <span className="pointer-events-none min-w-0 flex-1">
+      <span className="flex items-start gap-2"><span className="line-clamp-2 text-sm font-black leading-snug text-mist-50">{set.title}</span>
+        <span className="mt-0.5 shrink-0 rounded-md bg-brand-500/15 px-1.5 py-px text-[10px] font-black text-brand-300">{set.level}</span></span>
+      {set.subtitle && <span className="block truncate text-[11px] font-semibold text-mist-500">{set.subtitle}</span>}
+      <span className="mt-1.5 block play-bar !h-2"><i style={{ width: `${(done / set.sentences.length) * 100}%` }} /></span>
+      <span className="mt-1 block text-[11px] font-bold text-mist-500">{done}/{set.sentences.length} gap oʼzlashtirildi</span>
+    </span>
+    {onDelete && <button type="button" onClick={onDelete} aria-label={`${set.title} mavzusini oʼchirish`}
+      className="relative z-10 grid size-8 shrink-0 place-items-center rounded-lg text-mist-500 hover:bg-danger-500/10 hover:text-danger-400">✕</button>}
+  </div>
+}
+
+function TopicMaker({ levels, perDay, onCreated }: { levels: string[]; perDay: number; onCreated: (set: ShadowingSet) => void }) {
+  const [topic, setTopic] = useState('')
+  const [level, setLevel] = useState('B1')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  async function create(event?: FormEvent) {
+    event?.preventDefault()
+    const text = topic.trim()
+    if (text.length < 3 || busy) return
+    setBusy(true); setError(null)
+    try {
+      onCreated(await shadowingApi.createCustom(text, level))
+      setTopic('')
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : String(caught))
+    } finally { setBusy(false) }
+  }
+
+  if (busy) return <div role="status" className="play-card space-y-2 p-6 text-center">
+    <Mascot mood="write" size={72} className="mx-auto" />
+    <p className="text-sm font-black text-mist-50">Selfi “{topic.trim()}” mavzusida gaplar yozmoqda…</p>
+    <p className="text-xs font-semibold text-mist-500">Bu 5–15 soniya olishi mumkin.</p>
+  </div>
+  return <form onSubmit={event => void create(event)} className="play-card space-y-3 p-4">
+    <div>
+      <p className="text-sm font-black text-mist-50">✨ Oʼz mavzuingiz</p>
+      <p className="text-xs font-semibold text-mist-400">Istalgan vaziyatni yozing — AI shu mavzuda {level} darajadagi gaplar tayyorlaydi.</p>
+    </div>
+    <input value={topic} onChange={event => setTopic(event.target.value)} maxLength={80} aria-label="Shadowing mavzusi"
+      placeholder="Masalan: Negotiation with a logistics broker"
+      className="w-full rounded-2xl border-2 border-line/15 bg-transparent px-4 py-2.5 text-sm font-semibold text-mist-100 outline-none focus:border-brand-400" />
+    {!topic && <div className="flex flex-wrap gap-1.5">
+      {TOPIC_IDEAS.map(idea => <button key={idea} type="button" className="play-chip !text-[11px]" onClick={() => setTopic(idea)}>{idea}</button>)}
+    </div>}
+    <div className="flex flex-wrap items-center gap-2">
+      <div role="radiogroup" aria-label="Daraja" className="flex gap-1.5">
+        {levels.map(item => <button key={item} type="button" role="radio" aria-checked={level === item} onClick={() => setLevel(item)}
+          className={`rounded-xl border-2 px-2.5 py-1 text-xs font-black transition ${level === item ? 'border-brand-400 bg-brand-500/12 text-brand-200' : 'border-line/15 text-mist-400'}`}>{item}</button>)}
+      </div>
+      <button type="submit" className="play-btn ml-auto !py-2" disabled={topic.trim().length < 3}>Gaplar yaratish</button>
+    </div>
+    {error && <ErrorBox message={error} />}
+    <p className="text-[10px] font-bold text-mist-600">Kuniga {perDay} tagacha mavzu · oxirgi 30 tasi saqlanadi</p>
+  </form>
+}
+
 export function ShadowingPage() {
   const data = useAsync(() => shadowingApi.sets(), [])
   const [level, setLevel] = useState<string | null>(null)
   const [openId, setOpenId] = useState<string | null>(null)
   const [scores, setScores] = useState<Record<string, number>>({})
+  const [custom, setCustom] = useState<ShadowingSet[] | null>(null)
 
   if (data.state.kind === 'loading') return <div className="mx-auto max-w-2xl space-y-3"><Skeleton className="h-24 rounded-3xl" />{[0, 1, 2].map(i => <Skeleton key={i} className="h-20 rounded-2xl" />)}</div>
   if (data.state.kind === 'error') return <ErrorBox message={data.state.message} onRetry={data.reload} />
-  const { sets, speeds, max_seconds: maxSeconds, pass_accuracy: pass } = data.state.data
+  const { sets, speeds, levels, custom_per_day: perDay, max_seconds: maxSeconds, pass_accuracy: pass } = data.state.data
+  const mine = custom ?? data.state.data.custom
   // Scores from this visit raise the stored best without reloading the list.
-  const withScores = sets.map(set => ({ ...set, sentences: set.sentences.map(s => {
+  const withScores = (list: ShadowingSet[]) => list.map(set => ({ ...set, sentences: set.sentences.map(s => {
     const local = scores[`${set.id}:${s.index}`]
     return local === undefined ? s : { ...s, best: Math.max(s.best ?? 0, local) }
   }) }))
-  const open = withScores.find(set => set.id === openId)
+  const ready = withScores(sets)
+  const own = withScores(mine)
+  const open = [...own, ...ready].find(set => set.id === openId)
   if (open) {
     return <Drill key={open.id} set={open} speeds={speeds} maxSeconds={maxSeconds} pass={pass} onBack={() => setOpenId(null)}
       onScore={(index, accuracy) => setScores(old => ({ ...old, [`${open.id}:${index}`]: Math.max(old[`${open.id}:${index}`] ?? 0, accuracy) }))} />
   }
-  const shown = level ? withScores.filter(set => set.level === level) : withScores
+
+  async function remove(set: ShadowingSet) {
+    if (!window.confirm(`“${set.title}” mavzusini oʼchirasizmi?`)) return
+    try {
+      await shadowingApi.deleteCustom(set.id)
+      setCustom(mine.filter(item => item.id !== set.id))
+    } catch (caught) {
+      toast(caught instanceof Error ? caught.message : String(caught), 'error')
+    }
+  }
+
+  const shown = level ? ready.filter(set => set.level === level) : ready
   return <div className="animate-rise mx-auto max-w-2xl space-y-5 pb-10">
     <MascotBubble mood="listen" size={88}>
       <p className="text-lg font-black text-mist-50">Shadowing — eshiting va takrorlang</p>
       <p className="mt-1 text-sm font-semibold text-mist-400">Native ovozdagi gapni tinglang, keyin xuddi shunday ohang va tezlikda takrorlang. Selfi qaysi soʼzlar tushib qolganini koʼrsatadi.</p>
     </MascotBubble>
-    <div className="flex flex-wrap gap-2" role="group" aria-label="Daraja">
-      <button type="button" onClick={() => setLevel(null)} className={`play-chip ${level === null ? 'border-brand-400 text-brand-200' : ''}`}>Hammasi</button>
-      {LEVELS.map(item => <button key={item} type="button" onClick={() => setLevel(item)} className={`play-chip ${level === item ? 'border-brand-400 text-brand-200' : ''}`}>{item}</button>)}
-    </div>
-    <div className="grid gap-2.5 sm:grid-cols-2">
-      {shown.map((set, position) => {
-        const done = set.sentences.filter(s => (s.best ?? 0) >= pass).length
-        return <button key={set.id} type="button" onClick={() => setOpenId(set.id)}
-          className="play-card play-pop flex items-center gap-3 p-3.5 text-left transition hover:-translate-y-0.5" style={{ animationDelay: `${position * 50}ms` }}>
-          <span className="play-icon" aria-hidden="true">{set.emoji}</span>
-          <span className="min-w-0 flex-1">
-            <span className="flex items-center gap-2"><span className="text-sm font-black text-mist-50">{set.title}</span>
-              <span className="rounded-md bg-brand-500/15 px-1.5 py-px text-[10px] font-black text-brand-300">{set.level}</span></span>
-            <span className="mt-1.5 block play-bar !h-2"><i style={{ width: `${(done / set.sentences.length) * 100}%` }} /></span>
-            <span className="mt-1 block text-[11px] font-bold text-mist-500">{done}/{set.sentences.length} gap oʼzlashtirildi</span>
-          </span>
-        </button>
-      })}
-    </div>
+
+    <TopicMaker levels={levels} perDay={perDay} onCreated={set => { setCustom([set, ...mine]); setOpenId(set.id) }} />
+
+    {own.length > 0 && <section className="space-y-2.5">
+      <h2 className="text-xs font-black uppercase tracking-wider text-mist-500">Mening mavzularim · {own.length}</h2>
+      <div className="grid gap-2.5 sm:grid-cols-2">
+        {own.map((set, position) => <SetCard key={set.id} set={set} pass={pass} position={position} onOpen={() => setOpenId(set.id)} onDelete={() => void remove(set)} />)}
+      </div>
+    </section>}
+
+    <section className="space-y-2.5">
+      <h2 className="text-xs font-black uppercase tracking-wider text-mist-500">Tayyor toʼplamlar · {ready.length}</h2>
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Daraja">
+        <button type="button" onClick={() => setLevel(null)} className={`play-chip ${level === null ? 'border-brand-400 text-brand-200' : ''}`}>Hammasi</button>
+        {LEVELS.map(item => <button key={item} type="button" onClick={() => setLevel(item)} className={`play-chip ${level === item ? 'border-brand-400 text-brand-200' : ''}`}>{item}</button>)}
+      </div>
+      <div className="grid gap-2.5 sm:grid-cols-2">
+        {shown.map((set, position) => <SetCard key={set.id} set={set} pass={pass} position={position} onOpen={() => setOpenId(set.id)} />)}
+      </div>
+    </section>
   </div>
 }

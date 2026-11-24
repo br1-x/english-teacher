@@ -1339,3 +1339,18 @@ class WordGameRun(Base):
     result: Mapped[dict | None] = mapped_column(JSON, nullable=True)
     started_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now(), nullable=False)
     __table_args__ = (UniqueConstraint("user_id", "session", name="uq_word_game_session"),)
+
+
+# --- Shadowing sets written by AI on a learner's own topic (migration 0028) ---
+
+class ShadowingCustomSet(Base):
+    """A learner's own shadowing topic; the AI-written sentences are kept so attempts stay comparable."""
+    __tablename__ = "shadowing_custom_sets"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    topic: Mapped[str] = mapped_column(String(80))
+    title: Mapped[str] = mapped_column(String(60), default="")
+    level: Mapped[str] = mapped_column(String(4))
+    sentences: Mapped[list] = mapped_column(JSON)
+    created_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now(), nullable=False)
+    __table_args__ = (Index("ix_shadowing_custom_user", "user_id", "created_at"),)
