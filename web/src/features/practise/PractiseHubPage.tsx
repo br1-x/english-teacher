@@ -14,11 +14,20 @@ export const PRACTISE_ITEMS: PlayHubItem[] = [
   {
     path: '/practise/speaking',
     label: 'Speaking',
-    short: 'Part 1 · AI baholaydi',
-    hint: 'Selfi IELTS Part 1 savolini beradi, siz ovoz chiqarib javob berasiz — AI band, tuzatishlar va namuna javob',
+    short: 'Part 1–3 · AI baholaydi',
+    hint: 'Selfi IELTS Speaking savollarini beradi (Part 1, cue card, Part 3), siz ovoz chiqarib javob berasiz — AI band, tuzatishlar va namuna javob',
     emoji: '📢',
     color: '#d33e3e',
     edge: '#a43030',
+  },
+  {
+    path: '/practise/reading-tests',
+    label: 'Reading testlar',
+    short: 'Real imtihon matnlari',
+    hint: 'Toʼliq testlar va Passage 1 lar: vaqt bilan ishlang, har bir savolning izohli tahlili',
+    emoji: '📚',
+    color: '#008565',
+    edge: '#00674e',
     badge: 'Yangi',
   },
   {

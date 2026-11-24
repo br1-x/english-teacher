@@ -40,6 +40,7 @@ from sqlalchemy import text
 from config import settings
 from database import SessionLocal, dispose_db, init_db
 from routers import ai as ai_router
+from routers import reading_bank as reading_bank_router
 from routers import coach as coach_router
 from routers import content as content_router
 from routers import onboarding as onboarding_router
@@ -311,6 +312,7 @@ app.include_router(economy_router.router, dependencies=[Depends(get_current_user
 app.include_router(bot_router.router, dependencies=[Depends(get_current_user)])
 app.include_router(speaking_router.router, dependencies=[Depends(get_current_user)])
 app.include_router(picture_game_router.router, dependencies=[Depends(get_current_user)])
+app.include_router(reading_bank_router.router, dependencies=[Depends(get_current_user)])
 
 
 # =============================================================================

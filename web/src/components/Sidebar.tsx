@@ -20,7 +20,7 @@ const ICONS: Record<string, ComponentType<SVGProps<SVGSVGElement>>> = {
   '/learn/listening': IconListening, '/learn/reading': IconReading, '/learn/writing': IconWriting,
   '/practise/mock': IconGoal, '/game': IconClock, '/game/duels': IconSwords, '/grammar-test': IconQuiz,
   '/listening': IconListening, '/reading': IconReading, '/writing': IconWriting, '/mistakes': IconNotebook,
-  '/practise/speaking': IconMic, '/game/pictures': IconPicture,
+  '/practise/speaking': IconMic, '/game/pictures': IconPicture, '/practise/reading-tests': IconBook,
   '/statistics': IconChart, '/profile': IconPerson,
 }
 

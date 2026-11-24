@@ -822,6 +822,27 @@ class SpeakingAttempt(Base):
     )
 
 
+class ReadingBankAttempt(Base):
+    """One graded attempt at an imported IELTS Reading practice test (data/reading/bank.json, migration 0024)."""
+
+    __tablename__ = "reading_bank_attempts"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    # Client idempotency key: a retried submit returns the stored result.
+    session: Mapped[str] = mapped_column(String(64))
+    test_id: Mapped[str] = mapped_column(String(48))
+    answers: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    correct: Mapped[int] = mapped_column(Integer, default=0)
+    total: Mapped[int] = mapped_column(Integer, default=0)
+    band: Mapped[float | None] = mapped_column(Float, nullable=True)
+    duration_seconds: Mapped[int] = mapped_column(Integer, default=0)
+    created_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now(), nullable=False)
+    __table_args__ = (
+        UniqueConstraint("user_id", "session", name="uq_reading_bank_session"),
+        Index("ix_reading_bank_attempts_user_test", "user_id", "test_id"),
+    )
+
+
 class AuthSession(Base):
     __tablename__ = "auth_sessions"
     token_hash: Mapped[str] = mapped_column(String(64), primary_key=True)

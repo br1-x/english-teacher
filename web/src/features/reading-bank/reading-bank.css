@@ -1,0 +1,53 @@
+/* Imported IELTS Reading HTML (sanitized on the server): passage and question styling in the app theme. */
+.rb-html { color: var(--color-mist-100); font-size: 16px; line-height: 1.7; overflow-wrap: anywhere; }
+.rb-html p { margin: 0 0 12px; }
+.rb-html h2, .rb-html h3, .rb-html h4 { color: var(--color-mist-50); font-weight: 900; line-height: 1.3; margin: 6px 0 10px; }
+.rb-html h3 { font-size: 21px; }
+.rb-html h4 { font-size: 17px; }
+.rb-html strong, .rb-html b { color: var(--color-mist-50); font-weight: 800; }
+.rb-html ul, .rb-html ol { margin: 0 0 12px; padding-left: 22px; }
+.rb-html ul { list-style: disc; }
+.rb-html ol { list-style: decimal; }
+.rb-html li { margin: 3px 0; }
+.rb-html table { width: 100%; border-collapse: collapse; margin: 8px 0 14px; font-size: 14px; display: block; overflow-x: auto; }
+.rb-html th, .rb-html td { border: 1px solid rgb(127 127 127 / .3); padding: 6px 8px; vertical-align: top; }
+.rb-html th { font-weight: 800; background: rgb(127 127 127 / .08); }
+
+.rb-html .question-group { border: 2px solid rgb(127 127 127 / .18); border-radius: 18px; padding: 16px; margin-bottom: 18px; background: var(--color-ink-900); }
+.rb-html .question-group-title { font-size: 13px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; color: var(--color-brand-300); margin-bottom: 8px; }
+.rb-html .question { margin: 14px 0 18px; }
+.rb-html .question-text { font-weight: 700; color: var(--color-mist-50); margin-bottom: 8px; }
+.rb-html .options { display: grid; gap: 8px; }
+.rb-html .options label, .rb-html .multi-select-question label {
+  display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: 14px; cursor: pointer;
+  border: 2px solid rgb(127 127 127 / .2); box-shadow: 0 3px 0 rgb(127 127 127 / .15); font-weight: 600; line-height: 1.45;
+  transition: border-color .12s, background .12s;
+}
+.rb-html .options label:has(input:checked), .rb-html .multi-select-question label:has(input:checked) {
+  border-color: #1cb0f6; background: color-mix(in srgb, #1cb0f6 12%, transparent);
+}
+.rb-html input[type='radio'], .rb-html input[type='checkbox'] { margin-top: 4px; width: 18px; height: 18px; flex-shrink: 0; accent-color: #1cb0f6; }
+.rb-html td input[type='radio'] { margin: 0 auto; display: block; }
+.rb-html .rb-input, .rb-html .rb-select {
+  min-width: 9.5rem; max-width: 100%; margin: 2px 4px; padding: 4px 10px; border-radius: 10px; font: inherit; font-weight: 700;
+  color: var(--color-mist-50); background: var(--color-ink-950); border: 2px solid rgb(127 127 127 / .35); vertical-align: middle;
+}
+.rb-html .rb-select { min-width: 5rem; max-width: min(100%, 22rem); text-overflow: ellipsis; }
+.rb-html .rb-input:focus, .rb-html .rb-select:focus { outline: none; border-color: #1cb0f6; box-shadow: 0 0 0 3px color-mix(in srgb, #1cb0f6 25%, transparent); }
+.rb-html .rb-list { list-style: none; padding: 0; display: grid; gap: 6px; }
+.rb-html .rb-list li { padding: 8px 12px; border-radius: 12px; background: rgb(127 127 127 / .08); font-weight: 600; }
+.rb-html .notes-picture, .rb-html .summary-box { border: 2px dashed rgb(127 127 127 / .3); border-radius: 16px; padding: 14px; }
+.rb-html .notes-center-title { text-align: center; font-weight: 900; font-size: 17px; margin-bottom: 8px; color: var(--color-mist-50); }
+.rb-html .notes-head { font-weight: 900; margin-top: 10px; color: var(--color-mist-50); }
+
+/* Review: marked answers. */
+.rb-html [data-rb='ok'] { border-color: #58cc02 !important; background: color-mix(in srgb, #58cc02 12%, transparent) !important; }
+.rb-html [data-rb='bad'] { border-color: #ff4b4b !important; background: color-mix(in srgb, #ff4b4b 10%, transparent) !important; }
+.rb-html .rb-key { display: inline-block; margin: 0 4px; padding: 1px 8px; border-radius: 8px; font-size: 13px; font-weight: 900; color: #fff; background: #58a700; vertical-align: middle; }
+.rb-html .rb-flash { animation: rb-flash 1.2s ease-out; }
+@keyframes rb-flash { 0%, 40% { box-shadow: 0 0 0 4px color-mix(in srgb, #ffc800 70%, transparent); } 100% { box-shadow: 0 0 0 0 transparent; } }
+
+.rb-pane { scrollbar-width: thin; }
+@media (min-width: 1024px) {
+  .rb-pane { height: calc(100dvh - 15rem); overflow-y: auto; overscroll-behavior: contain; }
+}
