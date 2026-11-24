@@ -18,6 +18,8 @@ import { EmbeddedOnboarding } from '../onboarding/OnboardingLayout.tsx'
 import { ActivityHeatmap } from '../../components/ui/activity-heatmap.tsx'
 import { SkillsRadar } from '../../components/ui/skills-radar.tsx'
 import { AchievementsSection } from './AchievementsSection.tsx'
+import { WardrobeCard } from '../economy/WardrobeCard.tsx'
+import { PairStreakCard } from '../economy/PairStreak.tsx'
 import { NotificationSettings } from './NotificationSettings.tsx'
 import { BotReminderSetting, InviteFriendCard } from './BotGrowth.tsx'
 import { useHaptics } from '../../hooks/useHaptics.ts'
@@ -219,7 +221,7 @@ export function ProfilePage() {
               {unlocked > 0 && <span className="play-chip !px-2.5 !py-1 !text-xs">🏆 {unlocked}</span>}
               {activity && <span title="Haftasiga bitta oʼtkazib yuborilgan kun seriyani buzmaydi"
                 className={`play-chip !px-2.5 !py-1 !text-xs ${activity.freeze_available ? '' : 'opacity-60'}`}>
-                ❄️ {activity.freeze_available ? 'muzlatish tayyor' : 'ishlatildi'}</span>}
+                ❄️ {activity.freeze_available ? 'muzlatish tayyor' : 'ishlatildi'}{(activity as { freezes_held?: number }).freezes_held ? ` · +${(activity as { freezes_held?: number }).freezes_held}` : ''}</span>}
             </div>
           </div>
         </div>
@@ -265,6 +267,10 @@ export function ProfilePage() {
           ? <div className="flex justify-center"><SkillsRadar items={radarItems} /></div>
           : <p className="py-6 text-center text-sm text-mist-500">Mashqlarni bajaring — koʼnikmalar xaritasi shu yerda paydo boʼladi.</p>}
       </Card>
+
+      <WardrobeCard />
+
+      <PairStreakCard />
 
       {activity && <AchievementsSection achievements={activity.achievements} name={data.name} />}
 

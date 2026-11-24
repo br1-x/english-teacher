@@ -1,11 +1,15 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { api, type GrammarDrill, type GrammarDrillFeedback, type GrammarLesson, type GrammarPracticeProgress } from '../../api/client.ts'
+import { api, ApiError, type GrammarDrill, type GrammarDrillFeedback, type GrammarLesson, type GrammarPracticeProgress } from '../../api/client.ts'
+import type { HeartsState } from '../../api/economy.ts'
 import { AnswerFeedback, toast } from '../../components/feedback.tsx'
 import { MascotBubble, type MascotMood } from '../../components/mascot/Mascot.tsx'
 import { Button, ErrorBox } from '../../components/ui.tsx'
 import { playSound } from '../../native.ts'
 import { ChoiceTiles } from '../shared/Exercise.tsx'
 import { answerText, createBank, firstWordHint, isPlaced, orderFeedback, orderHint, place, unplace, type OrderFeedback, type WordBank } from './word-bank.ts'
+import { HeartsChip, OutOfHearts, type ReviewItem } from '../economy/Hearts.tsx'
+import { reloadEconomy, setHearts, useEconomy, useOutfit } from '../economy/store.ts'
+import { useNavigate } from 'react-router-dom'
 import './drills.css'
 
 const IDLE_MS = 20_000
@@ -52,6 +56,15 @@ export function DrillSession({ lesson, onProgress, onDone, onPercent }: {
   const [bank, setBank] = useState<WordBank>(createBank([]))
   const [shake, setShake] = useState<number[]>([])
   const [hintShown, setHintShown] = useState(false)
+  // Hearts: the server charges one per new wrong answer; at zero the learner reviews, waits or refills.
+  const economy = useEconomy()
+  const outfit = useOutfit()
+  const navigate = useNavigate()
+  const [hearts, setLocalHearts] = useState<number | null>(null)
+  const [noHearts, setNoHearts] = useState(false)
+  const [mistakes, setMistakes] = useState<ReviewItem[]>([])
+  const shownHearts = hearts ?? economy?.hearts.hearts ?? null
+  const resume = useCallback(() => { setNoHearts(false); setLocalHearts(null) }, [])
 
   const list = round === 'retry' ? retry : queue
   const drill: GrammarDrill | undefined = list[index]
@@ -78,6 +91,9 @@ export function DrillSession({ lesson, onProgress, onDone, onPercent }: {
     try {
       const result = await api.grammar.drill(lesson.topic_id, { attempt_id: lesson.attempt_id, drill_id: drill.id, answer })
       onProgress(result.progress, drill.id, result)
+      const heartState = (result as { hearts?: HeartsState }).hearts
+      if (heartState) { setLocalHearts(heartState.hearts); setHearts(heartState) }
+      if (!result.correct) setMistakes(old => [...old, { prompt: drill.kind === 'order' ? drill.translation_uz : drill.kind === 'choose' ? drill.prompt_uz : drill.sentence, given: answer, answer: result.answer, explanation: result.explanation_uz }])
       const firstAttempt = round === 'main'
       const next: DrillStats = {
         attempted: stats.attempted + (firstAttempt ? 1 : 0),
@@ -95,16 +111,26 @@ export function DrillSession({ lesson, onProgress, onDone, onPercent }: {
         if (round === 'main') setRetry(old => [...old, drill])
       }
       setSheet(result)
-    } catch (caught) { setError(caught instanceof Error ? caught.message : String(caught)) }
+    } catch (caught) {
+      if (caught instanceof ApiError && caught.status === 409) { await reloadEconomy(); setNoHearts(true) }
+      else setError(caught instanceof Error ? caught.message : String(caught))
+    }
     finally { setBusy(false) }
   }
 
   const advance = useCallback(() => {
+    const shown = sheet
     setSheet(null)
+    if (shown && !shown.correct && hearts === 0) { setNoHearts(true); return }
     if (index < list.length - 1) { setIndex(i => i + 1); return }
     if (round === 'main' && retry.length) { setRound('intro-retry'); setIndex(0); return }
     onDone()
-  }, [index, list.length, round, retry.length, onDone])
+  }, [index, list.length, round, retry.length, onDone, sheet, hearts])
+
+  if (noHearts) return <div className="drill-screen">
+    <OutOfHearts mistakes={mistakes} onRefilled={resume} onLeave={() => navigate('/grammar')}
+      extra={<button type="button" className="play-btn w-full" data-tone="ghost" onClick={onDone}>Mashqlarsiz davom etish</button>} />
+  </div>
 
   if (round === 'intro-retry') return <div className="drill-screen animate-rise space-y-6 text-center">
     <MascotBubble mood="thinking" size={110} align="center">
@@ -128,9 +154,12 @@ export function DrillSession({ lesson, onProgress, onDone, onPercent }: {
     ? (order ? order.learnerOk : bank.placed.map(() => true)) : null
 
   return <div className="drill-screen space-y-6">
-    <p className="drill-eyebrow">{round === 'retry' ? 'Xatolar ustida' : drill.kind === 'order' ? 'Gapni tuzing' : drill.kind === 'gap' ? 'Toʼldiring' : 'Toʼgʼrisini tanlang'}</p>
+    <div className="flex items-center justify-between gap-3">
+      <p className="drill-eyebrow">{round === 'retry' ? 'Xatolar ustida' : drill.kind === 'order' ? 'Gapni tuzing' : drill.kind === 'gap' ? 'Toʼldiring' : 'Toʼgʼrisini tanlang'}</p>
+      <HeartsChip hearts={shownHearts} />
+    </div>
     <div className={`drill-mascot ${mood === 'celebrate' ? 'is-jump' : ''}`}>
-      <MascotBubble mood={mood} size={84} align="left">
+      <MascotBubble mood={mood} size={84} align="left" outfit={outfit}>
         <p className="text-base font-semibold leading-7 text-mist-50">{say}</p>
         {mood === 'sad' && order && order.learnerOk.some(ok => !ok) && <p className="mt-1 text-xs text-mist-400">Qizil bloklar oʼz joyida emas, yashillari toʼgʼri.</p>}
       </MascotBubble>

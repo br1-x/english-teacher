@@ -1,7 +1,8 @@
 import { useMemo, useState, type ReactNode } from 'react'
 import { api, type GrammarDrill, type GrammarDrillFeedback, type GrammarLesson, type GrammarPracticeProgress } from '../../api/client.ts'
 import { IconSpeaker } from '../../components/icons.tsx'
-import { Mascot, MascotBubble, type MascotAnimation, type MascotMood } from '../../components/mascot/Mascot.tsx'
+import { MascotBubble, type MascotAnimation, type MascotMood } from '../../components/mascot/Mascot.tsx'
+import { MySelfi, MySelfiBubble } from '../economy/MySelfi.tsx'
 import { TopicScene } from '../../components/scenes/TopicScene.tsx'
 import { Button } from '../../components/ui.tsx'
 import { useHaptics } from '../../hooks/useHaptics.ts'
@@ -175,7 +176,7 @@ export function LessonIntro({ lesson, onDone, onDrill }: {
   if (index < 0) return <div className="lesson-intro lesson-stage animate-rise space-y-6">
     <div className="sl-scene">
       <TopicScene topicId={lesson.topic_id} size={220} />
-      <Mascot mood="wave" size={110} className="sl-scene-mascot" />
+      <MySelfi mood="wave" size={110} className="sl-scene-mascot" />
     </div>
     <div className="lesson-bubble mx-auto text-center">
       <p className="text-lg font-bold text-mist-50">Salom! Men Selfi. Bugun: {lesson.title}</p>
@@ -205,7 +206,7 @@ export function LessonIntro({ lesson, onDone, onDrill }: {
     <div key={step.key} className={`lesson-card space-y-5 ${ENTRANCES[index % ENTRANCES.length]}`}>
       <p className="eyebrow text-brand-300">{section}</p>
       {step.type === 'talk'
-        ? <><MascotBubble mood={step.mood} animate={step.animate} size={80}><div className="text-sm leading-7 text-mist-100">{step.say}</div></MascotBubble>
+        ? <><MySelfiBubble mood={step.mood} animate={step.animate} size={80}><div className="text-sm leading-7 text-mist-100">{step.say}</div></MySelfiBubble>
           <TalkBody step={step} speak={speak} loading={tts.loadingKey} /></>
         : <QuickCheck step={step} lesson={lesson} onResult={(id, result) => { setAnswered(old => new Set(old).add(step.key)); onDrill(id, result) }} />}
     </div>

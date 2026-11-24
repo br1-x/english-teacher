@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import './mascot.css'
+import { OutfitBack, OutfitFront, type Outfit } from './outfits.tsx'
 
 export const MOODS = [
   'happy', 'wave', 'thinking', 'celebrate', 'sad', 'sleep',
@@ -225,9 +226,13 @@ function Front({ mood }: { mood: MascotMood }) {
 }
 
 /** Selfi, SelfENG's original mascot: a sprout bud with a leaf on top. Pure SVG, no assets. */
-export function Mascot({ mood, size = 96, className = '', animate }: {
+export function Mascot({ mood, size = 96, className = '', animate, outfit = null }: {
   mood: MascotMood; size?: number; className?: string; animate?: MascotAnimation
+  /** A shop outfit drawn over Selfi; none by default. */
+  outfit?: Outfit | null
 }) {
+  // The listening mood already wears headphones.
+  const wear = outfit === 'headphones' && mood === 'listen' ? null : outfit
   const motion = animate ?? DEFAULT_ANIMATION[mood] ?? 'idle'
   const blush = !['sad', 'sleep', 'oops', 'surprised'].includes(mood)
   return (
@@ -236,6 +241,7 @@ export function Mascot({ mood, size = 96, className = '', animate }: {
       <ellipse cx="60" cy="122" rx="30" ry="5" fill="#000" opacity=".12" className="mascot-shadow" />
       <g className={`mascot-body mascot-anim-${motion}`}>
         <Back mood={mood} />
+        {wear && <OutfitBack outfit={wear} />}
         <path d="M60 14c-4-12-18-16-26-10 8 2 14 8 18 14z" fill={LEAF} />
         <path d="M62 16c6-14 22-16 30-8-10 1-18 6-24 13z" fill="#4cbb4f" className={mood === 'dance' || mood === 'cheer' ? 'mascot-leaf' : undefined} />
         <path d="M60 22c-28 0-42 20-42 46 0 28 18 46 42 46s42-18 42-46c0-26-14-46-42-46z" fill={BODY} />
@@ -247,19 +253,20 @@ export function Mascot({ mood, size = 96, className = '', animate }: {
         <Mouth mood={mood} />
         <Arms mood={mood} />
         <Front mood={mood} />
+        {wear && <OutfitFront outfit={wear} />}
       </g>
     </svg>
   )
 }
 
 /** Mascot with a speech, thought or shout bubble, for empty states, tips and lesson moments. */
-export function MascotBubble({ mood = 'happy', size = 88, children, className = '', align = 'left', variant = 'speech', animate }: {
+export function MascotBubble({ mood = 'happy', size = 88, children, className = '', align = 'left', variant = 'speech', animate, outfit = null }: {
   mood?: MascotMood; size?: number; children: ReactNode; className?: string; align?: 'left' | 'center'
-  variant?: 'speech' | 'thought' | 'shout'; animate?: MascotAnimation
+  variant?: 'speech' | 'thought' | 'shout'; animate?: MascotAnimation; outfit?: Outfit | null
 }) {
   return (
     <div className={`flex ${align === 'center' ? 'flex-col items-center text-center' : 'items-end'} gap-3 ${className}`}>
-      <Mascot mood={mood} size={size} animate={animate} className="shrink-0" />
+      <Mascot mood={mood} size={size} animate={animate} outfit={outfit} className="shrink-0" />
       <div className={`mascot-bubble bubble-${variant} relative min-w-0 rounded-2xl border-2 border-line/20 bg-ink-900 px-4 py-3 text-sm leading-relaxed text-mist-100 ${align === 'center' ? 'bubble-up' : 'bubble-left'}`}>
         {children}
       </div>

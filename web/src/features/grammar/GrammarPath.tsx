@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import type { GrammarCurriculum, GrammarLevelStatus, GrammarTopic } from '../../api/client.ts'
+import { BossFace, bossFor } from './Boss.tsx'
 import './path.css'
 
 export const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'] as const
@@ -125,16 +126,18 @@ function Checkpoint({ course, level, done, total, locked }: {
   const state = locked ? 'locked' : passed ? 'passed' : ready ? 'ready' : 'open'
   const best = next?.best_test_percent ?? 0
   const caption = locked ? `${level} darajasi hali yopiq`
-    : passed ? `${target} ochilgan · qayta topshirish mumkin`
-    : ready ? `Barcha darslar tugadi! Testdan oʼting va ${target} ni oching`
-    : `${done}/${total} dars · testni hozir ham topshirsa boʼladi`
+    : passed ? `Boss yengilgan · ${target} ochiq · qayta jang qilish mumkin`
+    : ready ? `Barcha darslar tugadi! Bossni yengib, ${target} ni oching`
+    : `${done}/${total} dars · Boss bilan hozir ham jang qilsa boʼladi`
   return <div className="gp-checkpoint" data-state={state}>
-    {ready && <span className="gp-start gp-start-static" aria-hidden="true">Daraja testi</span>}
+    {ready && <span className="gp-start gp-start-static" aria-hidden="true">Boss jangi</span>}
     <button type="button" className="gp-cp-node" disabled={locked} data-state={state}
-      aria-label={`${level} daraja testi${passed ? ', topshirilgan' : ''}`} onClick={() => navigate(levelTestPath(target))}>
-      <span aria-hidden="true">{locked ? '🔒' : passed ? '🏆' : '🏁'}</span>
+      aria-label={`${level} Boss jangi${passed ? ', yengilgan' : ''}`} onClick={() => navigate(levelTestPath(target))}>
+      {locked ? <span aria-hidden="true">🔒</span>
+        : passed ? <span aria-hidden="true" className="gp-crown">👑</span>
+        : <BossFace level={level} className="gp-boss-face" />}
     </button>
-    <strong className="gp-cp-title">{level} daraja testi</strong>
+    <strong className="gp-cp-title">{level} Boss · {bossFor(level).name}</strong>
     <span className="gp-cp-caption">{caption}{best > 0 && !passed ? ` · eng yaxshi ${best}%` : ''}</span>
   </div>
 }

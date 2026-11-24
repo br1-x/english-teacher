@@ -7,8 +7,10 @@ import { useAsync } from '../../hooks/useAsync.ts'
 import { StudyPlanPanel } from '../progress/StudyPlanPanel.tsx'
 import { ProgressOverview } from '../progress/ProgressOverview.tsx'
 import { TodayGoal } from './TodayGoal.tsx'
+import { DailyChestCard } from '../economy/DailyChest.tsx'
+import { PairStreakCard } from '../economy/PairStreak.tsx'
+import { MySelfiBubble } from '../economy/MySelfi.tsx'
 import { ExamCountdown } from './ExamCountdown.tsx'
-import { MascotBubble } from '../../components/mascot/Mascot.tsx'
 import '../shared/play.css'
 import { LeagueCard, QuestsCard, XpBar, useProgressRefresh } from '../gamification/widgets.tsx'
 
@@ -79,12 +81,13 @@ export function DashboardPage() {
           <span className="play-chip" data-tone="fire" title="Kunlik seriya">🔥 {act?.streak_days ?? '—'}</span>
           <span className="play-chip" data-tone="xp" title="Bugungi XP">⚡ {xpData?.today_xp ?? 0} XP</span>
           <span className="play-chip" data-tone="goal" title="Kunlik maqsad">🎯 {act ? `${act.today_minutes}/${act.daily_goal_minutes}` : '—'} daq</span>
+          <Link to="/shop" className="play-chip" title="Selfi doʼkoni">🎁 Doʼkon</Link>
         </div>
       </div>
-      <MascotBubble mood={goalDone ? 'celebrate' : act && act.streak_days > 1 ? 'streak' : 'wave'} size={96} className="mt-5">
+      <MySelfiBubble mood={goalDone ? 'celebrate' : act && act.streak_days > 1 ? 'streak' : 'wave'} size={96} className="mt-5">
         <p className="text-lg font-black text-mist-50">Salom, {data.student_name}!</p>
         <p className="mt-1 text-sm font-semibold text-mist-400">{greeting}</p>
-      </MascotBubble>
+      </MySelfiBubble>
       <div className="mt-6 grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
         <div className="min-w-0">
           <p className="eyebrow text-brand-300">Bugungi asosiy eʼtibor</p>
@@ -105,6 +108,10 @@ export function DashboardPage() {
     </section>
     <ExamCountdown summary={data} dailyMinutes={act?.daily_goal_minutes || 60} onChanged={() => { summary.reload(); plan.reload() }} />
     <TodayGoal state={activity.state} nextPath={data.vocabulary_due_today > 0 ? '/vocabulary?tab=review' : startPath} />
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+      <DailyChestCard />
+      <PairStreakCard />
+    </div>
     <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1.85fr)_minmax(260px,1fr)]">
       <QuestsCard />
       <div className="space-y-5">

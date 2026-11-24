@@ -9,6 +9,8 @@ import { useAsync } from '../../hooks/useAsync.ts'
 import { ActiveLesson } from './ActiveLesson.tsx'
 import { GrammarPath, isLevelLocked, LEVELS, levelTestPath } from './GrammarPath.tsx'
 import { Mascot } from '../../components/mascot/Mascot.tsx'
+import { MySelfi } from '../economy/MySelfi.tsx'
+import { MyHearts } from '../economy/Hearts.tsx'
 import { ChoiceTiles, ExerciseShell, ResultScreen } from '../shared/Exercise.tsx'
 import { HandbookList } from './HandbookPage.tsx'
 import { loadHandbook } from './handbook.ts'
@@ -222,15 +224,16 @@ function Course({ initial }: { initial: GrammarCurriculum }) {
       <div className="mt-4 flex flex-wrap gap-2 text-sm font-extrabold">
         <span className="rounded-full bg-mist-50/8 px-3 py-1.5 text-mist-100">🎯 {course.level} daraja</span>
         <span className="rounded-full bg-mist-50/8 px-3 py-1.5 text-mist-100">👑 {course.completed}/{course.total} dars</span>
+        <Link to="/shop" className="ml-auto" aria-label="Yuraklar va doʼkon"><MyHearts /></Link>
       </div>
       {next ? <button type="button" onClick={() => open(next)} className="gp-hero-go mt-5">{course.completed > 0 ? 'Davom etish' : 'Birinchi darsni boshlash'}</button>
-        : gate && <button type="button" onClick={() => navigate(levelTestPath(gate))} className="gp-hero-go mt-5">Daraja testini boshlash</button>}
+        : gate && <button type="button" onClick={() => navigate(levelTestPath(gate))} className="gp-hero-go mt-5">Boss bilan jang</button>}
     </section>
     <nav className="gp-quick" aria-label="Grammatika boʼlimlari">
       <Link to="/grammar/handbook"><span aria-hidden="true">📖</span>Qoidalar kitobi</Link>
       <Link to="/grammar-test"><span aria-hidden="true">📝</span>Grammar test</Link>
       <Link to="/mistakes"><span aria-hidden="true">🧠</span>Xatolar daftari</Link>
     </nav>
-    <GrammarPath course={course} nextId={next?.id ?? null} onOpen={open} mascot={<Mascot mood="point" size={64} />} />
+    <GrammarPath course={course} nextId={next?.id ?? null} onOpen={open} mascot={<MySelfi mood="point" size={64} />} />
   </div>
 }

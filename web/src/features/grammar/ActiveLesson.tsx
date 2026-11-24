@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { api, type GrammarDrillFeedback, type GrammarLesson, type GrammarPracticeFeedback, type GrammarPracticeProgress } from '../../api/client.ts'
+import { api, ApiError, type GrammarDrillFeedback, type GrammarLesson, type GrammarPracticeFeedback, type GrammarPracticeProgress } from '../../api/client.ts'
 import { StepRail } from '../../components/LearningUI.tsx'
 import { Button, ErrorBox, FIELD_CLASS, Panel } from '../../components/ui.tsx'
 import { IconSpeaker } from '../../components/icons.tsx'
@@ -10,6 +10,10 @@ import { LessonIntro } from './LessonIntro.tsx'
 import { DrillSession, readDrillStats } from './DrillSession.tsx'
 import { SentenceReveal, ThinkingBubble } from './SentenceReveal.tsx'
 import { ChoiceTiles, ResultScreen } from '../shared/Exercise.tsx'
+import { useNavigate } from 'react-router-dom'
+import type { HeartsState } from '../../api/economy.ts'
+import { HeartsChip, OutOfHearts } from '../economy/Hearts.tsx'
+import { getEconomy, reloadEconomy, setHearts, useEconomy } from '../economy/store.ts'
 
 /** Mirrors backend XP['grammar']: credited when the topic's mastery test is passed. */
 const TOPIC_XP = 20
@@ -47,6 +51,11 @@ export function ActiveLesson({ lesson, onUpdate, onMastery, initialStage }: {
   const [finished, setFinished] = useState(false)
   const closeDrills = useCallback(() => { setDrillsOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }) }, [])
   const tts = useTts()
+  // Guided practice costs a heart per new wrong answer (the discovery guess is free).
+  const economy = useEconomy()
+  const navigate = useNavigate()
+  const [noHearts, setNoHearts] = useState(false)
+  const resume = useCallback(() => setNoHearts(false), [])
   function drillProgress(next: GrammarPracticeProgress, id: number, result: GrammarDrillFeedback) {
     onUpdate({ ...lesson, progress: { ...lesson.progress, ...next }, drill_feedback: { ...lesson.drill_feedback, [String(id)]: result } })
   }
@@ -66,8 +75,16 @@ export function ActiveLesson({ lesson, onUpdate, onMastery, initialStage }: {
       const result = await api.grammar.practice(lesson.topic_id, { attempt_id: lesson.attempt_id,
         stage: stage === 0 ? 'discovery' : 'guided', question_id: question.id, answer: choice })
       onUpdate({ ...lesson, progress: result.progress, practice_feedback: { ...lesson.practice_feedback, [key]: result } })
+      const heartState = (result as { hearts?: HeartsState }).hearts
+      if (heartState) setHearts(heartState)
       setSheet(result)
-    } catch (caught) { setError(caught instanceof Error ? caught.message : String(caught)) }
+    } catch (caught) {
+      if (caught instanceof ApiError && caught.status === 409) {
+        await reloadEconomy()
+        if ((getEconomy()?.hearts.hearts ?? 1) <= 0) { setNoHearts(true); return }
+      }
+      setError(caught instanceof Error ? caught.message : String(caught))
+    }
     finally { setBusy(false) }
   }
   async function apply() {
@@ -105,6 +122,7 @@ export function ActiveLesson({ lesson, onUpdate, onMastery, initialStage }: {
   if (intro) return <LessonIntro lesson={lesson} onDone={finishIntro} onDrill={(id, result) => drillProgress(result.progress, id, result)} />
   const lessonPercent = Math.round(((stage === 1 ? 1 + guidedIndex / Math.max(1, teaching.guided.length) : stage === 2 && drillsOpen ? 2 + drillFraction * 0.7 : stage === 2 && progress.application ? 2.9 : stage === 2 && drills.length ? 2.7 : stage) / 4) * 100)
   if (finished) return <LessonFinish lesson={lesson} onMastery={onMastery} />
+  if (noHearts) return <OutOfHearts onRefilled={resume} onLeave={() => navigate('/grammar')} />
   return <div className="space-y-5">
     <div className="play-bar" role="progressbar" aria-label="Dars jarayoni" aria-valuenow={lessonPercent} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${Math.max(4, lessonPercent)}%` }} /></div>
     <StepRail steps={STEPS} current={stage} maxStep={maxStep} onSelect={move} disabled={busy} />
@@ -118,7 +136,7 @@ export function ActiveLesson({ lesson, onUpdate, onMastery, initialStage }: {
       {progress.discovery && introSeen && <div id="lesson-rule" className="scroll-mt-24 space-y-4"><details className="rounded-2xl border border-line/15 p-4"><summary className="cursor-pointer text-sm font-semibold text-mist-200">📘 Qoidani yana bir koʼrish</summary><div className="mt-4"><RuleDetails teaching={teaching} /></div></details><Button className="w-full" onClick={() => move(1)}>Birga mashq qilamiz →</Button></div>}
       {progress.discovery && !introSeen && <div id="lesson-rule" className="scroll-mt-24"><Panel className="space-y-5 p-5 sm:p-8"><p className="eyebrow text-brand-300">Endi farqning sababini ko‘ramiz</p><h3 className="text-xl font-semibold text-mist-50">Siz topgan qoida</h3><p className="text-base leading-8 text-mist-300">{teaching.usage_uz}</p><div className="formula-card"><span>Gap tuzilishi</span><p>{teaching.formula}</p></div><RuleDetails teaching={teaching} /><details className="rounded-xl border border-line/10 p-4"><summary className="text-sm font-medium text-mist-300">Yana misollar va odatiy xatolar</summary><div className="mt-5 space-y-4">{teaching.examples.map((item,index) => <div key={index} className="example-card"><p className="text-base text-mist-100">{item.en}</p><p className="mt-2 text-sm text-mist-500">{item.uz}</p><p className="mt-3 text-xs leading-6 text-brand-200">{item.note_uz}</p></div>)}{teaching.mistakes.map((item,index) => <div key={index} className="mistake-card"><p className="text-sm text-danger-400">✕ {item.wrong}</p><p className="mt-2 text-sm text-ok-400">✓ {item.right}</p><p className="mt-3 text-sm leading-7 text-mist-400">{item.why_uz}</p></div>)}{teaching.compare && <div className="lesson-note space-y-3"><p className="text-sm font-semibold text-mist-100">Solishtiring: {teaching.compare.topic}</p><p className="text-sm leading-7 text-mist-300">{teaching.compare.explanation_uz}</p>{teaching.compare.examples.map((item, index) => <p key={index} className="text-sm text-mist-200">{item.en} <span className="text-mist-500">— {item.uz}</span></p>)}</div>}</div></details>{teaching.ielts_tip_uz && <div className="rounded-xl border border-brand-500/25 bg-brand-500/8 p-4"><p className="eyebrow text-brand-300">IELTS maslahati</p><p className="mt-2 text-sm leading-7 text-mist-200">{teaching.ielts_tip_uz}</p></div>}<Button onClick={() => move(1)}>Birga mashq qilamiz →</Button></Panel></div>}
     </>}
-    {stage === 1 && <Panel className="space-y-6 p-5 sm:p-8"><div><p className="eyebrow text-brand-300">02 / Yordam bilan qo‘llang · {guidedIndex + 1}/{teaching.guided.length}</p><h3 className="mt-3 text-xl font-semibold text-mist-50">{guidedIndex === 0 ? 'Birinchi misolni birga yechamiz' : 'Endi kamroq yordam bilan'}</h3><p className="mt-3 text-sm leading-7 text-mist-400">Adashsangiz, sababini tushuntiramiz. Bu mashq yakuniy ballga qo‘shilmaydi.</p></div>
+    {stage === 1 && <Panel className="space-y-6 p-5 sm:p-8"><div><div className="flex items-center justify-between gap-3"><p className="eyebrow text-brand-300">02 / Yordam bilan qo‘llang · {guidedIndex + 1}/{teaching.guided.length}</p><HeartsChip hearts={economy?.hearts.hearts} /></div><h3 className="mt-3 text-xl font-semibold text-mist-50">{guidedIndex === 0 ? 'Birinchi misolni birga yechamiz' : 'Endi kamroq yordam bilan'}</h3><p className="mt-3 text-sm leading-7 text-mist-400">Adashsangiz, sababini tushuntiramiz. Bu mashq yakuniy ballga qo‘shilmaydi.</p></div>
       <p className="ex-prompt">{question.prompt}</p><ChoiceTiles name={question.prompt} options={question.options} value={choice} disabled={busy || Boolean(progress.guided[String(question.id)])} onChange={setGuidedChoice} />
       {!progress.guided[String(question.id)] && <div className="flex flex-wrap gap-3"><Button variant="outline" onClick={() => setHint(value => !value)}>{hint ? 'Yordamni yopish' : 'Kichik yordam kerak'}</Button><Button disabled={!choice} loading={busy} onClick={() => void check()}>Javobimni tekshirish</Button></div>}
       {hint && <div className="lesson-note"><p className="text-sm leading-7 text-mist-300">{teaching.guided[guidedIndex]!.hint_uz}</p></div>}

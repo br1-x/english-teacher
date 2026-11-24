@@ -61,6 +61,7 @@ const MockPage = lazy(() => import('./features/mock/MockPage.tsx').then(m => ({ 
 const DuelRoom = lazy(() => import('./features/game/DuelPage.tsx').then(m => ({ default: m.DuelRoom })))
 const DuelListPage = lazy(() => import('./features/game/DuelPage.tsx').then(m => ({ default: m.DuelListPage })))
 const CertificatesPage = lazy(() => import('./features/share/Certificates.tsx').then(m => ({ default: m.CertificatesPage })))
+const ShopPage = lazy(() => import('./features/economy/ShopPage.tsx').then(m => ({ default: m.ShopPage })))
 const CertificateWatcher = lazy(() => import('./features/share/Certificates.tsx').then(m => ({ default: m.CertificateWatcher })))
 
 /**
@@ -160,6 +161,7 @@ function AppRoutes() {
         <Route path="/practise/mock" element={<Suspense fallback={<Loading />}><MockPage /></Suspense>} />
         <Route path="/practise/mock/:attemptId" element={<Suspense fallback={<Loading />}><MockPage /></Suspense>} />
         <Route path="/profile/certificates" element={<Suspense fallback={<Loading />}><CertificatesPage /></Suspense>} />
+        <Route path="/shop" element={<Suspense fallback={<Loading />}><ShopPage /></Suspense>} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

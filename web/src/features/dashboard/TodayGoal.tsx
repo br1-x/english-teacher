@@ -3,6 +3,7 @@ import type { ActivitySummary } from '../../api/client.ts'
 import type { AsyncState } from '../../hooks/useAsync.ts'
 import { IconArrowRight, IconFlame } from '../../components/icons.tsx'
 import { Panel, Skeleton } from '../../components/ui.tsx'
+import { FreezeBar } from '../economy/Freezes.tsx'
 
 const WEEKDAYS = ['Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh', 'Ya']
 
@@ -68,9 +69,7 @@ export function TodayGoal({ state, nextPath }: { state: AsyncState<ActivitySumma
             </li>
           ))}
         </ol>
-        <p className="mt-3 text-[11px] text-mist-500">
-          {data.freeze_available ? '❄️ Muzlatish tayyor: bu hafta bitta oʼtkazib yuborilgan kun seriyani buzmaydi.' : '❄️ Bu haftalik muzlatish ishlatildi — keyingi dushanba yangilanadi.'}
-        </p>
+        <FreezeBar data={data} />
       </div>
     </Panel>
   )
