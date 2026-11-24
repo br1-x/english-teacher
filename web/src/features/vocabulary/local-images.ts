@@ -23,3 +23,8 @@ export function localImageFor(word: string): string | null {
   const key = word.trim().toLowerCase()
   return BUNDLED.has(key) ? `/vocab-images/${encodeURIComponent(key)}.jpg` : null
 }
+
+/** Every word that has a bundled picture (picture ↔ word game). */
+export function bundledPictureWords(): string[] {
+  return [...BUNDLED]
+}

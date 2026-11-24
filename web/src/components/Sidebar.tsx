@@ -4,6 +4,7 @@ import { Brand } from './Brand.tsx'
 import {
   IconBook, IconChart, IconClock, IconGoal, IconGrammar, IconListening, IconNotebook, IconPerson,
   IconQuiz, IconReading, IconSwords, IconTarget, IconTutor, IconVocabulary, IconWriting,
+  IconMic, IconPicture,
 } from './icons.tsx'
 import { useAsync } from '../hooks/useAsync.ts'
 import { api } from '../api/client.ts'
@@ -19,6 +20,7 @@ const ICONS: Record<string, ComponentType<SVGProps<SVGSVGElement>>> = {
   '/learn/listening': IconListening, '/learn/reading': IconReading, '/learn/writing': IconWriting,
   '/practise/mock': IconGoal, '/game': IconClock, '/game/duels': IconSwords, '/grammar-test': IconQuiz,
   '/listening': IconListening, '/reading': IconReading, '/writing': IconWriting, '/mistakes': IconNotebook,
+  '/practise/speaking': IconMic, '/game/pictures': IconPicture,
   '/statistics': IconChart, '/profile': IconPerson,
 }
 

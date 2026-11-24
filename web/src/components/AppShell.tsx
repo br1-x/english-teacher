@@ -19,7 +19,7 @@ function backRoute(pathname: string): { path: string; label: string } | null {
   if (pathname === '/grammar/handbook') return { path: '/grammar', label: 'Grammar' }
   if (['/grammar', '/vocabulary', '/tutor'].some(p => pathname === p || pathname.startsWith(p + '/')))
     return { path: '/learn', label: 'O‘rganish' }
-  if (['/writing', '/listening', '/reading', '/grammar-test', '/game', '/practise/mock'].some(p => pathname === p || pathname.startsWith(p + '/')))
+  if (['/writing', '/listening', '/reading', '/grammar-test', '/game', '/practise/mock', '/practise/speaking'].some(p => pathname === p || pathname.startsWith(p + '/')))
     return { path: '/practise', label: 'Mashqlar' }
   if (['/league', '/mistakes', '/statistics', '/admin', '/profile/certificates'].some(p => pathname === p || pathname.startsWith(p + '/')))
     return { path: '/profile', label: 'Profil' }
@@ -41,7 +41,9 @@ export function AppShell() {
      location.pathname === '/practise' ? 'Mashqlar' :
      location.pathname === '/league' ? 'Haftalik liga' :
      location.pathname === '/mistakes' ? 'Xatolar daftari' :
-     location.pathname === '/game' ? '60 soniya' : 'SelfENG')
+     location.pathname === '/game' ? '60 soniya' :
+     location.pathname === '/game/pictures' ? 'Rasm va soʼz' :
+     location.pathname === '/practise/speaking' ? 'Speaking' : 'SelfENG')
 
   useEffect(() => { setFocused(false) }, [location.pathname])
 

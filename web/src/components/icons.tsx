@@ -446,3 +446,29 @@ export function IconLogOut(props: IconProps) {
     </Icon>
   )
 }
+
+/** Speaking — microphone. */
+export function IconMic(props: IconProps) {
+  return (
+    <Toy {...props}>
+      <rect x="8" y="3.2" width="8" height="12.5" rx="4" fill={C.redDark} />
+      <rect x="8" y="2.4" width="8" height="12.5" rx="4" fill={C.red} />
+      <path d="M10 5.5a2 2 0 0 1 2-1.6" stroke={C.white} strokeOpacity=".6" strokeWidth={1.4} strokeLinecap="round" />
+      <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0" stroke={C.grey} strokeWidth={2} strokeLinecap="round" />
+      <path d="M12 18v3M8.5 21.2h7" stroke={C.grey} strokeWidth={2} strokeLinecap="round" />
+    </Toy>
+  )
+}
+
+/** Picture ↔ word game — framed picture. */
+export function IconPicture(props: IconProps) {
+  return (
+    <Toy {...props}>
+      <rect x="2.5" y="4.4" width="19" height="16" rx="3.5" fill={C.blueDark} />
+      <rect x="2.5" y="3.6" width="19" height="16" rx="3.5" fill={C.blue} />
+      <rect x="4.6" y="5.7" width="14.8" height="11.8" rx="2" fill={C.blueLight} />
+      <circle cx="15.6" cy="9" r="1.9" fill={C.gold} />
+      <path d="M4.6 15.5 9 11l3.4 3.4 2.2-2 4.8 4.4v.7a2 2 0 0 1-2 2H6.6a2 2 0 0 1-2-2z" fill={C.green} />
+    </Toy>
+  )
+}

@@ -61,7 +61,7 @@ import { formatDateTime as formatDate } from '../../lib/date.ts'
 import { MessageText } from '../chat/MessageText.tsx'
 import { VocabularySuggestions } from '../vocabulary/VocabularySuggestions.tsx'
 import { FeedbackReport } from './FeedbackReport.tsx'
-import { ImprovedVersion, WritingTrendChart } from './WritingHistoryParts.tsx'
+import { ImprovedVersion, WritingTimeline, WritingTrendChart } from './WritingHistoryParts.tsx'
 
 const DIFFICULTIES: Array<{ value: Difficulty; label: string }> = [
   { value: 'A2', label: 'A2' },
@@ -518,46 +518,7 @@ function HistoryTab({ reloadKey }: { reloadKey: number }) {
         )}
 
         {list.state.kind === 'ready' && list.state.data.length > 0 && (
-          <ul className="mt-4 space-y-2">
-            {list.state.data.map((entry) => (
-              <li key={entry.id}>
-                <button
-                  type="button"
-                  onClick={() => setSelectedId(entry.id)}
-                  className={cn(
-                    'flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition',
-                    selectedId === entry.id
-                      ? 'bg-brand-500/10 ring-1 ring-brand-400/30'
-                      : 'hover:bg-mist-50/5',
-                  )}
-                >
-                  <IconWriting className="size-4 shrink-0 text-mist-500" />
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm text-mist-200">
-                      {entry.title}
-                    </span>
-                    <span className="mt-0.5 block text-xs text-mist-600">
-                      {entry.task_type === 'task1' ? 'Task 1' : 'Task 2'} ·{' '}
-                      {entry.word_count} so'z · {formatDate(entry.created_at)}
-                    </span>
-                  </span>
-                  {entry.band_estimate !== null && (
-                    <Chip
-                      tone={
-                        entry.band_estimate >= 7
-                          ? 'ok'
-                          : entry.band_estimate >= 5.5
-                            ? 'warn'
-                            : 'danger'
-                      }
-                    >
-                      {entry.band_estimate.toFixed(1)}
-                    </Chip>
-                  )}
-                </button>
-              </li>
-            ))}
-          </ul>
+          <WritingTimeline entries={list.state.data} selectedId={selectedId} onSelect={setSelectedId} formatDate={formatDate} />
         )}
       </Panel>
 
@@ -622,7 +583,7 @@ function HistoryTab({ reloadKey }: { reloadKey: number }) {
                 </p>
               )}
 
-              <ImprovedVersion id={detail.state.data.id} body={detail.state.data.body} />
+              <ImprovedVersion id={detail.state.data.id} body={detail.state.data.body} initial={detail.state.data.improved ?? null} />
             </div>
           )}
         </Panel>

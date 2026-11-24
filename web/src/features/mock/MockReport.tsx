@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom'
 import type { MockReport as Report } from '../../api/client.ts'
 import { Panel } from '../../components/ui.tsx'
-import { useAccount } from '../auth/AuthGate.tsx'
-import { ShareButton } from '../share/ShareButton.tsx'
+import { BandShareButton } from '../share/BandShareButton.tsx'
 
 const SKILLS = [
   { id: 'listening', label: 'Listening', icon: '🎧' },
@@ -21,7 +20,6 @@ function BandBar({ band }: { band: number }) {
 }
 
 export function MockReport({ report, date }: { report: Report; date?: string | null }) {
-  const account = useAccount()
   const target = report.target_band
   const reached = target !== null && report.overall_band >= target
   return <div className="animate-rise space-y-4">
@@ -32,11 +30,10 @@ export function MockReport({ report, date }: { report: Report; date?: string | n
       {target !== null && <p className={`mt-3 inline-flex rounded-full px-3 py-1 text-xs font-semibold ${reached ? 'bg-ok-500/15 text-ok-400' : 'bg-amber-400/15 text-amber-300'}`}>
         {reached ? `🎯 Maqsadingizga yetdingiz (${target.toFixed(1)})` : `Maqsadgacha: ${(target - report.overall_band).toFixed(1)} band`}
       </p>}
-      <div className="mt-4 flex justify-center">
-        <ShareButton className="bg-brand-500/15 px-4 py-2.5 text-brand-200 hover:bg-brand-500/25"
-          card={{ emoji: '🎯', headline: report.overall_band.toFixed(1), title: 'IELTS Mock test natijam',
-            subtitle: SKILLS.map(s => `${s.label} ${(report.bands[s.id] ?? 0).toFixed(1)}`).join(' · '), name: account.name, accent: 'green' }}
-          message={`SelfENG mock testida ${report.overall_band.toFixed(1)} band oldim!`} />
+      <div className="mt-5 flex justify-center">
+        <BandShareButton band={report.overall_band} target={target} mood={reached ? 'proud' : 'cheer'} title="IELTS Mock test natijam"
+          badge={reached ? 'Maqsadga yetdim' : undefined}
+          detail={SKILLS.map(s => `${s.label} ${(report.bands[s.id] ?? 0).toFixed(1)}`).join(' · ')} />
       </div>
     </Panel>
 

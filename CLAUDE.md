@@ -41,8 +41,9 @@ node --experimental-strip-types --test web/tests/reading-vocabulary.test.ts
 
 Copy `.env.example` to `.env` and configure an AI provider before starting.
 Ollama is optional and requires `--profile ollama`; Groq and Mistral use API keys.
-The app is at `/`; legacy `/app/...` URLs redirect to root routes. There is no legacy frontend or
-Speaking module. Keep shared TTS and Listening transcription services.
+The app is at `/`; legacy `/app/...` URLs redirect to root routes. There is no legacy frontend.
+Speaking Part 1 (`/practise/speaking`, `routers/speaking.py`) reuses the shared TTS and Whisper
+transcription services; keep them shared with Listening.
 
 For native (non-Docker) development see `docs/SETUP.md#native-development-without-docker`.
 API docs are at `http://localhost:8000/docs` when the backend is running.

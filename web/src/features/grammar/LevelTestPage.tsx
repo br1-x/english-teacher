@@ -6,6 +6,7 @@ import { ErrorBox, Loading } from '../../components/ui.tsx'
 import { MascotBubble, type MascotMood } from '../../components/mascot/Mascot.tsx'
 import { ChoiceTiles, ExerciseShell, ResultScreen } from '../shared/Exercise.tsx'
 import { LEVEL_NAMES, LEVELS } from './GrammarPath.tsx'
+import { BandShareButton } from '../share/BandShareButton.tsx'
 import '../shared/play.css'
 
 type TestState =
@@ -87,7 +88,11 @@ export function LevelTestPage() {
       </section>}
       <div className="grid gap-3 sm:grid-cols-2">
         {result.passed
-          ? <button type="button" className="play-btn sm:col-span-2" onClick={() => navigate('/grammar')}>{result.target_level} darslariga oʼtish</button>
+          ? <>
+            <BandShareButton className="sm:col-span-2" mood="cheer" badge={`${result.target_level} ochildi`}
+              title="Grammar daraja testidan oʼtdim" detail={`${result.target_level} · ${LEVEL_NAMES[result.target_level] ?? ''} · ${result.percent}% natija`} />
+            <button type="button" className="play-btn sm:col-span-2" onClick={() => navigate('/grammar')}>{result.target_level} darslariga oʼtish</button>
+          </>
           : <>
             <button type="button" className="play-btn" onClick={() => void start()}>Qayta urinish</button>
             <button type="button" className="play-btn" data-tone="ghost" onClick={() => navigate('/grammar')}>Darslarga qaytish</button>

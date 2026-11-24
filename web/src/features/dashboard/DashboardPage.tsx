@@ -7,6 +7,7 @@ import { useAsync } from '../../hooks/useAsync.ts'
 import { StudyPlanPanel } from '../progress/StudyPlanPanel.tsx'
 import { ProgressOverview } from '../progress/ProgressOverview.tsx'
 import { TodayGoal } from './TodayGoal.tsx'
+import { ExamCountdown } from './ExamCountdown.tsx'
 import { MascotBubble } from '../../components/mascot/Mascot.tsx'
 import '../shared/play.css'
 import { LeagueCard, QuestsCard, XpBar, useProgressRefresh } from '../gamification/widgets.tsx'
@@ -102,6 +103,7 @@ export function DashboardPage() {
         <span>{data.days_until_exam === null ? 'Oʼz surʼatingizda' : data.days_until_exam <= 0 ? 'Maqsad muddati yakunlangan' : data.days_until_exam === 1 ? 'Maqsad sanasi bugun' : `Maqsadgacha ${data.days_until_exam - 1} kun`}</span>
       </div>
     </section>
+    <ExamCountdown summary={data} dailyMinutes={act?.daily_goal_minutes || 60} onChanged={() => { summary.reload(); plan.reload() }} />
     <TodayGoal state={activity.state} nextPath={data.vocabulary_due_today > 0 ? '/vocabulary?tab=review' : startPath} />
     <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1.85fr)_minmax(260px,1fr)]">
       <QuestsCard />

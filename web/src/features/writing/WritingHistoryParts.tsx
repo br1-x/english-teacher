@@ -97,18 +97,18 @@ function readCache(id: number): WritingImproved | null {
   try { const raw = localStorage.getItem(`writing-improved-${id}`); return raw ? JSON.parse(raw) as WritingImproved : null } catch { return null }
 }
 
-/** "Your text → improved version" for a saved submission, generated on request. */
-export function ImprovedVersion({ id, body }: { id: number; body: string }) {
-  const [data, setData] = useState<WritingImproved | null>(() => readCache(id))
+/** "Your text → improved version" for a saved submission: stored on the server once generated. */
+export function ImprovedVersion({ id, body, initial = null }: { id: number; body: string; initial?: WritingImproved | null }) {
+  const [data, setData] = useState<WritingImproved | null>(() => initial ?? readCache(id))
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [view, setView] = useState<'diff' | 'clean'>('diff')
-  useEffect(() => { setData(readCache(id)); setError(null) }, [id])
+  useEffect(() => { setData(initial ?? readCache(id)); setError(null) }, [id, initial])
 
-  async function load() {
+  async function load(refresh = false) {
     setBusy(true); setError(null)
     try {
-      const result = await api.writing.improve(id)
+      const result = await api.writing.improve(id, refresh)
       setData(result)
       try { localStorage.setItem(`writing-improved-${id}`, JSON.stringify(result)) } catch { /* shown for this visit only */ }
     } catch (caught) {
@@ -158,10 +158,87 @@ export function ImprovedVersion({ id, body }: { id: number; body: string }) {
           ))}
         </ul>
       )}
-      <button type="button" onClick={() => void load()} disabled={busy} className="text-xs text-mist-500 underline hover:text-mist-300">
+      <button type="button" onClick={() => void load(true)} disabled={busy} className="text-xs text-mist-500 underline hover:text-mist-300">
         {busy ? 'Tayyorlanmoqda…' : 'Boshqa variant soʼrash'}
       </button>
       {error && <ErrorBox message={error} />}
+    </div>
+  )
+}
+
+const CRITERIA_SHORT: Record<string, string> = {
+  task_achievement: 'Vazifa', coherence_cohesion: 'Izchillik', lexical_resource: 'Lugʼat', grammatical_range_accuracy: 'Grammatika',
+}
+
+function bandTone(band: number) {
+  return band >= 7 ? '#58cc02' : band >= 5.5 ? '#ffc800' : '#ff4b4b'
+}
+
+function Delta({ value, className = '' }: { value: number | null; className?: string }) {
+  if (value === null || value === 0) return null
+  return <span className={cn('rounded-md px-1.5 py-0.5 text-[10px] font-black tabular-nums', value > 0 ? 'bg-ok-500/15 text-ok-400' : 'bg-danger-500/12 text-danger-400', className)}>
+    {value > 0 ? '▲' : '▼'} {Math.abs(value).toFixed(1)}
+  </span>
+}
+
+/**
+ * Before/after timeline: every checked submission as a step, with the band change since the
+ * previous one and the criteria that moved. Selecting a step opens it with the AI-corrected diff.
+ */
+export function WritingTimeline({ entries, selectedId, onSelect, formatDate }: {
+  entries: WritingSubmissionOut[]; selectedId: number | null; onSelect: (id: number) => void; formatDate: (iso: string) => string
+}) {
+  // Entries arrive newest first; the change is measured against the next older scored work.
+  const previousScored = (index: number) => entries.slice(index + 1).find(entry => entry.band_estimate !== null) ?? null
+  const scored = entries.filter(entry => entry.band_estimate !== null)
+  const first = scored[scored.length - 1]
+  const latest = scored[0]
+  const total = first && latest && scored.length > 1 ? latest.band_estimate! - first.band_estimate! : null
+  return (
+    <div className="mt-5">
+      {total !== null && first && latest && <div className="mb-4 flex flex-wrap items-center gap-2 rounded-2xl bg-mist-50/5 px-4 py-3 text-sm font-bold text-mist-300">
+        <span className="text-mist-500">Birinchi ish</span>
+        <span className="tabular-nums text-mist-100">{first.band_estimate!.toFixed(1)}</span>
+        <span aria-hidden="true" className="text-mist-500">→</span>
+        <span className="text-mist-500">hozir</span>
+        <span className="tabular-nums text-mist-50">{latest.band_estimate!.toFixed(1)}</span>
+        <Delta value={total} className="ml-auto text-xs" />
+      </div>}
+      <ol className="relative space-y-1">
+        <span aria-hidden="true" className="absolute bottom-6 left-[19px] top-6 w-0.5 rounded-full bg-mist-50/10" />
+        {entries.map((entry, index) => {
+          const before = previousScored(index)
+          const change = entry.band_estimate !== null && before ? entry.band_estimate - before.band_estimate! : null
+          const moved = entry.criteria && before?.criteria
+            ? Object.entries(entry.criteria).map(([key, band]) => [key, band !== null && before.criteria?.[key] != null ? band - before.criteria[key]! : null] as const)
+              .filter(([, diff]) => diff !== null && diff !== 0)
+            : []
+          const active = selectedId === entry.id
+          return <li key={entry.id}>
+            <button type="button" onClick={() => onSelect(entry.id)} aria-current={active || undefined}
+              className={cn('relative flex w-full items-start gap-3 rounded-2xl px-2 py-2.5 text-left transition', active ? 'bg-brand-500/10 ring-1 ring-brand-400/30' : 'hover:bg-mist-50/5')}>
+              <span className="relative z-10 mt-0.5 grid size-6 shrink-0 translate-x-[4px] place-items-center rounded-full border-4 border-ink-900 text-[0px]"
+                style={{ background: entry.band_estimate !== null ? bandTone(entry.band_estimate) : 'var(--color-mist-600)' }}>•</span>
+              <span className="min-w-0 flex-1">
+                <span className="flex items-center gap-2">
+                  <span className="min-w-0 flex-1 truncate text-sm font-semibold text-mist-100">{entry.title}</span>
+                  {entry.band_estimate !== null && <span className="shrink-0 text-base font-black tabular-nums text-mist-50">{entry.band_estimate.toFixed(1)}</span>}
+                </span>
+                <span className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px] text-mist-500">
+                  <span>{entry.task_type === 'task1' ? 'Task 1' : 'Task 2'} · {entry.word_count} soʼz · {formatDate(entry.created_at)}</span>
+                  <Delta value={change} />
+                  {entry.has_improved && <span className="rounded-md bg-brand-500/15 px-1.5 py-0.5 text-[10px] font-black text-brand-200">✨ tuzatilgan variant</span>}
+                </span>
+                {moved.length > 0 && <span className="mt-1.5 flex flex-wrap gap-1">
+                  {moved.map(([key, diff]) => <span key={key} className="rounded-md border border-line/10 px-1.5 py-0.5 text-[10px] font-bold text-mist-400">
+                    {CRITERIA_SHORT[key] ?? key} <span className={diff! > 0 ? 'text-ok-400' : 'text-danger-400'}>{diff! > 0 ? '+' : '−'}{Math.abs(diff!).toFixed(1)}</span>
+                  </span>)}
+                </span>}
+              </span>
+            </button>
+          </li>
+        })}
+      </ol>
     </div>
   )
 }

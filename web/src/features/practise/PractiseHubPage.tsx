@@ -12,6 +12,16 @@ export const PRACTISE_ITEMS: PlayHubItem[] = [
     badge: 'IELTS',
   },
   {
+    path: '/practise/speaking',
+    label: 'Speaking',
+    short: 'Part 1 · AI baholaydi',
+    hint: 'Selfi IELTS Part 1 savolini beradi, siz ovoz chiqarib javob berasiz — AI band, tuzatishlar va namuna javob',
+    emoji: '📢',
+    color: '#d33e3e',
+    edge: '#a43030',
+    badge: 'Yangi',
+  },
+  {
     path: '/game',
     label: '60 soniya',
     short: 'Tezkor soʼz oʼyini',
@@ -19,6 +29,15 @@ export const PRACTISE_ITEMS: PlayHubItem[] = [
     emoji: '⏱️',
     color: '#aa6400',
     edge: '#844e00',
+  },
+  {
+    path: '/game/pictures',
+    label: 'Rasm va soʼz',
+    short: 'Rasmlar bilan oʼyin',
+    hint: 'Rasmni soʼzga, soʼzni rasmga 60 soniyada moslang: combo, rekord va XP',
+    emoji: '🖼️',
+    color: '#1b8fb8',
+    edge: '#156f8f',
   },
   {
     path: '/game/duels',

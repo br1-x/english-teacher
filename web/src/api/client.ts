@@ -450,10 +450,12 @@ export interface WritingSubmissionOut {
   band_estimate: number | null
   /** Mezon kaliti -> band; eski yozuvlarda `null`. */
   criteria?: Record<string, number | null> | null
+  /** AI-corrected version already stored (timeline badge). */
+  has_improved?: boolean
   created_at: string
 }
 
-/** `POST /api/writing/submissions/{id}/improve` — saqlanmaydigan yaxshilangan variant. */
+/** `POST /api/writing/submissions/{id}/improve` — yaxshilangan variant (serverda saqlanadi). */
 export interface WritingImproved {
   id: number
   improved: string
@@ -474,6 +476,8 @@ export interface WritingSubmissionDetail {
   /** Mezon kaliti -> band. Eski yozuvlarda `null` (0003 dan oldin). */
   criteria: Record<string, number | null> | null
   criteria_labels: Record<string, string>
+  /** Stored AI-corrected version (`null` until the learner asks for it). */
+  improved?: WritingImproved | null
   created_at: string
 }
 
@@ -1089,6 +1093,9 @@ export const api = {
     sixtyStats: () => get<GameStats>('/api/games/sixty'),
     sixtySave: (body: { session: string; score: number; correct: number; wrong: number; best_combo: number }) =>
       post<GameStats & { xp_awarded: number; record: boolean; previous_best: number }>('/api/games/sixty', body),
+    picturesStats: () => get<GameStats>('/api/games/pictures'),
+    picturesSave: (body: { session: string; score: number; correct: number; wrong: number; best_combo: number }) =>
+      post<GameStats & { xp_awarded: number; record: boolean; previous_best: number }>('/api/games/pictures', body),
   },
 
   mock: {
@@ -1248,8 +1255,9 @@ export const api = {
     submission: (id: number) =>
       get<WritingSubmissionDetail>(`/api/writing/submissions/${id}`),
 
-    improve: (id: number) =>
-      post<WritingImproved>(`/api/writing/submissions/${id}/improve`, {}),
+    /** Stored version when there is one; `refresh` asks the AI for a new one. */
+    improve: (id: number, refresh = false) =>
+      post<WritingImproved>(`/api/writing/submissions/${id}/improve${refresh ? '?refresh=true' : ''}`, {}),
   },
 
   /* ===========================================================================
