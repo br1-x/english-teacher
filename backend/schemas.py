@@ -340,6 +340,8 @@ class VocabularyReview(BaseModel):
     """SRS takrorlash natijasi. quality: 0..5 (5 = oson esladi)."""
 
     quality: int = Field(..., ge=0, le=5)
+    # Client idempotency key: a review replayed from the offline queue is applied once.
+    review_id: str | None = Field(None, min_length=8, max_length=64)
 
 
 class PlanDayOut(BaseModel):

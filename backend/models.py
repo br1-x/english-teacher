@@ -1142,3 +1142,200 @@ class PairStreak(Base):
     created_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now(), nullable=False)
     accepted_day: Mapped[dt.date | None] = mapped_column(Date, nullable=True)
     ended_at: Mapped[dt.datetime | None] = mapped_column(DateTime, nullable=True)
+
+
+# =============================================================================
+#  Speaking and writing extras (migration 0026)
+# =============================================================================
+
+
+class SpeakingMockSession(Base):
+    """A full Speaking mock (Parts 1-3): the examiner's plan, per-question transcripts and the final bands."""
+    __tablename__ = "speaking_mock_sessions"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    # active -> done, or abandoned when a new mock replaces a stale one.
+    status: Mapped[str] = mapped_column(String(12), default="active")
+    plan: Mapped[list[dict[str, Any]]] = mapped_column(JSON)
+    answers: Mapped[list[dict[str, Any]]] = mapped_column(JSON, default=list)
+    result: Mapped[dict[str, Any] | None] = mapped_column(JSON, nullable=True)
+    overall_band: Mapped[float | None] = mapped_column(Float, nullable=True)
+    created_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now(), nullable=False)
+    finished_at: Mapped[dt.datetime | None] = mapped_column(DateTime, nullable=True)
+    __table_args__ = (Index("ix_speaking_mock_user_created", "user_id", "created_at"),)
+
+
+class SpeakingPracticeAttempt(Base):
+    """One shadowing or picture-description recording; `session` is the client idempotency key."""
+    __tablename__ = "speaking_practice_attempts"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    session: Mapped[str] = mapped_column(String(64))
+    kind: Mapped[str] = mapped_column(String(16))  # shadowing | picture
+    item_id: Mapped[str] = mapped_column(String(64))
+    transcript: Mapped[str] = mapped_column(Text, default="")
+    score: Mapped[float | None] = mapped_column(Float, nullable=True)
+    result: Mapped[dict[str, Any]] = mapped_column(JSON)
+    created_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now(), nullable=False)
+    __table_args__ = (
+        UniqueConstraint("user_id", "session", name="uq_speaking_practice_session"),
+        Index("ix_speaking_practice_user_kind", "user_id", "kind", "created_at"),
+    )
+
+
+class WritingRevision(Base):
+    """The rewrite loop of one checked essay: flagged sentences, phrase upgrades and the re-graded version."""
+    __tablename__ = "writing_revisions"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    submission_id: Mapped[int] = mapped_column(ForeignKey("writing_submissions.id", ondelete="CASCADE"))
+    # [{original, improved, why_uz, status: open|accepted|revealed, attempts, rewrite, hint_uz}]
+    sentences: Mapped[list[dict[str, Any]]] = mapped_column(JSON)
+    # [{plain, better, why_uz}]
+    upgrades: Mapped[list[dict[str, Any]]] = mapped_column(JSON)
+    revised_body: Mapped[str | None] = mapped_column(Text, nullable=True)
+    revised_band: Mapped[float | None] = mapped_column(Float, nullable=True)
+    revised_criteria: Mapped[dict[str, Any] | None] = mapped_column(JSON, nullable=True)
+    created_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now(), nullable=False)
+    __table_args__ = (UniqueConstraint("submission_id", name="uq_writing_revision_submission"),)
+
+
+# =============================================================================
+#  PROGRESS EXTRAS — weekly goal, daily study plan, offline replays (migration 0027)
+# =============================================================================
+
+
+class LearnerGoal(Base):
+    """The learner's weekly goal: active days and XP per Monday–Sunday study week."""
+    __tablename__ = "learner_goals"
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    days_per_week: Mapped[int] = mapped_column(Integer)
+    xp_per_week: Mapped[int] = mapped_column(Integer)
+    updated_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now(), nullable=False)
+
+
+class WeeklyGoalWin(Base):
+    """A study week in which the weekly goal was met; the goal is copied so later edits never rewrite history."""
+    __tablename__ = "weekly_goal_wins"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    week_start: Mapped[dt.date] = mapped_column(Date)
+    days_goal: Mapped[int] = mapped_column(Integer)
+    xp_goal: Mapped[int] = mapped_column(Integer)
+    created_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now(), nullable=False)
+    __table_args__ = (UniqueConstraint("user_id", "week_start", name="uq_weekly_goal_win"),)
+
+
+class DailyTaskPlan(Base):
+    """Today's three study-plan tasks, chosen once per study day so a finished task never disappears."""
+    __tablename__ = "daily_task_plans"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    day: Mapped[dt.date] = mapped_column(Date)
+    tasks: Mapped[list[dict[str, Any]]] = mapped_column(JSON)
+    created_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now(), nullable=False)
+    __table_args__ = (UniqueConstraint("user_id", "day", name="uq_daily_task_plan_day"),)
+
+
+class OfflineReplay(Base):
+    """Client idempotency keys of writes that may be replayed from the offline queue (e.g. SRS reviews)."""
+    __tablename__ = "offline_replays"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    key: Mapped[str] = mapped_column(String(80))
+    created_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now(), nullable=False)
+    __table_args__ = (UniqueConstraint("user_id", "key", name="uq_offline_replay_key"),)
+
+
+# =============================================================================
+#  READING / LISTENING / VOCABULARY GAMES (migration 0025)
+# =============================================================================
+
+
+class ReadingDrillAttempt(Base):
+    """One graded question-type drill: a single question group of a Reading bank test."""
+    __tablename__ = "reading_drill_attempts"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    session: Mapped[str] = mapped_column(String(64))
+    drill_id: Mapped[str] = mapped_column(String(64))
+    kind: Mapped[str] = mapped_column(String(24))
+    answers: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    correct: Mapped[int] = mapped_column(Integer, default=0)
+    total: Mapped[int] = mapped_column(Integer, default=0)
+    duration_seconds: Mapped[int] = mapped_column(Integer, default=0)
+    created_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now(), nullable=False)
+    __table_args__ = (
+        UniqueConstraint("user_id", "session", name="uq_reading_drill_session"),
+        Index("ix_reading_drill_attempts_user_kind", "user_id", "kind"),
+    )
+
+
+class ReadingSkimSet(Base):
+    """AI-written main-idea questions for one bank passage, shared by all learners (keys stay here)."""
+    __tablename__ = "reading_skim_sets"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    test_id: Mapped[str] = mapped_column(String(48))
+    part: Mapped[int] = mapped_column(Integer)
+    version: Mapped[int] = mapped_column(Integer)
+    questions: Mapped[list] = mapped_column(JSON)
+    created_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now(), nullable=False)
+    __table_args__ = (UniqueConstraint("test_id", "part", "version", name="uq_reading_skim_set"),)
+
+
+class ReadingSkimAttempt(Base):
+    """A skimming round: the passage is readable for `read_seconds`, then only the questions remain."""
+    __tablename__ = "reading_skim_attempts"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    session: Mapped[str] = mapped_column(String(64))
+    test_id: Mapped[str] = mapped_column(String(48))
+    part: Mapped[int] = mapped_column(Integer)
+    read_seconds: Mapped[int] = mapped_column(Integer)
+    # A snapshot with the answer key, so a later regenerated set never changes this round.
+    questions: Mapped[list] = mapped_column(JSON)
+    picks: Mapped[list | None] = mapped_column(JSON, nullable=True)
+    correct: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    xp_awarded: Mapped[int] = mapped_column(Integer, default=0)
+    created_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now(), nullable=False)
+    submitted_at: Mapped[dt.datetime | None] = mapped_column(DateTime, nullable=True)
+    __table_args__ = (
+        UniqueConstraint("user_id", "session", name="uq_reading_skim_session"),
+        Index("ix_reading_skim_attempts_user_test", "user_id", "test_id"),
+    )
+
+
+class ReadingChallenge(Base):
+    """A learner's finished Reading bank attempt, shared as a link for friends to beat."""
+    __tablename__ = "reading_challenges"
+    id: Mapped[str] = mapped_column(String(24), primary_key=True)
+    test_id: Mapped[str] = mapped_column(String(48))
+    creator_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    attempt_id: Mapped[int] = mapped_column(ForeignKey("reading_bank_attempts.id", ondelete="CASCADE"))
+    created_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now(), nullable=False)
+    __table_args__ = (UniqueConstraint("attempt_id", name="uq_reading_challenge_attempt"),)
+
+
+class ReadingChallengeEntry(Base):
+    """A friend who accepted a challenge; their first attempt of the test after joining is compared."""
+    __tablename__ = "reading_challenge_entries"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    challenge_id: Mapped[str] = mapped_column(ForeignKey("reading_challenges.id", ondelete="CASCADE"))
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    attempt_id: Mapped[int | None] = mapped_column(ForeignKey("reading_bank_attempts.id", ondelete="SET NULL"),
+                                                   nullable=True)
+    joined_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now(), nullable=False)
+    __table_args__ = (UniqueConstraint("challenge_id", "user_id", name="uq_reading_challenge_entry"),)
+
+
+class WordGameRun(Base):
+    """One collocation or paraphrase run: rounds are built and scored on the server."""
+    __tablename__ = "word_game_runs"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    session: Mapped[str] = mapped_column(String(64))
+    game: Mapped[str] = mapped_column(String(20))
+    items: Mapped[list] = mapped_column(JSON)
+    result: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    started_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now(), nullable=False)
+    __table_args__ = (UniqueConstraint("user_id", "session", name="uq_word_game_session"),)

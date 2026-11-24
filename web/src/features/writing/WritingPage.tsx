@@ -26,6 +26,7 @@
 import { MascotBubble } from '../../components/mascot/Mascot.tsx'
 import { celebrate, notifyProgress } from '../../components/feedback.tsx'
 import { useEffect, useRef, useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
 
 import {
   api,
@@ -62,6 +63,9 @@ import { MessageText } from '../chat/MessageText.tsx'
 import { VocabularySuggestions } from '../vocabulary/VocabularySuggestions.tsx'
 import { FeedbackReport } from './FeedbackReport.tsx'
 import { ImprovedVersion, WritingTimeline, WritingTrendChart } from './WritingHistoryParts.tsx'
+import { PlanCard } from './PlanCard.tsx'
+import { LivePhraseHints, RewriteLoop } from './RewriteLoop.tsx'
+import { writingExtrasApi, type Task2Plan } from './writing-extras-api.ts'
 
 const DIFFICULTIES: Array<{ value: Difficulty; label: string }> = [
   { value: 'A2', label: 'A2' },
@@ -124,6 +128,11 @@ function ComposeTab({ onSaved }: { onSaved: () => void }) {
   const [task, setTask] = useState<WritingTaskResponse | null>(null)
   const [body, setBody] = useState('')
   const [result, setResult] = useState<WritingSubmitResponse | null>(null)
+  // Planning template of a question picked from the Task 2 bank (`/writing?bank=<id>`).
+  const [plan, setPlan] = useState<Task2Plan | null>(null)
+  const [loopActive, setLoopActive] = useState(false)
+  const [params, setParams] = useSearchParams()
+  const bankId = params.get('bank')
 
   const [busyTask, setBusyTask] = useState(false)
   const [busySubmit, setBusySubmit] = useState(false)
@@ -140,6 +149,35 @@ function ComposeTab({ onSaved }: { onSaved: () => void }) {
   const left = useCountdown(limit, task !== null && result === null)
   const overtime = left === 0 && task !== null && result === null
 
+  useEffect(() => {
+    if (!bankId) return
+    let alive = true
+    writingExtrasApi.task2Bank().then(bank => {
+      const picked = bank.questions.find(q => q.id === bankId)
+      if (!alive || !picked) return
+      setTaskType('task2')
+      setTask({ prompt: picked.question, task_type: 'task2', min_words: 250, model: 'bank' })
+      setPlan(picked.plan)
+      setBody('')
+      setResult(null)
+      setParams({}, { replace: true })
+      requestAnimationFrame(() => editorRef.current?.focus())
+    }).catch((caught: unknown) => { if (alive) setError(caught instanceof Error ? caught.message : String(caught)) })
+    return () => { alive = false }
+  }, [bankId, setParams])
+
+  /** Inserts text at the editor cursor with spaces around it as needed. */
+  function insertAtCursor(text: string) {
+    const editor = editorRef.current
+    const start = editor?.selectionStart ?? body.length
+    const end = editor?.selectionEnd ?? body.length
+    const prefix = start > 0 && !/\s/.test(body[start - 1] ?? '') ? ' ' : ''
+    const suffix = end < body.length && !/\s/.test(body[end] ?? '') ? ' ' : ''
+    const inserted = prefix + text + suffix
+    setBody(previous => previous.slice(0, start) + inserted + previous.slice(end))
+    requestAnimationFrame(() => { editor?.focus(); editor?.setSelectionRange(start + inserted.length, start + inserted.length) })
+  }
+
   async function askTask() {
     setBusyTask(true)
     setError(null)
@@ -150,6 +188,7 @@ function ComposeTab({ onSaved }: { onSaved: () => void }) {
         topic: topic.trim() === '' ? null : topic.trim(),
       })
       setTask(generated)
+      setPlan(null)
       setBody('')
       setResult(null)
       requestAnimationFrame(() => editorRef.current?.focus())
@@ -171,6 +210,7 @@ function ComposeTab({ onSaved }: { onSaved: () => void }) {
         body,
         target_band: TARGET_BAND,
       })
+      setLoopActive(false)
       setResult(graded)
       onSaved()
       notifyProgress()
@@ -236,10 +276,15 @@ function ComposeTab({ onSaved }: { onSaved: () => void }) {
             </Field>
           </div>
 
-          <Button loading={busyTask} onClick={() => void askTask()}>
-            {!busyTask && <IconSparkle className="size-4" />}
-            {busyTask ? 'Vazifa yozilmoqda…' : 'Vazifa berish'}
-          </Button>
+          <div className="flex flex-wrap items-center gap-3">
+            <Button loading={busyTask} onClick={() => void askTask()}>
+              {!busyTask && <IconSparkle className="size-4" />}
+              {busyTask ? 'Vazifa yozilmoqda…' : 'Vazifa berish'}
+            </Button>
+            <Link to="/writing/topics" className="rounded-xl border-2 border-line/15 px-3 py-2 text-sm font-bold text-mist-200 transition hover:border-brand-400">
+              📚 Task 2 savollar banki
+            </Link>
+          </div>
         </div>
       </Panel>
 
@@ -279,17 +324,17 @@ function ComposeTab({ onSaved }: { onSaved: () => void }) {
 
           <Panel className="space-y-4 p-5">
             <SectionTitle title="Yozish uchun yordam" subtitle="Joriy vazifaga mos so‘z va birikmalar: tarjima, misol va ishlatish tavsiyasi." />
-            <VocabularySuggestions key={task.prompt} context={task.prompt} mode={task.task_type} difficulty={difficulty} onInsert={(word) => {
-              const editor = editorRef.current
-              const start = editor?.selectionStart ?? body.length
-              const end = editor?.selectionEnd ?? body.length
-              const prefix = start > 0 && !/\s/.test(body[start - 1] ?? '') ? ' ' : ''
-              const suffix = end < body.length && !/\s/.test(body[end] ?? '') ? ' ' : ''
-              const inserted = prefix + word + suffix
-              setBody(previous => previous.slice(0, start) + inserted + previous.slice(end))
-              requestAnimationFrame(() => { editor?.focus(); editor?.setSelectionRange(start + inserted.length, start + inserted.length) })
-            }} />
+            <VocabularySuggestions key={task.prompt} context={task.prompt} mode={task.task_type} difficulty={difficulty} onInsert={insertAtCursor} />
           </Panel>
+
+          {plan !== null && (
+            <Panel className="p-5">
+              <details open>
+                <summary className="cursor-pointer text-sm font-black text-mist-50">🧭 Esse rejasi</summary>
+                <div className="mt-4"><PlanCard plan={plan} onUseStarter={insertAtCursor} /></div>
+              </details>
+            </Panel>
+          )}
 
           {/* --- Muharrir --- */}
           <Panel className="overflow-hidden">
@@ -332,6 +377,8 @@ function ComposeTab({ onSaved }: { onSaved: () => void }) {
                 leading-8 text-mist-100 placeholder:text-mist-600 focus:outline-none"
             />
 
+            <LivePhraseHints text={body} onChange={setBody} />
+
             <div className="flex flex-wrap items-center gap-3 border-t border-line/10 px-4 py-3">
               <Button
                 loading={busySubmit}
@@ -373,6 +420,7 @@ function ComposeTab({ onSaved }: { onSaved: () => void }) {
               feedback={result.feedback}
               wordCount={result.word_count}
               minWords={result.min_words}
+              hideExamples={loopActive}
             />
           ) : (
             <Panel className="p-4">
@@ -390,6 +438,11 @@ function ComposeTab({ onSaved }: { onSaved: () => void }) {
             <Panel className="p-4">
               <MessageText text={result.prose} />
             </Panel>
+          )}
+
+          {result.feedback !== null && (
+            <RewriteLoop submissionId={result.id} body={body} band={result.band_estimate}
+              labels={result.feedback.criteria_labels} onLoaded={revision => setLoopActive((revision?.sentences.length ?? 0) > 0)} />
           )}
 
           <div className="flex flex-wrap items-center gap-2">
@@ -584,6 +637,9 @@ function HistoryTab({ reloadKey }: { reloadKey: number }) {
               )}
 
               <ImprovedVersion id={detail.state.data.id} body={detail.state.data.body} initial={detail.state.data.improved ?? null} />
+
+              <RewriteLoop submissionId={detail.state.data.id} body={detail.state.data.body}
+                band={detail.state.data.band_estimate} labels={detail.state.data.criteria_labels} />
             </div>
           )}
         </Panel>

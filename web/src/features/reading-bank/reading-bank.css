@@ -51,3 +51,7 @@
 @media (min-width: 1024px) {
   .rb-pane { height: calc(100dvh - 15rem); overflow-y: auto; overscroll-behavior: contain; }
 }
+
+/* Tap-to-translate: the passage reads like a dictionary. */
+.rb-lookup .rb-html { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.rb-lookup .rb-html :is(input, select, label) { cursor: auto; }

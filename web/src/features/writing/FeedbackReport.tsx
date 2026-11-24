@@ -107,11 +107,14 @@ export function FeedbackReport({
   feedback,
   wordCount,
   minWords,
+  hideExamples = false,
 }: {
   feedback: WritingFeedback
   /** Server hisoblagan so'z soni (mahalliy emas — u taxminiy). */
   wordCount: number
   minWords: number
+  /** The rewrite loop below asks the learner to fix these sentences first. */
+  hideExamples?: boolean
 }) {
   const overall = feedback.overall_band
   const style = styleFor(overall)
@@ -202,7 +205,7 @@ export function FeedbackReport({
         </div>
 
         {/* --- Tuzatilgan misollar --- */}
-        {feedback.corrected_examples.length > 0 && (
+        {!hideExamples && feedback.corrected_examples.length > 0 && (
           <div className="space-y-2">
             <h4 className="text-xs font-semibold tracking-wide text-mist-500 uppercase">
               Gaplaringiz qanday bo'lishi kerak edi

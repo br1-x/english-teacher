@@ -20,6 +20,10 @@ LABELS = {
     'grammar': 'Grammatika mavzusi', 'mistake': 'Xato tuzatildi', 'quest': 'Kunlik vazifa', 'game': '60 soniya o‘yini', 'duel': 'Duel g‘alabasi', 'level_test': 'Daraja testi',
     'referral': 'Doʼst taklifi', 'bot_quiz': 'Telegram savoli',
     'chest': 'Kunlik sandiq',
+    'reading_bank': 'Reading testi', 'reading_drill': 'Reading savol turi', 'skimming': 'Skimming',
+    'dictation': 'Diktant', 'collocation': 'Kollokatsiya oʼyini', 'paraphrase': 'Parafraz zanjiri',
+    'reading_challenge': 'Reading chaqiruvi gʼalabasi',
+    'weekly_goal': 'Haftalik maqsad',
 }
 
 

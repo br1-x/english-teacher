@@ -57,13 +57,27 @@ const MistakesPage = lazy(() => import('./features/gamification/MistakesPage.tsx
 const SixtyGame = lazy(() => import('./features/gamification/SixtyGame.tsx').then(m => ({ default: m.SixtyGame })))
 const PictureGame = lazy(() => import('./features/gamification/PictureGame.tsx').then(m => ({ default: m.PictureGame })))
 const SpeakingPage = lazy(() => import('./features/speaking/SpeakingPage.tsx').then(m => ({ default: m.SpeakingPage })))
+const SpeakingMockPage = lazy(() => import('./features/speaking/SpeakingMockPage.tsx').then(m => ({ default: m.SpeakingMockPage })))
+const ShadowingPage = lazy(() => import('./features/speaking/ShadowingPage.tsx').then(m => ({ default: m.ShadowingPage })))
+const PictureSpeakingPage = lazy(() => import('./features/speaking/PictureSpeakingPage.tsx').then(m => ({ default: m.PictureSpeakingPage })))
+const Task2BankPage = lazy(() => import('./features/writing/Task2BankPage.tsx').then(m => ({ default: m.Task2BankPage })))
 const ReadingTestsPage = lazy(() => import('./features/reading-bank/ReadingTestsPage.tsx').then(m => ({ default: m.ReadingTestsPage })))
 const ReadingTestPage = lazy(() => import('./features/reading-bank/ReadingTestPage.tsx').then(m => ({ default: m.ReadingTestPage })))
+const QuestionTypesPage = lazy(() => import('./features/reading-extras/QuestionTypesPage.tsx').then(m => ({ default: m.QuestionTypesPage })))
+const DrillPage = lazy(() => import('./features/reading-extras/QuestionTypesPage.tsx').then(m => ({ default: m.DrillPage })))
+const SkimmingPage = lazy(() => import('./features/reading-extras/SkimmingPage.tsx').then(m => ({ default: m.SkimmingPage })))
+const WeeklyReadingPage = lazy(() => import('./features/reading-extras/WeeklyReadingPage.tsx').then(m => ({ default: m.WeeklyReadingPage })))
+const ReadingChallengePage = lazy(() => import('./features/reading-extras/ReadingChallengePage.tsx').then(m => ({ default: m.ReadingChallengePage })))
+const ReadingChallengesPage = lazy(() => import('./features/reading-extras/ReadingChallengePage.tsx').then(m => ({ default: m.ReadingChallengesPage })))
+const DictationPage = lazy(() => import('./features/word-games/DictationPage.tsx').then(m => ({ default: m.DictationPage })))
+const ParaphraseGame = lazy(() => import('./features/word-games/ParaphraseGame.tsx').then(m => ({ default: m.ParaphraseGame })))
+const CollocationGame = lazy(() => import('./features/word-games/CollocationGame.tsx').then(m => ({ default: m.CollocationGame })))
 const MockPage = lazy(() => import('./features/mock/MockPage.tsx').then(m => ({ default: m.MockPage })))
 const DuelRoom = lazy(() => import('./features/game/DuelPage.tsx').then(m => ({ default: m.DuelRoom })))
 const DuelListPage = lazy(() => import('./features/game/DuelPage.tsx').then(m => ({ default: m.DuelListPage })))
 const CertificatesPage = lazy(() => import('./features/share/Certificates.tsx').then(m => ({ default: m.CertificatesPage })))
 const ShopPage = lazy(() => import('./features/economy/ShopPage.tsx').then(m => ({ default: m.ShopPage })))
+const YearReviewPage = lazy(() => import('./features/progress/YearReviewPage.tsx').then(m => ({ default: m.YearReviewPage })))
 const CertificateWatcher = lazy(() => import('./features/share/Certificates.tsx').then(m => ({ default: m.CertificateWatcher })))
 
 /**
@@ -158,14 +172,28 @@ function AppRoutes() {
         <Route path="/game" element={<Suspense fallback={<Loading />}><SixtyGame /></Suspense>} />
         <Route path="/game/pictures" element={<Suspense fallback={<Loading />}><PictureGame /></Suspense>} />
         <Route path="/practise/speaking" element={<Suspense fallback={<Loading />}><SpeakingPage /></Suspense>} />
+        <Route path="/practise/speaking/mock" element={<Suspense fallback={<Loading />}><SpeakingMockPage /></Suspense>} />
+        <Route path="/practise/speaking/shadowing" element={<Suspense fallback={<Loading />}><ShadowingPage /></Suspense>} />
+        <Route path="/practise/speaking/picture" element={<Suspense fallback={<Loading />}><PictureSpeakingPage /></Suspense>} />
+        <Route path="/writing/topics" element={<Suspense fallback={<Loading />}><Task2BankPage /></Suspense>} />
         <Route path="/practise/reading-tests" element={<Suspense fallback={<Loading />}><ReadingTestsPage /></Suspense>} />
         <Route path="/practise/reading-tests/:id" element={<Suspense fallback={<Loading />}><ReadingTestPage /></Suspense>} />
+        <Route path="/practise/question-types" element={<Suspense fallback={<Loading />}><QuestionTypesPage /></Suspense>} />
+        <Route path="/practise/question-types/:kind" element={<Suspense fallback={<Loading />}><DrillPage /></Suspense>} />
+        <Route path="/practise/skimming" element={<Suspense fallback={<Loading />}><SkimmingPage /></Suspense>} />
+        <Route path="/practise/reading-weekly" element={<Suspense fallback={<Loading />}><WeeklyReadingPage /></Suspense>} />
+        <Route path="/practise/reading-challenges" element={<Suspense fallback={<Loading />}><ReadingChallengesPage /></Suspense>} />
+        <Route path="/practise/reading-challenge/:challengeId" element={<Suspense fallback={<Loading />}><ReadingChallengePage /></Suspense>} />
+        <Route path="/practise/dictation" element={<Suspense fallback={<Loading />}><DictationPage /></Suspense>} />
+        <Route path="/practise/paraphrase" element={<Suspense fallback={<Loading />}><ParaphraseGame /></Suspense>} />
+        <Route path="/practise/collocations" element={<Suspense fallback={<Loading />}><CollocationGame /></Suspense>} />
         <Route path="/game/duels" element={<Suspense fallback={<Loading />}><DuelListPage /></Suspense>} />
         <Route path="/game/duel/:duelId" element={<Suspense fallback={<Loading />}><DuelRoom /></Suspense>} />
         <Route path="/practise/mock" element={<Suspense fallback={<Loading />}><MockPage /></Suspense>} />
         <Route path="/practise/mock/:attemptId" element={<Suspense fallback={<Loading />}><MockPage /></Suspense>} />
         <Route path="/profile/certificates" element={<Suspense fallback={<Loading />}><CertificatesPage /></Suspense>} />
         <Route path="/shop" element={<Suspense fallback={<Loading />}><ShopPage /></Suspense>} />
+        <Route path="/profile/year" element={<Suspense fallback={<Loading />}><YearReviewPage /></Suspense>} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

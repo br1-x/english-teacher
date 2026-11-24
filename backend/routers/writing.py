@@ -54,7 +54,7 @@ from schemas import (
     WritingTaskRequest,
     WritingTaskResponse,
 )
-from services import writing
+from services import writing, writing_phrases, writing_revision
 from services.ai_rate_limit import throttle_ai
 from services.ollama_client import OllamaError, ollama
 
@@ -208,6 +208,10 @@ async def writing_submit(
         feedback_uz=prose or None,
         **bands,
     )
+    if feedback is not None:
+        # Curated upgrades fill in when the model found few; then the rewrite loop is stored.
+        feedback["phrase_upgrades"] = writing_phrases.merge_upgrades(feedback["phrase_upgrades"], req.body)
+        await writing_revision.create(session, user.id, submission.id, feedback, req.body)
 
     logger.info(
         "Writing baholandi: #%s task_type=%s band=%s mezonlar=%s",

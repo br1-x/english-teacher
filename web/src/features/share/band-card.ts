@@ -34,7 +34,7 @@ export function bandMessage(band: number, target: number | null) {
 }
 
 /** Selfi as a standalone SVG image (the React mascot drawn once, without animation CSS). */
-async function selfiImage(mood: MascotMood, size: number): Promise<HTMLImageElement | null> {
+export async function selfiImage(mood: MascotMood, size: number): Promise<HTMLImageElement | null> {
   const host = document.createElement('div')
   const root = createRoot(host)
   try {
@@ -56,7 +56,7 @@ async function selfiImage(mood: MascotMood, size: number): Promise<HTMLImageElem
   }
 }
 
-function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
+export function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
   ctx.beginPath()
   ctx.moveTo(x + r, y)
   ctx.arcTo(x + w, y, x + w, y + h, r)
@@ -67,7 +67,7 @@ function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: numbe
 }
 
 /** Seeded confetti so the same result always draws the same picture. */
-function confetti(ctx: CanvasRenderingContext2D, seed: number) {
+export function confetti(ctx: CanvasRenderingContext2D, seed: number) {
   const colors = ['#ffc800', '#ff9600', '#1cb0f6', '#ce82ff', '#ff4b4b', '#89e219']
   let value = seed * 9301 + 49297
   const next = () => { value = (value * 9301 + 49297) % 233280; return value / 233280 }

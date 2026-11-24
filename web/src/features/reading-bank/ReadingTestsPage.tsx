@@ -8,7 +8,7 @@ import '../shared/play.css'
 
 const FILTERS: { value: ReadingTestKind; label: string; hint: string; emoji: string }[] = [
   { value: 'full', label: 'Toʼliq test', hint: '3 passage · 40 savol · 60 daqiqa', emoji: '🎯' },
-  { value: 'passage', label: 'Passage 1', hint: '1 passage · 13 savol · 20 daqiqa', emoji: '📄' },
+  { value: 'passage', label: 'Passage 1', hint: '1 passage · 13 savol · 20 daqiqa', emoji: '📗' },
 ]
 
 function scoreTone(best: NonNullable<ReadingTestSummary['best']>, total: number) {
@@ -52,7 +52,7 @@ export function ReadingTestsPage() {
         <Link to={`/practise/reading-tests/${test.id}`} className="play-card flex items-center gap-3 p-3.5 transition hover:-translate-y-0.5">
           {test.best
             ? <span className={`grid size-12 shrink-0 place-items-center rounded-xl text-sm font-black tabular-nums text-white ${scoreTone(test.best, test.question_count)}`}>{test.best.correct}/{test.question_count}</span>
-            : <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-mist-50/6 text-2xl" aria-hidden="true">{test.kind === 'full' ? '🎯' : '📄'}</span>}
+            : <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-mist-50/6 text-2xl" aria-hidden="true">{test.kind === 'full' ? '🎯' : '📗'}</span>}
           <span className="min-w-0 flex-1">
             <span className="block text-sm font-black text-mist-100">{test.label}</span>
             <span className="line-clamp-2 text-xs font-semibold text-mist-400">{test.title}</span>

@@ -12,6 +12,7 @@ import logging
 from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, Query
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from crud import (
@@ -39,6 +40,7 @@ from deps import get_current_user
 from models import User, Vocabulary
 from crud import schedule_next_review
 from schemas import DailyVocabularyComplete, DailyVocabularyExtend, DailyVocabularyReroll, VocabularySentenceRequest
+from services.offline_replay import claim
 from services.daily_vocabulary import assignments, lesson_day, prepare_daily, user_lock, GOAL, daily_plan, DailyVocabularyUnavailable
 from schemas import (
     LearningStatistics,
@@ -428,8 +430,15 @@ async def vocabulary_review(
 
     `quality`: 0-2 = bilmadi, 3 = qiyin esladi, 4 = esladi, 5 = oson.
     """
+    if body.review_id is not None:
+        if not await claim(session, user.id, f"vocab-review:{body.review_id}"):
+            card = await session.scalar(select(Vocabulary).where(Vocabulary.id == card_id, Vocabulary.user_id == user.id))
+            if card is None:
+                raise HTTPException(status_code=404, detail="So'z topilmadi.")
+            return _serialize_vocab(card)
     card = await review_vocabulary(session, user.id, card_id, body.quality)
     if card is None:
+        await session.rollback()
         raise HTTPException(status_code=404, detail="So'z topilmadi.")
     return _serialize_vocab(card)
 

@@ -83,7 +83,7 @@ export interface UseTtsResult {
    * Matnni o'qiydi. Aynan shu kalit qayta bosilsa — to'xtatadi
    * (bitta tugma ham "o'qish", ham "to'xtatish" bo'ladi).
    */
-  speak: (text: string, key: string) => Promise<void>
+  speak: (text: string, key: string, rate?: string) => Promise<void>
   stop: () => void
 }
 
@@ -115,7 +115,7 @@ export function useTts(): UseTtsResult {
   }, [])
 
   const speak = useCallback(
-    async (text: string, key: string) => {
+    async (text: string, key: string, rate?: string) => {
       const clean = stripForSpeech(text)
       if (clean === '') return
 
@@ -129,7 +129,9 @@ export function useTts(): UseTtsResult {
       setError(null)
       setCompletedKey(null)
 
-      const cached = cache.current.get(clean)
+      // Speed is part of the cache key: the same sentence at another rate is another recording.
+      const cacheKey = rate ? `${rate}|${clean}` : clean
+      const cached = cache.current.get(cacheKey)
       if (cached !== undefined) {
         play(cached, key)
         return
@@ -140,7 +142,7 @@ export function useTts(): UseTtsResult {
         const response = await authFetch('/api/voice/tts', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ text: clean, lang: detectLanguage(clean) }),
+          body: JSON.stringify({ text: clean, lang: detectLanguage(clean), ...(rate ? { rate } : {}) }),
         })
         if (!response.ok) {
           throw new Error(`${response.status} ${response.statusText}`)
@@ -148,7 +150,7 @@ export function useTts(): UseTtsResult {
 
         const blob = await response.blob()
         const url = URL.createObjectURL(blob)
-        cache.current.set(clean, url)
+        cache.current.set(cacheKey, url)
         play(url, key)
       } catch (caught) {
         setError(caught instanceof Error ? caught.message : String(caught))

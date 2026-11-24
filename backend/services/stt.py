@@ -138,7 +138,7 @@ async def warm_up() -> None:
         logger.error("Whisper'ni oldindan yuklab bo'lmadi: %s", exc)
 
 
-def _transcribe_sync(audio_path: str, language: str | None) -> dict[str, Any]:
+def _transcribe_sync(audio_path: str, language: str | None, words: bool = False) -> dict[str, Any]:
     """
     Haqiqiy transkripsiya (sinxron). Threadpool ichida bajariladi.
 
@@ -157,10 +157,14 @@ def _transcribe_sync(audio_path: str, language: str | None) -> dict[str, Any]:
         vad_filter=True,            # jimjitlikni tashlab yuboradi (muhim!)
         vad_parameters={"min_silence_duration_ms": 500},
         condition_on_previous_text=False,  # takrorlanishni kamaytiradi
+        word_timestamps=words,             # faqat talaffuz tahlili so'raganda (sekinroq)
     )
 
     collected: list[dict[str, Any]] = []
+    heard_words: list[dict[str, Any]] = []
     for seg in segments:
+        if words:
+            heard_words += [_word(w.word, w.start, w.end, w.probability) for w in (seg.words or [])]
         text = seg.text.strip()
         if text:
             collected.append(
@@ -178,7 +182,7 @@ def _transcribe_sync(audio_path: str, language: str | None) -> dict[str, Any]:
     full_text = " ".join(s["text"] for s in collected).strip()
     detected = info.language or "en"
 
-    return {
+    result = {
         "text": full_text,
         "language": detected,
         "language_name": LANGUAGE_NAMES.get(detected, detected),
@@ -186,6 +190,31 @@ def _transcribe_sync(audio_path: str, language: str | None) -> dict[str, Any]:
         "duration": round(float(info.duration or 0.0), 2),
         "segments": collected,
     }
+    if words:
+        result["words"] = [w for w in heard_words if w["word"]]
+        result["word_confidence"] = "word"
+    return result
+
+
+def _word(text: Any, start: Any, end: Any, confidence: float) -> dict[str, Any]:
+    return {"word": str(text or "").strip(), "start": round(float(start or 0.0), 2),
+            "end": round(float(end or 0.0), 2), "confidence": round(min(1.0, max(0.0, confidence)), 3)}
+
+
+def _groq_words(raw_words: Any, segments: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Groq words carry timestamps only, so each word gets the confidence of the segment it falls in."""
+    if not isinstance(raw_words, list):
+        raise _GroqFailure("malformed response")
+    words: list[dict[str, Any]] = []
+    for item in raw_words:
+        start, end = float(item.get("start") or 0.0), float(item.get("end") or 0.0)
+        middle = (start + end) / 2
+        segment = next((s for s in segments if s["start"] <= middle <= s["end"]), None)
+        confidence = segment["confidence"] if segment else 1.0
+        word = _word(item.get("word"), start, end, confidence)
+        if word["word"]:
+            words.append(word)
+    return words
 
 
 class _GroqFailure(Exception):
@@ -231,7 +260,7 @@ def _language_code(raw: Any) -> str:
     return value
 
 
-def _map_groq_response(data: Any) -> dict[str, Any]:
+def _map_groq_response(data: Any, words: bool = False) -> dict[str, Any]:
     if not isinstance(data, dict) or not isinstance(data.get("text"), str):
         raise _GroqFailure("malformed response")
     raw_segments = data.get("segments") or []
@@ -245,6 +274,9 @@ def _map_groq_response(data: Any) -> dict[str, Any]:
             if not text:
                 continue
             avg_logprob = float(seg.get("avg_logprob") or 0.0)
+            # Mostly silence or noise: the words of such a segment are not trustworthy.
+            if float(seg.get("no_speech_prob") or 0.0) > 0.6:
+                avg_logprob = min(avg_logprob, -0.6)
             collected.append(
                 {
                     "start": round(float(seg.get("start") or 0.0), 2),
@@ -255,6 +287,7 @@ def _map_groq_response(data: Any) -> dict[str, Any]:
                 }
             )
         duration = float(data.get("duration") or 0.0)
+        heard_words = _groq_words(data.get("words") or [], collected) if words else []
     except (AttributeError, TypeError, ValueError) as exc:
         raise _GroqFailure("malformed response") from exc
     if not math.isfinite(duration):
@@ -262,7 +295,7 @@ def _map_groq_response(data: Any) -> dict[str, Any]:
 
     full_text = " ".join(s["text"] for s in collected).strip() or data["text"].strip()
     detected = _language_code(data.get("language"))
-    return {
+    result = {
         "text": full_text,
         "language": detected,
         "language_name": LANGUAGE_NAMES.get(detected, detected),
@@ -271,17 +304,24 @@ def _map_groq_response(data: Any) -> dict[str, Any]:
         "duration": round(duration, 2),
         "segments": collected,
     }
+    if words:
+        result["words"] = heard_words
+        result["word_confidence"] = "segment"
+    return result
 
 
-async def _transcribe_groq(path: Path, language: str | None) -> dict[str, Any]:
+async def _transcribe_groq(path: Path, language: str | None, words: bool = False) -> dict[str, Any]:
     url = settings.groq_base_url.rstrip("/") + "/audio/transcriptions"
-    form: dict[str, str] = {
+    form: dict[str, str | list[str]] = {
         "model": settings.groq_stt_model,
         "response_format": "verbose_json",
         "temperature": "0",
     }
     if language:
         form["language"] = language
+    if words:
+        # Both granularities: words for the timeline, segments for avg_logprob confidence.
+        form["timestamp_granularities[]"] = ["word", "segment"]
     headers = {"Authorization": f"Bearer {settings.groq_api_key.strip()}"}
     try:
         audio = path.read_bytes()
@@ -310,12 +350,14 @@ async def _transcribe_groq(path: Path, language: str | None) -> dict[str, Any]:
         data = response.json()
     except ValueError as exc:
         raise _GroqFailure("malformed response") from exc
-    return _map_groq_response(data)
+    return _map_groq_response(data, words)
 
 
-async def _transcribe_local(path: Path, language: str | None) -> dict[str, Any]:
+async def _transcribe_local(path: Path, language: str | None, words: bool = False) -> dict[str, Any]:
     await get_model()  # model tayyorligini kafolatlaymiz (lazy)
     try:
+        if words:
+            return await run_in_threadpool(_transcribe_sync, str(path), language, True)
         return await run_in_threadpool(_transcribe_sync, str(path), language)
     except STTError:
         raise
@@ -327,6 +369,7 @@ async def _transcribe_local(path: Path, language: str | None) -> dict[str, Any]:
 async def transcribe(
     audio_path: str | Path,
     language: str | None = None,
+    words: bool = False,
 ) -> dict[str, Any]:
     """
     Audio faylni matnga aylantiradi.
@@ -334,10 +377,14 @@ async def transcribe(
     Args:
         audio_path: Diskdagi audio fayl yo'li (webm/wav/mp3/ogg/m4a — hammasi OK).
         language:   "en" / "uz" yoki None (avtomatik aniqlash).
+        words:      True -> pronunciation analysis also needs every word with a confidence.
 
     Returns:
         {"text", "language", "language_name", "language_probability",
-         "duration", "segments": [...]}
+         "duration", "segments": [...]}; with `words` also
+        "words": [{"word", "start", "end", "confidence"}] and "word_confidence":
+        "word" (local model: per-word probability) or "segment" (Groq: the
+        confidence of the segment each word belongs to).
     """
     global _groq_disabled_until, _last_backend, _last_error
     global _groq_ok, _groq_failed, _fallbacks
@@ -359,7 +406,7 @@ async def transcribe(
             pass  # cooling down after 429/401/403 — go local silently
         else:
             try:
-                result = await _transcribe_groq(path, lang)
+                result = await _transcribe_groq(path, lang, words)
             except _GroqFailure as failure:
                 _groq_failed += 1
                 _last_error = failure.reason
@@ -376,7 +423,7 @@ async def transcribe(
                 return result
         _fallbacks += 1
 
-    result = await _transcribe_local(path, lang)
+    result = await _transcribe_local(path, lang, words)
     _last_backend = "local"
     return result
 

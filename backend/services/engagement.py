@@ -11,7 +11,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from models import (
     Conversation, DailyVocabulary, GrammarProgress, LearningAttempt, Message, TestResult,
-    User, Vocabulary, WritingSubmission,
+    User, Vocabulary, WeeklyGoalWin, WritingSubmission,
 )
 from services.study_clock import STUDY_TIMEZONE, study_day
 
@@ -125,6 +125,8 @@ def badges(stats: dict[str, int]) -> list[dict[str, Any]]:
         _badge('listening_10', 'Quloq', '10 ta Listening testini bajardingiz', '🎧', stats['listening_tests'], 10),
         _badge('writing_5', 'Yozuvchi', '5 ta Writing ishini topshirdingiz', '✍️', stats['writing_total'], 5),
         _badge('active_30', 'Bir oy faol', '30 kun davomida shug‘ullandingiz', '📅', stats['active_days_total'], 30),
+        _badge('weekly_goal_1', 'Haftalik gʼolib', 'Haftalik maqsadni birinchi marta bajardingiz', '🎯', stats['weekly_goals'], 1),
+        _badge('weekly_goal_4', 'Toʼrt hafta', 'Haftalik maqsadni 4 marta bajardingiz', '🏅', stats['weekly_goals'], 4),
     ]
 
 
@@ -163,6 +165,7 @@ async def activity_summary(session: AsyncSession, user: User, today: dt.date | N
             GrammarProgress.user_id == user.id, GrammarProgress.completed_at.is_not(None))),
         'active_days_total': len(active),
         'best_streak': best_streak,
+        'weekly_goals': await _count(session, select(func.count(WeeklyGoalWin.id)).where(WeeklyGoalWin.user_id == user.id)),
     }
     return {
         'heatmap': heatmap,

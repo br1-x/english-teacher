@@ -19,9 +19,14 @@ function backRoute(pathname: string): { path: string; label: string } | null {
   if (pathname === '/grammar/handbook') return { path: '/grammar', label: 'Grammar' }
   if (['/grammar', '/vocabulary', '/tutor'].some(p => pathname === p || pathname.startsWith(p + '/')))
     return { path: '/learn', label: 'O‘rganish' }
-  if (['/writing', '/listening', '/reading', '/grammar-test', '/game', '/practise/mock', '/practise/speaking', '/practise/reading-tests'].some(p => pathname === p || pathname.startsWith(p + '/')))
+  if (pathname === '/writing/topics') return { path: '/writing', label: 'Writing' }
+  if (pathname.startsWith('/practise/question-types/')) return { path: '/practise/question-types', label: 'Savol turlari' }
+  if (pathname.startsWith('/practise/reading-challenge/')) return { path: '/practise/reading-challenges', label: 'Chaqiruvlar' }
+  if (['/writing', '/listening', '/reading', '/grammar-test', '/game', '/practise/mock', '/practise/speaking', '/practise/reading-tests',
+    '/practise/question-types', '/practise/skimming', '/practise/reading-weekly', '/practise/reading-challenges',
+    '/practise/dictation', '/practise/paraphrase', '/practise/collocations'].some(p => pathname === p || pathname.startsWith(p + '/')))
     return { path: '/practise', label: 'Mashqlar' }
-  if (['/league', '/mistakes', '/statistics', '/admin', '/profile/certificates'].some(p => pathname === p || pathname.startsWith(p + '/')))
+  if (['/league', '/mistakes', '/statistics', '/admin', '/profile/certificates', '/profile/year'].some(p => pathname === p || pathname.startsWith(p + '/')))
     return { path: '/profile', label: 'Profil' }
   return null
 }
@@ -44,7 +49,18 @@ export function AppShell() {
      location.pathname === '/game' ? '60 soniya' :
      location.pathname === '/game/pictures' ? 'Rasm va soʼz' :
      location.pathname === '/practise/speaking' ? 'Speaking' :
-     location.pathname.startsWith('/practise/reading-tests') ? 'Reading testlar' : 'SelfENG')
+     location.pathname === '/practise/speaking/mock' ? 'Speaking mock' :
+     location.pathname === '/practise/speaking/shadowing' ? 'Shadowing' :
+     location.pathname === '/practise/speaking/picture' ? 'Rasmni tasvirlash' :
+     location.pathname === '/profile/year' ? 'Yil yakuni' :
+     location.pathname.startsWith('/practise/reading-tests') ? 'Reading testlar' :
+     location.pathname.startsWith('/practise/question-types') ? 'Savol turlari' :
+     location.pathname === '/practise/skimming' ? 'Skimming' :
+     location.pathname === '/practise/reading-weekly' ? 'Haftalik chempionat' :
+     location.pathname.startsWith('/practise/reading-challenge') ? 'Doʼstga chaqiruv' :
+     location.pathname === '/practise/dictation' ? 'Diktant' :
+     location.pathname === '/practise/paraphrase' ? 'Parafraz zanjiri' :
+     location.pathname === '/practise/collocations' ? 'Kollokatsiya' : 'SelfENG')
 
   useEffect(() => { setFocused(false) }, [location.pathname])
 

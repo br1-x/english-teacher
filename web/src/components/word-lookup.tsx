@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import { api, ApiError } from '../api/client.ts'
+import { api, ApiError, type VocabularySuggestion } from '../api/client.ts'
 import { useAsync } from '../hooks/useAsync.ts'
 import { useHaptics } from '../hooks/useHaptics.ts'
 import { useTts } from '../features/tts/useTts.ts'
@@ -13,7 +13,7 @@ import { lookupForm, rangeBetween, tokenize, toggleRange } from './word-tokens.t
 const LONG_PRESS_MS = 380
 const MOVE_TOLERANCE = 10
 
-interface Selection { phrase: string; offsets: number[]; rect: DOMRect }
+export interface Selection { phrase: string; offsets: number[]; rect: DOMRect }
 interface MarkContext {
   marks: ReadonlySet<number>
   preview: ReadonlySet<number>
@@ -190,9 +190,25 @@ export function MarkableWords({ text, offset = 0 }: { text: string; offset?: num
   })}</>
 }
 
-function WordPopover({ selection, source, topic, marked, onToggleMark, onSaved, onClose }: {
-  selection: Selection; source: 'reading' | 'listening'; topic?: string; marked: boolean
-  onToggleMark: () => void; onSaved: (word: string) => void; onClose: () => void
+/**
+ * Saves a looked-up word (with its dictionary entry when there is one) to the learner's vocabulary
+ * and tells them; resolves to false when the word was already saved.
+ */
+export async function saveWord(word: string, entry: VocabularySuggestion | null, source: 'reading' | 'listening', topic?: string) {
+  const card = await api.progress.addVocabulary({
+    word, translation_uz: entry?.translation_uz || null, definition_en: entry?.definition_en || null,
+    example_en: entry?.example_en || null, phonetic: entry?.phonetic || null,
+    part_of_speech: entry?.word_class || null, topic: topic?.slice(0, 60) || null, source,
+  })
+  toast(card.created === false ? `“${card.word}” lug‘atingizda allaqachon bor` : `“${card.word}” lug‘atga qo‘shildi`,
+    card.created === false ? 'info' : 'success', card.created === false ? '📘' : '📚')
+  return card.created !== false
+}
+
+/** Meaning, pronunciation and "save" for a tapped word. Without `onToggleMark` it only looks words up. */
+export function WordPopover({ selection, source, topic, marked = false, onToggleMark, onSaved, onClose }: {
+  selection: Selection; source: 'reading' | 'listening'; topic?: string; marked?: boolean
+  onToggleMark?: () => void; onSaved: (word: string) => void; onClose: () => void
 }) {
   const word = lookupForm(selection.phrase)
   const dictionary = useAsync(() => api.vocabularyDictionary(word), [word])
@@ -237,14 +253,8 @@ function WordPopover({ selection, source, topic, marked, onToggleMark, onSaved, 
     if (saving || done) return
     setSaving(true); setError(null)
     try {
-      const card = await api.progress.addVocabulary({
-        word, translation_uz: entry?.translation_uz || null, definition_en: entry?.definition_en || null,
-        example_en: entry?.example_en || null, phonetic: entry?.phonetic || null,
-        part_of_speech: entry?.word_class || null, topic: topic?.slice(0, 60) || null, source,
-      })
+      await saveWord(word, entry, source, topic)
       setDone(true); onSaved(word); haptics.correct()
-      toast(card.created === false ? `“${card.word}” lug‘atingizda allaqachon bor` : `“${card.word}” lug‘atga qo‘shildi`,
-        card.created === false ? 'info' : 'success', card.created === false ? '📘' : '📚')
     } catch (caught) {
       setError(caught instanceof ApiError || caught instanceof Error ? caught.message : String(caught))
     } finally { setSaving(false) }
@@ -271,14 +281,14 @@ function WordPopover({ selection, source, topic, marked, onToggleMark, onSaved, 
     {dictionary.state.kind === 'ready' && !entry && <p className="text-xs text-mist-500">Lug‘atda topilmadi. Baribir bankka saqlab, keyin takrorlashingiz mumkin.</p>}
     {dictionary.state.kind === 'error' && <p className="text-xs text-mist-500">Ma’noni yuklab bo‘lmadi: {dictionary.state.message}</p>}
     {(error || tts.error) && <p role="alert" className="text-xs text-danger-400">{error || tts.error}</p>}
-    <div className="grid grid-cols-2 gap-2">
-      <Button variant="outline" onClick={onToggleMark} className="text-xs">
+    <div className={`grid gap-2 ${onToggleMark ? 'grid-cols-2' : 'grid-cols-1'}`}>
+      {onToggleMark && <Button variant="outline" onClick={onToggleMark} className="text-xs">
         <span aria-hidden="true" className={`size-3 rounded-sm ${marked ? 'bg-mist-500' : 'bg-amber-300'}`} />{marked ? 'Belgini olish' : 'Belgilash'}
-      </Button>
+      </Button>}
       <Button variant={done ? 'ghost' : 'primary'} loading={saving} disabled={done} onClick={() => void save()} className="text-xs">
         {done ? <IconCheck className="size-4" /> : <IconPlus className="size-4" />}{done ? 'Saqlandi' : 'Lug‘atga'}
       </Button>
     </div>
-    <p className="text-[10px] leading-relaxed text-mist-600">Maslahat: so‘zni bosib turing va suring — bir nechta so‘z belgilanadi.</p>
+    {onToggleMark && <p className="text-[10px] leading-relaxed text-mist-600">Maslahat: so‘zni bosib turing va suring — bir nechta so‘z belgilanadi.</p>}
   </div>, document.body)
 }

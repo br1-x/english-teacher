@@ -4,6 +4,7 @@ import { api, type LearningStatistics, type ProgressTrend } from '../../api/clie
 import { Button, ErrorBox, Loading, Panel, SectionTitle } from '../../components/ui.tsx'
 import { useAsync } from '../../hooks/useAsync.ts'
 import { ProgressBar } from './ProgressOverview.tsx'
+import { BandPredictionCard } from './BandPredictionCard.tsx'
 
 function changeLabel(row: ProgressTrend) {
   if (row.change === null) return 'Taqqoslash uchun kamida 2 ta natija kerak'
@@ -86,5 +87,5 @@ function Statistics({ data }: { data: LearningStatistics }) {
 
 export function StatisticsPage() {
   const stats = useAsync(() => api.progress.statistics(), [])
-  return <div className="animate-rise space-y-6"><div className="flex flex-wrap items-start justify-between gap-3"><SectionTitle title="O‘sish statistikasi" subtitle="Nimalarni o‘rgandingiz va natijalaringiz qanday o‘zgaryapti?" /><Button variant="outline" onClick={stats.reload}>Yangilash</Button></div>{stats.state.kind === 'loading' ? <Loading label="Natijalaringiz tahlil qilinmoqda…" /> : stats.state.kind === 'error' ? <ErrorBox message={stats.state.message} onRetry={stats.reload} /> : <Statistics data={stats.state.data} />}</div>
+  return <div className="animate-rise space-y-6"><div className="flex flex-wrap items-start justify-between gap-3"><SectionTitle title="O‘sish statistikasi" subtitle="Nimalarni o‘rgandingiz va natijalaringiz qanday o‘zgaryapti?" /><Button variant="outline" onClick={stats.reload}>Yangilash</Button></div><BandPredictionCard />{stats.state.kind === 'loading' ? <Loading label="Natijalaringiz tahlil qilinmoqda…" /> : stats.state.kind === 'error' ? <ErrorBox message={stats.state.message} onRetry={stats.reload} /> : <Statistics data={stats.state.data} />}</div>
 }

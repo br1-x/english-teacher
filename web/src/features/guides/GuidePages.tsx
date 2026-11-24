@@ -132,7 +132,7 @@ function SectionView({ guide, section, next }: { guide: Guide; section: GuideSec
   }
 
   return (
-    <article className="animate-rise mx-auto max-w-3xl space-y-4 pb-4">
+    <article data-reader className="animate-rise mx-auto max-w-3xl space-y-4 pb-4">
       <header className={`rounded-3xl border-2 ${accent.border} ${accent.head} p-4 sm:p-5`}>
         <p className={`eyebrow ${accent.text}`}>{guide.title} · {section.eyebrow}</p>
         <h1 className="mt-1 text-xl font-bold text-mist-50 sm:text-2xl">{section.label}</h1>

@@ -4,7 +4,7 @@ import { Brand } from './Brand.tsx'
 import {
   IconBook, IconChart, IconClock, IconGoal, IconGrammar, IconListening, IconNotebook, IconPerson,
   IconQuiz, IconReading, IconSwords, IconTarget, IconTutor, IconVocabulary, IconWriting,
-  IconMic, IconPicture,
+  IconMic, IconPicture, IconFlame, IconEye, IconSpeaker, IconSparkle, IconLightbulb,
 } from './icons.tsx'
 import { useAsync } from '../hooks/useAsync.ts'
 import { api } from '../api/client.ts'
@@ -21,6 +21,9 @@ const ICONS: Record<string, ComponentType<SVGProps<SVGSVGElement>>> = {
   '/practise/mock': IconGoal, '/game': IconClock, '/game/duels': IconSwords, '/grammar-test': IconQuiz,
   '/listening': IconListening, '/reading': IconReading, '/writing': IconWriting, '/mistakes': IconNotebook,
   '/practise/speaking': IconMic, '/game/pictures': IconPicture, '/practise/reading-tests': IconBook,
+  '/practise/reading-weekly': IconFlame, '/practise/question-types': IconQuiz, '/practise/skimming': IconEye,
+  '/practise/reading-challenges': IconSwords, '/practise/dictation': IconSpeaker, '/practise/paraphrase': IconSparkle,
+  '/practise/collocations': IconLightbulb,
   '/statistics': IconChart, '/profile': IconPerson,
 }
 

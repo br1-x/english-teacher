@@ -3,9 +3,13 @@ import { createRoot } from 'react-dom/client'
 
 import App from './App.tsx'
 import { bootPlatform, hideBootSplash } from './native.ts'
+import { bootReaderSettings } from './features/settings/reader-settings.ts'
+import { startSmartReminders } from './features/notifications/smart-reminders.ts'
 import './index.css'
 
 bootPlatform()
+bootReaderSettings()
+startSmartReminders()
 
 const container = document.getElementById('root')
 

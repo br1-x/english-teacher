@@ -1,19 +1,24 @@
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { celebrate, notifyProgress, toast } from '../../components/feedback.tsx'
 import { ErrorBox, Skeleton } from '../../components/ui.tsx'
 import { Mascot, type MascotMood } from '../../components/mascot/Mascot.tsx'
 import { useAsync } from '../../hooks/useAsync.ts'
 import { attemptId } from '../gamification/MistakesPage.tsx'
-import { readingBankApi, type Answers, type ReadingPart, type ReadingResult, type ReadingTest } from './reading-bank-api.ts'
+import { extrasApi } from '../reading-extras/extras-api.ts'
+import { readingBankApi, type Answers, type ReadingResult, type ReadingTest } from './reading-bank-api.ts'
+import { clock, keyOf, numbersOf, PartPanes, ReviewList, SourceLine } from './ReadingPanes.tsx'
+import { LookedUpWords } from './LookedUpWords.tsx'
 import '../shared/play.css'
 import './reading-bank.css'
 
-type Field = HTMLInputElement | HTMLSelectElement
 const DRAFT = (id: string) => `rb-draft:${id}`
+const MAX_WORDS = 40
 
-interface Draft { attempt: string; answers: Answers; startedAt: number }
+interface Draft { attempt: string; answers: Answers; startedAt: number; words?: string[] }
+/** Where the test was opened from: a friend's challenge link or the weekly championship. */
+interface Context { challenge: string | null; weekly: boolean }
 
 function loadDraft(id: string): Draft | null {
   try {
@@ -26,174 +31,49 @@ function saveDraft(id: string, draft: Draft | null) {
   try { if (draft) localStorage.setItem(DRAFT(id), JSON.stringify(draft)); else localStorage.removeItem(DRAFT(id)) } catch { /* storage off */ }
 }
 
-function clock(seconds: number) {
-  const s = Math.max(0, Math.round(seconds))
-  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
-}
-
-/** 'q12' -> '12'; 'q11_12_13' -> '11_12_13'. */
-const keyOf = (name: string) => name.replace(/^q/, '')
-const numbersOf = (key: string) => key.split('_')
-
-function fieldsByName(root: HTMLElement, name: string) {
-  return Array.from(root.querySelectorAll<Field>(`[name="${CSS.escape(name)}"]`))
-}
-
-function readField(root: HTMLElement, name: string): string | string[] | null {
-  const fields = fieldsByName(root, name)
-  const first = fields[0]
-  if (!first) return null
-  if (first instanceof HTMLInputElement && first.type === 'checkbox') {
-    const values = fields.filter(f => (f as HTMLInputElement).checked).map(f => f.value)
-    return values.length ? values : null
-  }
-  if (first instanceof HTMLInputElement && first.type === 'radio') {
-    return (fields.find(f => (f as HTMLInputElement).checked)?.value) ?? null
-  }
-  return first.value.trim() ? first.value : null
-}
-
-function writeFields(root: HTMLElement, answers: Answers) {
-  for (const field of Array.from(root.querySelectorAll<Field>('input[name], select[name]'))) {
-    const value = answers[keyOf(field.name)]
-    if (field instanceof HTMLInputElement && (field.type === 'radio' || field.type === 'checkbox')) {
-      field.checked = Array.isArray(value) ? value.includes(field.value) : value === field.value
-    } else {
-      field.value = typeof value === 'string' ? value : ''
-    }
-  }
-}
-
-/** Colours each field (or option label) right/wrong and shows the key next to wrong gaps. */
-function markReview(root: HTMLElement, result: ReadingResult) {
-  root.querySelectorAll('.rb-key').forEach(node => node.remove())
-  root.querySelectorAll('[data-rb]').forEach(node => node.removeAttribute('data-rb'))
-  const names = new Set(Array.from(root.querySelectorAll<Field>('input[name], select[name]')).map(f => f.name))
-  for (const name of names) {
-    const numbers = numbersOf(keyOf(name))
-    const rows = numbers.map(n => result.results[n]).filter((row): row is NonNullable<typeof row> => Boolean(row))
-    if (!rows.length) continue
-    const fields = fieldsByName(root, name)
-    for (const field of fields) {
-      field.disabled = true
-      if (field instanceof HTMLInputElement && (field.type === 'radio' || field.type === 'checkbox')) {
-        const label = field.closest('label') ?? field
-        const expected = rows.some(r => r.expected.toUpperCase() === field.value.toUpperCase())
-        if (expected) label.setAttribute('data-rb', 'ok')
-        else if (field.checked) label.setAttribute('data-rb', 'bad')
-      } else {
-        const row = rows[0]!
-        field.setAttribute('data-rb', row.correct ? 'ok' : 'bad')
-        if (!row.correct) {
-          const key = document.createElement('span')
-          key.className = 'rb-key'
-          key.textContent = row.expected
-          field.after(key)
-        }
-      }
-    }
-  }
-}
-
-/** Server-sanitized HTML; React never re-renders its inside, so typed answers survive. */
-const HtmlBlock = memo(function HtmlBlock({ html, refCallback }: { html: string; refCallback: (node: HTMLDivElement | null) => void }) {
-  return <div ref={refCallback} className="rb-html" dangerouslySetInnerHTML={{ __html: html }} />
-})
-
-function Source({ test }: { test: ReadingTest }) {
-  return <p className="text-xs font-bold text-mist-500">
-    📚 Manba: <a href={test.source_url} target="_blank" rel="noopener noreferrer" className="text-brand-300 underline-offset-2 hover:underline">{test.source_name}</a>
-  </p>
-}
-
-function PartPanes({ part, answers, review, onAnswer, tab, register }: {
-  part: ReadingPart; answers: Answers; review: ReadingResult | null; onAnswer: (name: string, root: HTMLElement) => void
-  tab: 'passage' | 'questions'; register: (kind: 'passage' | 'questions', node: HTMLDivElement | null) => void
-}) {
-  const answersRef = useRef(answers)
-  answersRef.current = answers
-  const nodes = useRef<{ passage: HTMLDivElement | null; questions: HTMLDivElement | null }>({ passage: null, questions: null })
-
-  const attach = useCallback((kind: 'passage' | 'questions') => (node: HTMLDivElement | null) => {
-    nodes.current[kind] = node
-    register(kind, node)
-    if (!node) return
-    writeFields(node, answersRef.current)
-    const handler = (event: Event) => {
-      const target = event.target as Field
-      if (target?.name) onAnswer(target.name, node)
-    }
-    node.addEventListener('input', handler)
-    node.addEventListener('change', handler)
-  }, [onAnswer, register])
-  const passageRef = useMemo(() => attach('passage'), [attach])
-  const questionsRef = useMemo(() => attach('questions'), [attach])
-
-  useEffect(() => {
-    for (const node of [nodes.current.passage, nodes.current.questions]) {
-      if (!node) continue
-      if (review) { writeFields(node, review.answers); markReview(node, review) }
-    }
-  }, [review, part.number])
-
-  return <div className="grid items-start gap-4 lg:grid-cols-2">
-    <section aria-label="Matn" className={`rb-pane play-card p-4 sm:p-5 ${tab === 'passage' ? '' : 'hidden lg:block'}`}>
-      <p className="eyebrow mb-2 text-mist-500">Reading Passage {part.number}</p>
-      <HtmlBlock html={part.passage_html} refCallback={passageRef} />
-    </section>
-    <section aria-label="Savollar" className={`rb-pane ${tab === 'questions' ? '' : 'hidden lg:block'}`}>
-      <HtmlBlock html={part.questions_html} refCallback={questionsRef} />
-    </section>
-  </div>
-}
-
-function ResultCard({ result, test, onRetry }: { result: ReadingResult; test: ReadingTest; onRetry: () => void }) {
+function ResultCard({ result, test, context, onRetry }: { result: ReadingResult; test: ReadingTest; context: Context; onRetry: () => void }) {
+  const navigate = useNavigate()
+  const [challenging, setChallenging] = useState(false)
   const ratio = result.total ? result.correct / result.total : 0
   const mood: MascotMood = ratio >= 0.85 ? 'proud' : ratio >= 0.65 ? 'celebrate' : ratio >= 0.4 ? 'happy' : 'love'
+
+  async function challenge() {
+    setChallenging(true)
+    try {
+      const created = await extrasApi.createChallenge(result.id)
+      navigate(`/practise/reading-challenge/${created.id}`)
+    } catch (caught) {
+      toast(caught instanceof Error ? caught.message : String(caught), 'error')
+      setChallenging(false)
+    }
+  }
+
   return <div className="play-card space-y-3 p-6 text-center">
     <Mascot mood={mood} size={100} className="mx-auto" />
     <p className="eyebrow text-mist-500">{test.label} · natija</p>
     <p className="text-6xl font-black tabular-nums text-mist-50">{result.correct}<span className="text-2xl text-mist-500">/{result.total}</span></p>
     {result.band != null && <p className="text-sm font-black text-brand-300">Taxminiy Reading band: {result.band.toFixed(1)}{test.kind === 'passage' && <span className="font-bold text-mist-500"> (bitta passage boʼyicha)</span>}</p>}
     <p className="text-xs font-bold text-mist-500">⏱️ {clock(result.duration_seconds)}{result.xp_awarded ? ` · +${result.xp_awarded} XP` : ''}</p>
+    {context.challenge && <Link to={`/practise/reading-challenge/${context.challenge}`} className="play-btn w-full" data-tone="brand">⚔️ Natijani solishtirish</Link>}
+    {context.weekly && <Link to="/practise/reading-weekly" className="play-btn w-full" data-tone="brand">🏆 Chempionat jadvali</Link>}
     <div className="grid gap-3 pt-2 sm:grid-cols-2">
       <button type="button" className="play-btn" onClick={onRetry}>Qayta ishlash</button>
       <Link to="/practise/reading-tests" className="play-btn" data-tone="ghost">Boshqa testlar</Link>
     </div>
+    {!context.challenge && <button type="button" onClick={() => void challenge()} disabled={challenging}
+      className="text-sm font-black text-brand-300 hover:text-brand-200 disabled:opacity-60">
+      {challenging ? 'Chaqiruv tayyorlanmoqda…' : '⚔️ Doʼstni shu testga chaqirish →'}
+    </button>}
   </div>
 }
 
-function ReviewList({ result }: { result: ReadingResult }) {
-  return <section className="space-y-2">
-    <h2 className="text-lg font-black text-mist-50">Javoblar tahlili</h2>
-    <ul className="space-y-2">
-      {Object.entries(result.results).map(([number, row]) => <li key={number}>
-        <details className="play-card group p-3" open={!row.correct}>
-          <summary className="flex cursor-pointer list-none items-center gap-3">
-            <span className={`grid size-8 shrink-0 place-items-center rounded-lg text-sm font-black text-white ${row.correct ? 'bg-[#58a700]' : 'bg-[#e03e3e]'}`}>{number}</span>
-            <span className="min-w-0 flex-1 text-sm font-bold text-mist-100">
-              {row.correct ? <>✓ {row.given}</> : <><span className="text-danger-400 line-through">{row.given || 'javob yoʼq'}</span> → <span className="text-ok-400">{row.expected}</span></>}
-            </span>
-            {row.explanation?.why && <span aria-hidden="true" className="text-xs text-mist-500 transition group-open:rotate-180">▾</span>}
-          </summary>
-          {row.explanation && (row.explanation.why || row.explanation.evidence) && <div className="mt-2 space-y-1.5 border-t border-line/15 pt-2 text-sm leading-relaxed">
-            {row.explanation.location && <p className="text-[11px] font-black uppercase tracking-wide text-mist-500">📍 {row.explanation.location}</p>}
-            {row.explanation.evidence && <p className="rounded-lg bg-brand-500/10 px-2 py-1 italic text-mist-200">“{row.explanation.evidence}”</p>}
-            {row.explanation.why && <p className="text-mist-300">{row.explanation.why}</p>}
-            {row.explanation.others && <p className="text-xs text-mist-500">{row.explanation.others}</p>}
-          </div>}
-        </details>
-      </li>)}
-    </ul>
-  </section>
-}
-
-function Exam({ test, initialResult }: { test: ReadingTest; initialResult: ReadingResult | null }) {
+function Exam({ test, initialResult, context }: { test: ReadingTest; initialResult: ReadingResult | null; context: Context }) {
   const navigate = useNavigate()
   const [draft, setDraft] = useState<Draft>(() => loadDraft(test.id) ?? { attempt: attemptId(), answers: {}, startedAt: Date.now() })
   const [partIndex, setPartIndex] = useState(0)
   const [tab, setTab] = useState<'passage' | 'questions'>('passage')
   const [result, setResult] = useState<ReadingResult | null>(initialResult)
+  const [lookedUp, setLookedUp] = useState<string[]>([])
   const [sending, setSending] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [now, setNow] = useState(() => Date.now())
@@ -211,13 +91,18 @@ function Exam({ test, initialResult }: { test: ReadingTest; initialResult: Readi
     return () => clearInterval(timer)
   }, [result])
 
-  const onAnswer = useCallback((name: string, root: HTMLElement) => {
-    const value = readField(root, name)
+  const onAnswer = useCallback((name: string, value: string | string[] | null) => {
     setDraft(current => {
       const answers = { ...current.answers }
       if (value == null) delete answers[keyOf(name)]
       else answers[keyOf(name)] = value
       return { ...current, answers }
+    })
+  }, [])
+  const onLookup = useCallback((word: string) => {
+    setDraft(current => {
+      const words = current.words ?? []
+      return words.includes(word) || words.length >= MAX_WORDS ? current : { ...current, words: [...words, word] }
     })
   }, [])
   const register = useCallback((kind: 'passage' | 'questions', node: HTMLDivElement | null) => { panes.current[kind] = node }, [])
@@ -239,6 +124,7 @@ function Exam({ test, initialResult }: { test: ReadingTest; initialResult: Readi
     try {
       const graded = await readingBankApi.submit(test.id, draft.attempt, draft.answers, Math.min(elapsed, 6 * 3600))
       setResult(graded)
+      setLookedUp(draft.words ?? [])
       saveDraft(test.id, null)
       celebrate('complete')
       if (graded.xp_awarded) toast(`+${graded.xp_awarded} XP`, 'success', '⚡')
@@ -286,7 +172,7 @@ function Exam({ test, initialResult }: { test: ReadingTest; initialResult: Readi
   function restart() {
     saveDraft(test.id, null)
     setDraft({ attempt: attemptId(), answers: {}, startedAt: Date.now() })
-    setResult(null); setPartIndex(0); setTab('passage'); setNow(Date.now())
+    setResult(null); setLookedUp([]); setPartIndex(0); setTab('passage'); setNow(Date.now())
     submitted.current = false
     navigate(`/practise/reading-tests/${test.id}`, { replace: true })
     window.scrollTo({ top: 0 })
@@ -322,7 +208,7 @@ function Exam({ test, initialResult }: { test: ReadingTest; initialResult: Readi
       <div className="min-w-0">
         <Link to="/practise/reading-tests" className="text-sm font-bold text-mist-500 hover:text-mist-300">← Testlar</Link>
         <h1 className="truncate text-xl font-black text-mist-50">{test.label}</h1>
-        <Source test={test} />
+        <SourceLine name={test.source_name} url={test.source_url} />
       </div>
       {!result && <div className="flex items-center gap-2">
         <span className={`play-chip tabular-nums ${low ? 'text-danger-400' : ''}`} role="timer" aria-label="Qolgan vaqt">⏱️ {clock(left)}</span>
@@ -330,8 +216,11 @@ function Exam({ test, initialResult }: { test: ReadingTest; initialResult: Readi
       </div>}
     </div>
 
+    {!result && (context.challenge || context.weekly) && <p className="play-chip w-fit">{context.challenge ? '⚔️ Doʼstingiz chaqiruvi: birinchi urinish hisoblanadi' : '🏆 Haftalik chempionat: haftadagi birinchi urinish hisoblanadi'}</p>}
     {error && <ErrorBox message={error} onRetry={() => void submit()} />}
-    {result && <><ResultCard result={result} test={test} onRetry={restart} /><ReviewList result={result} /></>}
+    {result && <><ResultCard result={result} test={test} context={context} onRetry={restart} />
+      {lookedUp.length > 0 && <LookedUpWords words={lookedUp} topic={test.title} />}
+      <ReviewList results={result.results} /></>}
 
     {test.parts.length > 1 && <div role="tablist" aria-label="Passagelar" className="grid grid-cols-3 gap-2">
       {test.parts.map((item, index) => <button key={item.number} type="button" role="tab" aria-selected={index === partIndex}
@@ -350,7 +239,8 @@ function Exam({ test, initialResult }: { test: ReadingTest; initialResult: Readi
     </div>
 
     {navigator(false)}
-    <PartPanes key={`${part.number}-${result?.id ?? 'live'}`} part={part} answers={draft.answers} review={result} onAnswer={onAnswer} tab={tab} register={register} />
+    <PartPanes key={`${part.number}-${result?.id ?? 'live'}`} part={part} answers={draft.answers} review={result} onAnswer={onAnswer}
+      tab={tab} register={register} onLookup={onLookup} topic={part.title} />
   </div>
   {navigator(true)}
   </>
@@ -358,13 +248,19 @@ function Exam({ test, initialResult }: { test: ReadingTest; initialResult: Readi
 
 export function ReadingTestPage() {
   const { id = '' } = useParams()
+  const [params] = useSearchParams()
+  const challenge = params.get('challenge')
+  const weekly = params.has('weekly')
+  const context = useMemo<Context>(() => ({ challenge, weekly }), [challenge, weekly])
   const state = useAsync(async () => {
     const test = await readingBankApi.test(id)
-    // Opening a finished test without a draft shows its last result.
-    const last = !loadDraft(id) && test.last_attempt_id ? await readingBankApi.attempt(test.last_attempt_id).catch(() => null) : null
+    // Opening a finished test without a draft shows its last result; a challenge or the
+    // championship always starts a fresh attempt.
+    const fresh = context.challenge || context.weekly
+    const last = !fresh && !loadDraft(id) && test.last_attempt_id ? await readingBankApi.attempt(test.last_attempt_id).catch(() => null) : null
     return { test, last }
-  }, [id])
+  }, [id, context])
   if (state.state.kind === 'loading') return <div className="mx-auto max-w-7xl space-y-3"><Skeleton className="h-12 rounded-2xl" /><Skeleton className="h-[60vh] rounded-2xl" /></div>
   if (state.state.kind === 'error') return <ErrorBox message={state.state.message} onRetry={state.reload} />
-  return <Exam key={id} test={state.state.data.test} initialResult={state.state.data.last} />
+  return <Exam key={id} test={state.state.data.test} initialResult={state.state.data.last} context={context} />
 }

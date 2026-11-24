@@ -711,6 +711,8 @@ class GrowthScheduler:
         if settings.telegram_channel_top_enabled and today.weekday() == 0 and top_hour <= hour < top_hour + 8:
             jobs.append(lambda: self.post_top(today))
         if evening <= hour < evening + 2:
+            if settings.telegram_channel_top_enabled and today.weekday() == 6:
+                jobs.append(lambda: self.post_reading_top(today))
             if settings.telegram_weekly_report_enabled and today.weekday() == 6:
                 jobs.append(lambda: send_reports(self.session_factory, self.api, today, self.site_url))
             if settings.telegram_reminders_enabled:
@@ -781,6 +783,24 @@ class GrowthScheduler:
                                 reply_markup=markup, link_preview_options={"is_disabled": True})
 
         return await self._post(f"top:{week.isoformat()}", send)
+
+    async def post_reading_top(self, today: dt.date) -> bool:
+        """Sunday evening: the week's Reading championship top 10 (services/reading_weekly.py)."""
+        from services import reading_weekly  # imported here: it reuses this module's message helpers
+        test = reading_weekly.week_test(today)
+        if test is None:
+            return False
+        async with self.session_factory() as session:
+            rows = await reading_weekly.standings(session, test["id"], today)
+        if not rows:
+            return False
+        text, markup = reading_weekly.channel_message(rows, test, today, self.site_url)
+
+        async def send() -> None:
+            await self.api.call("sendMessage", chat_id=self.channel, text=text, parse_mode="HTML",
+                                reply_markup=markup, link_preview_options={"is_disabled": True})
+
+        return await self._post(f"reading-top:{reading_weekly.week_label(today)}", send)
 
     async def run(self, interval: float = 60.0) -> None:
         while True:

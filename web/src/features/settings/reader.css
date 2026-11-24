@@ -1,0 +1,5 @@
+/* Reader font size (Profil → Oʼqish va mavzu): long passages and guides follow --reader-scale. */
+.rb-html { zoom: var(--reader-scale, 1); }
+:root .reading-text { font-size: calc(var(--reading-size, 1.075rem) * var(--reader-scale, 1)); }
+/* Only the outermost text blocks, so nested paragraphs and list items are not scaled twice. */
+[data-reader] :is(p, li, td):not(:is(p, li, td) *) { zoom: var(--reader-scale, 1); }

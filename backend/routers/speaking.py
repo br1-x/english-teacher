@@ -16,7 +16,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from database import get_session
 from deps import get_current_user
 from models import SpeakingAttempt, User
-from services import speaking, stt
+from services import pronunciation, speaking, stt
 from services.ai_rate_limit import throttle_ai
 from services.ollama_client import OllamaError, ollama
 from services.study_clock import study_day
@@ -63,7 +63,7 @@ def _out(row: SpeakingAttempt) -> dict[str, Any]:
     }
 
 
-async def _read_audio(request: Request) -> bytes:
+async def read_audio(request: Request) -> bytes:
     """The raw request body, refused as soon as it passes the upload limit."""
     declared = request.headers.get("content-length")
     if declared and declared.isdigit() and int(declared) > speaking.MAX_UPLOAD_BYTES:
@@ -77,7 +77,8 @@ async def _read_audio(request: Request) -> bytes:
     return b"".join(chunks)
 
 
-async def _transcribe(audio: bytes, content_type: str) -> dict[str, Any]:
+async def transcribe_upload(audio: bytes, content_type: str) -> dict[str, Any]:
+    """Whisper transcript of an uploaded answer, with per-word confidence for pronunciation hints."""
     suffix = speaking.AUDIO_SUFFIXES.get(content_type.split(";")[0].strip().lower())
     if suffix is None:
         raise HTTPException(415, "Bu audio formati qoʼllab-quvvatlanmaydi.")
@@ -85,7 +86,7 @@ async def _transcribe(audio: bytes, content_type: str) -> dict[str, Any]:
     try:
         with os.fdopen(handle, "wb") as file:
             file.write(audio)
-        return await stt.transcribe(path, language="en")
+        return await stt.transcribe(path, language="en", words=True)
     except stt.STTError as exc:
         raise HTTPException(503, "Ovozni matnga aylantirib boʼlmadi. Birozdan soʼng qayta urinib koʼring.") from exc
     finally:
@@ -131,11 +132,11 @@ async def submit_attempt(
     key = (user.id, attempt)
     heard = _transcripts.get(key)
     if heard is None:
-        audio = await _read_audio(request)
+        audio = await read_audio(request)
         if len(audio) < 1024:
             raise HTTPException(422, "Yozuv boʼsh. Mikrofonni tekshirib, qayta gapiring.")
         throttle_ai(user.id)
-        result = await _transcribe(audio, request.headers.get("content-type") or "application/octet-stream")
+        result = await transcribe_upload(audio, request.headers.get("content-type") or "application/octet-stream")
         duration = float(result.get("duration") or 0)
         if duration > rules["max_seconds"] + speaking.AUDIO_SLACK_SECONDS:
             raise HTTPException(413, f"Javob {rules['max_seconds']} soniyadan oshmasin.")
@@ -143,15 +144,18 @@ async def submit_attempt(
         if duration < speaking.MIN_AUDIO_SECONDS or len(transcript.split()) < rules["min_words"]:
             raise HTTPException(422, "Cue card boʼyicha kamida 1 daqiqa gapiring — javob juda qisqa chiqdi." if part == 2 else
                                 "Gapingiz eshitilmadi. Mikrofonga yaqinroq boʼlib, kamida 2–3 gap bilan javob bering.")
-        heard = {"transcript": transcript, "duration": duration, "segments": result.get("segments") or []}
+        heard = {"transcript": transcript, "duration": duration, "segments": result.get("segments") or [],
+                 "pronunciation": pronunciation.analyse(result.get("words"), result.get("word_confidence"))}
         _remember(key, heard)
     else:
         throttle_ai(user.id)
 
     signals = speaking.speech_signals(heard["transcript"], heard["duration"], heard["segments"])
+    analysis = heard.get("pronunciation")
     system, prompt = speaking.build_feedback_prompt(question=item["question"], transcript=heard["transcript"],
                                                     signals=signals, target_band=user.target_band,
-                                                    part=part, points=item.get("points"))
+                                                    part=part, points=item.get("points"),
+                                                    unclear=analysis["unclear"] if analysis else None)
     try:
         raw = await ollama.chat([{"role": "system", "content": system}, {"role": "user", "content": prompt}],
                                 temperature=FEEDBACK_TEMPERATURE)
@@ -161,6 +165,8 @@ async def submit_attempt(
     if feedback is None:
         raise HTTPException(502, "AI bahosi tayyorlanmadi. Qayta yuborib koʼring — yozuvingiz saqlangan.")
     feedback["signals"] = signals
+    pronunciation.attach_tips(analysis, feedback.pop("pronunciation_tips"))
+    feedback["pronunciation"] = analysis
 
     bands = {column: feedback["criteria"][key]["band"] for key, column in speaking.CRITERIA_COLUMNS.items()}
     row = SpeakingAttempt(user_id=user.id, session=attempt, question_id=item["id"], topic=item["topic"],

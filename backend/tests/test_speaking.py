@@ -52,7 +52,7 @@ async def client_for(tmp_path, monkeypatch, *, reply=None, transcript=TRANSCRIPT
 
     calls = {"stt": 0, "llm": 0}
 
-    async def fake_transcribe(path, language=None):
+    async def fake_transcribe(path, language=None, words=False):
         calls["stt"] += 1
         assert language == "en"
         return {"text": transcript, "duration": duration,

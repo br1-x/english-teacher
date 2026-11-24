@@ -18,12 +18,15 @@
   var native = !!(cap && cap.isNativePlatform && cap.isNativePlatform()) || (location.protocol === 'https:' && location.hostname === 'localhost')
   var standalone = navigator.standalone === true || !!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)
   if (native || standalone) { root.dataset.launch = 'app'; window.__bootSplashAt = Date.now() }
-  apply(stored === 'dark' || stored === 'light' ? stored : (media && media.matches ? 'dark' : 'light'))
+  // 'night' is dark from 19:00 to 07:00 (features/settings/reader-settings.ts keeps it switching).
+  var hour = new Date().getHours()
+  var night = hour >= 19 || hour < 7
+  apply(stored === 'dark' || stored === 'light' ? stored : stored === 'night' ? (night ? 'dark' : 'light') : (media && media.matches ? 'dark' : 'light'))
   if (media && media.addEventListener) {
     media.addEventListener('change', function (e) {
       var current = null
       try { current = localStorage.getItem('ev-theme') } catch (err) { /* */ }
-      if (current !== 'dark' && current !== 'light') {
+      if (current !== 'dark' && current !== 'light' && current !== 'night') {
         apply(e.matches ? 'dark' : 'light')
         window.dispatchEvent(new Event('selfeng-theme-change'))
       }

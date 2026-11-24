@@ -12,6 +12,7 @@
 
 import type { QuizQuestion, TestPayload } from './stream.ts'
 import { authFetch } from './auth-fetch.ts'
+import { newRequestId } from '../lib/offline.ts'
 
 export interface Account { id: number; username: string; name: string; is_admin?: boolean }
 export class ApiError extends Error { constructor(message: string, public status: number) { super(message) } }
@@ -1058,7 +1059,8 @@ export const api = {
      * Oraliq SM-2 bo'yicha hisoblanadi (`crud.schedule_next_review`).
      */
     reviewVocabulary: (cardId: number, quality: number) =>
-      post<VocabularyCard>(`/api/progress/vocabulary/${cardId}/review`, { quality }),
+      // `review_id` makes a replay from the offline queue (lib/offline.ts) count once.
+      post<VocabularyCard>(`/api/progress/vocabulary/${cardId}/review`, { quality, review_id: newRequestId() }),
 
     /* --- Reja --- */
 

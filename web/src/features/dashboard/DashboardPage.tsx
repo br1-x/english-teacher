@@ -11,6 +11,9 @@ import { DailyChestCard } from '../economy/DailyChest.tsx'
 import { PairStreakCard } from '../economy/PairStreak.tsx'
 import { MySelfiBubble } from '../economy/MySelfi.tsx'
 import { ExamCountdown } from './ExamCountdown.tsx'
+import { DailyPlanCard } from './DailyPlanCard.tsx'
+import { WeeklyGoalCard } from './WeeklyGoalCard.tsx'
+import { BandPredictionCard } from '../progress/BandPredictionCard.tsx'
 import '../shared/play.css'
 import { LeagueCard, QuestsCard, XpBar, useProgressRefresh } from '../gamification/widgets.tsx'
 
@@ -106,8 +109,15 @@ export function DashboardPage() {
         <span>{data.days_until_exam === null ? 'Oʼz surʼatingizda' : data.days_until_exam <= 0 ? 'Maqsad muddati yakunlangan' : data.days_until_exam === 1 ? 'Maqsad sanasi bugun' : `Maqsadgacha ${data.days_until_exam - 1} kun`}</span>
       </div>
     </section>
-    <ExamCountdown summary={data} dailyMinutes={act?.daily_goal_minutes || 60} onChanged={() => { summary.reload(); plan.reload() }} />
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+      <DailyPlanCard />
+      <ExamCountdown summary={data} dailyMinutes={act?.daily_goal_minutes || 60} onChanged={() => { summary.reload(); plan.reload() }} />
+    </div>
     <TodayGoal state={activity.state} nextPath={data.vocabulary_due_today > 0 ? '/vocabulary?tab=review' : startPath} />
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+      <WeeklyGoalCard />
+      {data.goal_type !== 'english' && <BandPredictionCard />}
+    </div>
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
       <DailyChestCard />
       <PairStreakCard />

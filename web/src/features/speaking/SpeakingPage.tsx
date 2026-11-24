@@ -6,57 +6,12 @@ import { Mascot, MascotBubble, type MascotMood } from '../../components/mascot/M
 import { useAsync } from '../../hooks/useAsync.ts'
 import { useHaptics } from '../../hooks/useHaptics.ts'
 import { useTts } from '../tts/useTts.ts'
+import { bandColor, clock, CRITERIA_EN, CRITERIA_NAMES, CueCard, Meter, MicButton, micBlocked, MicHelp, Preparation, SpeakButton } from './speaking-ui.tsx'
 import { attemptId } from '../gamification/MistakesPage.tsx'
 import { CRITERIA_ORDER, speakingApi, type SpeakingAttempt, type SpeakingPart, type SpeakingQuestion, type SpeakingTopic } from './speaking-api.ts'
 import { useRecorder } from './useRecorder.ts'
+import { PronunciationPanel } from './Pronunciation.tsx'
 import '../shared/play.css'
-
-const CRITERIA_NAMES: Record<string, string> = {
-  fluency_coherence: 'Ravonlik va izchillik', lexical_resource: 'Lugʼat boyligi',
-  grammatical_range_accuracy: 'Grammatika', pronunciation: 'Talaffuz',
-}
-const CRITERIA_EN: Record<string, string> = {
-  fluency_coherence: 'Fluency & Coherence', lexical_resource: 'Lexical Resource',
-  grammatical_range_accuracy: 'Grammar Range & Accuracy', pronunciation: 'Pronunciation',
-}
-
-function clock(seconds: number) {
-  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
-}
-
-function bandColor(band: number) {
-  return band >= 7 ? '#58cc02' : band >= 5.5 ? '#ffc800' : '#ff9600'
-}
-
-function SpeakButton({ text, id, tts, label = 'Tinglash' }: { text: string; id: string; tts: ReturnType<typeof useTts>; label?: string }) {
-  const speaking = tts.speakingKey === id
-  const loading = tts.loadingKey === id
-  return <button type="button" onClick={() => void tts.speak(text, id)} aria-label={speaking ? 'Toʼxtatish' : label}
-    className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border-2 border-line/15 px-3 py-1.5 text-xs font-black text-mist-100 transition hover:border-brand-400">
-    <span aria-hidden="true">{loading ? '⏳' : speaking ? '⏹️' : '🔊'}</span>{speaking ? 'Toʼxtatish' : label}
-  </button>
-}
-
-/** Live input meter: bars follow the microphone level while recording. */
-function Meter({ level, active }: { level: number; active: boolean }) {
-  return <div className="flex h-10 items-center justify-center gap-1" aria-hidden="true">
-    {[0.5, 0.8, 1, 0.7, 0.9, 0.6, 1, 0.75, 0.55].map((weight, index) => <span key={index}
-      className="w-1.5 rounded-full bg-danger-400 transition-[height] duration-100"
-      style={{ height: `${active ? Math.max(12, Math.min(100, level * 100 * weight + 12 * (index % 3))) : 12}%`, opacity: active ? 1 : 0.35 }} />)}
-  </div>
-}
-
-function MicHelp({ status, onRetry }: { status: string; onRetry: () => void }) {
-  const text = status === 'denied'
-    ? 'Mikrofonga ruxsat berilmadi. Brauzer manzil qatoridagi 🔒 belgisini yoki telefon sozlamalari → Ilovalar → SelfENG → Ruxsatlar → Mikrofon boʼlimini oching va ruxsat bering.'
-    : status === 'no-mic' ? 'Mikrofon topilmadi. Quloqchin yoki mikrofonni ulab, qayta urinib koʼring.'
-      : status === 'unsupported' ? 'Bu brauzer ovoz yozishni qoʼllab-quvvatlamaydi. Chrome yoki SelfENG ilovasidan foydalaning.'
-        : 'Mikrofonni ishga tushirib boʼlmadi. Boshqa ilova mikrofonni band qilmaganini tekshiring.'
-  return <div role="alert" className="space-y-3 rounded-2xl border-2 border-warn-400/30 bg-warn-500/10 p-4 text-left">
-    <MascotBubble mood="confused" size={56}><span className="font-bold">{text}</span></MascotBubble>
-    {status !== 'unsupported' && <button type="button" className="play-btn w-full" data-tone="ghost" onClick={onRetry}>Qayta urinish</button>}
-  </div>
-}
 
 function Result({ attempt, tts, onNext, onRetry, onPart3 }: { attempt: SpeakingAttempt; tts: ReturnType<typeof useTts>; onNext: () => void; onRetry?: () => void; onPart3?: () => void }) {
   const feedback = attempt.feedback
@@ -97,6 +52,9 @@ function Result({ attempt, tts, onNext, onRetry, onPart3 }: { attempt: SpeakingA
       {attempt.points?.length > 0 && <ul className="flex flex-wrap gap-1.5">{attempt.points.map(point => <li key={point} className="rounded-lg bg-mist-50/6 px-2 py-0.5 text-[11px] font-bold text-mist-400">{point}</li>)}</ul>}
       <p className="text-sm leading-7 text-mist-200">“{attempt.transcript}”</p>
     </section>
+
+    {feedback?.pronunciation && <PronunciationPanel unclear={feedback.pronunciation.unclear} tips={feedback.pronunciation.tips}
+      words={feedback.pronunciation.words} source={feedback.pronunciation.source} tts={tts} idPrefix={`pron-${attempt.id}`} />}
 
     {feedback && feedback.corrections.length > 0 && <section className="play-card space-y-3 p-4">
       <p className="text-sm font-black text-mist-100">✍️ Tuzatishlar</p>
@@ -143,6 +101,12 @@ const PARTS: Record<SpeakingPart, { title: string; name: string; emoji: string; 
 }
 const PART_KEYS: SpeakingPart[] = [1, 2, 3]
 
+const SPEAKING_MODES = [
+  { to: '/practise/speaking/mock', emoji: '🎙️', label: 'Toʼliq mock', hint: 'Part 1–3, 11–14 daqiqa' },
+  { to: '/practise/speaking/shadowing', emoji: '🦜', label: 'Shadowing', hint: 'Eshiting va takrorlang' },
+  { to: '/practise/speaking/picture', emoji: '🖼️', label: 'Rasmni tasvirlash', hint: '30 soniya nutq' },
+]
+
 function asPart(value: string | null): SpeakingPart {
   return value === '2' ? 2 : value === '3' ? 3 : 1
 }
@@ -152,46 +116,6 @@ function lengthTip(part: SpeakingPart, seconds: number) {
   if (part === 2) return seconds < 60 ? 'Davom eting — kartadagi har bir savolni yoriting.' : seconds < low ? 'Yaxshi! Yana biroz tafsilot qoʼshing.' : 'Zoʼr uzunlik! Yakuniy fikr bilan tugating.'
   if (part === 3) return seconds < low ? 'Fikr + sabab + misol bilan javob bering.' : seconds <= high ? 'Zoʼr! Fikringizni yakunlang.' : 'Yetarli — yakunlang.'
   return seconds < low ? 'Javob + sabab + misol — 2–4 gap.' : seconds <= high ? 'Zoʼr uzunlik! Fikrni yakunlang.' : 'Part 1 javobi uchun yetarli — yakunlang.'
-}
-
-function CueCard({ question }: { question: SpeakingQuestion }) {
-  return <div className="rounded-2xl border-2 border-brand-400/30 bg-brand-500/8 p-5 text-left">
-    <p className="eyebrow mb-1 text-brand-300">Cue card</p>
-    <p className="text-lg font-black leading-snug text-mist-50">{question.question}</p>
-    {question.points.length > 0 && <>
-      <p className="mt-3 text-xs font-black uppercase tracking-wide text-mist-500">You should say:</p>
-      <ul className="mt-1.5 space-y-1">{question.points.map(point => <li key={point} className="flex gap-2 text-sm font-semibold text-mist-200">
-        <span aria-hidden="true" className="text-brand-300">•</span>{point}</li>)}</ul>
-    </>}
-  </div>
-}
-
-/** Part 2 preparation minute: countdown, notes, and the answer starts by itself when it ends. */
-function Preparation({ seconds, onDone, notes, setNotes }: { seconds: number; onDone: () => void; notes: string; setNotes: (value: string) => void }) {
-  const [left, setLeft] = useState(seconds)
-  const done = useRef(onDone)
-  done.current = onDone
-  useEffect(() => {
-    const started = Date.now()
-    const timer = setInterval(() => {
-      const remaining = Math.max(0, seconds - Math.floor((Date.now() - started) / 1000))
-      setLeft(remaining)
-      if (remaining === 0) { clearInterval(timer); done.current() }
-    }, 250)
-    return () => clearInterval(timer)
-  }, [seconds])
-  return <div className="play-card space-y-4 p-5 text-center">
-    <p className="eyebrow text-mist-500">Tayyorlanish vaqti</p>
-    <p className="text-5xl font-black tabular-nums text-mist-50">{clock(left)}</p>
-    <div className="mx-auto h-2 max-w-xs overflow-hidden rounded-full bg-mist-50/8" aria-hidden="true">
-      <div className="h-full rounded-full bg-brand-400 transition-[width] duration-300" style={{ width: `${(left / seconds) * 100}%` }} />
-    </div>
-    <textarea value={notes} onChange={event => setNotes(event.target.value)} rows={4} maxLength={600}
-      placeholder="Qoralama: har bir band uchun 2–3 kalit soʼz…" aria-label="Qoralama"
-      className="w-full resize-none rounded-xl border-2 border-line/15 bg-transparent p-3 text-sm font-semibold text-mist-100 outline-none focus:border-brand-400" />
-    <button type="button" className="play-btn w-full" onClick={onDone}>Tayyorman — gapirishni boshlash</button>
-    <p className="text-[11px] font-semibold text-mist-600">Vaqt tugashi bilan yozuv oʼzi boshlanadi, imtihondagidek.</p>
-  </div>
 }
 
 function TopicGrid({ items, loading, onPick }: { items: SpeakingTopic[]; loading: boolean; onPick: (topic: SpeakingTopic) => void }) {
@@ -339,7 +263,7 @@ export function SpeakingPage() {
 
       {stage === 'prep'
         ? <Preparation seconds={rules.prep} onDone={startAnswer} notes={notes} setNotes={setNotes} />
-        : ['denied', 'no-mic', 'unsupported', 'error'].includes(status)
+        : micBlocked(status)
           ? <MicHelp status={status} onRetry={() => void recorder.start()} />
           : <div className="play-card space-y-4 p-6 text-center">
             {sending ? <div role="status" className="space-y-3 py-4">
@@ -357,15 +281,7 @@ export function SpeakingPage() {
             </div> : <>
               <p className="text-3xl font-black tabular-nums text-mist-50">{clock(seconds)} <span className="text-base text-mist-600">/ {clock(rules.max)}</span></p>
               <Meter level={level} active={recordingNow} />
-              <button type="button" onClick={() => recordingNow ? recorder.stop() : void recorder.start()} disabled={status === 'requesting'}
-                aria-label={recordingNow ? 'Yozishni toʼxtatish' : 'Gapirishni boshlash'}
-                className={`relative mx-auto grid size-24 place-items-center rounded-full text-4xl text-white transition active:translate-y-1 disabled:opacity-60 ${recordingNow ? 'bg-danger-500 shadow-[0_6px_0_#a43030]' : 'bg-brand-500 shadow-[0_6px_0_var(--color-brand-700)]'}`}>
-                {recordingNow && <span className="absolute inset-0 animate-ping rounded-full bg-danger-500/40" aria-hidden="true" />}
-                {recordingNow
-                  ? <span aria-hidden="true" className="relative size-8 rounded-md bg-white" />
-                  : <svg viewBox="0 0 24 24" className="relative size-11" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
-                    <rect x="8.5" y="2.5" width="7" height="12" rx="3.5" fill="currentColor" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5" /></svg>}
-              </button>
+              <MicButton recording={recordingNow} disabled={status === 'requesting'} onClick={() => recordingNow ? recorder.stop() : void recorder.start()} />
               <p className="text-sm font-bold text-mist-400">
                 {status === 'requesting' ? 'Mikrofonga ruxsat soʼralmoqda…' : recordingNow ? lengthTip(question.part, seconds) : 'Tugmani bosing va inglizcha javob bering'}
               </p>
@@ -409,6 +325,15 @@ export function SpeakingPage() {
         </button>
       })}
     </div>
+
+    <nav aria-label="Boshqa Speaking mashqlari" className="grid grid-cols-3 gap-2">
+      {SPEAKING_MODES.map(mode => <Link key={mode.to} to={mode.to}
+        className="play-card flex flex-col items-center gap-1 p-3 text-center transition hover:-translate-y-0.5">
+        <span className="text-2xl" aria-hidden="true">{mode.emoji}</span>
+        <span className="text-xs font-black leading-tight text-mist-50">{mode.label}</span>
+        <span className="hidden text-[10px] font-bold leading-tight text-mist-500 sm:block">{mode.hint}</span>
+      </Link>)}
+    </nav>
 
     <section className="space-y-3">
       <div className="flex items-end justify-between gap-2">

@@ -27,6 +27,7 @@ import math
 from typing import Any
 
 from prompts import FEEDBACK_CLOSE, FEEDBACK_OPEN, load_json_object
+from services.writing_phrases import parse_upgrades
 
 logger = logging.getLogger(__name__)
 
@@ -99,6 +100,11 @@ FEEDBACK_OPEN_PLACEHOLDER
     {"original": "the student's wrong sentence",
      "improved": "the corrected sentence",
      "why_uz": "nima uchun shunday — o'zbekcha"}
+  ],
+  "phrase_upgrades": [
+    {"plain": "a plain phrase copied from the essay",
+     "better": "a stronger Band 7+ alternative",
+     "why_uz": "qisqa sabab — o'zbekcha"}
   ]
 }
 FEEDBACK_CLOSE_PLACEHOLDER
@@ -113,6 +119,9 @@ Rules for the assessment:
 - "comment_uz" must quote or point at something concrete in THIS essay — no
   generic advice that would fit any essay.
 - Give 2-4 "corrected_examples". Copy "original" VERBATIM from the essay.
+- Give 3-6 "phrase_upgrades": short plain phrases (1-5 words) copied VERBATIM
+  from the essay, each with a more precise academic alternative that fits the
+  same sentence grammatically when it replaces the plain phrase.
 """.strip()
 
 
@@ -344,6 +353,7 @@ def validate_feedback(data: Any) -> dict[str, Any] | None:
         "strengths_uz": _string_list(data.get("strengths_uz")),
         "improvements_uz": _string_list(data.get("improvements_uz")),
         "corrected_examples": _examples(data.get("corrected_examples")),
+        "phrase_upgrades": parse_upgrades(data.get("phrase_upgrades")),
     }
 
 

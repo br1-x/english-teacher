@@ -10,6 +10,7 @@ import { StepRail } from '../../components/LearningUI.tsx'
 import { FlipCard } from '../../components/ui/flip-card.tsx'
 import { MascotBubble } from '../../components/mascot/Mascot.tsx'
 import { celebrate } from '../../components/feedback.tsx'
+import { useOnline } from '../../components/ConnectivityBanner.tsx'
 import '../shared/play.css'
 
 type Stage = 'recall' | 'sentence' | 'reinforce'
@@ -32,6 +33,9 @@ export function ReviewSession({ cards, onFinished }: { cards: VocabularyCard[]; 
   const [recalledCount, setRecalledCount] = useState(0)
   const tts = useTts()
   const card = cards[index]
+  // Offline the AI sentence check cannot run, so a word typed correctly from memory is trusted.
+  const online = useOnline()
+  const trusted = Boolean(recalled && (feedback?.correct || !online))
 
   function resetCard() {
     setStage('recall'); setTyped(''); setRecalled(null); setSentence(''); setFeedback(null); setError(null)
@@ -59,7 +63,7 @@ export function ReviewSession({ cards, onFinished }: { cards: VocabularyCard[]; 
   async function grade(requested: number) {
     if (!card || busy) return
     // Eslay olmagan so'z ertaga qaytsin; yordam bilan topilgan javob yodlangan sanalmasin.
-    const quality = recalled && feedback?.correct ? requested : Math.min(2, requested)
+    const quality = trusted ? requested : Math.min(2, requested)
     setBusy(true); setError(null)
     try {
       const updated = await api.progress.reviewVocabulary(card.id, quality)
@@ -136,7 +140,7 @@ export function ReviewSession({ cards, onFinished }: { cards: VocabularyCard[]; 
             </div>
           }
         />
-        <div className="space-y-3 border-t border-line/10 pt-5"><p className="text-sm text-mist-400">{recalled && feedback?.correct ? 'Qanchalik oson esladingiz?' : 'Bu so‘zni ertaga yana mashq qilamiz.'}</p><div className="flex flex-wrap gap-2">{(recalled && feedback?.correct ? [{ q: 3, label: '😅 Qiyin', tone: 'ghost' }, { q: 4, label: '🙂 Esladim', tone: 'brand' }, { q: 5, label: '😎 Oson', tone: undefined }] : [{ q: 1, label: 'Keyingi soʼz', tone: undefined }]).map(option => <button key={option.q} type="button" className="play-btn flex-1" data-tone={option.tone} disabled={busy} onClick={() => void grade(option.q)}>{option.label}</button>)}</div></div>
+        <div className="space-y-3 border-t border-line/10 pt-5"><p className="text-sm text-mist-400">{trusted ? 'Qanchalik oson esladingiz?' : 'Bu so‘zni ertaga yana mashq qilamiz.'}</p><div className="flex flex-wrap gap-2">{(trusted ? [{ q: 3, label: '😅 Qiyin', tone: 'ghost' }, { q: 4, label: '🙂 Esladim', tone: 'brand' }, { q: 5, label: '😎 Oson', tone: undefined }] : [{ q: 1, label: 'Keyingi soʼz', tone: undefined }]).map(option => <button key={option.q} type="button" className="play-btn flex-1" data-tone={option.tone} disabled={busy} onClick={() => void grade(option.q)}>{option.label}</button>)}</div></div>
       </>}
       {(error || tts.error) && <p role="alert" className="rounded-xl bg-danger-500/10 p-3 text-sm text-danger-400">{error || tts.error}</p>}
     </div>

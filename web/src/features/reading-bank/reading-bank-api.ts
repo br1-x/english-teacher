@@ -38,7 +38,7 @@ export interface ReadingResult {
 /** Question number -> text/letter; a shared tick list ('11_12_13') -> the chosen letters. */
 export type Answers = Record<string, string | string[]>
 
-async function json<T>(response: Response): Promise<T> {
+export async function json<T>(response: Response): Promise<T> {
   if (!response.ok) {
     let message = `${response.status} ${response.statusText}`
     try {
@@ -50,16 +50,17 @@ async function json<T>(response: Response): Promise<T> {
   return await response.json() as T
 }
 
-const get = <T,>(path: string) => authFetch(path, { headers: { Accept: 'application/json' } }).then(r => json<T>(r))
+export const get = <T,>(path: string) => authFetch(path, { headers: { Accept: 'application/json' } }).then(r => json<T>(r))
+export const post = <T,>(path: string, body?: unknown) => authFetch(path, {
+  method: 'POST',
+  headers: body === undefined ? { Accept: 'application/json' } : { Accept: 'application/json', 'Content-Type': 'application/json' },
+  body: body === undefined ? undefined : JSON.stringify(body),
+}).then(r => json<T>(r))
 
 export const readingBankApi = {
   list: () => get<{ source: { name: string; url: string } | null; tests: ReadingTestSummary[] }>('/api/reading-bank'),
   test: (id: string) => get<ReadingTest>(`/api/reading-bank/${encodeURIComponent(id)}`),
   attempt: (id: number) => get<ReadingResult>(`/api/reading-bank/attempts/${id}`),
   submit: (id: string, attempt: string, answers: Answers, durationSeconds: number) =>
-    authFetch(`/api/reading-bank/${encodeURIComponent(id)}/submit`, {
-      method: 'POST',
-      headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
-      body: JSON.stringify({ attempt, answers, duration_seconds: durationSeconds }),
-    }).then(r => json<ReadingResult>(r)),
+    post<ReadingResult>(`/api/reading-bank/${encodeURIComponent(id)}/submit`, { attempt, answers, duration_seconds: durationSeconds }),
 }

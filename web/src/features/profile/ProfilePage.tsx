@@ -4,9 +4,8 @@ import { useNavigate, Link } from 'react-router-dom'
 import { api, type Difficulty } from '../../api/client.ts'
 import { ErrorBox, Skeleton } from '../../components/ui.tsx'
 import { useAsync } from '../../hooks/useAsync.ts'
-import { useTheme } from '../../hooks/useTheme.ts'
 import {
-  IconLogOut, IconSun, IconMoon,
+  IconLogOut,
   IconEdit, IconGoal, IconArrowRight, IconChart,
 } from '../../components/icons.tsx'
 import { IconTelegram } from '../../components/icons-brand.tsx'
@@ -21,8 +20,9 @@ import { AchievementsSection } from './AchievementsSection.tsx'
 import { WardrobeCard } from '../economy/WardrobeCard.tsx'
 import { PairStreakCard } from '../economy/PairStreak.tsx'
 import { NotificationSettings } from './NotificationSettings.tsx'
+import { ReaderSettingsCard } from '../settings/ReaderSettingsCard.tsx'
+import { SmartReminderSettings } from '../notifications/SmartReminderSettings.tsx'
 import { BotReminderSetting, InviteFriendCard } from './BotGrowth.tsx'
-import { useHaptics } from '../../hooks/useHaptics.ts'
 import { XpBar, useProgressRefresh } from '../gamification/widgets.tsx'
 import { ShareButton } from '../share/ShareButton.tsx'
 import '../shared/play.css'
@@ -112,8 +112,6 @@ const SKILL_LABELS: Record<string, string> = {
 
 export function ProfilePage() {
   const navigate = useNavigate()
-  const haptics = useHaptics()
-  const { theme, toggleTheme } = useTheme()
   const [editing, setEditing] = useState(false)
   const [testing, setTesting] = useState(false)
   const [loggingOut, setLoggingOut] = useState(false)
@@ -287,13 +285,9 @@ export function ProfilePage() {
       <div className="space-y-2">
         <p className="px-1 text-xs font-medium uppercase tracking-wider text-mist-600">Sozlamalar</p>
         <NotificationSettings />
+        <SmartReminderSettings />
         <BotReminderSetting />
-        <button type="button" onClick={() => { haptics.tap(); toggleTheme() }}
-          className="flex w-full items-center gap-3 rounded-2xl border border-line/10 bg-ink-900 px-5 py-4 text-left text-sm font-medium text-mist-100 transition hover:bg-mist-50/4">
-          {theme === 'light' ? <IconMoon className="size-5 shrink-0 text-mist-500" /> : <IconSun className="size-5 shrink-0 text-mist-500" />}
-          <span className="flex-1">Mavzu</span>
-          <span className="rounded-full border border-line/15 px-2.5 py-0.5 text-xs text-mist-400">{theme === 'light' ? 'Yorugʼ' : 'Qorongʼi'}</span>
-        </button>
+        <ReaderSettingsCard />
         <Row icon={IconEdit} label="Maqsad va muddatni oʼzgartirish" onClick={() => setEditing(true)} />
         <Row icon={IconChart} label="Diagnostika" hint="Darajangizni qayta aniqlash" onClick={() => setTesting(true)} />
         <ExternalLink href={TELEGRAM_CHANNEL_URL}
@@ -302,6 +296,11 @@ export function ProfilePage() {
           <span className="min-w-0 flex-1">Telegram kanalimiz<span className="mt-0.5 block text-xs font-normal text-mist-500">IELTS maslahatlari va yangiliklar</span></span>
           <IconArrowRight className="size-4 text-mist-600" />
         </ExternalLink>
+        <Link to="/profile/year" className="flex w-full items-center gap-3 rounded-2xl border border-violet-400/20 bg-violet-500/8 px-5 py-4 text-sm font-medium text-mist-100 transition hover:bg-violet-500/12">
+          <span aria-hidden="true" className="grid size-5 shrink-0 place-items-center text-base">🎉</span>
+          <span className="min-w-0 flex-1">{new Date().getFullYear()} yilingiz<span className="mt-0.5 block text-xs font-normal text-mist-500">Soʼzlar, darslar, testlar va eng yaxshi bandlar — ulashish kartasi bilan</span></span>
+          <IconArrowRight className="size-4 text-mist-600" />
+        </Link>
         <Link to="/profile/certificates" className="flex w-full items-center gap-3 rounded-2xl border border-amber-400/20 bg-amber-400/8 px-5 py-4 text-sm font-medium text-mist-100 transition hover:bg-amber-400/12">
           <span aria-hidden="true" className="grid size-5 shrink-0 place-items-center text-base">🎓</span>
           <span className="min-w-0 flex-1">Sertifikatlarim<span className="mt-0.5 block text-xs font-normal text-mist-500">Har yangi daraja uchun ulashsa boʼladigan sertifikat</span></span>

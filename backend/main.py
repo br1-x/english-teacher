@@ -41,6 +41,8 @@ from config import settings
 from database import SessionLocal, dispose_db, init_db
 from routers import ai as ai_router
 from routers import reading_bank as reading_bank_router
+from routers import reading_extras as reading_extras_router
+from routers import word_games as word_games_router
 from routers import coach as coach_router
 from routers import content as content_router
 from routers import onboarding as onboarding_router
@@ -56,7 +58,11 @@ from routers import mock as mock_router
 from routers import economy as economy_router
 from routers import bot as bot_router
 from routers import speaking as speaking_router
+from routers import speaking_mock as speaking_mock_router
+from routers import speaking_practice as speaking_practice_router
+from routers import writing_extras as writing_extras_router
 from routers import picture_game as picture_game_router
+from routers import insights as insights_router
 from deps import get_current_user
 from fastapi import Depends
 from services import stt
@@ -311,8 +317,14 @@ app.include_router(mock_router.router, dependencies=[Depends(get_current_user)])
 app.include_router(economy_router.router, dependencies=[Depends(get_current_user)])
 app.include_router(bot_router.router, dependencies=[Depends(get_current_user)])
 app.include_router(speaking_router.router, dependencies=[Depends(get_current_user)])
+app.include_router(speaking_mock_router.router, dependencies=[Depends(get_current_user)])
+app.include_router(speaking_practice_router.router, dependencies=[Depends(get_current_user)])
+app.include_router(writing_extras_router.router, dependencies=[Depends(get_current_user)])
 app.include_router(picture_game_router.router, dependencies=[Depends(get_current_user)])
 app.include_router(reading_bank_router.router, dependencies=[Depends(get_current_user)])
+app.include_router(reading_extras_router.router, dependencies=[Depends(get_current_user)])
+app.include_router(word_games_router.router, dependencies=[Depends(get_current_user)])
+app.include_router(insights_router.router, dependencies=[Depends(get_current_user)])
 
 
 # =============================================================================

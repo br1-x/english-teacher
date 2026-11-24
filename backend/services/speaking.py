@@ -314,7 +314,8 @@ SAMPLE_LENGTH: dict[int, str] = {1: "3-4 sentences", 2: "about 200-250 words, co
 
 def build_feedback_prompt(*, question: str, transcript: str, signals: dict[str, Any],
                           target_band: float | None, part: int = 1,
-                          points: list[str] | None = None) -> tuple[str, str]:
+                          points: list[str] | None = None,
+                          unclear: list[str] | None = None) -> tuple[str, str]:
     target = f"\nLearner's target band: {target_band:g}" if target_band else ""
     confidence = signals.get("confidence")
     card = ""
@@ -329,7 +330,7 @@ Automatic transcript of the learner's answer:
 >>>
 
 Duration: {signals['duration']} seconds · {signals['words']} words · {signals['words_per_minute']} words per minute
-Speech recogniser confidence (0-1): {confidence if confidence is not None else 'unknown'}{target}
+Speech recogniser confidence (0-1): {confidence if confidence is not None else 'unknown'}{target}{unclear_line(unclear)}
 
 {PART_GUIDE[part]}
 
@@ -345,12 +346,33 @@ Return ONLY a JSON object:
   "summary_uz": "2-3 sentences: what worked and the main thing to improve",
   "corrections": [{{"original": "learner's words, verbatim", "improved": "corrected phrase", "why_uz": "..."}}],
   "sample_answer": "a natural Band {_sample_band(target_band):g} answer to the same question, {SAMPLE_LENGTH[part]}, keeping the learner's ideas",
-  "useful_phrases": ["short English phrase", "..."]
+  "useful_phrases": ["short English phrase", "..."]{TIPS_FIELD if unclear else ""}
 }}
 Rules: bands from 1.0 to 9.0 in half-band steps; overall_band is the average rounded to the
 nearest half band (.25 and .75 round up). Give 1-4 corrections copied from the transcript (none
 if the answer is already correct). Give 2-4 useful_phrases for this topic."""
     return FEEDBACK_SYSTEM, user
+
+TIPS_FIELD = """,
+  "pronunciation_tips": [{"word": "one of the unclear words", "ipa": "/British IPA/", "tip_uz": "how to say it, in Uzbek"}]"""
+
+
+def unclear_line(unclear: list[str] | None) -> str:
+    """Prompt line naming the words the recogniser heard least clearly (pronunciation hints)."""
+    if not unclear:
+        return ""
+    return ("\nWords the recogniser heard least clearly (possible pronunciation problems): "
+            + ", ".join(unclear) + "\nGive a pronunciation tip for each of these words.")
+
+
+def pronunciation_tips(value: Any) -> list[dict[str, str]]:
+    tips = []
+    for item in value if isinstance(value, list) else []:
+        if isinstance(item, dict) and str(item.get("word") or "").strip():
+            tips.append({"word": str(item["word"]).strip(), "ipa": str(item.get("ipa") or "").strip()[:60],
+                         "tip_uz": str(item.get("tip_uz") or "").strip()[:300]})
+    return tips[:8]
+
 
 def _sample_band(target_band: float | None) -> float:
     return max(6.5, min(8.0, float(target_band or 7.0)))
@@ -393,6 +415,7 @@ def validate_feedback(data: Any) -> dict[str, Any] | None:
         "corrections": corrections[:4],
         "sample_answer": str(data.get("sample_answer") or "").strip(),
         "useful_phrases": _strings(data.get("useful_phrases"), 4),
+        "pronunciation_tips": pronunciation_tips(data.get("pronunciation_tips")),
     }
 
 
