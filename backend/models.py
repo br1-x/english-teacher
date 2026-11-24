@@ -780,6 +780,11 @@ class WritingSubmission(Base):
     band_lr: Mapped[float | None] = mapped_column(Float, nullable=True)
     band_gra: Mapped[float | None] = mapped_column(Float, nullable=True)
 
+    # AI-corrected version of this answer (migration 0023): kept so the history
+    # timeline shows the before/after diff on every device without a new AI call.
+    improved_body: Mapped[str | None] = mapped_column(Text, nullable=True)
+    improved_changes: Mapped[list[dict[str, Any]] | None] = mapped_column(JSON, nullable=True)
+
     created_at: Mapped[dt.datetime] = mapped_column(
         DateTime, server_default=func.now(), nullable=False, index=True
     )
@@ -788,6 +793,33 @@ class WritingSubmission(Base):
 
     def __repr__(self) -> str:
         return f"<WritingSubmission {self.task_type} {self.word_count}w>"
+
+
+class SpeakingAttempt(Base):
+    """One recorded IELTS Speaking Part 1 answer, its transcript and the AI band estimate (migration 0023)."""
+
+    __tablename__ = "speaking_attempts"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    # Client idempotency key: a retried upload returns the stored result instead of a second AI call.
+    session: Mapped[str] = mapped_column(String(64))
+    question_id: Mapped[str] = mapped_column(String(32))
+    topic: Mapped[str] = mapped_column(String(64), default="")
+    question: Mapped[str] = mapped_column(Text)
+    transcript: Mapped[str] = mapped_column(Text, default="")
+    duration_seconds: Mapped[float] = mapped_column(Float, default=0.0)
+    band_fluency: Mapped[float | None] = mapped_column(Float, nullable=True)
+    band_lexical: Mapped[float | None] = mapped_column(Float, nullable=True)
+    band_grammar: Mapped[float | None] = mapped_column(Float, nullable=True)
+    band_pronunciation: Mapped[float | None] = mapped_column(Float, nullable=True)
+    overall_band: Mapped[float | None] = mapped_column(Float, nullable=True)
+    # Comments, corrections and the better sample answer (services/speaking.validate_feedback).
+    feedback: Mapped[dict[str, Any] | None] = mapped_column(JSON, nullable=True)
+    created_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now(), nullable=False)
+    __table_args__ = (
+        UniqueConstraint("user_id", "session", name="uq_speaking_session"),
+        Index("ix_speaking_attempts_user_created", "user_id", "created_at"),
+    )
 
 
 class AuthSession(Base):

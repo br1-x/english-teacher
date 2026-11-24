@@ -55,6 +55,7 @@ from schemas import (
     WritingTaskResponse,
 )
 from services import writing
+from services.ai_rate_limit import throttle_ai
 from services.ollama_client import OllamaError, ollama
 
 logger = logging.getLogger(__name__)
@@ -273,6 +274,7 @@ async def writing_submissions(
             word_count=row.word_count,
             band_estimate=row.band_estimate,
             criteria=_criteria_or_none(row),
+            has_improved=bool(row.improved_body),
             created_at=str(row.created_at),
         )
         for row in rows
@@ -316,8 +318,15 @@ async def writing_submission(
         feedback_uz=row.feedback_uz,
         criteria=criteria if any(v is not None for v in criteria.values()) else None,
         criteria_labels=writing.criteria_labels(),
+        improved=_stored_improved(row),
         created_at=str(row.created_at),
     )
+
+
+def _stored_improved(row: WritingSubmission) -> WritingImproveResponse | None:
+    if not row.improved_body:
+        return None
+    return WritingImproveResponse(id=row.id, improved=row.improved_body, changes=row.improved_changes or [])
 
 
 @router.post(
@@ -327,17 +336,25 @@ async def writing_submission(
 )
 async def writing_improve(
     submission_id: int,
+    refresh: bool = False,
     user: User = Depends(get_current_user),
     session: AsyncSession = Depends(get_session),
 ) -> WritingImproveResponse:
-    """O'quvchining o'z matni bir band yuqoriroq darajada qayta yoziladi (saqlanmaydi)."""
+    """O'quvchining o'z matni bir band yuqoriroq darajada qayta yoziladi va saqlanadi (`refresh` — yangi variant)."""
     row = await get_writing_submission(session, submission_id=submission_id, user_id=user.id)
     if row is None:
         raise HTTPException(status_code=404, detail="Bunday yozma ish topilmadi.")
+    stored = _stored_improved(row)
+    if stored is not None and not refresh:
+        return stored
+    throttle_ai(getattr(user, "id", None))
     system, prompt = writing.build_improve_prompt(
         prompt=row.prompt, body=row.body, task_type=row.task_type, target_band=user.target_band,
     )
     parsed = writing.parse_improved(await _chat(system, prompt, FEEDBACK_TEMPERATURE), row.body)
     if parsed is None:
         raise HTTPException(status_code=502, detail="Yaxshilangan variant tayyorlanmadi. Qayta urinib koʻring.")
+    row.improved_body = parsed["improved"]
+    row.improved_changes = parsed["changes"]
+    await session.commit()
     return WritingImproveResponse(id=row.id, **parsed)

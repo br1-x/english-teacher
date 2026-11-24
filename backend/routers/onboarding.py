@@ -304,6 +304,9 @@ async def update_exam_date(
     ham o'quvchining haqiqiy holatiga mos bo'ladi.
     """
     weak_areas = await get_weak_areas(session, user.id)
+    # The countdown on the Today page sets the date directly: keep goal_days in step so the
+    # detailed goal plan (daily topics, word goal) is rebuilt for the remaining days too.
+    user.goal_days = horizon_days(req.exam_date)
     days = await regenerate_study_plan(
         session,
         user,

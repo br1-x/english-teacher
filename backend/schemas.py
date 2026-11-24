@@ -764,6 +764,8 @@ class WritingSubmissionOut(BaseModel):
     band_estimate: float | None = None
     # Mezon kaliti -> band; tarix grafigida mezonlar chizig'i uchun.
     criteria: dict[str, float | None] | None = None
+    # True once an AI-corrected version is stored (history timeline badge).
+    has_improved: bool = False
     created_at: str
 
 
@@ -776,7 +778,7 @@ class WritingImproveChange(BaseModel):
 
 
 class WritingImproveResponse(BaseModel):
-    """Saqlangan ishning yaxshilangan varianti (saqlanmaydi, har safar so'raladi)."""
+    """Saqlangan ishning yaxshilangan varianti (0023 dan beri bazada saqlanadi)."""
 
     id: int
     improved: str
@@ -812,6 +814,8 @@ class WritingSubmissionDetail(BaseModel):
     criteria_labels: dict[str, str] = Field(
         default_factory=dict, description="Mezon kaliti -> o'zbekcha nom."
     )
+    # Stored AI-corrected version (migration 0023); None until requested.
+    improved: WritingImproveResponse | None = None
     created_at: str
 
 
