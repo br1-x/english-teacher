@@ -7,6 +7,7 @@ Sign-up (private chat, state kept in telegram_signups so a restart loses nothing
          -> account created: login in <code>, password in a spoiler, copy buttons, link to the site.
 /reset   -> inline "Login" / "Parol" for the account linked to this Telegram user.
 /status  -> admins only (TELEGRAM_ADMIN_IDS), not shown in the command menu.
+/savol, /eslatma, /taklif and the reminder/report/channel scheduler live in services/bot_growth.py.
 
 The backend polls getUpdates in one background task (single uvicorn worker), so this is the only
 consumer of the bot token's updates.
@@ -29,6 +30,7 @@ from sqlalchemy.exc import IntegrityError
 from config import settings
 from crud import DEFAULT_SKILLS
 from models import AuthSession, SkillStat, TelegramSignup, User
+from services import bot_growth
 
 logger = logging.getLogger(__name__)
 
@@ -44,9 +46,9 @@ TRANSLIT = dict(zip("абвгдеёжзийклмнопрстуфхцчшщъы�
 
 
 class TelegramError(Exception):
-    def __init__(self, method: str, description: str, code: int | None = None):
+    def __init__(self, method: str, description: str, code: int | None = None, retry_after: int | None = None):
         super().__init__(f"{method}: {description}")
-        self.description, self.code = description, code
+        self.description, self.code, self.retry_after = description, code, retry_after
 
 
 class TelegramApi:
@@ -61,7 +63,8 @@ class TelegramApi:
         response = await self._client.post(self._base + method, json=payload)
         body = response.json()
         if not body.get("ok"):
-            raise TelegramError(method, str(body.get("description", "error")), body.get("error_code"))
+            raise TelegramError(method, str(body.get("description", "error")), body.get("error_code"),
+                                (body.get("parameters") or {}).get("retry_after"))
         return body.get("result")
 
     async def close(self) -> None:
@@ -169,6 +172,9 @@ class SignupBot:
         await self.api.call("setMyCommands", commands=[
             {"command": "start", "description": "Roʼyxatdan oʼtish"},
             {"command": "reset", "description": "Login yoki parolni oʼzgartirish"},
+            {"command": "savol", "description": "Kunlik savol (+XP)"},
+            {"command": "taklif", "description": "Doʼstni taklif qilish"},
+            {"command": "eslatma", "description": "Eslatmalarni yoqish yoki oʼchirish"},
         ])
 
     async def state(self, session, telegram_id: int) -> TelegramSignup | None:
@@ -241,7 +247,9 @@ class SignupBot:
         telegram_id, chat_id = user["id"], chat["id"]
         async with self.session_factory() as session:
             if command == "/start":
-                await self.start(session, chat_id, user)
+                await self.start(session, chat_id, user, text)
+            elif await bot_growth.handle_command(self, session, command, chat_id, telegram_id):
+                pass
             elif command == "/reset":
                 await self.reset_menu(session, chat_id, telegram_id)
             elif command in ("/cancel", "/bekor"):
@@ -255,12 +263,15 @@ class SignupBot:
     async def help(self, chat_id: int) -> None:
         await self.send(chat_id, "Men <b>SelfENG</b> botiman 👋\n\n"
                                  "/start — roʼyxatdan oʼtish\n"
-                                 "/reset — login yoki parolni oʼzgartirish")
+                                 "/reset — login yoki parolni oʼzgartirish\n"
+                                 "/savol — kunlik savol (+XP)\n"
+                                 "/taklif — doʼstni taklif qilish\n"
+                                 "/eslatma — eslatmalarni yoqish yoki oʼchirish")
 
     # ------------------------------------------------------------------ sign-up
 
-    async def start(self, session, chat_id: int, user: dict[str, Any]) -> None:
-        account = await self.linked_user(session, user["id"])
+    async def start(self, session, chat_id: int, user: dict[str, Any], text: str = "") -> None:
+        account = await bot_growth.seen(session, user["id"])
         if account:
             await self.clear_state(session, user["id"])
             await self.send(chat_id,
@@ -269,7 +280,8 @@ class SignupBot:
                             "Parolni unutgan boʼlsangiz yoki loginni oʼzgartirmoqchi boʼlsangiz — /reset",
                             inline([{"text": "🌐 Saytga kirish", "url": f"{self.site_url}/login"}]))
             return
-        await self.set_state(session, user["id"], "subscribe")
+        referral = bot_growth.parse_referral(text)
+        await self.set_state(session, user["id"], "subscribe", **({"ref": referral} if referral else {}))
         await self.send(chat_id,
                         f"Assalomu alaykum, <b>{h(user.get('first_name') or 'doʼstim')}</b>! 👋\n"
                         "<b>SelfENG</b> — ingliz tili va IELTS uchun shaxsiy repetitoringiz.\n\n"
@@ -410,6 +422,11 @@ class SignupBot:
                 await self.clear_state(session, telegram_id)
                 await self.send(chat_id, "Bu raqam yoki Telegram hisobi bilan akkaunt allaqachon bor. /start yozing.")
             return
+        try:
+            await bot_growth.attach_referral(session, account.id, data.get("ref"))
+        except Exception as exc:  # noqa: BLE001 - the account exists; a lost referral must not hide the login
+            await session.rollback()
+            logger.warning("Referral for new account failed: %s", type(exc).__name__)
         await self.send(chat_id,
                         f"🎉 <b>Tabriklaymiz, {h(name)}!</b> Siz roʼyxatdan oʼtdingiz.\n\n"
                         f"👤 Login: <code>{h(login)}</code>\n"
@@ -495,6 +512,8 @@ class SignupBot:
             step = row.step if row else None
             if data == "sub:check":
                 await self.check_subscription(session, query, chat_id, telegram_id, step)
+                return
+            if await bot_growth.handle_callback(self, session, query, chat_id, telegram_id, data):
                 return
             await self.quietly("answerCallbackQuery", callback_query_id=query.get("id"))
             if data.startswith("login:") and step == "login":
@@ -599,9 +618,10 @@ async def run_bot(token: str) -> None:
 
     # httpx logs every request URL at INFO, and Bot API URLs contain the token.
     logging.getLogger("httpx").setLevel(logging.WARNING)
-    api = TelegramApi(token)
+    api = bot_growth.ThrottledApi(TelegramApi(token))  # every send is spaced (~20 msg/s)
     bot = SignupBot(api, SessionLocal)
     offset: int | None = None
+    scheduler: asyncio.Task[None] | None = None
     try:
         while True:
             try:
@@ -613,6 +633,8 @@ async def run_bot(token: str) -> None:
                 logger.warning("Telegram bot setup failed, retrying: %s", exc)
                 await asyncio.sleep(30)
         logger.info("Telegram bot @%s polling", settings.telegram_bot_username)
+        from services.vocabulary_images import find_image
+        scheduler = asyncio.create_task(bot_growth.GrowthScheduler(api, SessionLocal, image_finder=find_image).run())
         while True:
             try:
                 updates = await api.call("getUpdates", offset=offset, timeout=50,
@@ -637,4 +659,7 @@ async def run_bot(token: str) -> None:
                 except Exception:  # noqa: BLE001
                     logger.exception("Telegram update %s failed", update.get("update_id"))
     finally:
+        if scheduler is not None:
+            scheduler.cancel()
+            await asyncio.gather(scheduler, return_exceptions=True)
         await api.close()

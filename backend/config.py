@@ -156,6 +156,19 @@ class Settings(BaseSettings):
     # Comma separated Telegram user/chat IDs allowed to use /status.
     telegram_admin_ids: str = ""
     public_site_url: str = "https://selfeng.duckdns.org"
+    # Bot growth scheduler (services/bot_growth.py); it runs only together with the bot (token set).
+    # Private messages: evening reminder (Tashkent hour) and the Sunday weekly report. Opt-out: /eslatma.
+    telegram_reminders_enabled: bool = True
+    telegram_weekly_report_enabled: bool = True
+    telegram_reminder_hour: int = 19
+    # Channel posts stay OFF unless enabled on the server (the bot must be a channel admin).
+    telegram_channel_word_enabled: bool = False
+    telegram_channel_word_hour: int = 8
+    telegram_channel_top_enabled: bool = False
+    telegram_channel_top_hour: int = 10
+    # XP both learners get once the invited friend has studied on this many distinct days.
+    referral_reward_xp: int = 100
+    referral_active_days: int = 7
 
     # ------------------------------------------------------------------ Admin
     # Vergul bilan ajratilgan email ro'yxati. Bu email bilan tizimga kirgan

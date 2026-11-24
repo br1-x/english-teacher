@@ -1003,6 +1003,46 @@ class TelegramSignup(Base):
 
 
 # =============================================================================
+#  TELEGRAM BOT GROWTH (migration 0021): reminders, weekly report, quiz, referrals, channel posts
+# =============================================================================
+
+
+class BotProfile(Base):
+    """Per-learner bot settings and send markers; a row is created lazily."""
+    __tablename__ = "bot_profiles"
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    reminders_enabled: Mapped[bool] = mapped_column(Boolean, default=True, server_default="1", nullable=False)
+    # Set when Telegram answers 403 (bot blocked / chat gone); cleared when the learner writes to the bot again.
+    blocked_at: Mapped[dt.datetime | None] = mapped_column(DateTime, nullable=True)
+    referral_code: Mapped[str] = mapped_column(String(16), unique=True, index=True)
+    referred_by: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), index=True, nullable=True)
+    referral_rewarded_at: Mapped[dt.datetime | None] = mapped_column(DateTime, nullable=True)
+    last_reminder_day: Mapped[dt.date | None] = mapped_column(Date, nullable=True)
+    last_report_week: Mapped[dt.date | None] = mapped_column(Date, nullable=True)
+    created_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now(), nullable=False)
+
+
+class BotQuiz(Base):
+    """The day's mini-quiz question sent in the bot; the answer key stays here."""
+    __tablename__ = "bot_quizzes"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    day: Mapped[dt.date] = mapped_column(Date)
+    payload: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    answered_at: Mapped[dt.datetime | None] = mapped_column(DateTime, nullable=True)
+    correct: Mapped[bool | None] = mapped_column(Boolean, nullable=True)
+    created_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now(), nullable=False)
+    __table_args__ = (UniqueConstraint("user_id", "day", name="uq_bot_quiz_day"),)
+
+
+class BotMarker(Base):
+    """A scheduled broadcast that already went out (e.g. "word:2026-11-24"), so restarts never repeat it."""
+    __tablename__ = "bot_markers"
+    key: Mapped[str] = mapped_column(String(64), primary_key=True)
+    created_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now(), nullable=False)
+
+
+# =============================================================================
 #  GAME ECONOMY — hearts, streak freezes, daily chest, Selfi outfits, pair streak (migration 0022)
 # =============================================================================
 

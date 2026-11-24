@@ -251,7 +251,7 @@ def test_status_is_hidden_and_admin_only():
     async def scenario(bot, factory):
         await bot.setup()
         commands = [c["command"] for m, p in api.calls if m == "setMyCommands" for c in p["commands"]]
-        assert commands == ["start", "reset"]
+        assert commands == ["start", "reset", "savol", "taklif", "eslatma"] and "status" not in commands
         await bot.handle(message("/status", user_id=111))
         assert "STATUS" not in api.last_text()
         await bot.handle(message("/status", user_id=999))

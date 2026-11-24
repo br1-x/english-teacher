@@ -53,6 +53,7 @@ from routers import achievements as achievements_router
 from routers import gamification as gamification_router
 from routers import mock as mock_router
 from routers import economy as economy_router
+from routers import bot as bot_router
 from routers import speaking as speaking_router
 from routers import picture_game as picture_game_router
 from deps import get_current_user
@@ -307,6 +308,7 @@ app.include_router(achievements_router.router, dependencies=[Depends(get_current
 app.include_router(gamification_router.router, dependencies=[Depends(get_current_user)])
 app.include_router(mock_router.router, dependencies=[Depends(get_current_user)])
 app.include_router(economy_router.router, dependencies=[Depends(get_current_user)])
+app.include_router(bot_router.router, dependencies=[Depends(get_current_user)])
 app.include_router(speaking_router.router, dependencies=[Depends(get_current_user)])
 app.include_router(picture_game_router.router, dependencies=[Depends(get_current_user)])
 
