@@ -10,8 +10,9 @@ const SHARE_TEXT = 'SelfENG bilan ingliz tili va IELTSga birga tayyorlanamiz! ðŸ
 /** "DoÊ¼stni taklif qilish": personal t.me/selfengapp?start=ref_ link, copy/share and the invite count. */
 export function InviteFriendCard() {
   const req = useAsync(() => api.bot.me(), [])
-  if (req.state.kind !== 'ready') return null
-  const referral = req.state.data.referral
+  // An older server (or a failed lookup) has no referral block: hide the card instead of crashing Profile.
+  const referral = req.state.kind === 'ready' ? req.state.data?.referral : undefined
+  if (!referral?.link) return null
   const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(referral.link)}&text=${encodeURIComponent(SHARE_TEXT)}`
 
   async function copy() {
