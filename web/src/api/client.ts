@@ -1272,4 +1272,30 @@ export const api = {
     analytics: () => get<Record<string, unknown>>('/api/admin/analytics'),
     stats: () => get<AdminStats>('/api/admin/stats'),
   },
+
+  /* ===========================================================================
+   *  Telegram bot: reminders and the referral link
+   * ======================================================================== */
+
+  bot: {
+    me: () => get<BotSettings>('/api/bot/me'),
+    setReminders: (enabled: boolean) => post<Omit<BotSettings, 'referral'>>('/api/bot/reminders', { enabled }),
+  },
+}
+
+export interface BotReferral {
+  code: string
+  link: string
+  invited: number
+  rewarded: number
+  reward_xp: number
+  active_days_needed: number
+}
+
+export interface BotSettings {
+  telegram_linked: boolean
+  reminders_enabled: boolean
+  reachable: boolean
+  bot_url: string
+  referral: BotReferral
 }

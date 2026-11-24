@@ -19,6 +19,7 @@ import { ActivityHeatmap } from '../../components/ui/activity-heatmap.tsx'
 import { SkillsRadar } from '../../components/ui/skills-radar.tsx'
 import { AchievementsSection } from './AchievementsSection.tsx'
 import { NotificationSettings } from './NotificationSettings.tsx'
+import { BotReminderSetting, InviteFriendCard } from './BotGrowth.tsx'
 import { useHaptics } from '../../hooks/useHaptics.ts'
 import { XpBar, useProgressRefresh } from '../gamification/widgets.tsx'
 import { ShareButton } from '../share/ShareButton.tsx'
@@ -267,6 +268,8 @@ export function ProfilePage() {
 
       {activity && <AchievementsSection achievements={activity.achievements} name={data.name} />}
 
+      <InviteFriendCard />
+
       <section className="flex items-center gap-3 rounded-2xl border border-line/10 bg-ink-900 p-5">
         <IconGoal className="size-5 shrink-0 text-brand-300" />
         <div>
@@ -278,6 +281,7 @@ export function ProfilePage() {
       <div className="space-y-2">
         <p className="px-1 text-xs font-medium uppercase tracking-wider text-mist-600">Sozlamalar</p>
         <NotificationSettings />
+        <BotReminderSetting />
         <button type="button" onClick={() => { haptics.tap(); toggleTheme() }}
           className="flex w-full items-center gap-3 rounded-2xl border border-line/10 bg-ink-900 px-5 py-4 text-left text-sm font-medium text-mist-100 transition hover:bg-mist-50/4">
           {theme === 'light' ? <IconMoon className="size-5 shrink-0 text-mist-500" /> : <IconSun className="size-5 shrink-0 text-mist-500" />}
