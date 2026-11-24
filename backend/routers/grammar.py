@@ -19,7 +19,7 @@ from services.ai_exercises import SERVABLE_TEACHING_VERSIONS, generate_exercise,
 from services.grammar_guidance import guidance_for
 from services.daily_vocabulary import user_lock
 from services.grammar_course import TOPICS, BY_ID
-from services import grammar_drills, grammar_levels, test_pool, xp
+from services import economy, grammar_drills, grammar_levels, test_pool, xp
 from services.study_clock import study_day
 from services.ollama_client import ollama, OllamaError
 from prompts import load_json_object
@@ -48,6 +48,14 @@ class PracticeRequest(BaseModel):
 class ApplyRequest(BaseModel):
     attempt_id: str = Field(max_length=40)
     sentence: str = Field(min_length=3, max_length=1000)
+
+
+async def need_heart(session, user):
+    """Hearts gate new answers in path lessons and level tests; reading rules is never gated."""
+    try:
+        await economy.require_heart(session, user.id)
+    except economy.NoHearts as exc:
+        raise HTTPException(exc.status, str(exc)) from exc
 
 
 class DrillRequest(BaseModel):
@@ -202,15 +210,20 @@ async def practice(topic_id: str, req: PracticeRequest, user: User = Depends(get
         record = records.setdefault(key, {'passed': False, 'responses': {}})
         feedback = record['responses'].get(req.answer)
         if feedback is None:
+            if req.stage == 'guided':
+                await need_heart(session, user)
             correct = check_answer(question['kind'], req.answer, question['answer'])
+            if req.stage == 'guided' and not correct:
+                await economy.lose_heart(session, user.id)
             feedback = dict(correct=correct, given=req.answer, answer=question['answer'],
                             explanation_uz=question['explanation_uz'])
             record['responses'][req.answer] = feedback
             record['passed'] = record['passed'] or correct
         record['latest'] = feedback
         attempt.payload = payload
+        hearts = await economy.hearts_state(session, user.id, compact=True)
         await session.commit()
-        return {**feedback, 'progress': practice_progress(payload)}
+        return {**feedback, 'progress': practice_progress(payload), 'hearts': hearts}
 
 
 @router.post('/{topic_id}/drill')
@@ -232,13 +245,17 @@ async def drill(topic_id: str, req: DrillRequest, user: User = Depends(get_curre
         key = grammar_drills.normalize(given) if item['kind'] != 'choose' else given
         feedback = record['responses'].get(key)
         if feedback is None:
+            await need_heart(session, user)
             feedback = grammar_drills.grade(item, given)
             record['responses'][key] = feedback
             record['passed'] = record['passed'] or feedback['correct']
+            if not feedback['correct']:
+                await economy.lose_heart(session, user.id)
         record['latest'] = feedback
         attempt.payload = payload
+        hearts = await economy.hearts_state(session, user.id, compact=True)
         await session.commit()
-        return {**feedback, 'progress': practice_progress(payload)}
+        return {**feedback, 'progress': practice_progress(payload), 'hearts': hearts}
 
 
 def sentence_issues(raw, sentence: str) -> list[dict]:
@@ -447,6 +464,7 @@ class LevelTestSubmit(BaseModel):
 async def level_test(req: LevelTestRequest, user: User = Depends(get_current_user),
                      session: AsyncSession = Depends(get_session)):
     async with user_lock(user.id):
+        await need_heart(session, user)
         unlocked = await grammar_levels.unlocked_level(session, user)
         start, target = grammar_levels.level_index(unlocked), grammar_levels.level_index(req.target_level)
         if target <= start:
@@ -470,6 +488,48 @@ async def level_test(req: LevelTestRequest, user: User = Depends(get_current_use
                     pass_percent=grammar_levels.PASS_PERCENT)
 
 
+class LevelTestCheck(BaseModel):
+    question_id: int = Field(ge=1, le=100)
+    answer: str = Field(min_length=1, max_length=400)
+
+
+@router.post("/level-test/{attempt_id}/check", summary="Daraja testi: bitta javobni tekshirish (Boss jangi)")
+async def level_test_check(attempt_id: str, req: LevelTestCheck, user: User = Depends(get_current_user),
+                           session: AsyncSession = Depends(get_session)):
+    """Grades one answer as it is given, so the Boss can lose health. The first answer to a
+    question is final (retries return it and never cost a second heart); submit uses it."""
+    async with user_lock(user.id):
+        attempt = await session.scalar(select(LearningAttempt).where(
+            LearningAttempt.id == attempt_id, LearningAttempt.user_id == user.id,
+            LearningAttempt.kind == grammar_levels.ATTEMPT_KIND))
+        if not attempt:
+            raise HTTPException(404, "Test topilmadi.")
+        if attempt.result:
+            raise HTTPException(409, "Test allaqachon yakunlangan.")
+        payload = deepcopy(attempt.payload)
+        question = next((q for q in payload["questions"] if q["id"] == req.question_id), None)
+        if question is None:
+            raise HTTPException(404, "Savol topilmadi.")
+        if question.get("options") and req.answer not in question["options"]:
+            raise HTTPException(422, "Savol variantlaridan birini tanlang.")
+        checked = payload.setdefault("checked", {})
+        record = checked.get(str(question["id"]))
+        if record is None:
+            await need_heart(session, user)
+            correct = check_answer(question.get("kind", "multiple_choice"), req.answer, question["answer"])
+            record = dict(given=req.answer, correct=correct)
+            checked[str(question["id"])] = record
+            if not correct:
+                await economy.lose_heart(session, user.id)
+            attempt.payload = payload
+        hearts = await economy.hearts_state(session, user.id, compact=True)
+        await session.commit()
+        return dict(question_id=question["id"], given=record["given"], correct=record["correct"],
+                    answer=question["answer"], explanation_uz=question.get("explanation_uz", ""),
+                    checked=len(checked), correct_count=sum(item["correct"] for item in checked.values()),
+                    total=len(payload["questions"]), hearts=hearts)
+
+
 @router.post("/level-test/{attempt_id}/submit", summary="Daraja testini yuborish")
 async def level_test_submit(attempt_id: str, req: LevelTestSubmit, user: User = Depends(get_current_user),
                             session: AsyncSession = Depends(get_session)):
@@ -482,9 +542,11 @@ async def level_test_submit(attempt_id: str, req: LevelTestSubmit, user: User = 
         if attempt.result:
             return attempt.result
         questions = attempt.payload["questions"]
+        # Answers already checked one by one (Boss duel) are final.
+        answers = {**req.answers, **{key: item["given"] for key, item in attempt.payload.get("checked", {}).items()}}
         details = [dict(id=q["id"], prompt=q["prompt"], options=q.get("options", []), answer=q["answer"],
-                        given=req.answers.get(str(q["id"]), ""),
-                        correct=check_answer(q.get("kind", "multiple_choice"), req.answers.get(str(q["id"]), ""), q["answer"]))
+                        given=answers.get(str(q["id"]), ""),
+                        correct=check_answer(q.get("kind", "multiple_choice"), answers.get(str(q["id"]), ""), q["answer"]))
                    for q in questions]
         correct = sum(d["correct"] for d in details)
         total = len(questions)

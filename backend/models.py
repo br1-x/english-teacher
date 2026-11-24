@@ -1000,3 +1000,84 @@ class TelegramSignup(Base):
     step: Mapped[str] = mapped_column(String(24))
     data: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
     updated_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now(), onupdate=func.now(), nullable=False)
+
+
+# =============================================================================
+#  GAME ECONOMY — hearts, streak freezes, daily chest, Selfi outfits, pair streak (migration 0022)
+# =============================================================================
+
+
+class LearnerWallet(Base):
+    """Per-learner game state that is not derived from learning evidence.
+
+    `hearts` is the stored count at `hearts_at`; one heart regenerates every few hours from
+    that moment (services/economy.py computes the live value). `coins` are outfit coins won in
+    the daily chest. Spendable XP is NOT stored here: it is earned XP minus the `xp_spends` ledger.
+    """
+    __tablename__ = "learner_wallets"
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    hearts: Mapped[int] = mapped_column(Integer, default=5)
+    hearts_at: Mapped[dt.datetime | None] = mapped_column(DateTime, nullable=True)
+    coins: Mapped[int] = mapped_column(Integer, default=0)
+    outfit: Mapped[str | None] = mapped_column(String(24), nullable=True)
+    updated_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now(), onupdate=func.now(), nullable=False)
+
+
+class XpSpend(Base):
+    """Ledger of XP spent in the shop. League and level XP keep summing `xp_events` only."""
+    __tablename__ = "xp_spends"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    kind: Mapped[str] = mapped_column(String(16))
+    item: Mapped[str] = mapped_column(String(24))
+    ref: Mapped[str] = mapped_column(String(64))
+    amount: Mapped[int] = mapped_column(Integer)
+    created_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now(), nullable=False)
+    __table_args__ = (UniqueConstraint("user_id", "ref", name="uq_xp_spend_ref"),)
+
+
+class LearnerOutfit(Base):
+    """A Selfi outfit the learner owns (bought with XP or an outfit coin)."""
+    __tablename__ = "learner_outfits"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    outfit: Mapped[str] = mapped_column(String(24))
+    paid_with: Mapped[str] = mapped_column(String(8))
+    created_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now(), nullable=False)
+    __table_args__ = (UniqueConstraint("user_id", "outfit", name="uq_learner_outfit"),)
+
+
+class StreakFreeze(Base):
+    """An owned streak freeze; `used_day` is the missed study day it covered (NULL while held)."""
+    __tablename__ = "streak_freezes"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    source: Mapped[str] = mapped_column(String(8))
+    acquired_day: Mapped[dt.date] = mapped_column(Date)
+    used_day: Mapped[dt.date | None] = mapped_column(Date, nullable=True)
+    created_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now(), nullable=False)
+    __table_args__ = (UniqueConstraint("user_id", "used_day", name="uq_streak_freeze_day"),)
+
+
+class DailyChest(Base):
+    """Today's chest: one row per learner and study day; the reward is decided once on the server."""
+    __tablename__ = "daily_chests"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    day: Mapped[dt.date] = mapped_column(Date)
+    reward: Mapped[str] = mapped_column(String(8))
+    amount: Mapped[int] = mapped_column(Integer)
+    created_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now(), nullable=False)
+    __table_args__ = (UniqueConstraint("user_id", "day", name="uq_daily_chest_day"),)
+
+
+class PairStreak(Base):
+    """Two learners sharing a streak: it grows only on days both studied (status pending/active/declined/ended)."""
+    __tablename__ = "pair_streaks"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    inviter_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    invitee_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    status: Mapped[str] = mapped_column(String(10), default="pending")
+    created_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now(), nullable=False)
+    accepted_day: Mapped[dt.date | None] = mapped_column(Date, nullable=True)
+    ended_at: Mapped[dt.datetime | None] = mapped_column(DateTime, nullable=True)

@@ -59,9 +59,15 @@ def frozen_days(active: set[dt.date], today: dt.date) -> set[dt.date]:
     return frozen
 
 
-def _streaks(active: set[dt.date], today: dt.date, freezes: bool = True) -> tuple[int, int]:
-    """Streaks count active days; frozen days keep a streak alive without adding to it."""
-    covered = active | (frozen_days(active, today) if freezes else set())
+def _streaks(active: set[dt.date], today: dt.date, freezes: bool = True,
+             owned: frozenset[dt.date] | set[dt.date] = frozenset()) -> tuple[int, int]:
+    """Streaks count active days; frozen days keep a streak alive without adding to it.
+
+    `owned` are missed days covered by streak freezes the learner owned (services/economy.py);
+    the weekly free freeze bridges around them as if they were studied.
+    """
+    owned = set(owned) if freezes else set()
+    covered = active | owned | (frozen_days(active | owned, today) if freezes else set())
     current, cursor = 0, today if today in covered else today - dt.timedelta(days=1)
     while cursor in covered:
         current += cursor in active
@@ -130,8 +136,11 @@ async def activity_summary(session: AsyncSession, user: User, today: dt.date | N
     today = today or study_day()
     minutes = await daily_minutes(session, user.id, today - dt.timedelta(days=HISTORY_DAYS))
     active = {day for day, value in minutes.items() if value > 0 and day <= today}
-    current_streak, best_streak = _streaks(active, today)
-    frozen = frozen_days(active, today)
+    from services import economy
+    owned, saved_now = await economy.apply_owned_freezes(session, user.id, active, today)
+    current_streak, best_streak = _streaks(active, today, owned=owned)
+    weekly_frozen = frozen_days(active | owned, today)
+    frozen = weekly_frozen | owned
     heatmap = [{'date': (day := today - dt.timedelta(days=offset)).isoformat(), 'minutes': minutes.get(day, 0)}
                for offset in range(HEATMAP_DAYS - 1, -1, -1)]
     week = [{'date': row['date'], 'active': row['minutes'] > 0, 'frozen': date.fromisoformat(row['date']) in frozen}
@@ -163,7 +172,12 @@ async def activity_summary(session: AsyncSession, user: User, today: dt.date | N
         'streak_days': current_streak,
         'best_streak': best_streak,
         'level': user.level,
-        'freeze_available': not any(week_start(day) == this_week for day in frozen),
+        'freeze_available': not any(week_start(day) == this_week for day in weekly_frozen),
+        # Owned freezes (bought with XP or won in the daily chest) on top of the weekly one.
+        'freezes_held': await economy.held_freezes(session, user.id),
+        'freezes_max': economy.FREEZE_MAX,
+        'freeze_price_xp': economy.FREEZE_PRICE_XP,
+        'freeze_saved_days': [day.isoformat() for day in saved_now],
         'frozen_days': sorted(day.isoformat() for day in frozen if day >= today - dt.timedelta(days=HEATMAP_DAYS)),
         'days_active': sum(1 for row in heatmap if row['minutes'] > 0),
         # Legacy keys kept for older clients.
