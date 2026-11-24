@@ -1,4 +1,4 @@
-"""Speaking Part 1: upload limits, mocked STT + AI grading, idempotent retries and per-learner scoping."""
+"""Speaking Parts 1-3: upload limits, mocked STT + AI grading, idempotent retries and per-learner scoping."""
 from __future__ import annotations
 
 import asyncio
@@ -63,6 +63,8 @@ async def client_for(tmp_path, monkeypatch, *, reply=None, transcript=TRANSCRIPT
         assert "Examiner question" in messages[1]["content"]
         return reply() if callable(reply) else (reply or model_reply())
 
+    monkeypatch.setattr(speaking, "BANK_PATH", tmp_path / "no-bank.json")
+    speaking.reload_bank()
     monkeypatch.setattr(router.stt, "transcribe", fake_transcribe)
     monkeypatch.setattr(router.ollama, "chat", fake_chat)
     router._transcripts.clear()
@@ -105,8 +107,10 @@ def test_feedback_validation_recomputes_overall_and_drops_empty_corrections():
     assert speaking.validate_feedback(broken) is None
 
 
-def test_question_bank_never_repeats_the_last_question():
-    assert len(speaking.QUESTIONS) >= 40
+def test_question_bank_never_repeats_the_last_question(tmp_path, monkeypatch):
+    monkeypatch.setattr(speaking, "BANK_PATH", tmp_path / "no-bank.json")
+    speaking.reload_bank()
+    assert len(speaking.questions()) >= 40
     for _ in range(30):
         picked = speaking.pick_question("home", exclude="home-1")
         assert picked["topic"] == "home" and picked["id"] != "home-1"
@@ -118,7 +122,7 @@ def test_attempt_is_transcribed_graded_stored_and_retry_is_idempotent(tmp_path, 
             first = await upload(client)
             assert first.status_code == 200, first.text
             data = first.json()
-            assert data["transcript"] == TRANSCRIPT and data["question"] == speaking.QUESTIONS["home-1"]["question"]
+            assert data["transcript"] == TRANSCRIPT and data["question"] == speaking.questions()["home-1"]["question"]
             assert data["bands"] == {"fluency_coherence": 6.5, "lexical_resource": 6.0,
                                      "grammatical_range_accuracy": 6.0, "pronunciation": 7.0}
             assert data["overall_band"] == 6.5 and data["xp_awarded"] == speaking.XP_PER_ATTEMPT
@@ -193,3 +197,93 @@ def test_topics_endpoint_lists_questions(tmp_path, monkeypatch):
             question = (await client.get("/api/speaking/question?topic=food&exclude=food-1")).json()
             assert question["topic"] == "food" and question["id"] != "food-1"
     asyncio.run(run())
+
+
+SOURCE = {
+    1: {"part": 1, "topics": [
+        {"id": "how to", "name": "INSTRUCTIONS: how to practice", "questions": [{"text": ["Step 1"], "answers": ["x"]}]},
+        {"id": "shoes", "name": "Shoes (September 2026 - April 2027)", "questions": [
+            {"text": ["Do you like buying shoes?", "How often do you buy shoes?"], "answers": ["SECRET"], "ideas": ["SECRET"]},
+            {"text": ["What shoes do you wear most? (added on 24 June)"], "answers": ["SECRET"]}]},
+        {"id": "keys", "name": "Keys (January - August 2026) may not be in use", "questions": [
+            {"text": ["Do you often lose your keys?"]}]}]},
+    2: {"part": 2, "topics": [
+        {"id": "city", "name": "City you want to visit again (September 2026 - April 2027)", "answers": ["SECRET"],
+         "card": ["Describe a city you&#x27;ve been to and want to visit again", "You should say:", "what city it was",
+                  "when you went there", "why you liked it", "Part 3 for this cue card is 'Cities'"]}]},
+    3: {"part": 3, "topics": [
+        {"id": "Cities", "name": "Cities (Predicted & Reported:  September 2026 - April 2027)", "questions": [
+            {"text": ["Why do people move to cities?"], "answers": ["SECRET"]},
+            {"text": ["Is city life better than country life?"]}]}]},
+}
+
+
+def write_bank(tmp_path, monkeypatch):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("import_speaking_bank", "scripts/import_speaking_bank.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    bank = module.build(SOURCE[1], SOURCE[2], SOURCE[3])
+    path = tmp_path / "speaking" / "bank.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(bank), encoding="utf-8")
+    monkeypatch.setattr(speaking, "BANK_PATH", path)
+    speaking.reload_bank()
+    return bank
+
+
+def test_importer_keeps_questions_only_and_links_part2_to_part3(tmp_path, monkeypatch):
+    bank = write_bank(tmp_path, monkeypatch)
+    assert "SECRET" not in json.dumps(bank) and "INSTRUCTIONS" not in json.dumps(bank)
+    shoes, keys = bank["parts"]["1"]
+    assert shoes["title"] == "Shoes" and shoes["current"] and shoes["in_use"]
+    assert shoes["questions"][0] == {"id": shoes["id"] + "-1", "question": "Do you like buying shoes?",
+                                     "also": ["How often do you buy shoes?"]}
+    assert shoes["questions"][1]["question"] == "What shoes do you wear most?"
+    assert keys["title"] == "Keys" and not keys["current"] and not keys["in_use"]
+    card = bank["parts"]["2"][0]["questions"][0]
+    assert card["question"] == "Describe a city you've been to and want to visit again"
+    assert card["points"] == ["what city it was", "when you went there", "why you liked it"]
+    assert card["part3_topic"] == bank["parts"]["3"][0]["id"] and card["id"].startswith("p2-")
+    assert all(len(q["id"]) <= 32 for p in bank["parts"].values() for t in p for q in t["questions"])
+
+
+def test_parts_2_and_3_are_graded_with_their_own_limits(tmp_path, monkeypatch):
+    long_answer = " ".join([TRANSCRIPT] * 4)
+
+    async def run():
+        async with client_for(tmp_path, monkeypatch, transcript=long_answer, duration=110.0) as (client, factory, calls):
+            bank = write_bank(tmp_path, monkeypatch)
+            listed = (await client.get("/api/speaking/topics?part=2")).json()
+            assert listed["rules"]["prep_seconds"] == 60 and listed["max_seconds"] == 120
+            assert [p["part"] for p in listed["parts"]] == [1, 2, 3]
+            card = (await client.get("/api/speaking/question?part=2")).json()
+            assert card["part"] == 2 and card["points"] and card["part3_topic"] == bank["parts"]["3"][0]["id"]
+            response = await upload(client, question=card["id"])
+            assert response.status_code == 200, response.text
+            data = response.json()
+            assert data["part"] == 2 and data["points"] == card["points"] and data["xp_awarded"] == 25
+            follow = (await client.get(f"/api/speaking/question?part=3&topic={card['part3_topic']}")).json()
+            assert follow["part"] == 3 and follow["topic"] == card["part3_topic"]
+            # 110 seconds is fine for Part 2 but far too long for Part 1.
+            part1 = bank["parts"]["1"][0]["questions"][0]["id"]
+            assert (await upload(client, question=part1, attempt="attempt-p1")).status_code == 413
+            # Older built-in ids still resolve while the imported bank is active.
+            assert (await upload(client, question="home-1", attempt="attempt-old")).status_code == 413
+    asyncio.run(run())
+
+
+def test_short_part2_answer_is_refused(tmp_path, monkeypatch):
+    async def run():
+        async with client_for(tmp_path, monkeypatch, duration=30.0) as (client, factory, calls):
+            response = await upload(client, question="p2-b-place-1")
+            assert response.status_code == 422 and "1 daqiqa" in response.json()["detail"]
+            assert calls["llm"] == 0
+    asyncio.run(run())
+
+
+def test_part2_prompt_includes_the_cue_card():
+    _, prompt = speaking.build_feedback_prompt(question="Describe a place", transcript="text", target_band=7.0,
+                                               signals={"duration": 100, "words": 180, "words_per_minute": 108,
+                                                        "confidence": 0.8}, part=2, points=["where it is"])
+    assert "Part 2" in prompt and "- where it is" in prompt and "long turn" in prompt

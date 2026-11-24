@@ -1,4 +1,4 @@
-"""/api/speaking — IELTS Speaking Part 1: record, transcribe, AI band estimate, history."""
+"""/api/speaking — IELTS Speaking Parts 1-3: record, transcribe, AI band estimate, history."""
 
 from __future__ import annotations
 
@@ -37,10 +37,21 @@ def _remember(key: tuple[int, str], value: dict[str, Any]) -> None:
         _transcripts.popitem(last=False)
 
 
+def _part(question_id: str) -> int:
+    item = speaking.questions().get(question_id)
+    if item:
+        return int(item["part"])
+    return int(question_id[1]) if question_id[:1] == "p" and question_id[1:2] in ("2", "3") else 1
+
+
 def _out(row: SpeakingAttempt) -> dict[str, Any]:
+    item = speaking.questions().get(row.question_id) or {}
     return {
         "id": row.id,
+        "part": _part(row.question_id),
         "question_id": row.question_id,
+        "points": item.get("points") or [],
+        "part3_topic": item.get("part3_topic"),
         "topic": row.topic,
         "question": row.question,
         "transcript": row.transcript,
@@ -56,12 +67,12 @@ async def _read_audio(request: Request) -> bytes:
     """The raw request body, refused as soon as it passes the upload limit."""
     declared = request.headers.get("content-length")
     if declared and declared.isdigit() and int(declared) > speaking.MAX_UPLOAD_BYTES:
-        raise HTTPException(413, "Yozuv juda katta. Javobni 1 daqiqagacha qisqartiring.")
+        raise HTTPException(413, "Yozuv juda katta. Javobni qisqartiring.")
     chunks, size = [], 0
     async for chunk in request.stream():
         size += len(chunk)
         if size > speaking.MAX_UPLOAD_BYTES:
-            raise HTTPException(413, "Yozuv juda katta. Javobni 1 daqiqagacha qisqartiring.")
+            raise HTTPException(413, "Yozuv juda katta. Javobni qisqartiring.")
         chunks.append(chunk)
     return b"".join(chunks)
 
@@ -84,16 +95,18 @@ async def _transcribe(audio: bytes, content_type: str) -> dict[str, Any]:
             pass
 
 
-@router.get("/topics", summary="Speaking Part 1 mavzulari va savollari")
-async def topics(user: User = Depends(get_current_user)) -> dict[str, Any]:
-    return {"topics": speaking.topics_payload(), "max_seconds": speaking.MAX_RECORD_SECONDS,
+@router.get("/topics", summary="Speaking mavzulari va savollari (Part 1, 2 yoki 3)")
+async def topics(part: int = Query(1, ge=1, le=3), user: User = Depends(get_current_user)) -> dict[str, Any]:
+    return {"topics": speaking.topics_payload(part), "max_seconds": speaking.PARTS[part]["max_seconds"],
+            "rules": speaking.part_rules(part), "parts": [speaking.part_rules(p) for p in speaking.PARTS],
             "criteria_labels": speaking.criteria_labels()}
 
 
-@router.get("/question", summary="Tasodifiy Part 1 savoli")
-async def question(topic: str | None = Query(None, max_length=32), exclude: str | None = Query(None, max_length=32),
-                   user: User = Depends(get_current_user)) -> dict[str, str]:
-    return speaking.pick_question(topic, exclude)
+@router.get("/question", summary="Tasodifiy Speaking savoli")
+async def question(part: int = Query(1, ge=1, le=3), topic: str | None = Query(None, max_length=32),
+                   exclude: str | None = Query(None, max_length=32),
+                   user: User = Depends(get_current_user)) -> dict[str, Any]:
+    return speaking.pick_question(topic, exclude, part=part)
 
 
 @router.post("/attempts", summary="Javob yozuvini yuborish va baholatish")
@@ -105,7 +118,7 @@ async def submit_attempt(
     session: AsyncSession = Depends(get_session),
 ) -> dict[str, Any]:
     """Raw audio body (webm/ogg/m4a/wav). A retried upload with the same `attempt` key returns the stored result."""
-    item = speaking.QUESTIONS.get(question_id)
+    item = speaking.questions().get(question_id)
     if item is None:
         raise HTTPException(404, "Bunday savol topilmadi.")
     stored = await session.scalar(select(SpeakingAttempt).where(
@@ -113,6 +126,8 @@ async def submit_attempt(
     if stored is not None:
         return {**_out(stored), "xp_awarded": 0}
 
+    part = int(item["part"])
+    rules = speaking.PARTS[part]
     key = (user.id, attempt)
     heard = _transcripts.get(key)
     if heard is None:
@@ -122,11 +137,12 @@ async def submit_attempt(
         throttle_ai(user.id)
         result = await _transcribe(audio, request.headers.get("content-type") or "application/octet-stream")
         duration = float(result.get("duration") or 0)
-        if duration > speaking.MAX_AUDIO_SECONDS:
-            raise HTTPException(413, f"Javob {speaking.MAX_RECORD_SECONDS} soniyadan oshmasin.")
+        if duration > rules["max_seconds"] + speaking.AUDIO_SLACK_SECONDS:
+            raise HTTPException(413, f"Javob {rules['max_seconds']} soniyadan oshmasin.")
         transcript = " ".join(str(result.get("text") or "").split())
-        if duration < speaking.MIN_AUDIO_SECONDS or len(transcript.split()) < speaking.MIN_WORDS:
-            raise HTTPException(422, "Gapingiz eshitilmadi. Mikrofonga yaqinroq boʼlib, kamida 2–3 gap bilan javob bering.")
+        if duration < speaking.MIN_AUDIO_SECONDS or len(transcript.split()) < rules["min_words"]:
+            raise HTTPException(422, "Cue card boʼyicha kamida 1 daqiqa gapiring — javob juda qisqa chiqdi." if part == 2 else
+                                "Gapingiz eshitilmadi. Mikrofonga yaqinroq boʼlib, kamida 2–3 gap bilan javob bering.")
         heard = {"transcript": transcript, "duration": duration, "segments": result.get("segments") or []}
         _remember(key, heard)
     else:
@@ -134,7 +150,8 @@ async def submit_attempt(
 
     signals = speaking.speech_signals(heard["transcript"], heard["duration"], heard["segments"])
     system, prompt = speaking.build_feedback_prompt(question=item["question"], transcript=heard["transcript"],
-                                                    signals=signals, target_band=user.target_band)
+                                                    signals=signals, target_band=user.target_band,
+                                                    part=part, points=item.get("points"))
     try:
         raw = await ollama.chat([{"role": "system", "content": system}, {"role": "user", "content": prompt}],
                                 temperature=FEEDBACK_TEMPERATURE)
@@ -160,10 +177,10 @@ async def submit_attempt(
         if stored is None:
             raise
         return {**_out(stored), "xp_awarded": 0}
-    xp = speaking.XP_PER_ATTEMPT if await award(session, user.id, "speaking", attempt, speaking.XP_PER_ATTEMPT, study_day()) else 0
+    xp = rules["xp"] if await award(session, user.id, "speaking", attempt, rules["xp"], study_day()) else 0
     await session.commit()
     _transcripts.pop(key, None)
-    logger.info("Speaking baholandi: #%s user=%s band=%s", row.id, user.id, row.overall_band)
+    logger.info("Speaking Part %s baholandi: #%s user=%s band=%s", part, row.id, user.id, row.overall_band)
     return {**_out(row), "xp_awarded": xp}
 
 
