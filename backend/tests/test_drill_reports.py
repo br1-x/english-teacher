@@ -67,7 +67,7 @@ def test_repeat_report_updates_the_same_row(tmp_path):
             assert len(rows) == 1
             row = rows[0]
             assert (row.user_id, row.topic_id, row.reason, row.comment) == (user_id, TOPIC, 'meaningless', 'gap gʼalati')
-            assert row.drill_key == 'o:i am a student' and row.drill['answer'] == 'I am a student'
+            assert row.drill_key == 'or:i am a student' and row.drill['answer'] == 'I am a student'
             # Another drill is a separate report.
             assert (await report(client, attempt_id, 5, 'answer')).status_code == 200
             assert len(await reports(factory)) == 2
