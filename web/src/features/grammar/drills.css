@@ -37,8 +37,30 @@
 
 .lesson-badge { display: inline-flex; align-items: center; gap: .5rem; border-radius: 999px; border: 2px solid var(--color-gold-400, #f5b800); border-bottom-width: 4px; padding: .4rem 1rem; font-weight: 800; color: var(--color-mist-50); background: color-mix(in srgb, var(--color-gold-400, #f5b800) 18%, transparent); }
 
+/* Listen: big play buttons; the sentence appears after answering. */
+.drill-listen { display: flex; justify-content: center; align-items: flex-end; gap: 1rem; }
+.drill-listen-btn { display: grid; place-items: center; width: 5.5rem; height: 5.5rem; border-radius: 1.4rem; border: 2px solid color-mix(in srgb, var(--section-accent, var(--color-brand-400)) 70%, transparent); border-bottom-width: 5px; font-size: 2.2rem; color: var(--color-mist-50); background: color-mix(in srgb, var(--section-accent, var(--color-brand-500)) 18%, var(--color-ink-900)); cursor: pointer; touch-action: manipulation; }
+.drill-listen-btn.is-slow { width: 4rem; height: 4rem; font-size: 1.6rem; }
+.drill-listen-btn:active { transform: translateY(3px); border-bottom-width: 2px; }
+.drill-listen-text { text-align: center; font-size: 1.1rem; font-weight: 700; color: var(--color-mist-50); }
+
+/* Spot the mistake: every word is a tap target. */
+.drill-spot { display: flex; flex-wrap: wrap; gap: .5rem; font-size: 1.15rem; }
+.drill-spot-word { display: inline-flex; align-items: baseline; gap: .4rem; border: 2px solid var(--surface-border); border-bottom-width: 4px; border-radius: .8rem; padding: .35rem .75rem; font-weight: 700; color: var(--color-mist-50); background: var(--color-ink-900); cursor: pointer; touch-action: manipulation; }
+.drill-spot-word:disabled { cursor: default; }
+.drill-spot-word.is-picked { border-color: var(--section-accent, var(--color-brand-400)); background: color-mix(in srgb, var(--section-accent, var(--color-brand-500)) 16%, var(--color-ink-900)); }
+.drill-spot-word.is-wrong { color: var(--color-danger-400); border-color: var(--color-danger-400); animation: drill-shake .45s ease; }
+.drill-spot-word.is-right, .drill-spot-word.is-answer { border-color: var(--color-ok-400); }
+.drill-spot-word.is-answer { border-style: dashed; }
+.drill-spot-fix { border-radius: .4rem; padding: 0 .35rem; color: #fff; background: var(--color-ok-500, #58a700); }
+
+/* Say it: the sentence to read aloud. */
+.drill-say { border-radius: 1.2rem; border: 2px solid var(--surface-border); border-bottom-width: 4px; padding: 1rem 1.1rem; text-align: center; background: var(--color-ink-900); }
+.drill-say-text { font-size: 1.3rem; font-weight: 800; line-height: 1.5; color: var(--color-mist-50); }
+.drill-say-miss { border-radius: .4rem; padding: 0 .3rem; color: #fff; background: var(--color-danger-500); }
+
 @media (prefers-reduced-motion: reduce) {
-  .drill-mascot.is-jump, .drill-token.is-wrong, .drill-dots i { animation: none; }
+  .drill-mascot.is-jump, .drill-token.is-wrong, .drill-spot-word.is-wrong, .drill-dots i { animation: none; }
   .drill-word { opacity: 1; animation: none; }
   .drill-token { transition: none; }
 }

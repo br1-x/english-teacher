@@ -6,7 +6,7 @@ import json
 from copy import deepcopy
 from typing import Any
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Path, Query, Request
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -23,6 +23,8 @@ from services import economy, grammar_drills, grammar_levels, test_pool, xp
 from services.study_clock import study_day
 from services.ollama_client import ollama, OllamaError
 from prompts import load_json_object
+from routers.speaking import read_audio, transcribe_upload
+from services.ai_rate_limit import throttle_ai
 
 router = APIRouter(prefix='/api/grammar', tags=['grammar'])
 
@@ -230,13 +232,49 @@ async def practice(topic_id: str, req: PracticeRequest, user: User = Depends(get
 async def drill(topic_id: str, req: DrillRequest, user: User = Depends(get_current_user),
                 session: AsyncSession = Depends(get_session)):
     """Optional lesson drill; graded on the server, cached per answer so retries are idempotent."""
+    return await answer_drill(session, user, topic_id, req.attempt_id, req.drill_id, req.answer)
+
+
+SAY_MAX_SECONDS = 20
+
+
+@router.post('/{topic_id}/drill/{drill_id}/say')
+async def say_drill(topic_id: str, request: Request, drill_id: int = Path(ge=1, le=grammar_drills.MAX_ID),
+                    attempt_id: str = Query(max_length=40), user: User = Depends(get_current_user),
+                    session: AsyncSession = Depends(get_session)):
+    """Read-aloud drill: raw audio body, transcribed by the shared Whisper service, then graded like any drill."""
     async with user_lock(user.id):
-        attempt = await owned_attempt(session, user, topic_id, req.attempt_id)
+        attempt = await owned_attempt(session, user, topic_id, attempt_id)
+        item = next((d for d in grammar_drills.all_drills(attempt.payload) if d['id'] == drill_id), None)
+        if item is None or item['kind'] != 'say':
+            raise HTTPException(404, 'Mashq topilmadi.')
+        # Out of hearts: refuse before spending a transcription.
+        await need_heart(session, user)
+    audio = await read_audio(request)
+    if len(audio) < 1024:
+        raise HTTPException(422, 'Yozuv boʼsh. Mikrofonni tekshirib, qayta gapiring.')
+    throttle_ai(user.id)
+    heard = await transcribe_upload(audio, request.headers.get('content-type') or 'application/octet-stream')
+    if float(heard.get('duration') or 0) > SAY_MAX_SECONDS + 5:
+        raise HTTPException(413, f'Yozuv {SAY_MAX_SECONDS} soniyadan oshmasin.')
+    transcript = ' '.join(str(heard.get('text') or '').split())[:400]
+    if not transcript:
+        raise HTTPException(422, 'Gapingiz eshitilmadi. Mikrofonga yaqinroq boʼlib, qayta urinib koʼring.')
+    return await answer_drill(session, user, topic_id, attempt_id, drill_id, transcript, spoken=True)
+
+
+async def answer_drill(session, user, topic_id: str, attempt_id: str, drill_id: int, answer: str, spoken: bool = False):
+    """Grades one drill answer: one heart per new wrong answer, the same answer returns the cached verdict."""
+    async with user_lock(user.id):
+        attempt = await owned_attempt(session, user, topic_id, attempt_id)
         payload = deepcopy(attempt.payload)
-        item = next((d for d in grammar_drills.all_drills(payload) if d['id'] == req.drill_id), None)
+        item = next((d for d in grammar_drills.all_drills(payload) if d['id'] == drill_id), None)
         if item is None:
             raise HTTPException(404, 'Mashq topilmadi.')
-        given = ' '.join(req.answer.split())
+        if (item['kind'] == 'say') != spoken:
+            # A typed "transcript" would bypass the microphone; recordings only go to say drills.
+            raise HTTPException(422, 'Bu mashq ovoz bilan bajariladi.' if spoken is False else 'Mashq topilmadi.')
+        given = ' '.join(answer.split())
         try:
             grammar_drills.validate_answer_shape(item, given)
         except ValueError as exc:

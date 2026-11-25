@@ -89,7 +89,7 @@ def test_public_lesson_hides_drill_keys_and_drill_flow_resumes(monkeypatch):
         text = json.dumps(lesson)
         assert 'answer' not in text and 'alternatives' not in text
         public = lesson['teaching']['drills']
-        assert {d['kind'] for d in public} == {'choose', 'order', 'gap'} and 'explanation_uz' not in public[0]
+        assert {'choose', 'order', 'gap'} <= {d['kind'] for d in public} and 'explanation_uz' not in public[0]
         generated = {str(i): False for i in range(1, 7)}
         # Local drills from the lesson's own content follow the generated ones.
         assert {k: v for k, v in lesson['progress']['drills_done'].items() if int(k) <= 6} == generated
