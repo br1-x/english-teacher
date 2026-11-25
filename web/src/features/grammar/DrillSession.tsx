@@ -9,6 +9,10 @@ import { ChoiceTiles } from '../shared/Exercise.tsx'
 import { DrillReportButton } from './DrillReport.tsx'
 import { answerText, createBank, firstWordHint, isPlaced, orderFeedback, orderHint, place, unplace, type OrderFeedback, type WordBank } from './word-bank.ts'
 import { HeartsChip, OutOfHearts, type ReviewItem } from '../economy/Hearts.tsx'
+import { drillEyebrow, drillPrompt, drillReviewPrompt, givenText, isBankDrill } from './drill-kinds.ts'
+import { ListenPlayer } from './ListenDrill.tsx'
+import { SayPanel, SayResult } from './SayDrill.tsx'
+import { SpotFix, SpotSentence } from './SpotDrill.tsx'
 import { reloadEconomy, setHearts, useEconomy, useOutfit } from '../economy/store.ts'
 import { useNavigate } from 'react-router-dom'
 import './drills.css'
@@ -31,7 +35,7 @@ function saveDrillStats(attemptId: string, stats: DrillStats) {
   try { sessionStorage.setItem(statsKey(attemptId), JSON.stringify(stats)) } catch { /* in memory only */ }
 }
 
-/** Steps 3–5: choose / word bank / gap drills, one per screen, with one retry round for mistakes. */
+/** Steps 3–5: choose / word bank / gap / listen / spot / say / translate drills, one per screen, with one retry round for mistakes. */
 export function DrillSession({ lesson, onProgress, onDone, onPercent }: {
   lesson: GrammarLesson
   onProgress: (progress: GrammarPracticeProgress, id: number, feedback: GrammarDrillFeedback) => void
@@ -54,6 +58,7 @@ export function DrillSession({ lesson, onProgress, onDone, onPercent }: {
   const [sheet, setSheet] = useState<GrammarDrillFeedback | null>(null)
   const [choice, setChoice] = useState('')
   const [gap, setGap] = useState('')
+  const [spot, setSpot] = useState('')
   const [bank, setBank] = useState<WordBank>(createBank([]))
   const [shake, setShake] = useState<number[]>([])
   const [hintShown, setHintShown] = useState(false)
@@ -76,25 +81,35 @@ export function DrillSession({ lesson, onProgress, onDone, onPercent }: {
   useEffect(() => { if (!queue.length) onDone() }, [queue.length, onDone])
 
   useEffect(() => {
-    setChoice(''); setGap(''); setShake([]); setHintShown(false); setIdle(false); setMood('happy')
-    setBank(createBank(drill?.kind === 'order' ? drill.tokens : []))
+    setChoice(''); setGap(''); setSpot(''); setShake([]); setHintShown(false); setIdle(false); setMood('happy')
+    setBank(createBank(isBankDrill(drill) ? drill.tokens : []))
     if (!drill) return
     const timer = setTimeout(() => { setIdle(true); setMood('thinking') }, IDLE_MS)
     return () => clearTimeout(timer)
   }, [drill])
 
-  const answer = drill?.kind === 'choose' ? choice : drill?.kind === 'gap' ? gap.trim() : answerText(bank)
+  const answer = drill?.kind === 'choose' ? choice : drill?.kind === 'gap' ? gap.trim() : drill?.kind === 'spot' ? spot
+    : drill?.kind === 'say' ? '' : answerText(bank)
   const ready = Boolean(drill) && answer.length > 0 && !sheet
 
-  async function check() {
+  function check() {
     if (!drill || !ready || busy) return
+    void submit(drill, () => api.grammar.drill(lesson.topic_id, { attempt_id: lesson.attempt_id, drill_id: drill.id, answer }))
+  }
+
+  function sayRecorded(audio: Blob) {
+    if (!drill || drill.kind !== 'say' || busy || sheet) return
+    void submit(drill, () => api.grammar.drillSay(lesson.topic_id, lesson.attempt_id, drill.id, audio))
+  }
+
+  async function submit(drill: GrammarDrill, send: () => ReturnType<typeof api.grammar.drill>) {
     setBusy(true); setError(null)
     try {
-      const result = await api.grammar.drill(lesson.topic_id, { attempt_id: lesson.attempt_id, drill_id: drill.id, answer })
+      const result = await send()
       onProgress(result.progress, drill.id, result)
       const heartState = (result as { hearts?: HeartsState }).hearts
       if (heartState) { setLocalHearts(heartState.hearts); setHearts(heartState) }
-      if (!result.correct) setMistakes(old => [...old, { prompt: drill.kind === 'order' ? drill.translation_uz : drill.kind === 'choose' ? drill.prompt_uz : drill.sentence, given: answer, answer: result.answer, explanation: result.explanation_uz }])
+      if (!result.correct) setMistakes(old => [...old, { prompt: drillReviewPrompt(drill), given: givenText(drill, result.given), answer: result.answer, explanation: result.explanation_uz }])
       const firstAttempt = round === 'main'
       const next: DrillStats = {
         attempted: stats.attempted + (firstAttempt ? 1 : 0),
@@ -119,14 +134,21 @@ export function DrillSession({ lesson, onProgress, onDone, onPercent }: {
     finally { setBusy(false) }
   }
 
+  const next = useCallback(() => {
+    if (index < list.length - 1) { setIndex(i => i + 1); return }
+    if (round === 'main' && retry.length) { setRound('intro-retry'); setIndex(0); return }
+    onDone()
+  }, [index, list.length, round, retry.length, onDone])
+
   const advance = useCallback(() => {
     const shown = sheet
     setSheet(null)
     if (shown && !shown.correct && hearts === 0) { setNoHearts(true); return }
-    if (index < list.length - 1) { setIndex(i => i + 1); return }
-    if (round === 'main' && retry.length) { setRound('intro-retry'); setIndex(0); return }
-    onDone()
-  }, [index, list.length, round, retry.length, onDone, sheet, hearts])
+    next()
+  }, [next, sheet, hearts])
+
+  // «Hozir gapira olmayman»: the read-aloud drill is skipped with no answer and no heart lost.
+  const skipSay = useCallback(() => { setError(null); setStreak(0); next() }, [next])
 
   if (noHearts) return <div className="drill-screen">
     <OutOfHearts mistakes={mistakes} onRefilled={resume} onLeave={() => navigate('/grammar')}
@@ -142,21 +164,24 @@ export function DrillSession({ lesson, onProgress, onDone, onPercent }: {
   </div>
 
   if (!drill) return null
-  const say = drill.kind === 'order' ? drill.translation_uz
-    : drill.kind === 'choose' ? drill.prompt_uz
-    : 'Boʼsh joyni toʼldiring'
+  const say = drillPrompt(drill)
+  const bankDrill = isBankDrill(drill)
   const hint = drill.kind === 'gap' ? drill.hint || lesson.teaching?.formula
-    : drill.kind === 'choose' ? lesson.teaching?.formula : null
-  const firstHint = drill.kind === 'order' && hintShown ? firstWordHint(bank) : null
-  // Order drills: align the built sentence with the (closest) right one to say exactly which blocks are off.
-  const order = drill.kind === 'order' && sheet && !sheet.correct
+    : drill.kind === 'choose' || drill.kind === 'spot' ? lesson.teaching?.formula : null
+  const firstHint = bankDrill && hintShown ? firstWordHint(bank) : null
+  const bankHint = firstHint !== null ? 'Belgilangan soʼzdan boshlang.'
+    : drill.kind === 'order' ? `Tarjima: ${drill.translation_uz}`
+    : drill.kind === 'listen' ? 'Toshbaqa tugmasi bilan sekinroq tinglang.'
+    : lesson.teaching?.formula || 'Gapni egadan boshlang.'
+  // Word-bank drills: align the built sentence with the (closest) right one to say exactly which blocks are off.
+  const order = bankDrill && sheet && !sheet.correct
     ? orderFeedback(bank.placed.map(i => bank.tokens[i]!), sheet.answer) : null
-  const marks = drill.kind === 'order' && sheet
+  const marks = bankDrill && sheet
     ? (order ? order.learnerOk : bank.placed.map(() => true)) : null
 
   return <div className="drill-screen space-y-6">
     <div className="flex items-center justify-between gap-3">
-      <p className="drill-eyebrow">{round === 'retry' ? 'Xatolar ustida' : drill.kind === 'order' ? 'Gapni tuzing' : drill.kind === 'gap' ? 'Toʼldiring' : 'Toʼgʼrisini tanlang'}</p>
+      <p className="drill-eyebrow">{round === 'retry' ? 'Xatolar ustida' : drillEyebrow(drill)}</p>
       <div className="flex items-center gap-2">
         <DrillReportButton topicId={lesson.topic_id} attemptId={lesson.attempt_id} drillId={drill.id} kind={drill.kind} />
         <HeartsChip hearts={shownHearts} />
@@ -170,19 +195,25 @@ export function DrillSession({ lesson, onProgress, onDone, onPercent }: {
     </div>
 
     {drill.kind === 'choose' && <ChoiceTiles name={drill.prompt_uz} options={drill.options} value={choice} onChange={setChoice} disabled={Boolean(sheet) || busy} />}
-    {drill.kind === 'order' && <WordBankBoard bank={bank} onChange={setBank} disabled={Boolean(sheet) || busy} shake={shake} marks={marks} hintIndex={firstHint} />}
+    {drill.kind === 'listen' && <ListenPlayer key={drill.id} drill={drill} revealed={Boolean(sheet)} />}
+    {bankDrill && <WordBankBoard bank={bank} onChange={setBank} disabled={Boolean(sheet) || busy} shake={shake} marks={marks} hintIndex={firstHint} />}
     {drill.kind === 'gap' && <GapSentence sentence={drill.sentence} value={gap} onChange={setGap} disabled={Boolean(sheet) || busy} onSubmit={() => void check()} />}
+    {drill.kind === 'spot' && <SpotSentence drill={drill} value={spot} onChange={setSpot} disabled={Boolean(sheet) || busy} result={sheet} />}
+    {drill.kind === 'say' && <SayPanel key={drill.id} drill={drill} busy={busy} done={Boolean(sheet)} onRecorded={sayRecorded} onSkip={skipSay} />}
 
-    {idle && !sheet && !hintShown && <Button variant="outline" onClick={() => setHintShown(true)} className="w-full">💡 Maslahat kerakmi?</Button>}
-    {hintShown && !sheet && (drill.kind === 'order'
-      ? <p className="drill-hint">{firstHint !== null ? 'Belgilangan soʼzdan boshlang.' : `Tarjima: ${drill.translation_uz}`}</p>
+    {idle && !sheet && !hintShown && drill.kind !== 'say' && <Button variant="outline" onClick={() => setHintShown(true)} className="w-full">💡 Maslahat kerakmi?</Button>}
+    {hintShown && !sheet && (bankDrill
+      ? <p className="drill-hint">{bankHint}</p>
       : hint && <p className="drill-hint">{hint}</p>)}
     {drill.kind === 'gap' && drill.hint && !hintShown && !sheet && <button type="button" className="drill-chip" onClick={() => setHintShown(true)}>💡 Yordam</button>}
 
     {error && <ErrorBox message={error} />}
-    {!sheet && <div className="lesson-actions"><Button className="w-full" disabled={!ready} loading={busy} onClick={() => void check()}>Tekshirish</Button></div>}
+    {!sheet && drill.kind !== 'say' && <div className="lesson-actions"><Button className="w-full" disabled={!ready} loading={busy} onClick={() => void check()}>Tekshirish</Button></div>}
     {sheet && (order
       ? <AnswerFeedback status="wrong" title="Toʼgʼri tartib:" detail={<OrderFix feedback={order} explanation={sheet.explanation_uz} />} onContinue={advance} />
+      : drill.kind === 'spot' || drill.kind === 'say'
+      ? <AnswerFeedback status={sheet.correct ? 'correct' : 'wrong'}
+        detail={drill.kind === 'spot' ? <SpotFix drill={drill} result={sheet} /> : <SayResult result={sheet} />} onContinue={advance} />
       : <AnswerFeedback status={sheet.correct ? 'correct' : 'wrong'}
         detail={<>{!sheet.correct && <b className="block">{sheet.answer}</b>}{sheet.explanation_uz}</>}
         onContinue={advance} />)}

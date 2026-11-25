@@ -20,7 +20,7 @@ TEACHING = {
 def test_local_drills_are_deterministic_and_cover_all_kinds():
     first, second = gd.local_drills(TEACHING), gd.local_drills(TEACHING)
     assert first == second
-    assert {d['kind'] for d in first} == {'choose', 'order', 'gap'}
+    assert {'choose', 'order', 'gap'} <= {d['kind'] for d in first} <= set(gd.KINDS)
     assert [d['id'] for d in first] == list(range(gd.LOCAL_ID_BASE + 1, gd.LOCAL_ID_BASE + 1 + len(first)))
     gap = next(d for d in first if d['kind'] == 'gap')
     assert gap['sentence'] == 'The house was ___ in 2005.' and gap['answer'] == 'built' and gap['hint'] == '(build)'

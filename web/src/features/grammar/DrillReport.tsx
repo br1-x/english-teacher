@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
+import type { GrammarDrill } from '../../api/client.ts'
 import { drillReports, type DrillReportReason } from '../../api/drill-reports.ts'
 import { toast } from '../../components/feedback.tsx'
 import { Button, ErrorBox } from '../../components/ui.tsx'
@@ -14,7 +15,7 @@ const COMMENT_MAX = 500
 
 /** Small flag on every drill step: the learner tells the admin a drill looks wrong. */
 export function DrillReportButton({ topicId, attemptId, drillId, kind }: {
-  topicId: string; attemptId: string; drillId: number; kind: 'choose' | 'order' | 'gap'
+  topicId: string; attemptId: string; drillId: number; kind: GrammarDrill['kind']
 }) {
   const [open, setOpen] = useState(false)
   const [sent, setSent] = useState<Set<number>>(() => new Set())
@@ -34,14 +35,14 @@ export function DrillReportButton({ topicId, attemptId, drillId, kind }: {
 }
 
 function DrillReportSheet({ topicId, attemptId, drillId, kind, onClose, onSent }: {
-  topicId: string; attemptId: string; drillId: number; kind: 'choose' | 'order' | 'gap'
+  topicId: string; attemptId: string; drillId: number; kind: GrammarDrill['kind']
   onClose: () => void; onSent: () => void
 }) {
   const [reason, setReason] = useState<DrillReportReason | null>(null)
   const [comment, setComment] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const reasons = REASONS.filter(r => !r.orderOnly || kind === 'order')
+  const reasons = REASONS.filter(r => !r.orderOnly || kind === 'order' || kind === 'translate')
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') onClose() }
