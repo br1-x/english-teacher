@@ -55,7 +55,7 @@ function DrillReportSheet({ topicId, attemptId, drillId, kind, onClose, onSent }
     setBusy(true); setError(null)
     try {
       await drillReports.report(topicId, { attempt_id: attemptId, drill_id: drillId, reason, comment: comment.trim() })
-      toast('Rahmat! Xabaringiz yuborildi, mashqni tekshirib chiqamiz.', 'success', '🚩')
+      toast('Rahmat! Xabaringiz yuborildi, mashqni tekshirib chiqamiz.', 'success', '⚠️')
       onSent()
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : String(caught))

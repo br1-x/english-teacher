@@ -55,6 +55,7 @@ export function BossDuel({ test, onDone, onClose }: {
     try {
       const result = await api.grammar.levelTestSubmit(test.attempt_id, final)
       celebrate(result.passed ? 'levelup' : 'wrong')
+      if (result.passed) playSound('levelup')
       notifyProgress()
       void reloadEconomy()
       onDone(result)

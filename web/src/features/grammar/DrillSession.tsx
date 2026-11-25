@@ -36,8 +36,10 @@ function saveDrillStats(attemptId: string, stats: DrillStats) {
 }
 
 /** Steps 3–5: choose / word bank / gap / listen / spot / say / translate drills, one per screen, with one retry round for mistakes. */
-export function DrillSession({ lesson, onProgress, onDone, onPercent }: {
+export function DrillSession({ lesson, onProgress, onDone, onPercent, grade }: {
   lesson: GrammarLesson
+  /** Grades one answer elsewhere (mistake review); defaults to the lesson drill endpoint. */
+  grade?: (drill: GrammarDrill, answer: string) => Promise<GrammarDrillFeedback & { progress: GrammarPracticeProgress; hearts?: HeartsState }>
   onProgress: (progress: GrammarPracticeProgress, id: number, feedback: GrammarDrillFeedback) => void
   onDone: () => void
   onPercent: (fraction: number) => void
@@ -94,7 +96,8 @@ export function DrillSession({ lesson, onProgress, onDone, onPercent }: {
 
   function check() {
     if (!drill || !ready || busy) return
-    void submit(drill, () => api.grammar.drill(lesson.topic_id, { attempt_id: lesson.attempt_id, drill_id: drill.id, answer }))
+    void submit(drill, () => grade ? grade(drill, answer)
+      : api.grammar.drill(lesson.topic_id, { attempt_id: lesson.attempt_id, drill_id: drill.id, answer }))
   }
 
   function sayRecorded(audio: Blob) {
@@ -183,7 +186,7 @@ export function DrillSession({ lesson, onProgress, onDone, onPercent }: {
     <div className="flex items-center justify-between gap-3">
       <p className="drill-eyebrow">{round === 'retry' ? 'Xatolar ustida' : drillEyebrow(drill)}</p>
       <div className="flex items-center gap-2">
-        <DrillReportButton topicId={lesson.topic_id} attemptId={lesson.attempt_id} drillId={drill.id} kind={drill.kind} />
+        {!grade && <DrillReportButton topicId={lesson.topic_id} attemptId={lesson.attempt_id} drillId={drill.id} kind={drill.kind} />}
         <HeartsChip hearts={shownHearts} />
       </div>
     </div>

@@ -1375,3 +1375,58 @@ class DrillReport(Base):
         UniqueConstraint("user_id", "topic_id", "drill_key", name="uq_drill_report_user_drill"),
         Index("ix_drill_reports_topic_open", "topic_id", "resolved_at"),
     )
+
+
+# --- Grammar mastery crowns and spaced mistake review (migration 0030) ---
+
+class GrammarMastery(Base):
+    """Crowns (0-5) per grammar topic and when it was last practised; rules live in services/grammar_mastery.py."""
+    __tablename__ = "grammar_mastery"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    topic_id: Mapped[str] = mapped_column(String(100))
+    crowns: Mapped[int] = mapped_column(Integer, default=0)
+    practiced_on: Mapped[dt.date | None] = mapped_column(Date, nullable=True)
+    crown_on: Mapped[dt.date | None] = mapped_column(Date, nullable=True)
+    updated_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now(), nullable=False)
+    __table_args__ = (UniqueConstraint("user_id", "topic_id", name="uq_grammar_mastery"),)
+
+
+class GrammarReviewItem(Base):
+    """Spaced-repetition schedule of one grammar mistake (services/grammar_review.py)."""
+    __tablename__ = "grammar_review_items"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    mistake_id: Mapped[int] = mapped_column(ForeignKey("mistakes.id", ondelete="CASCADE"))
+    step: Mapped[int] = mapped_column(Integer, default=0)
+    # None once the item graduated (answered right after the longest interval).
+    due_on: Mapped[dt.date | None] = mapped_column(Date, nullable=True)
+    # Mistake.times_wrong already seen; a higher value means a new mistake outside review.
+    wrong_seen: Mapped[int] = mapped_column(Integer, default=0)
+    reviewed_on: Mapped[dt.date | None] = mapped_column(Date, nullable=True)
+    created_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now(), nullable=False)
+    __table_args__ = (
+        UniqueConstraint("user_id", "mistake_id", name="uq_grammar_review_item"),
+        Index("ix_grammar_review_due", "user_id", "due_on"),
+    )
+
+
+class GrammarPracticeLog(Base):
+    """One finished grammar lesson test or mistake review, per topic. (user, ref, topic) is unique,
+    so a retried submit never counts twice; drives crowns and the weekly summary."""
+    __tablename__ = "grammar_practice_log"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    ref: Mapped[str] = mapped_column(String(64))
+    topic_id: Mapped[str] = mapped_column(String(100), default="")
+    source: Mapped[str] = mapped_column(String(10))
+    day: Mapped[dt.date] = mapped_column(Date)
+    correct: Mapped[int] = mapped_column(Integer, default=0)
+    total: Mapped[int] = mapped_column(Integer, default=0)
+    crowns_before: Mapped[int] = mapped_column(Integer, default=0)
+    crowns_after: Mapped[int] = mapped_column(Integer, default=0)
+    created_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now(), nullable=False)
+    __table_args__ = (
+        UniqueConstraint("user_id", "ref", "topic_id", name="uq_grammar_practice_log"),
+        Index("ix_grammar_practice_day", "user_id", "day"),
+    )

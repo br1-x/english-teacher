@@ -24,6 +24,7 @@ LABELS = {
     'dictation': 'Diktant', 'collocation': 'Kollokatsiya oʼyini', 'paraphrase': 'Parafraz zanjiri',
     'reading_challenge': 'Reading chaqiruvi gʼalabasi',
     'weekly_goal': 'Haftalik maqsad',
+    'grammar_review': 'Xatolar ustida ishlash',
 }
 
 

@@ -15,6 +15,9 @@ import { ChoiceTiles, ExerciseShell, ResultScreen } from '../shared/Exercise.tsx
 import { HandbookList } from './HandbookPage.tsx'
 import { loadHandbook } from './handbook.ts'
 import { useLessonFocus } from '../../app/lesson-mode.ts'
+import { playSound } from '../../native.ts'
+import { grammarExtrasApi } from '../../api/grammar-extras.ts'
+import { MistakeReviewCard } from './MistakeReviewCard.tsx'
 
 const isNetworkError = (message: string) => message === OFFLINE_MESSAGE || message === SERVER_DOWN_MESSAGE
 
@@ -129,6 +132,8 @@ function Course({ initial }: { initial: GrammarCurriculum }) {
       setResult(feedback)
       notifyProgress()
       celebrate(feedback.completed ? 'complete' : feedback.percent >= 60 ? 'correct' : 'wrong')
+      if (feedback.completed) playSound('complete')
+      void grammarExtrasApi.mastery().then(data => setCourse(old => ({ ...old, mastery: data.topics }))).catch(() => {})
       setCourse(old => {
         const topics = old.topics.map(topic => topic.id === selected.id ? { ...topic,
           completed: topic.completed || feedback.completed, best_score: Math.max(topic.best_score, feedback.percent) } : topic)
@@ -234,6 +239,7 @@ function Course({ initial }: { initial: GrammarCurriculum }) {
       <Link to="/grammar-test"><span aria-hidden="true">📝</span>Grammar test</Link>
       <Link to="/mistakes"><span aria-hidden="true">🧠</span>Xatolar daftari</Link>
     </nav>
+    <MistakeReviewCard />
     <GrammarPath course={course} nextId={next?.id ?? null} onOpen={open} mascot={<MySelfi mood="point" size={64} />} />
   </div>
 }

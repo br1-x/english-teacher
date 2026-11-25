@@ -21,6 +21,7 @@ import { WardrobeCard } from '../economy/WardrobeCard.tsx'
 import { PairStreakCard } from '../economy/PairStreak.tsx'
 import { NotificationSettings } from './NotificationSettings.tsx'
 import { ReaderSettingsCard } from '../settings/ReaderSettingsCard.tsx'
+import { SoundToggle } from '../../components/SoundToggle.tsx'
 import { SmartReminderSettings } from '../notifications/SmartReminderSettings.tsx'
 import { BotReminderSetting, InviteFriendCard } from './BotGrowth.tsx'
 import { XpBar, useProgressRefresh } from '../gamification/widgets.tsx'
@@ -288,6 +289,7 @@ export function ProfilePage() {
         <SmartReminderSettings />
         <BotReminderSetting />
         <ReaderSettingsCard />
+        <SoundToggle />
         <Row icon={IconEdit} label="Maqsad va muddatni oʼzgartirish" onClick={() => setEditing(true)} />
         <Row icon={IconChart} label="Diagnostika" hint="Darajangizni qayta aniqlash" onClick={() => setTesting(true)} />
         <ExternalLink href={TELEGRAM_CHANNEL_URL}
