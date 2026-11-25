@@ -6,6 +6,7 @@ import { MascotBubble, type MascotMood } from '../../components/mascot/Mascot.ts
 import { Button, ErrorBox } from '../../components/ui.tsx'
 import { playSound } from '../../native.ts'
 import { ChoiceTiles } from '../shared/Exercise.tsx'
+import { DrillReportButton } from './DrillReport.tsx'
 import { answerText, createBank, firstWordHint, isPlaced, orderFeedback, orderHint, place, unplace, type OrderFeedback, type WordBank } from './word-bank.ts'
 import { HeartsChip, OutOfHearts, type ReviewItem } from '../economy/Hearts.tsx'
 import { reloadEconomy, setHearts, useEconomy, useOutfit } from '../economy/store.ts'
@@ -156,7 +157,10 @@ export function DrillSession({ lesson, onProgress, onDone, onPercent }: {
   return <div className="drill-screen space-y-6">
     <div className="flex items-center justify-between gap-3">
       <p className="drill-eyebrow">{round === 'retry' ? 'Xatolar ustida' : drill.kind === 'order' ? 'Gapni tuzing' : drill.kind === 'gap' ? 'Toʼldiring' : 'Toʼgʼrisini tanlang'}</p>
-      <HeartsChip hearts={shownHearts} />
+      <div className="flex items-center gap-2">
+        <DrillReportButton topicId={lesson.topic_id} attemptId={lesson.attempt_id} drillId={drill.id} kind={drill.kind} />
+        <HeartsChip hearts={shownHearts} />
+      </div>
     </div>
     <div className={`drill-mascot ${mood === 'celebrate' ? 'is-jump' : ''}`}>
       <MascotBubble mood={mood} size={84} align="left" outfit={outfit}>

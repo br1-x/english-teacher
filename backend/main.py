@@ -63,6 +63,7 @@ from routers import speaking_practice as speaking_practice_router
 from routers import writing_extras as writing_extras_router
 from routers import picture_game as picture_game_router
 from routers import insights as insights_router
+from routers import drill_reports as drill_reports_router
 from deps import get_current_user
 from fastapi import Depends
 from services import stt
@@ -325,6 +326,8 @@ app.include_router(reading_bank_router.router, dependencies=[Depends(get_current
 app.include_router(reading_extras_router.router, dependencies=[Depends(get_current_user)])
 app.include_router(word_games_router.router, dependencies=[Depends(get_current_user)])
 app.include_router(insights_router.router, dependencies=[Depends(get_current_user)])
+# Drill reports (learner) and the admin drill quality review; each route checks its own auth.
+app.include_router(drill_reports_router.router)
 
 
 # =============================================================================

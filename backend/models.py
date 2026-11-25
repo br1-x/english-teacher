@@ -1354,3 +1354,24 @@ class ShadowingCustomSet(Base):
     sentences: Mapped[list] = mapped_column(JSON)
     created_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now(), nullable=False)
     __table_args__ = (Index("ix_shadowing_custom_user", "user_id", "created_at"),)
+
+
+# --- Learner reports about faulty grammar drills (migration 0029) ---
+
+class DrillReport(Base):
+    """A learner's flag on one grammar drill; a repeat report updates the same row."""
+    __tablename__ = "drill_reports"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    topic_id: Mapped[str] = mapped_column(String(64))
+    drill_key: Mapped[str] = mapped_column(String(400))
+    reason: Mapped[str] = mapped_column(String(20))
+    comment: Mapped[str] = mapped_column(String(500), default="")
+    # Snapshot of the drill (with its answer) as the learner saw it; shown to admins only.
+    drill: Mapped[dict] = mapped_column(JSON)
+    created_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now(), nullable=False)
+    resolved_at: Mapped[dt.datetime | None] = mapped_column(DateTime, nullable=True)
+    __table_args__ = (
+        UniqueConstraint("user_id", "topic_id", "drill_key", name="uq_drill_report_user_drill"),
+        Index("ix_drill_reports_topic_open", "topic_id", "resolved_at"),
+    )
