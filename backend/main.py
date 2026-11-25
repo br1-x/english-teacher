@@ -50,6 +50,7 @@ from routers import progress as progress_router
 from routers import voice as voice_router
 from routers import writing as writing_router
 from routers import grammar as grammar_router
+from routers import grammar_review as grammar_review_router
 from routers import auth as auth_router
 from routers import admin as admin_router
 from routers import achievements as achievements_router
@@ -308,6 +309,7 @@ app.include_router(content_router.router, dependencies=[Depends(get_current_user
 app.include_router(writing_router.router, dependencies=[Depends(get_current_user)])
 # Onboarding + diagnostika (birinchi ishga tushirish) — Phase 3.3.
 app.include_router(onboarding_router.router, dependencies=[Depends(get_current_user)])
+app.include_router(grammar_review_router.router, dependencies=[Depends(get_current_user)])
 app.include_router(grammar_router.router, dependencies=[Depends(get_current_user)])
 # Admin panel — require_admin dependency o'z ichida auth tekshiradi
 app.include_router(admin_router.router)

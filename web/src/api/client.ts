@@ -719,6 +719,8 @@ export interface GrammarCurriculum {
   topics: GrammarTopic[]; level: Difficulty; next_topic_id: string | null; completed: number; total: number
   /** Level locks; missing on servers older than the level tests (then nothing is hard-locked). */
   unlocked_level?: Difficulty; levels?: GrammarLevelStatus[]
+  /** Topic id -> crowns (1-5) and decay; missing on older servers. */
+  mastery?: Record<string, import('./grammar-extras.ts').TopicMastery>
 }
 export interface GrammarTestQuestion { id: number; prompt: string; options: string[]; kind: string }
 export interface GrammarTestDetail { id: number; prompt: string; options: string[]; answer: string; given: string; correct: boolean }

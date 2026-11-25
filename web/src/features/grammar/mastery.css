@@ -1,0 +1,27 @@
+/* Topic mastery crowns on the grammar path. Deliberately small pips above the node, not the big
+   👑 the Boss checkpoint shows once a level test is beaten. */
+.gp-crowns {
+  position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%);
+  display: flex; gap: 3px; padding: 2px 5px; border-radius: 99px; pointer-events: none;
+  background: var(--color-ink-900); border: 1.5px solid rgb(127 127 127 / .25);
+}
+.gp-crowns i {
+  display: block; width: 9px; height: 7px; background: rgb(127 127 127 / .3);
+  /* a tiny three-point crown */
+  clip-path: polygon(0 100%, 0 20%, 25% 60%, 50% 0, 75% 60%, 100% 20%, 100% 100%);
+}
+.gp-crowns i[data-on] { background: #ffb100; }
+.gp-crowns[data-cracked] i[data-on] { background: #a89a7a; }
+.gp-node[data-cracked]::after {
+  content: ''; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  background:
+    linear-gradient(118deg, transparent 46%, rgb(60 40 0 / .55) 47%, rgb(60 40 0 / .55) 50%, transparent 51%) 0 0 / 100% 100%,
+    linear-gradient(64deg, transparent 56%, rgb(60 40 0 / .45) 57%, rgb(60 40 0 / .45) 59%, transparent 60%) 0 0 / 100% 100%;
+}
+.gp-node[data-cracked] { filter: saturate(.55); }
+.gp-review {
+  position: absolute; bottom: -12px; left: 50%; transform: translateX(-50%); padding: 1px 8px; border-radius: 99px;
+  font-size: 10.5px; font-weight: 900; color: #fff; background: #e5484d; box-shadow: 0 2px 0 #b3262b; white-space: nowrap;
+  pointer-events: none;
+}
+.gp-pop .gp-mastery-line { margin-top: 6px; font-size: 12px; font-weight: 800; opacity: 1; }

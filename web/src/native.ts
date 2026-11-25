@@ -1,8 +1,5 @@
 import { Capacitor } from '@capacitor/core'
-import comboSound from './assets/sounds/combo.wav'
-import correctSound from './assets/sounds/correct.wav'
-import levelupSound from './assets/sounds/levelup.wav'
-import wrongSound from './assets/sounds/wrong.wav'
+import { playSfx, type SfxName } from './lib/sfx.ts'
 import { apiUrl, authFetch } from './api/auth-fetch.ts'
 import { SECTION_BAR, SECTIONS, type Section } from './app/sections.ts'
 
@@ -287,13 +284,10 @@ export async function shareImage(blob: Blob, text: string, fileName = 'selfeng.p
 /* ------------------------------------------------------------------ */
 /* Sound effects with a persisted on/off switch.                      */
 
-export type SoundName = 'correct' | 'wrong' | 'levelup' | 'combo'
-const SOUND_URLS: Record<SoundName, string> = {
-  correct: correctSound, wrong: wrongSound, levelup: levelupSound, combo: comboSound,
-}
+/** correct, wrong, combo, levelup, complete (lesson finished) and chest (daily chest opened). */
+export type SoundName = SfxName
 const SOUND_KEY = 'selfeng-sound'
 const SOUND_EVENT = 'selfeng-sound-change'
-const soundCache = new Map<SoundName, HTMLAudioElement>()
 
 export function isSoundEnabled() {
   try { return localStorage.getItem(SOUND_KEY) !== 'off' } catch { return true }
@@ -316,16 +310,8 @@ if (audioSession) { try { audioSession.type = 'ambient' } catch { /* unsupported
 
 export function playSound(name: SoundName) {
   if (!isSoundEnabled() || document.hidden) return
-  let audio = soundCache.get(name)
-  if (!audio) {
-    audio = new Audio(SOUND_URLS[name])
-    audio.preload = 'auto'
-    audio.volume = 0.55
-    soundCache.set(name, audio)
-  }
-  const instance = audio.paused ? audio : (audio.cloneNode() as HTMLAudioElement)
-  instance.currentTime = 0
-  void instance.play().catch(() => { /* autoplay policy or no output device */ })
+  // Synthesised with Web Audio (lib/sfx.ts): nothing to download, works offline.
+  playSfx(name)
 }
 
 /* ------------------------------------------------------------------ */

@@ -31,8 +31,10 @@ function saveDrillStats(attemptId: string, stats: DrillStats) {
 }
 
 /** Steps 3–5: choose / word bank / gap drills, one per screen, with one retry round for mistakes. */
-export function DrillSession({ lesson, onProgress, onDone, onPercent }: {
+export function DrillSession({ lesson, onProgress, onDone, onPercent, grade }: {
   lesson: GrammarLesson
+  /** Grades one answer elsewhere (mistake review); defaults to the lesson drill endpoint. */
+  grade?: (drill: GrammarDrill, answer: string) => Promise<GrammarDrillFeedback & { progress: GrammarPracticeProgress; hearts?: HeartsState }>
   onProgress: (progress: GrammarPracticeProgress, id: number, feedback: GrammarDrillFeedback) => void
   onDone: () => void
   onPercent: (fraction: number) => void
@@ -89,7 +91,8 @@ export function DrillSession({ lesson, onProgress, onDone, onPercent }: {
     if (!drill || !ready || busy) return
     setBusy(true); setError(null)
     try {
-      const result = await api.grammar.drill(lesson.topic_id, { attempt_id: lesson.attempt_id, drill_id: drill.id, answer })
+      const result = grade ? await grade(drill, answer)
+        : await api.grammar.drill(lesson.topic_id, { attempt_id: lesson.attempt_id, drill_id: drill.id, answer })
       onProgress(result.progress, drill.id, result)
       const heartState = (result as { hearts?: HeartsState }).hearts
       if (heartState) { setLocalHearts(heartState.hearts); setHearts(heartState) }

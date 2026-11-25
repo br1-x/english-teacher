@@ -12,7 +12,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from models import Mistake
 
 RESOLVE_AFTER = 2
-SECRET_KEYS = {'answer', 'explanation_uz', 'explanation', 'evidence'}
+SECRET_KEYS = {'answer', 'explanation_uz', 'explanation', 'evidence', 'drill'}
 SOURCES = {'grammar', 'vocabulary', 'reading', 'listening', 'writing', 'speaking'}
 # Listening questions only make sense with their audio, so they never enter the notebook.
 # Older Listening rows stay in the table but are hidden from every notebook query.
@@ -54,6 +54,8 @@ async def record_mistakes(session: AsyncSession, user_id: int, skill: str, quest
             row.times_wrong += 1
             row.correct_streak = 0
             row.resolved_at = None
+            # Keep the newest copy: it may carry context added later (e.g. the grammar topic).
+            row.question = dict(question)
             row.updated_at = _now()
 
 

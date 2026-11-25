@@ -60,7 +60,7 @@ export function DailyChestCard() {
 
   async function open() {
     setPhase('opening'); setError(null)
-    playSound('combo')
+    playSound('chest')
     try {
       const [result] = await Promise.all([economyApi.openChest(), new Promise(resolve => setTimeout(resolve, 1100))])
       setState(result); setPhase('revealed')

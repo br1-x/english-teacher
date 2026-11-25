@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import type { GrammarCurriculum, GrammarLevelStatus, GrammarTopic } from '../../api/client.ts'
+import type { TopicMastery } from '../../api/grammar-extras.ts'
 import { BossFace, bossFor } from './Boss.tsx'
+import { masteryLabel, TopicCrowns, TopicMasteryLine } from './TopicCrowns.tsx'
 import './path.css'
 
 export const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'] as const
@@ -89,19 +91,22 @@ export function GrammarPath({ course, nextId, onOpen, mascot }: {
             const state = topicState(topic, course, nextId)
             const offset = WAVE[index % WAVE.length]!
             const isOpen = openId === topic.id
+            const mastery = state === 'done' ? course.mastery?.[topic.id] : undefined
             return <div key={topic.id} className="gp-step" data-gp-step data-current={state === 'current' || undefined} ref={state === 'current' ? current : undefined}
               style={{ zIndex: isOpen ? 25 : undefined }}>
               <div style={{ transform: `translateX(${offset}px)` }} className="relative">
                 {state === 'current' && !isOpen && <span className="gp-start" aria-hidden="true">Boshlash</span>}
                 <button type="button" className="gp-node" data-state={state} aria-expanded={isOpen}
-                  aria-label={`${topic.title}${state === 'done' ? ', oʼzlashtirilgan' : state === 'locked' ? (strict ? ', daraja yopiq' : ', yuqori daraja') : ''}`}
+                  aria-label={`${topic.title}${state === 'done' ? ', oʼzlashtirilgan' : state === 'locked' ? (strict ? ', daraja yopiq' : ', yuqori daraja') : ''}${masteryLabel(mastery)}`}
+                  data-cracked={mastery?.cracked || undefined}
                   onClick={() => setOpenId(isOpen ? null : topic.id)}>
                   <span aria-hidden="true">{ICONS[state]}</span>
-                  {state === 'done' && <span className="gp-score">{topic.best_score}%</span>}
+                  {state === 'done' && !mastery?.cracked && <span className="gp-score">{topic.best_score}%</span>}
+                  <TopicCrowns view={mastery} />
                 </button>
                 {state === 'current' && mascot && <span className="gp-mascot" style={{ [offset > 0 ? 'right' : 'left']: 'calc(100% + 28px)' }}>{mascot}</span>}
               </div>
-              {isOpen && <TopicCard topic={topic} state={state} index={index} arrow={offset} hardLock={locked}
+              {isOpen && <TopicCard topic={topic} state={state} index={index} arrow={offset} hardLock={locked} mastery={mastery}
                 onOpen={() => { setOpenId(null); onOpen(topic) }} />}
             </div>
           })}
@@ -142,8 +147,9 @@ function Checkpoint({ course, level, done, total, locked }: {
   </div>
 }
 
-function TopicCard({ topic, state, index, arrow, hardLock, onOpen }: {
+function TopicCard({ topic, state, index, arrow, hardLock, mastery, onOpen }: {
   topic: GrammarTopic; state: NodeState; index: number; arrow: number; hardLock: boolean; onOpen: () => void
+  mastery?: TopicMastery
 }) {
   const [confirm, setConfirm] = useState(false)
   if (hardLock) return <div className="gp-pop" data-state="locked" role="dialog" aria-label={topic.title} style={{ ['--arrow' as string]: `${arrow}px` }}>
@@ -159,6 +165,7 @@ function TopicCard({ topic, state, index, arrow, hardLock, onOpen }: {
     <p>{state === 'done' ? `Oʼzlashtirilgan · eng yaxshi natija ${topic.best_score}%`
       : state === 'locked' ? 'Bu mavzu hozirgi darajangizdan yuqori. Xohlasangiz, baribir sinab koʼrishingiz mumkin.'
       : topic.best_score > 0 ? `${index + 1}-dars · oxirgi natija ${topic.best_score}%` : `${index + 1}-dars · misol, mashq, oʼz gapingiz va sinov`}</p>
+    <TopicMasteryLine view={mastery} />
     <div className="mt-3 space-y-2">
       {state === 'locked' && !confirm
         ? <button type="button" className="gp-btn gp-btn-primary" onClick={() => setConfirm(true)}>Baribir ochish</button>

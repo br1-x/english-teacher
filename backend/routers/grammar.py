@@ -19,7 +19,7 @@ from services.ai_exercises import SERVABLE_TEACHING_VERSIONS, generate_exercise,
 from services.grammar_guidance import guidance_for
 from services.daily_vocabulary import user_lock
 from services.grammar_course import TOPICS, BY_ID
-from services import economy, grammar_drills, grammar_levels, test_pool, xp
+from services import economy, grammar_drills, grammar_levels, grammar_mastery, grammar_review, test_pool, xp
 from services.study_clock import study_day
 from services.ollama_client import ollama, OllamaError
 from prompts import load_json_object
@@ -137,7 +137,8 @@ async def curriculum(user: User = Depends(get_current_user), session: AsyncSessi
     planned_ids = (plan.tasks or {}).get('grammar_topic_ids', []) if plan else []
     recommended = next((topic for topic in pending if topic['id'] in planned_ids), recommended)
     return dict(topics=topics, level=user.level, next_topic_id=recommended['id'] if recommended else None,
-                completed=sum(topic['completed'] for topic in topics), total=len(topics), **levels)
+                completed=sum(topic['completed'] for topic in topics), total=len(topics), **levels,
+                mastery=await grammar_mastery.summary(session, user.id, study_day()))
 
 
 @router.post('/{topic_id}/lesson')
@@ -251,6 +252,7 @@ async def drill(topic_id: str, req: DrillRequest, user: User = Depends(get_curre
             record['passed'] = record['passed'] or feedback['correct']
             if not feedback['correct']:
                 await economy.lose_heart(session, user.id)
+                await grammar_review.record_drill_mistake(session, user.id, topic_id, item)
         record['latest'] = feedback
         attempt.payload = payload
         hearts = await economy.hearts_state(session, user.id, compact=True)
@@ -368,9 +370,12 @@ async def grade(topic_id: str, req: GradeRequest, user: User = Depends(get_curre
         result = dict(correct=correct, total=len(questions), percent=percent,
                       completed=bool(record.completed_at), details=details,
                       next_topic_id=pending[position + 1] if position + 1 < len(pending) else None)
+        result['mastery'] = await grammar_mastery.record_session(session, user.id, topic_id, attempt.id, 'lesson',
+                                                                 correct, len(questions), study_day())
         attempt.result = result
         await session.flush()
-        await save_test_result(session, user, payload={**attempt.payload, 'questions': questions, 'title': BY_ID[topic_id]['title']}, user_answers=req.answers)
+        # topic_id lets wrong answers join the spaced mistake review for this topic's crowns.
+        await save_test_result(session, user, payload={**attempt.payload, 'questions': [{**q, 'topic_id': topic_id} for q in questions], 'title': BY_ID[topic_id]['title']}, user_answers=req.answers)
         await session.commit()
         return result
 
