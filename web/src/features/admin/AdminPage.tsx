@@ -3,8 +3,9 @@ import { useAsync } from '../../hooks/useAsync.ts'
 import { api } from '../../api/client.ts'
 import { Loading, ErrorBox } from '../../components/ui.tsx'
 import { AdminStatsTab } from './AdminStats.tsx'
+import { DrillQualityTab } from './DrillQuality.tsx'
 
-type Tab = 'stats' | 'overview' | 'users' | 'analytics'
+type Tab = 'stats' | 'overview' | 'users' | 'analytics' | 'drills'
 
 function StatCard({ label, value }: { label: string; value: number | string }) {
   return (
@@ -179,6 +180,7 @@ const TABS: Array<{ id: Tab; label: string }> = [
   { id: 'overview', label: 'Ko\'rinish' },
   { id: 'users', label: 'Foydalanuvchilar' },
   { id: 'analytics', label: 'Analitika' },
+  { id: 'drills', label: 'Mashqlar sifati' },
 ]
 
 export function AdminPage() {
@@ -209,6 +211,7 @@ export function AdminPage() {
       {tab === 'overview' && <OverviewTab />}
       {tab === 'users' && <UsersTab />}
       {tab === 'analytics' && <AnalyticsTab />}
+      {tab === 'drills' && <DrillQualityTab />}
     </div>
   )
 }
