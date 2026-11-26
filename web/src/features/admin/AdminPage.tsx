@@ -4,8 +4,9 @@ import { api } from '../../api/client.ts'
 import { Loading, ErrorBox } from '../../components/ui.tsx'
 import { AdminStatsTab } from './AdminStats.tsx'
 import { DrillQualityTab } from './DrillQuality.tsx'
+import { LearningAnalyticsTab } from './LearningAnalytics.tsx'
 
-type Tab = 'stats' | 'overview' | 'users' | 'analytics' | 'drills'
+type Tab = 'stats' | 'overview' | 'users' | 'analytics' | 'learning' | 'drills'
 
 function StatCard({ label, value }: { label: string; value: number | string }) {
   return (
@@ -180,6 +181,7 @@ const TABS: Array<{ id: Tab; label: string }> = [
   { id: 'overview', label: 'Ko\'rinish' },
   { id: 'users', label: 'Foydalanuvchilar' },
   { id: 'analytics', label: 'Analitika' },
+  { id: 'learning', label: 'Oʼquv natijalari' },
   { id: 'drills', label: 'Mashqlar sifati' },
 ]
 
@@ -192,14 +194,14 @@ export function AdminPage() {
         <p className="eyebrow text-mist-600">Boshqaruv paneli</p>
         <h1 className="mt-1 text-xl font-semibold text-mist-50">Admin</h1>
       </div>
-      <div className="flex gap-1 rounded-xl border border-line/10 bg-ink-900 p-1">
+      <div className="flex gap-1 overflow-x-auto rounded-xl border border-line/10 bg-ink-900 p-1" role="tablist">
         {TABS.map(({ id, label }) => (
           <button
             key={id}
             type="button"
             onClick={() => setTab(id)}
             className={[
-              'flex-1 rounded-lg py-2 text-xs font-medium transition',
+              'flex-1 shrink-0 whitespace-nowrap rounded-lg px-3 py-2 text-xs font-medium transition',
               tab === id ? 'bg-ink-800 text-mist-100' : 'text-mist-500 hover:text-mist-300',
             ].join(' ')}
           >
@@ -211,6 +213,7 @@ export function AdminPage() {
       {tab === 'overview' && <OverviewTab />}
       {tab === 'users' && <UsersTab />}
       {tab === 'analytics' && <AnalyticsTab />}
+      {tab === 'learning' && <LearningAnalyticsTab />}
       {tab === 'drills' && <DrillQualityTab />}
     </div>
   )

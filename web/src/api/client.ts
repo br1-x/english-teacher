@@ -786,6 +786,16 @@ export interface GrammarDrillFeedback {
   /** listen drills: the sentence that was spoken. */
   heard?: string
 }
+export interface AdminLearningTopic { topic_id: string; title: string; level: string; learners: number; answers: number; accuracy: number }
+export interface AdminLearning {
+  window_days: number
+  active: { today: number; week: number; month: number }
+  sessions: { lesson: number; review: number; story: number }
+  hardest: AdminLearningTopic[]
+  mistakes: { topic_id: string; title: string; open: number; learners: number }[]
+  crowns: { crowned_topics: number; cracked: number }
+  open_reports: number
+}
 export interface GrammarSentenceIssue { text: string; fix: string; explanation_uz: string }
 export interface GrammarPracticeFeedback { correct: boolean; given: string; answer: string; explanation_uz: string; progress?: GrammarPracticeProgress }
 export interface GrammarApplicationFeedback {
@@ -1303,6 +1313,7 @@ export const api = {
     users: (page = 1, perPage = 20) =>
       get<Record<string, unknown>>(`/api/admin/users?page=${page}&per_page=${perPage}`),
     analytics: () => get<Record<string, unknown>>('/api/admin/analytics'),
+    learning: () => get<AdminLearning>('/api/admin/learning'),
     stats: () => get<AdminStats>('/api/admin/stats'),
   },
 
