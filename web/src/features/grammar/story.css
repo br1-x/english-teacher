@@ -1,0 +1,36 @@
+/* Grammar story: chat-style dialogue bubbles with questions between the lines. */
+.story-lines { display: flex; flex-direction: column; gap: 14px; }
+.story-line { display: flex; align-items: flex-end; gap: 10px; }
+.story-line[data-side='right'] { flex-direction: row-reverse; }
+.story-avatar {
+  display: grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%;
+  font-weight: 900; color: #fff; background: var(--color-brand-500); box-shadow: 0 3px 0 var(--color-brand-700);
+}
+.story-bubble {
+  min-width: 0; max-width: min(460px, 82%); padding: 10px 14px; border-radius: 18px;
+  border: 2px solid rgb(127 127 127 / .2); background: var(--color-ink-900);
+}
+.story-line[data-side='left'] .story-bubble { border-bottom-left-radius: 6px; }
+.story-line[data-side='right'] .story-bubble { border-bottom-right-radius: 6px; background: color-mix(in srgb, var(--color-brand-500) 10%, var(--color-ink-900)); }
+.story-speaker { font-size: 11px; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; color: var(--color-brand-300); }
+.story-en { margin-top: 2px; font-size: 16px; font-weight: 700; line-height: 1.45; color: var(--color-mist-50); }
+.story-uz { margin-top: 4px; font-size: 13.5px; line-height: 1.45; color: var(--color-mist-400); }
+.story-chip {
+  padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 800; color: var(--color-mist-200);
+  border: 1.5px solid rgb(127 127 127 / .25); background: transparent;
+}
+.story-chip[aria-pressed='true'] { border-color: var(--color-brand-400); color: var(--color-brand-300); }
+.story-question {
+  padding: 14px 16px; border-radius: 18px; border: 2px dashed var(--color-brand-400);
+  background: color-mix(in srgb, var(--color-brand-500) 6%, transparent);
+}
+.story-question[data-state='right'] { border-style: solid; border-color: #58cc02; }
+.story-question[data-state='wrong'] { border-style: solid; border-color: #e5484d; }
+.story-question [data-tone='right'] { color: #398401; }
+.story-question [data-tone='wrong'] { color: #e5484d; }
+:root[data-theme='dark'] .story-question [data-tone='right'] { color: #79d43a; }
+.story-footer {
+  position: sticky; bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 5; padding-top: 8px;
+  background: linear-gradient(transparent, var(--color-ink-950) 40%);
+}
+@media (min-width: 1024px) { .story-footer { bottom: 16px; } }

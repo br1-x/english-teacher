@@ -79,6 +79,22 @@ async function call<T>(path: string, body?: unknown): Promise<T> {
   return await response.json() as T
 }
 
+export interface StoryLine { id: number; speaker: string; text_en: string; text_uz: string }
+export interface StoryQuestion { id: number; after_line: number; prompt_uz: string; options: string[] }
+export interface StoryFeedback { correct: boolean; given: string; answer: string; explanation_uz: string }
+export interface GrammarStoryView {
+  attempt_id: string
+  topic_id: string
+  topic_title: string
+  level: string
+  story: { title_uz: string; setting_uz: string; lines: StoryLine[]; questions: StoryQuestion[] }
+  /** First answers by question id; only the first answer counts. */
+  answers: Record<string, StoryFeedback>
+  done: boolean
+  xp: number
+}
+export type StoryAnswerResult = StoryFeedback & { done: boolean; xp: number; correct_count: number }
+
 export const grammarExtrasApi = {
   reviewOverview: () => call<ReviewOverview>('/api/grammar/review'),
   reviewStart: () => call<ReviewSession>('/api/grammar/review/start', {}),
@@ -87,4 +103,7 @@ export const grammarExtrasApi = {
   reviewFinish: (attemptId: string) => call<ReviewResult>(`/api/grammar/review/${encodeURIComponent(attemptId)}/finish`, {}),
   mastery: () => call<{ topics: Record<string, TopicMastery>; cracked: string[]; max: number }>('/api/grammar/mastery'),
   weekly: () => call<WeeklySummary>('/api/grammar/weekly'),
+  story: (topicId: string) => call<GrammarStoryView>(`/api/grammar/${encodeURIComponent(topicId)}/story`, {}),
+  storyAnswer: (topicId: string, attemptId: string, questionId: number, answer: string) =>
+    call<StoryAnswerResult>(`/api/grammar/${encodeURIComponent(topicId)}/story/answer`, { attempt_id: attemptId, question_id: questionId, answer }),
 }

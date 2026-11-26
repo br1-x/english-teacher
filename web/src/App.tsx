@@ -81,6 +81,7 @@ function useWarmMainSections() {
   }, [])
 }
 
+const StoryPage = lazy(() => import('./features/grammar/StoryPage.tsx').then(m => ({ default: m.StoryPage })))
 const LeaguePage = lazy(() => import('./features/gamification/LeaguePage.tsx').then(m => ({ default: m.LeaguePage })))
 const MistakesPage = lazy(() => import('./features/gamification/MistakesPage.tsx').then(m => ({ default: m.MistakesPage })))
 const SixtyGame = lazy(() => import('./features/gamification/SixtyGame.tsx').then(m => ({ default: m.SixtyGame })))
@@ -188,6 +189,7 @@ function AppRoutes() {
         <Route path="/grammar/level-test/:targetLevel" element={<LevelTestPage />} />
         <Route path="/grammar/handbook" element={<HandbookPage />} />
         <Route path="/grammar/review" element={<ReviewSessionPage />} />
+        <Route path="/grammar/story/:topicId" element={<StoryPage />} />
         <Route path="/grammar/handbook/:topicId" element={<HandbookPage />} />
         <Route path="/learn/listening" element={<ListeningGuide />} />
         <Route path="/learn/listening/:sectionId" element={<ListeningGuideSection />} />

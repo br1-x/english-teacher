@@ -172,6 +172,7 @@ function TopicCard({ topic, state, index, arrow, hardLock, mastery, onOpen }: {
         : <button type="button" className="gp-btn gp-btn-primary" onClick={onOpen}>
           {state === 'done' ? 'Takrorlash' : state === 'locked' ? 'Ha, boshlash' : topic.best_score > 0 ? 'Davom etish' : 'Boshlash'}
         </button>}
+      {state !== 'locked' && <Link to={`/grammar/story/${topic.id}`} className="gp-btn gp-btn-ghost"><span aria-hidden="true">📖</span>Selfi bilan hikoya</Link>}
       <Link to={`/grammar/handbook/${topic.id}`} className="gp-btn gp-btn-ghost">Qoidani oʼqish</Link>
     </div>
   </div>
