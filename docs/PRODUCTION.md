@@ -113,3 +113,24 @@ all user workflows are available. Public registration currently has no email
 verification, password reset or administrator approval; add an access policy
 before offering unrestricted public signup. Protect AI budget at the proxy and
 provider account. This configuration is not a multi-host scaling solution.
+
+## Deploying updates from a workstation
+
+`scripts/deploy.sh` updates a host whose checkout is a plain copy (not a git
+repository). It deploys committed work only:
+
+```sh
+scripts/deploy.sh                 # first run: FROM=<commit on the server> scripts/deploy.sh
+PRUNE=1 scripts/deploy.sh         # also drop the Docker build cache afterwards
+```
+
+It reads the last deployed commit from `~/selfeng/.deployed-commit`, uploads
+only the files changed since then (with a checksum check and retries), removes
+deleted files, takes a verified database backup, rebuilds the backend and waits
+for `/api/live`. `.env`, `data/` and the published APK are never touched.
+Configure the host with `SERVER` and `SSH_KEY` (defaults live in
+`scripts/remote.sh`).
+
+`scripts/build-apk.sh` builds and publishes the Android APK. Gradle runs
+detached on the build host and is polled, so a dropped SSH connection neither
+stops the build nor leaves the script waiting.
