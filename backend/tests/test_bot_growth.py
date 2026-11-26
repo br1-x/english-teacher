@@ -159,6 +159,12 @@ def test_reminder_without_grammar_news_keeps_its_three_rows():
     assert markup["inline_keyboard"][2][0]["url"] == "https://selfeng.test/grammar/review"
 
 
+def test_sunday_report_mentions_grammar_practice_only_when_there_was_some():
+    assert growth.grammar_lines(None) == [] and growth.grammar_lines({"sessions": 0, "crowns": 0, "accuracy": None}) == []
+    [line] = growth.grammar_lines({"sessions": 4, "crowns": 2, "accuracy": 88})
+    assert "<b>4</b>" in line and "88%" in line and "👑 <b>+2</b>" in line
+
+
 def test_reminders_respect_eslatma_and_the_profile_switch(monkeypatch, tmp_path):
     quiet(monkeypatch)
     api = FakeApi()

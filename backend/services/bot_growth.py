@@ -251,8 +251,12 @@ async def week_numbers(session, user: User, today: dt.date) -> dict[str, Any]:
     minutes = await daily_minutes(session, user.id, today - dt.timedelta(days=REPORT_ACTIVE_DAYS))
     week_days = sum(1 for day, value in minutes.items() if value > 0 and start <= day <= today)
     recent = any(value > 0 for value in minutes.values())
+    from services import grammar_weekly  # late import, like grammar_hint
+
+    week = await grammar_weekly.weekly_summary(session, user, today)
     return {"words": words, "lessons": tests + grammar + writing, "xp": xp, "days": week_days, "recent": recent,
-            "weakest": await weakest_skill(session, user)}
+            "weakest": await weakest_skill(session, user),
+            "grammar": {"sessions": week["sessions"], "crowns": week["crowns_gained"], "accuracy": week["accuracy"]}}
 
 
 def day_range(start: dt.date, end: dt.date) -> str:
@@ -307,6 +311,18 @@ def reminder_message(user: User, streak: int, site_url: str,
     return text, inline(*rows)
 
 
+def grammar_lines(grammar: dict[str, Any] | None) -> list[str]:
+    """The week's grammar practice (lessons, reviews, stories) for the Sunday report; nothing when idle."""
+    if not grammar or not grammar.get("sessions"):
+        return []
+    line = f"🧩 Grammatika mashgʼulotlari: <b>{grammar['sessions']}</b>"
+    if grammar.get("accuracy") is not None:
+        line += f" · aniqlik <b>{grammar['accuracy']}%</b>"
+    if grammar.get("crowns"):
+        line += f" · 👑 <b>+{grammar['crowns']}</b>"
+    return [line]
+
+
 def report_message(user: User, numbers: dict[str, Any], streak: int, today: dt.date,
                    site_url: str) -> tuple[str, dict[str, Any]]:
     start = week_start(today)
@@ -316,6 +332,7 @@ def report_message(user: User, numbers: dict[str, Any], streak: int, today: dt.d
              f"📖 Yangi soʼzlar: <b>{numbers['words']}</b>",
              f"📚 Darslar va testlar: <b>{numbers['lessons']}</b>",
              f"⚡ XP: <b>{numbers['xp']}</b>",
+             *grammar_lines(numbers.get("grammar")),
              f"📅 Faol kunlar: <b>{numbers['days']}/7</b>"]
     if streak > 0:
         lines.append(f"🔥 Streak: <b>{streak} kun</b>")
