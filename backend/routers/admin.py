@@ -24,7 +24,7 @@ from services.engagement import _streaks, daily_minutes
 from services.grammar_course import BY_ID, TOPICS
 from services.study_clock import study_day
 from services.xp import level_for, sync_xp
-from services import test_pool
+from services import learning_analytics, test_pool
 
 router = APIRouter(prefix="/api/admin", tags=["admin"])
 
@@ -117,6 +117,11 @@ async def users_list(
 # ---------------------------------------------------------------------------
 # 3. Analitika — modul bo'yicha faollik va grammar kesh holati
 # ---------------------------------------------------------------------------
+
+
+@router.get("/learning", summary="Oʼquv natijalari: faol oʼquvchilar, qiyin mavzular, mashgʼulot turlari")
+async def learning(_admin: User = Depends(require_admin), session: AsyncSession = Depends(get_session)):
+    return await learning_analytics.learning_overview(session, study_day())
 
 
 @router.get("/analytics")
