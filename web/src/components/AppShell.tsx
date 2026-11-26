@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { findNavItem } from '../app/nav.ts'
 import { SECTION_BAR, SECTION_HOME, sectionFor } from '../app/sections.ts'
@@ -8,6 +8,7 @@ import { StatChips } from './StatChips.tsx'
 import { BottomNav } from './BottomNav.tsx'
 import { Sidebar } from './Sidebar.tsx'
 import { FeedbackHost } from './feedback.tsx'
+import { Loading } from './ui.tsx'
 import { MilestoneWatcher } from './MilestoneWatcher.tsx'
 
 function backRoute(pathname: string): { path: string; label: string } | null {
@@ -119,7 +120,7 @@ export function AppShell() {
             <StatChips />
           </header>
           <main id="main-content" tabIndex={-1} className={`mx-auto w-full max-w-[1440px] px-5 outline-none lg:px-10 ${lesson ? 'pt-3 pb-6 lg:pt-5' : 'pt-7 pb-28 lg:pt-9 lg:pb-9'}`}>
-            <div key={location.pathname} className="animate-rise motion-reduce:animate-none"><Outlet /></div>
+            <div key={location.pathname} className="animate-rise motion-reduce:animate-none"><Suspense fallback={<Loading />}><Outlet /></Suspense></div>
           </main>
           <footer className="mx-5 mb-20 hidden flex-wrap justify-between gap-2 border-t border-line/10 py-5 text-[10px] text-mist-600 lg:mb-0 lg:mx-10 lg:flex">
             <span>SelfENG · IELTS uchun shaxsiy maydon</span>

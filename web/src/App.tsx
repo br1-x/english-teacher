@@ -31,27 +31,55 @@ import { DEFAULT_PATH, NAV_ITEMS } from './app/nav.ts'
 import { AppShell } from './components/AppShell.tsx'
 import { ErrorBox, Loading } from './components/ui.tsx'
 import { DashboardPage } from './features/dashboard/DashboardPage.tsx'
-import { TutorPage } from './features/chat/TutorPage.tsx'
-import { GrammarPage } from './features/grammar/GrammarPage.tsx'
-import { GrammarTestPage } from './features/grammar/GrammarTestPage.tsx'
-import { LevelTestPage } from './features/grammar/LevelTestPage.tsx'
-import { HandbookPage } from './features/grammar/HandbookPage.tsx'
-import { ReviewSessionPage } from './features/grammar/ReviewSessionPage.tsx'
-import { ListeningPage } from './features/listening/ListeningPage.tsx'
 import { OnboardingFlow } from './features/onboarding/OnboardingFlow.tsx'
-import { ReadingPage } from './features/reading/ReadingPage.tsx'
-import { ProfilePage } from './features/profile/ProfilePage.tsx'
-import { VocabularyPage } from './features/vocabulary/VocabularyPage.tsx'
-import { WritingPage } from './features/writing/WritingPage.tsx'
-import { StatisticsPage } from './features/progress/StatisticsPage.tsx'
-import { LearnHubPage } from './features/learn/LearnHubPage.tsx'
-import { PractiseHubPage } from './features/practise/PractiseHubPage.tsx'
-import { AdminPage } from './features/admin/AdminPage.tsx'
 import { useAsync } from './hooks/useAsync.ts'
 import { AuthGate, useAccount } from './features/auth/AuthGate.tsx'
 import { ConnectivityBanner } from './components/ConnectivityBanner.tsx'
 import { NetworkError } from './api/auth-fetch.ts'
-import { ListeningGuide, ListeningGuideSection, ReadingGuide, ReadingGuideSection, WritingGuide, WritingGuideSection } from './features/guides/routes.tsx'
+
+const TutorPage = lazy(() => import('./features/chat/TutorPage.tsx').then(m => ({ default: m.TutorPage })))
+const GrammarPage = lazy(() => import('./features/grammar/GrammarPage.tsx').then(m => ({ default: m.GrammarPage })))
+const GrammarTestPage = lazy(() => import('./features/grammar/GrammarTestPage.tsx').then(m => ({ default: m.GrammarTestPage })))
+const LevelTestPage = lazy(() => import('./features/grammar/LevelTestPage.tsx').then(m => ({ default: m.LevelTestPage })))
+const HandbookPage = lazy(() => import('./features/grammar/HandbookPage.tsx').then(m => ({ default: m.HandbookPage })))
+const ReviewSessionPage = lazy(() => import('./features/grammar/ReviewSessionPage.tsx').then(m => ({ default: m.ReviewSessionPage })))
+const ListeningPage = lazy(() => import('./features/listening/ListeningPage.tsx').then(m => ({ default: m.ListeningPage })))
+const ReadingPage = lazy(() => import('./features/reading/ReadingPage.tsx').then(m => ({ default: m.ReadingPage })))
+const ProfilePage = lazy(() => import('./features/profile/ProfilePage.tsx').then(m => ({ default: m.ProfilePage })))
+const VocabularyPage = lazy(() => import('./features/vocabulary/VocabularyPage.tsx').then(m => ({ default: m.VocabularyPage })))
+const WritingPage = lazy(() => import('./features/writing/WritingPage.tsx').then(m => ({ default: m.WritingPage })))
+const StatisticsPage = lazy(() => import('./features/progress/StatisticsPage.tsx').then(m => ({ default: m.StatisticsPage })))
+const LearnHubPage = lazy(() => import('./features/learn/LearnHubPage.tsx').then(m => ({ default: m.LearnHubPage })))
+const PractiseHubPage = lazy(() => import('./features/practise/PractiseHubPage.tsx').then(m => ({ default: m.PractiseHubPage })))
+const AdminPage = lazy(() => import('./features/admin/AdminPage.tsx').then(m => ({ default: m.AdminPage })))
+const ListeningGuide = lazy(() => import('./features/guides/routes.tsx').then(m => ({ default: m.ListeningGuide })))
+const ListeningGuideSection = lazy(() => import('./features/guides/routes.tsx').then(m => ({ default: m.ListeningGuideSection })))
+const ReadingGuide = lazy(() => import('./features/guides/routes.tsx').then(m => ({ default: m.ReadingGuide })))
+const ReadingGuideSection = lazy(() => import('./features/guides/routes.tsx').then(m => ({ default: m.ReadingGuideSection })))
+const WritingGuide = lazy(() => import('./features/guides/routes.tsx').then(m => ({ default: m.WritingGuide })))
+const WritingGuideSection = lazy(() => import('./features/guides/routes.tsx').then(m => ({ default: m.WritingGuideSection })))
+/**
+ * After the first screen is up, fetch the main sections in the background so they open instantly and the
+ * service worker caches their chunks for offline use (it only precaches the entry bundle on install).
+ */
+const MAIN_SECTIONS = [
+  () => import('./features/grammar/GrammarPage.tsx'), () => import('./features/vocabulary/VocabularyPage.tsx'),
+  () => import('./features/reading/ReadingPage.tsx'), () => import('./features/listening/ListeningPage.tsx'),
+  () => import('./features/writing/WritingPage.tsx'), () => import('./features/profile/ProfilePage.tsx'),
+  () => import('./features/learn/LearnHubPage.tsx'), () => import('./features/practise/PractiseHubPage.tsx'),
+  () => import('./features/grammar/ReviewSessionPage.tsx'), () => import('./features/progress/StatisticsPage.tsx'),
+]
+
+function useWarmMainSections() {
+  useEffect(() => {
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) return
+    const run = () => { for (const load of MAIN_SECTIONS) void load().catch(() => { /* retried on navigation */ }) }
+    const idle = (window as Window & { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback
+    if (idle) { idle(run, { timeout: 5000 }); return }
+    const timer = window.setTimeout(run, 2500)
+    return () => window.clearTimeout(timer)
+  }, [])
+}
 
 const LeaguePage = lazy(() => import('./features/gamification/LeaguePage.tsx').then(m => ({ default: m.LeaguePage })))
 const MistakesPage = lazy(() => import('./features/gamification/MistakesPage.tsx').then(m => ({ default: m.MistakesPage })))
@@ -138,6 +166,7 @@ function NotFound() {
 
 /** Marshrutlar — `nav.ts` dagi YAGONA ro'yxatdan quriladi. */
 function AppRoutes() {
+  useWarmMainSections()
   return (
     <Routes>
       <Route element={<AppShell />}>
