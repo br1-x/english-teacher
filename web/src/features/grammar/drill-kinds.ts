@@ -39,7 +39,7 @@ export function drillReviewPrompt(drill: GrammarDrill): string {
     case 'order': return drill.translation_uz
     case 'choose': return drill.prompt_uz
     case 'gap': case 'spot': case 'say': return drill.sentence
-    case 'listen': return drill.audio_text
+    case 'listen': return 'Tinglab, gapni tuzing'
     case 'translate': return drill.source_uz
   }
 }

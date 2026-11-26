@@ -198,7 +198,8 @@ export function DrillSession({ lesson, onProgress, onDone, onPercent, grade }: {
     </div>
 
     {drill.kind === 'choose' && <ChoiceTiles name={drill.prompt_uz} options={drill.options} value={choice} onChange={setChoice} disabled={Boolean(sheet) || busy} />}
-    {drill.kind === 'listen' && <ListenPlayer key={drill.id} drill={drill} revealed={Boolean(sheet)} />}
+    {drill.kind === 'listen' && <ListenPlayer key={drill.id} drill={drill} topicId={lesson.topic_id} attemptId={lesson.attempt_id}
+      heard={sheet ? sheet.heard ?? sheet.answer : undefined} />}
     {bankDrill && <WordBankBoard bank={bank} onChange={setBank} disabled={Boolean(sheet) || busy} shake={shake} marks={marks} hintIndex={firstHint} />}
     {drill.kind === 'gap' && <GapSentence sentence={drill.sentence} value={gap} onChange={setGap} disabled={Boolean(sheet) || busy} onSubmit={() => void check()} />}
     {drill.kind === 'spot' && <SpotSentence drill={drill} value={spot} onChange={setSpot} disabled={Boolean(sheet) || busy} result={sheet} />}

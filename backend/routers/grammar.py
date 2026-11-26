@@ -7,6 +7,7 @@ from copy import deepcopy
 from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, Path, Query, Request
+from fastapi.responses import Response
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -19,7 +20,7 @@ from services.ai_exercises import SERVABLE_TEACHING_VERSIONS, generate_exercise,
 from services.grammar_guidance import guidance_for
 from services.daily_vocabulary import user_lock
 from services.grammar_course import TOPICS, BY_ID
-from services import economy, grammar_drills, grammar_levels, grammar_mastery, grammar_review, test_pool, xp
+from services import economy, grammar_drills, tts, grammar_levels, grammar_mastery, grammar_review, test_pool, xp
 from services.study_clock import study_day
 from services.ollama_client import ollama, OllamaError
 from prompts import load_json_object
@@ -237,6 +238,23 @@ async def drill(topic_id: str, req: DrillRequest, user: User = Depends(get_curre
 
 
 SAY_MAX_SECONDS = 20
+
+
+@router.get('/{topic_id}/drill/{drill_id}/audio')
+async def listen_drill_audio(topic_id: str, drill_id: int = Path(ge=1, le=grammar_drills.MAX_ID),
+                             attempt_id: str = Query(max_length=40), slow: bool = False,
+                             user: User = Depends(get_current_user), session: AsyncSession = Depends(get_session)):
+    """MP3 of a listen drill, spoken by the shared TTS service, so the sentence (the answer) never reaches the browser."""
+    attempt = await owned_attempt(session, user, topic_id, attempt_id)
+    item = next((d for d in grammar_drills.all_drills(attempt.payload) if d['id'] == drill_id), None)
+    if item is None or item['kind'] != 'listen':
+        raise HTTPException(404, 'Mashq topilmadi.')
+    try:
+        audio, media_type, _ = await tts.synthesize(item['audio_text'], lang='en', rate='-35%' if slow else '+0%')
+    except tts.TTSError as exc:
+        raise HTTPException(503, str(exc)) from exc
+    # Private: the URL is tied to this learner's attempt.
+    return Response(content=audio, media_type=media_type, headers={'Cache-Control': 'private, max-age=86400'})
 
 
 @router.post('/{topic_id}/drill/{drill_id}/say')

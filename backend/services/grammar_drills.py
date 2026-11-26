@@ -38,7 +38,8 @@ MAX_RAW = 12
 SAY_PASS_ACCURACY = 80
 BLANK = '___'
 _END_PUNCT = '.!?'
-_PRIVATE = ('answer', 'alternatives', 'explanation_uz', 'wrong_index', 'correction')
+# `audio_text` is the listen drill's answer in plain text: the server speaks it, the browser never sees it.
+_PRIVATE = ('answer', 'alternatives', 'explanation_uz', 'wrong_index', 'correction', 'audio_text')
 # An explanation that concedes another answer is fine means the item is ambiguous.
 _HEDGES = re.compile(r"ham (?:mumkin|to[ʼ'’‘`]?g[ʼ'’‘`]?ri|ishlatil|qo[ʼ'’‘`]?llan)|xato emas|also (?:correct|possible|acceptable)", re.I)
 _CONTRACTIONS = [
@@ -324,6 +325,9 @@ def grade(drill: dict, given: str) -> dict:
         # Whole-sentence comparison makes contractions safe ("don't" vs "do not").
         correct = check_answer('fill_blank', normalize(_gap_filled(drill, given)),
                                [normalize(_gap_filled(drill, e)) for e in expected])
+    if kind == 'listen':
+        # Revealed only with the verdict: the sentence the learner heard.
+        extra = dict(heard=drill['audio_text'])
     result = dict(correct=correct, given=given, answer=drill['answer'], explanation_uz=drill['explanation_uz'], **extra)
     if kind in BANK_KINDS:
         result['wrong_positions'] = [] if correct else wrong_positions

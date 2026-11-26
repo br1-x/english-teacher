@@ -768,8 +768,8 @@ export type GrammarDrill =
   | { id: number; kind: 'choose'; prompt_uz: string; options: string[] }
   | { id: number; kind: 'order'; translation_uz: string; tokens: string[] }
   | { id: number; kind: 'gap'; sentence: string; hint?: string }
-  /** Selfi reads `audio_text` (shared TTS); the UI shows it only after answering. */
-  | { id: number; kind: 'listen'; tokens: string[]; audio_text: string }
+  /** The server speaks the sentence (`/drill/{id}/audio`); its text arrives only with the verdict (`heard`). */
+  | { id: number; kind: 'listen'; tokens: string[] }
   /** `tokens` are the sentence's words; the answer is the index of the wrong one. */
   | { id: number; kind: 'spot'; sentence: string; tokens: string[] }
   /** Read aloud; graded from the Whisper transcript of the recording. */
@@ -783,6 +783,8 @@ export interface GrammarDrillFeedback {
   wrong_index?: number; correction?: string
   /** say drills: which words of the sentence were heard, and the share heard (0-100). */
   words?: { text: string; ok: boolean }[]; accuracy?: number
+  /** listen drills: the sentence that was spoken. */
+  heard?: string
 }
 export interface GrammarSentenceIssue { text: string; fix: string; explanation_uz: string }
 export interface GrammarPracticeFeedback { correct: boolean; given: string; answer: string; explanation_uz: string; progress?: GrammarPracticeProgress }
@@ -942,6 +944,10 @@ export const api = {
     drillSay: (topicId: string, attemptId: string, drillId: number, audio: Blob) => request<GrammarDrillFeedback & { progress: GrammarPracticeProgress }>(
       `/api/grammar/${topicId}/drill/${drillId}/say?attempt_id=${encodeURIComponent(attemptId)}`,
       { method: 'POST', headers: { Accept: 'application/json', 'Content-Type': audio.type || 'application/octet-stream' }, body: audio }),
+    /** MP3 of a listen drill (normal or slow), spoken by the server so the answer stays private. */
+    drillAudio: (topicId: string, attemptId: string, drillId: number, slow = false) => authFetch(
+      `/api/grammar/${topicId}/drill/${drillId}/audio?attempt_id=${encodeURIComponent(attemptId)}${slow ? '&slow=true' : ''}`)
+      .then(async response => { if (!response.ok) throw new Error(`audio ${response.status}`); return response.blob() }),
     apply: (topicId: string, body: { attempt_id: string; sentence: string }) => post<GrammarApplicationFeedback & { progress: GrammarPracticeProgress }>(`/api/grammar/${topicId}/apply`, body),
     curriculum: () => get<GrammarCurriculum>('/api/grammar/curriculum'),
     lesson: (topicId: string, refresh = false, mastery = false) => post<GrammarLesson>(`/api/grammar/${topicId}/lesson`, { refresh, mastery }),

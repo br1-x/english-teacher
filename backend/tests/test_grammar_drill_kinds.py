@@ -70,6 +70,8 @@ def test_grading_of_extra_kinds():
     assert gd.grade(listen, 'they are at the park')['correct']
     wrong = gd.grade(listen, 'They is at the park')
     assert not wrong['correct'] and wrong['wrong_positions'] == [1] and wrong['answer'] == 'They are at the park'
+    # The spoken sentence is revealed only with the verdict.
+    assert wrong['heard'] == 'They are at the park.' and 'heard' not in gd.grade(spot, '0')
 
     assert gd.grade(translate, 'I am tired')['correct']
     assert not gd.grade(translate, 'I are tired')['correct']
@@ -112,8 +114,8 @@ def test_public_drills_do_not_leak_keys_of_extra_kinds():
     assert set(by_kind['spot']) == {'id', 'kind', 'sentence', 'tokens'}
     assert set(by_kind['translate']) == {'id', 'kind', 'source_uz', 'tokens'}
     assert set(by_kind['say']) == {'id', 'kind', 'sentence', 'translation_uz'}
-    # The listen sentence goes to the shared TTS; the UI hides it until the learner answers.
-    assert set(by_kind['listen']) == {'id', 'kind', 'tokens', 'audio_text'}
+    # The listen sentence is the answer: the server speaks it and reveals it only with the verdict.
+    assert set(by_kind['listen']) == {'id', 'kind', 'tokens'}
 
 
 def test_old_payloads_get_local_extras_and_stay_capped():
@@ -215,5 +217,38 @@ def test_say_drill_is_graded_from_the_shared_transcription(monkeypatch):
 
         tapped = await grammar.drill('a1-be', grammar.DrillRequest(attempt_id=id_, drill_id=spot['id'], answer='2'), user, session)
         assert tapped['correct'] and tapped['correction'] == 'are'
+
+    asyncio.run(database_scenario(scenario))
+
+
+def test_listen_audio_is_spoken_by_the_server_for_the_owner_only(monkeypatch):
+    mock_generation(monkeypatch, gd.with_drills(exercise(), gd.validate_drills(raw_drills() + extras(), 'a1-be')))
+    spoken = []
+
+    async def synthesize(text, **kwargs):
+        spoken.append((text, kwargs.get('rate')))
+        return b'ID3mp3', 'audio/mpeg', False
+
+    monkeypatch.setattr(grammar.tts, 'synthesize', synthesize)
+
+    async def scenario(session, user):
+        lesson = await grammar.lesson('a1-be', grammar.LessonRequest(), user, session)
+        id_ = lesson['attempt_id']
+        listen = next(d for d in lesson['teaching']['drills'] if d['kind'] == 'listen')
+        spot = next(d for d in lesson['teaching']['drills'] if d['kind'] == 'spot')
+        assert 'They are at the park' not in json.dumps(lesson['teaching'])
+
+        normal = await grammar.listen_drill_audio('a1-be', listen['id'], id_, False, user, session)
+        slow = await grammar.listen_drill_audio('a1-be', listen['id'], id_, True, user, session)
+        assert normal.body == b'ID3mp3' and normal.media_type == 'audio/mpeg'
+        assert spoken == [('They are at the park.', '+0%'), ('They are at the park.', '-35%')] and slow.body
+        # Only listen drills have audio, and only the attempt's owner gets it.
+        with pytest.raises(HTTPException) as exc:
+            await grammar.listen_drill_audio('a1-be', spot['id'], id_, False, user, session)
+        assert exc.value.status_code == 404
+        stranger = SimpleNamespace(id=user.id + 999)
+        with pytest.raises(HTTPException) as exc:
+            await grammar.listen_drill_audio('a1-be', listen['id'], id_, False, stranger, session)
+        assert exc.value.status_code == 404
 
     asyncio.run(database_scenario(scenario))
