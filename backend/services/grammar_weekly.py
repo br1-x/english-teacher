@@ -39,6 +39,7 @@ def summarize(rows: list[tuple[str, str, dt.date, int, int, int, int]], minutes:
         week_start=start.isoformat(),
         lessons=sum(1 for entry in sessions.values() if entry['source'] == 'lesson'),
         reviews=sum(1 for entry in sessions.values() if entry['source'] == 'review'),
+        stories=sum(1 for entry in sessions.values() if entry['source'] == 'story'),
         sessions=len(sessions),
         accuracy=round(correct / total * 100) if total else None,
         crowns_gained=sum(entry['crowns'] for entry in sessions.values()),

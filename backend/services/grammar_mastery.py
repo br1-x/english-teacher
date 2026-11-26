@@ -4,8 +4,9 @@ Rules (pure functions below, unit-tested in tests/test_grammar_mastery.py):
 
 * Crown 1: pass the topic's lesson test (at least 80%). Lessons finished before crowns existed
   count as crown 1 from the day they were completed.
-* Crowns 2-5: one more crown for a later practice session of the topic (a lesson retake, or a
-  mistake review with at least two items of the topic) with accuracy of at least 80/85/90/95%.
+* Crowns 2-5: one more crown for a later practice session of the topic (a lesson retake, a
+  mistake review with at least two items of the topic, or a finished grammar story) with accuracy
+  of at least 80/85/90/95%.
   A topic earns at most one crown per study day, so crowns reward spaced practice, not grinding.
 * Decay: a topic not practised for 14 days is "cracked" (zaiflashgan). Every further 14 days
   without practice costs one crown, never below one.
@@ -30,11 +31,11 @@ MAX_CROWNS = 5
 # Accuracy needed in one session to reach crown n.
 REQUIRED_ACCURACY = {1: 0.80, 2: 0.80, 3: 0.85, 4: 0.90, 5: 0.95}
 # Smallest session that can earn a crown, per source.
-MIN_ITEMS = {'lesson': 1, 'review': 2}
+MIN_ITEMS = {'lesson': 1, 'review': 2, 'story': 3}
 PRACTICE_ACCURACY = 0.60
 CRACK_DAYS = 14
 DROP_EVERY_DAYS = 14
-SOURCES = ('lesson', 'review')
+SOURCES = ('lesson', 'review', 'story')
 
 
 @dataclass(frozen=True)

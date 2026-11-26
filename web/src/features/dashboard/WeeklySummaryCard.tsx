@@ -26,7 +26,7 @@ export function WeeklySummaryCard() {
   const line = selfiLine(data)
   const bestIndex = data.best_day ? data.days.findIndex(day => day.date === data.best_day!.date) : -1
   const stats = [
-    { label: 'Darslar', value: `${data.lessons + data.reviews}`, emoji: '📘', color: '#58cc02' },
+    { label: 'Darslar', value: `${data.lessons + data.reviews + (data.stories ?? 0)}`, emoji: '📘', color: '#58cc02' },
     { label: 'Aniqlik', value: data.accuracy === null ? '—' : `${data.accuracy}%`, emoji: '🎯', color: '#1cb0f6' },
     { label: 'Tojlar', value: `+${data.crowns_gained}`, emoji: '👑', color: '#ffc800' },
     { label: 'Mukammal', value: `${data.perfect_lessons}`, emoji: '⭐', color: '#ce82ff' },

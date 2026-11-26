@@ -5,7 +5,7 @@ import pytest
 from fastapi import HTTPException
 from sqlalchemy import func, select
 
-from models import Mistake, User, XpEvent
+from models import GrammarPracticeLog, Mistake, User, XpEvent
 from routers import grammar_stories as router
 from services import grammar_stories as gs
 from test_daily_vocabulary import database_scenario
@@ -100,6 +100,10 @@ def test_story_flow_is_cached_idempotent_and_records_mistakes(monkeypatch):
         await router.answer_story('a1-be', router.StoryAnswer(attempt_id=aid, question_id=2, answer='They are fresh.'), user, session)
         last = await router.answer_story('a1-be', router.StoryAnswer(attempt_id=aid, question_id=3, answer='She is at home.'), user, session)
         assert last['done'] and last['xp'] == gs.STORY_XP and last['correct_count'] == 2
+        # A finished story is logged once as practice of its topic (weekly summary, crowns, crack repair).
+        log = (await session.execute(select(GrammarPracticeLog).where(GrammarPracticeLog.user_id == user.id))).scalars().all()
+        assert [(row.source, row.topic_id, row.correct, row.total) for row in log] == [('story', 'a1-be', 2, 3)]
+        assert last['mastery']['topic_id'] == 'a1-be'
         await router.answer_story('a1-be', router.StoryAnswer(attempt_id=aid, question_id=3, answer='She is at home.'), user, session)
         assert await session.scalar(select(func.sum(XpEvent.amount)).where(
             XpEvent.user_id == user.id, XpEvent.source == 'grammar_story')) == gs.STORY_XP

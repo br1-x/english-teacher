@@ -50,6 +50,8 @@ export interface WeeklyDay { date: string; lessons: number; minutes: number; goa
 export interface WeeklySummary {
   week_start: string
   lessons: number
+  /** Finished grammar stories (they count as practice sessions). */
+  stories?: number
   reviews: number
   sessions: number
   accuracy: number | null

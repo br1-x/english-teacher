@@ -12,7 +12,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from database import get_session
 from deps import get_current_user
 from models import GrammarSharedLesson, GrammarStory, LearningAttempt, User
-from services import grammar_review, grammar_stories, xp
+from services import grammar_mastery, grammar_review, grammar_stories, xp
 from services.ai_rate_limit import throttle_ai
 from services.daily_vocabulary import user_lock
 from services.grammar_course import BY_ID
@@ -115,10 +115,15 @@ async def answer_story(topic_id: str, req: StoryAnswer, user: User = Depends(get
             if not feedback["correct"]:
                 await grammar_review.record_drill_mistake(session, user.id, topic_id, grammar_stories.as_drill(question))
             if len(answers) == len(payload["story"]["questions"]):
-                if await xp.award(session, user.id, KIND, topic_id, grammar_stories.STORY_XP, study_day()):
+                today = study_day()
+                if await xp.award(session, user.id, KIND, topic_id, grammar_stories.STORY_XP, today):
                     payload["xp"] = grammar_stories.STORY_XP
+                # A finished story is practice of its topic: it repairs a cracked topic and can earn a crown.
+                correct = sum(1 for item in answers.values() if item["correct"])
+                payload["mastery"] = await grammar_mastery.record_session(
+                    session, user.id, topic_id, attempt.id, "story", correct, len(answers), today)
             attempt.payload = payload
             await session.commit()
         view = _view(attempt, topic)
-        return dict(feedback, done=view["done"], xp=view["xp"],
+        return dict(feedback, done=view["done"], xp=view["xp"], mastery=attempt.payload.get("mastery"),
                     correct_count=sum(1 for a in view["answers"].values() if a["correct"]))
