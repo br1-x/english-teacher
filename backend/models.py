@@ -1430,3 +1430,14 @@ class GrammarPracticeLog(Base):
         UniqueConstraint("user_id", "ref", "topic_id", name="uq_grammar_practice_log"),
         Index("ix_grammar_practice_day", "user_id", "day"),
     )
+
+
+# --- Grammar stories: one AI-written dialogue per topic, shared by everyone (migration 0031) ---
+
+class GrammarStory(Base):
+    """Cached story with its answer keys; learners' answers live in LearningAttempt(kind='grammar_story')."""
+    __tablename__ = "grammar_stories"
+    topic_id: Mapped[str] = mapped_column(String(100), primary_key=True)
+    version: Mapped[int] = mapped_column(Integer, default=1)
+    payload: Mapped[dict] = mapped_column(JSON)
+    generated_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now(), nullable=False)

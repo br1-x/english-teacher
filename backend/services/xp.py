@@ -25,6 +25,7 @@ LABELS = {
     'reading_challenge': 'Reading chaqiruvi gʼalabasi',
     'weekly_goal': 'Haftalik maqsad',
     'grammar_review': 'Xatolar ustida ishlash',
+    'grammar_story': 'Grammatika hikoyasi',
 }
 
 
