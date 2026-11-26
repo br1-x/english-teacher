@@ -4,6 +4,8 @@ from __future__ import annotations
 import uuid
 from copy import deepcopy
 
+from typing import Literal
+
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 from sqlalchemy import select
@@ -12,7 +14,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from database import get_session
 from deps import get_current_user
 from models import GrammarSharedLesson, GrammarStory, LearningAttempt, User
-from services import grammar_mastery, grammar_review, grammar_stories, xp
+from services import drill_quality, grammar_mastery, grammar_review, grammar_stories, xp
 from services.ai_rate_limit import throttle_ai
 from services.daily_vocabulary import user_lock
 from services.grammar_course import BY_ID
@@ -27,6 +29,14 @@ class StoryAnswer(BaseModel):
     attempt_id: str = Field(max_length=40)
     question_id: int = Field(ge=1, le=grammar_stories.MAX_QUESTIONS)
     answer: str = Field(min_length=1, max_length=200)
+
+
+class StoryReport(BaseModel):
+    attempt_id: str = Field(max_length=40)
+    target: Literal["line", "question"]
+    item_id: int = Field(ge=1, le=grammar_stories.MAX_LINES)
+    reason: Literal["translation", "answer", "meaningless", "other"]
+    comment: str = Field(default="", max_length=drill_quality.COMMENT_MAX)
 
 
 def _topic(topic_id: str) -> dict:
@@ -127,3 +137,25 @@ async def answer_story(topic_id: str, req: StoryAnswer, user: User = Depends(get
         view = _view(attempt, topic)
         return dict(feedback, done=view["done"], xp=view["xp"], mastery=attempt.payload.get("mastery"),
                     correct_count=sum(1 for a in view["answers"].values() if a["correct"]))
+
+
+@router.post("/{topic_id}/story/report", summary="Hikoyadagi xato haqida xabar berish")
+async def report_story(topic_id: str, req: StoryReport, user: User = Depends(get_current_user),
+                       session: AsyncSession = Depends(get_session)):
+    """A line or question of the learner's own story copy goes to the admin quality review."""
+    _topic(topic_id)
+    async with user_lock(user.id):
+        attempt = await session.scalar(select(LearningAttempt).where(
+            LearningAttempt.id == req.attempt_id, LearningAttempt.user_id == user.id,
+            LearningAttempt.kind == KIND, LearningAttempt.topic_id == topic_id))
+        if not attempt:
+            raise HTTPException(404, "Hikoya topilmadi.")
+        kind = "story_line" if req.target == "line" else "story_question"
+        item = next((i for i in drill_quality.story_items(attempt.payload["story"])
+                     if i["kind"] == kind and i["id"] == req.item_id), None)
+        if item is None:
+            raise HTTPException(404, "Bu qism topilmadi.")
+        await drill_quality.record_report(session, user.id, topic_id, item, req.reason, req.comment,
+                                          key=drill_quality.story_key(item))
+        await session.commit()
+    return {"ok": True}

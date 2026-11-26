@@ -62,6 +62,19 @@ async def regenerate(topic_id: str, _admin: User = Depends(require_admin),
         raise HTTPException(502, f"Mashqlar sifat tekshiruvidan oʼtmadi: {exc}") from exc
 
 
+@router.post("/api/admin/drill-reports/{topic_id}/regenerate-story")
+async def regenerate_story(topic_id: str, _admin: User = Depends(require_admin),
+                           session: AsyncSession = Depends(get_session)):
+    try:
+        return await drill_quality.regenerate_story(session, topic_id)
+    except LookupError as exc:
+        raise HTTPException(404, str(exc)) from exc
+    except OllamaError as exc:
+        raise HTTPException(503, "AI hozir javob bermayapti. Keyinroq urinib koʼring.") from exc
+    except ValueError as exc:
+        raise HTTPException(502, f"Hikoya sifat tekshiruvidan oʼtmadi: {exc}") from exc
+
+
 @router.post("/api/admin/drill-reports/{topic_id}/dismiss")
 async def dismiss(topic_id: str, req: DismissRequest, _admin: User = Depends(require_admin),
                   session: AsyncSession = Depends(get_session)):

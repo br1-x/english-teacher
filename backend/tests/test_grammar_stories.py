@@ -133,3 +133,47 @@ def test_uzbek_text_gets_the_app_apostrophe():
     story = gs.validate_story(raw_story(title_uz="Do'stlar bilan", setting_uz='Bu ‘yaxshi’ kun, o‘qishdan keyin koʻchada.'))
     assert story['title_uz'] == 'Doʼstlar bilan'
     assert story['setting_uz'] == 'Bu ‘yaxshi’ kun, oʼqishdan keyin koʼchada.'
+
+
+def test_story_reports_reach_the_quality_review_and_regenerate_separately(monkeypatch):
+    from models import DrillReport
+    from services import drill_quality as dq
+
+    stories = [gs.validate_story(raw_story()),
+               gs.validate_story(raw_story(title_uz='Yangi hikoya'))]
+
+    async def generate(title, level, teaching):
+        return stories.pop(0)
+
+    monkeypatch.setattr(gs, 'generate_story', generate)
+
+    async def scenario(session, user):
+        opened = await router.open_story('a1-be', user, session)
+        aid = opened['attempt_id']
+        report = router.StoryReport(attempt_id=aid, target='line', item_id=2, reason='translation', comment='tarjima xato')
+        assert await router.report_story('a1-be', report, user, session) == {'ok': True}
+        await router.report_story('a1-be', report.model_copy(update={'reason': 'meaningless'}), user, session)
+        await router.report_story('a1-be', router.StoryReport(attempt_id=aid, target='question', item_id=1,
+                                                              reason='answer'), user, session)
+        with pytest.raises(HTTPException) as exc:
+            await router.report_story('a1-be', router.StoryReport(attempt_id=aid, target='line', item_id=12,
+                                                                  reason='other'), user, session)
+        assert exc.value.status_code == 404
+        # A drill report of the same topic must survive the story regeneration.
+        session.add(DrillReport(user_id=user.id, topic_id='a1-be', drill_key='ch:x', reason='answer', drill={'id': 1}))
+        await session.commit()
+
+        groups = await dq.open_reports(session)
+        story_groups = [g for g in groups if g['source'] == 'story']
+        assert len(story_groups) == 2 and all(g['in_cache'] for g in story_groups)
+        line = next(g for g in story_groups if g['drill']['kind'] == 'story_line')
+        assert line['drill']['text_en'] == 'I am here, next to the apples.' and line['reasons'] == {'meaningless': 1}
+
+        result = await dq.regenerate_story(session, 'a1-be')
+        assert result['resolved'] == 2
+        remaining = await dq.open_reports(session)
+        assert [g['drill_key'] for g in remaining] == ['ch:x']
+        # The learner keeps the story they started; new readers get the new one.
+        assert (await router.open_story('a1-be', user, session))['story']['title_uz'] == 'Bozorda'
+
+    asyncio.run(database_scenario(scenario))
