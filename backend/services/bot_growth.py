@@ -263,7 +263,25 @@ def day_range(start: dt.date, end: dt.date) -> str:
 
 # --------------------------------------------------------------------------- messages
 
-def reminder_message(user: User, streak: int, site_url: str) -> tuple[str, dict[str, Any]]:
+GRAMMAR_HINTS = {
+    # daily_tasks grammar keys worth a line in the evening reminder: (line emoji, button)
+    "grammar_review": ("🔄", "🔄 Xatolarni takrorlash"),
+    "grammar_repair": ("👑", "👑 Tojni tiklash"),
+}
+
+
+async def grammar_hint(session, user: User, today: dt.date) -> dict[str, Any] | None:
+    """Due grammar mistakes or the most faded topic, for one extra line in the evening reminder."""
+    from services import daily_tasks  # late import: daily_tasks pulls in band prediction
+
+    task = await daily_tasks._grammar_state(session, user.id, today)
+    if task["key"] not in GRAMMAR_HINTS:
+        return None
+    return {**task, "path": task.get("path") or daily_tasks.TASKS[task["key"]]["path"]}
+
+
+def reminder_message(user: User, streak: int, site_url: str,
+                     grammar: dict[str, Any] | None = None) -> tuple[str, dict[str, Any]]:
     name = h(first_name(user))
     if user.onboarding_completed_at is None:
         text = (f"🎯 {name}, Selfi seni kutyapti!\n\n"
@@ -279,10 +297,14 @@ def reminder_message(user: User, streak: int, site_url: str) -> tuple[str, dict[
         text = (f"👋 {name}, Selfi seni sogʼindi!\n\n"
                 "Bugun 5 daqiqalik dars bilan qaytamizmi? Kichik qadam ham oldinga qadam 🌱")
         button = "📚 Darsni boshlash"
-    markup = inline([{"text": button, "url": f"{site_url}/today"}],
-                    [{"text": "🧠 Kunlik savol", "callback_data": "quiz:new"}],
-                    [{"text": "🔕 Eslatmani oʼchirish", "callback_data": "remind:off"}])
-    return text, markup
+    rows = [[{"text": button, "url": f"{site_url}/today"}],
+            [{"text": "🧠 Kunlik savol", "callback_data": "quiz:new"}]]
+    if grammar and user.onboarding_completed_at is not None:
+        emoji, label = GRAMMAR_HINTS[grammar["key"]]
+        text += f"\n\n{emoji} {h(grammar['reason'])}"
+        rows.append([{"text": label, "url": f"{site_url}{grammar['path']}"}])
+    rows.append([{"text": "🔕 Eslatmani oʼchirish", "callback_data": "remind:off"}])
+    return text, inline(*rows)
 
 
 def report_message(user: User, numbers: dict[str, Any], streak: int, today: dt.date,
@@ -587,9 +609,10 @@ async def send_reminders(session_factory, api: Any, today: dt.date, site_url: st
             if not await reminder_due(session, user, row, today):
                 continue
             streak = await current_streak(session, user, today)
+            grammar = await grammar_hint(session, user, today)
             row.last_reminder_day = today  # claimed before sending: a crash may skip one, never repeat it
             await session.commit()
-            text, markup = reminder_message(user, streak, site_url)
+            text, markup = reminder_message(user, streak, site_url, grammar)
             sent += await deliver(session, api, row, user.telegram_id, text, markup)
     return sent
 

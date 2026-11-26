@@ -7,7 +7,7 @@ from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
 from config import settings
 from database import Base
-from models import BotMarker, BotProfile, BotQuiz, DailyVocabulary, User, Vocabulary, XpEvent
+from models import BotMarker, BotProfile, BotQuiz, DailyVocabulary, GrammarMastery, GrammarProgress, User, Vocabulary, XpEvent
 from services import bot_growth as growth
 from services import telegram_bot as tb
 from services.study_clock import STUDY_TIMEZONE, study_day
@@ -124,6 +124,39 @@ def test_evening_reminder_goes_once_to_a_learner_who_has_not_studied_today(monke
             assert (await session.get(BotProfile, streaker.id)).last_reminder_day == TODAY
         _ = fresh
     run(scenario, api)
+
+
+def test_evening_reminder_points_to_a_faded_grammar_topic(monkeypatch):
+    quiet(monkeypatch)
+    api = FakeApi()
+
+    async def scenario(bot, factory):
+        user = await learner(factory)
+        await study(factory, user.id, TODAY - dt.timedelta(days=1))
+        async with factory() as session:
+            session.add_all([
+                GrammarProgress(user_id=user.id, topic_id="a1-be", best_score=90, completed_at=dt.datetime(2026, 9, 1)),
+                GrammarMastery(user_id=user.id, topic_id="a1-be", crowns=2, practiced_on=TODAY - dt.timedelta(days=30)),
+            ])
+            await session.commit()
+        await scheduler(api, factory).tick(evening())
+        [params] = api.sent()
+        assert "👑" in params["text"] and "30 kundan beri takrorlanmadi" in params["text"]
+        rows = params["reply_markup"]["inline_keyboard"]
+        assert rows[2][0] == {"text": "👑 Tojni tiklash", "url": "https://selfeng.test/grammar/story/a1-be"}
+        assert rows[-1][0]["callback_data"] == "remind:off"
+    run(scenario, api)
+
+
+def test_reminder_without_grammar_news_keeps_its_three_rows():
+    text, markup = growth.reminder_message(User(name="Ali", onboarding_completed_at=dt.datetime(2026, 1, 1)), 3,
+                                           "https://selfeng.test")
+    assert len(markup["inline_keyboard"]) == 3 and "🔄" not in text
+    text, markup = growth.reminder_message(
+        User(name="Ali", onboarding_completed_at=dt.datetime(2026, 1, 1)), 3, "https://selfeng.test",
+        {"key": "grammar_review", "reason": "4 ta grammatika xatosini takrorlash vaqti keldi", "path": "/grammar/review"})
+    assert "🔄 4 ta grammatika xatosini" in text
+    assert markup["inline_keyboard"][2][0]["url"] == "https://selfeng.test/grammar/review"
 
 
 def test_reminders_respect_eslatma_and_the_profile_switch(monkeypatch, tmp_path):
