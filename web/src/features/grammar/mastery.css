@@ -24,4 +24,9 @@
   font-size: 10.5px; font-weight: 900; color: #fff; background: #e5484d; box-shadow: 0 2px 0 #b3262b; white-space: nowrap;
   pointer-events: none;
 }
+/* Room for the pips above a crowned node and for the «Takrorlash kerak» tag below a cracked one,
+   so neither collides with the neighbouring node's score badge or the «Boshlash» bubble. */
+.gp-step:has(.gp-crowns) { margin-top: 14px; }
+.gp-step:has(.gp-review) + .gp-step { margin-top: 14px; }
+.gp-step:has(.gp-review) + .gp-step[data-current] { margin-top: 64px; }
 .gp-pop .gp-mastery-line { margin-top: 6px; font-size: 12px; font-weight: 800; opacity: 1; }
