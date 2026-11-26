@@ -10,12 +10,11 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-SERVER="${SERVER:-ubuntu@13.53.151.186}"
-SSH_KEY="${SSH_KEY:-$ROOT/selfeng.pem}"
 API_BASE="${VITE_API_BASE:-https://selfeng.duckdns.org}"
 PUBLISH="${PUBLISH:-1}"
 REMOTE_DIR="apk-build-ci"
-SSH=(ssh -i "$SSH_KEY" -o StrictHostKeyChecking=no "$SERVER")
+# shellcheck source=scripts/remote.sh
+source "$ROOT/scripts/remote.sh"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 
@@ -32,10 +31,14 @@ echo "==> 2/4 ship android project to build server"
 tar -C "$ROOT/web" -czf "$WORK/android.tgz" \
   --exclude='android/app/build' --exclude='android/build' --exclude='android/.gradle' \
   android node_modules/@capacitor
-scp -q -i "$SSH_KEY" -o StrictHostKeyChecking=no "$WORK/android.tgz" "$SERVER:/tmp/selfeng-android.tgz"
+ls -lh "$WORK/android.tgz" | awk '{print "   " $5}'
+upload "$WORK/android.tgz" /tmp/selfeng-android.tgz
 
 echo "==> 3/4 gradle assembleRelease + verify"
-"${SSH[@]}" bash -euo pipefail -s "$REMOTE_DIR" <<'REMOTE'
+# Gradle runs detached (nohup) and is polled with short SSH calls: a dropped connection no longer
+# kills the build or leaves this script hanging after the APK is already built.
+cat > "$WORK/gradle.sh" <<'REMOTE'
+set -euo pipefail
 DIR="$HOME/$1"
 export ANDROID_HOME="$HOME/android-sdk"
 export JAVA_HOME="$(dirname "$(dirname "$(readlink -f "$(command -v java)")")")"
@@ -51,6 +54,19 @@ APK="$DIR/android/app/build/outputs/apk/release/app-release.apk"
 cp "$APK" /tmp/selfeng-release.apk
 ls -lh /tmp/selfeng-release.apk
 REMOTE
+upload "$WORK/gradle.sh" /tmp/selfeng-gradle.sh
+"${SSH[@]}" "rm -f /tmp/selfeng-gradle.status; nohup bash -c 'bash /tmp/selfeng-gradle.sh $REMOTE_DIR > /tmp/selfeng-gradle.log 2>&1; echo \$? > /tmp/selfeng-gradle.status' >/dev/null 2>&1 &"
+status=""
+for _ in $(seq 1 120); do
+  sleep 10
+  status="$(timeout 60 "${SSH[@]}" "cat /tmp/selfeng-gradle.status 2>/dev/null" || true)"
+  [ -n "$status" ] && break
+done
+timeout 60 "${SSH[@]}" "cat /tmp/selfeng-gradle.log" || true
+if [ "$status" != "0" ]; then
+  echo "gradle build failed or timed out (status '${status:-none}')" >&2
+  exit 1
+fi
 
 if [ "$PUBLISH" = "1" ]; then
   echo "==> 4/4 publish"
