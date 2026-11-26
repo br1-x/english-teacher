@@ -19,7 +19,7 @@ def raw_story(**changes):
             {'speaker': 'Selfi', 'text_en': 'I am here, next to the apples.', 'text_uz': 'Men shu yerdaman, olmalar yonida.'},
             {'speaker': 'Aziz', 'text_en': 'Are they fresh?', 'text_uz': 'Ular yangimi?'},
             {'speaker': 'Selfi', 'text_en': 'Yes, they are very fresh.', 'text_uz': 'Ha, ular juda yangi.'},
-            {'speaker': 'Aziz', 'text_en': 'My mother is at home.', 'text_uz': 'Onam uyda.'},
+            {'speaker': 'Aziz', 'text_en': 'My mother? She is at home.', 'text_uz': 'Onam-mi? U uyda.'},
             {'speaker': 'Selfi', 'text_en': 'She is happy with apples.', 'text_uz': 'U olmadan xursand.'},
         ],
         'questions': [
@@ -27,7 +27,7 @@ def raw_story(**changes):
              'answer': 'I am here.', 'explanation_uz': 'I bilan doim am ishlatiladi.'},
             {'after_line': 3, 'prompt_uz': 'Qaysi gap toʼgʼri?', 'options': ['They are fresh.', 'They is fresh.'],
              'answer': 'They are fresh.', 'explanation_uz': 'They bilan are keladi.'},
-            {'after_line': 5, 'prompt_uz': 'Onasi haqida qaysi gap toʼgʼri?', 'options': ['She is at home.', 'She are at home.', 'She am at home.'],
+            {'after_line': 4, 'prompt_uz': 'Onasi haqida qaysi gap toʼgʼri?', 'options': ['She is at home.', 'She are at home.', 'She am at home.'],
              'answer': 'She is at home.', 'explanation_uz': 'She bilan is ishlatiladi.'},
         ],
     }
@@ -52,7 +52,10 @@ def test_valid_story_is_kept_and_public_view_hides_keys():
     (dict(questions=[{**raw_story()['questions'][0], 'answer': 'I are here.'}, *raw_story()['questions'][1:]]), 'answer'),
     (dict(questions=list(reversed(raw_story()['questions']))), 'after_line'),
     (dict(questions=[{**raw_story()['questions'][0], 'after_line': 9}, *raw_story()['questions'][1:]]), 'after_line'),
+    # A question asks about the line that follows it, never one the learner can already read.
+    (dict(questions=[{**raw_story()['questions'][0], 'after_line': 2}, *raw_story()['questions'][1:]]), 'must be what line'),
 ])
+
 def test_invalid_stories_are_rejected_with_a_reason(changes, reason):
     with pytest.raises(ValueError, match=reason):
         gs.validate_story(raw_story(**changes))
@@ -120,3 +123,9 @@ def test_generation_failure_is_a_friendly_503(monkeypatch):
         assert exc.value.status_code == 503
 
     asyncio.run(database_scenario(scenario))
+
+
+def test_uzbek_text_gets_the_app_apostrophe():
+    story = gs.validate_story(raw_story(title_uz="Do'stlar bilan", setting_uz='Bu ‘yaxshi’ kun, o‘qishdan keyin koʻchada.'))
+    assert story['title_uz'] == 'Doʼstlar bilan'
+    assert story['setting_uz'] == 'Bu ‘yaxshi’ kun, oʼqishdan keyin koʼchada.'
