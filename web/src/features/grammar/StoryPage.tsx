@@ -9,6 +9,7 @@ import { playSound } from '../../native.ts'
 import { reloadEconomy, useOutfit } from '../economy/store.ts'
 import { ChoiceTiles, ResultScreen } from '../shared/Exercise.tsx'
 import { useTts } from '../tts/useTts.ts'
+import { StoryReportButton } from './DrillReport.tsx'
 import { firstOpenLine, pendingQuestion } from './story-flow.ts'
 import './story.css'
 
@@ -105,8 +106,9 @@ export function StoryPage() {
 
     <ol className="story-lines">
       {lines.slice(0, shown).map(line => <li key={line.id} className="space-y-3">
-        <StoryBubble line={line} tts={tts} outfit={outfit} />
+        <StoryBubble line={line} tts={tts} outfit={outfit} report={{ topicId: view.topic_id, attemptId: view.attempt_id }} />
         {questionsAfter.get(line.id)?.map(question => <StoryQuestionCard key={question.id} question={question}
+          report={{ topicId: view.topic_id, attemptId: view.attempt_id }}
           feedback={view.answers[String(question.id)]} busy={busy} onAnswer={choice => void answer(question, choice)} />)}
       </li>)}
     </ol>
@@ -121,7 +123,11 @@ export function StoryPage() {
   </div>
 }
 
-function StoryBubble({ line, tts, outfit }: { line: StoryLine; tts: ReturnType<typeof useTts>; outfit: ReturnType<typeof useOutfit> }) {
+type ReportTarget = { topicId: string; attemptId: string }
+
+function StoryBubble({ line, tts, outfit, report }: {
+  line: StoryLine; tts: ReturnType<typeof useTts>; outfit: ReturnType<typeof useOutfit>; report: ReportTarget
+}) {
   const [translated, setTranslated] = useState(false)
   const selfi = line.speaker === 'Selfi'
   const key = `story-line-${line.id}`
@@ -140,17 +146,22 @@ function StoryBubble({ line, tts, outfit }: { line: StoryLine; tts: ReturnType<t
         <button type="button" className="story-chip" aria-pressed={translated} onClick={() => setTranslated(value => !value)}>
           {translated ? 'Tarjimani yopish' : 'Tarjima'}
         </button>
+        <span className="ml-auto"><StoryReportButton topicId={report.topicId} attemptId={report.attemptId} target="line" itemId={line.id} compact /></span>
       </div>
     </div>
   </div>
 }
 
-function StoryQuestionCard({ question, feedback, busy, onAnswer }: {
+function StoryQuestionCard({ question, feedback, busy, onAnswer, report }: {
   question: StoryQuestion; feedback: StoryFeedback | undefined; busy: boolean; onAnswer: (choice: string) => void
+  report: ReportTarget
 }) {
   const [choice, setChoice] = useState(feedback?.given ?? '')
   return <div className="story-question animate-rise" data-state={feedback ? (feedback.correct ? 'right' : 'wrong') : undefined}>
-    <p className="eyebrow text-brand-300">Savol</p>
+    <div className="flex items-center justify-between gap-2">
+      <p className="eyebrow text-brand-300">Savol</p>
+      <StoryReportButton topicId={report.topicId} attemptId={report.attemptId} target="question" itemId={question.id} compact />
+    </div>
     <p className="mt-1 font-bold text-mist-50">{question.prompt_uz}</p>
     <div className="mt-3">
       <ChoiceTiles name={question.prompt_uz} options={question.options} value={choice} onChange={setChoice}

@@ -13,36 +13,51 @@ const REASONS: Array<{ id: DrillReportReason; label: string; orderOnly?: boolean
 ]
 const COMMENT_MAX = 500
 
+type Send = (reason: DrillReportReason, comment: string) => Promise<unknown>
+
 /** Small flag on every drill step: the learner tells the admin a drill looks wrong. */
 export function DrillReportButton({ topicId, attemptId, drillId, kind }: {
   topicId: string; attemptId: string; drillId: number; kind: GrammarDrill['kind']
 }) {
+  return <ReportButton key={drillId} translation={kind === 'order' || kind === 'translate'}
+    send={(reason, comment) => drillReports.report(topicId, { attempt_id: attemptId, drill_id: drillId, reason, comment })} />
+}
+
+/** The same flag on a story line or question. */
+export function StoryReportButton({ topicId, attemptId, target, itemId, compact = false }: {
+  topicId: string; attemptId: string; target: 'line' | 'question'; itemId: number; compact?: boolean
+}) {
+  return <ReportButton translation={target === 'line'} compact={compact} title="Hikoyada xato bormi?"
+    send={(reason, comment) => drillReports.storyReport(topicId, { attempt_id: attemptId, target, item_id: itemId, reason, comment })} />
+}
+
+function ReportButton({ send, translation, compact = false, title = 'Mashqda xato bormi?' }: {
+  send: Send; translation: boolean; compact?: boolean; title?: string
+}) {
   const [open, setOpen] = useState(false)
-  const [sent, setSent] = useState<Set<number>>(() => new Set())
-  const done = sent.has(drillId)
+  const [done, setDone] = useState(false)
   return <>
     <button type="button" onClick={() => setOpen(true)} aria-label="Xato bor — xabar berish"
       title="Xato bor"
       className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-semibold transition ${done
         ? 'border-amber-400/40 text-amber-300' : 'border-line/15 text-mist-400 hover:border-line/30 hover:text-mist-200'}`}>
       <FlagIcon filled={done} />
-      <span className="hidden sm:inline">Xato bor</span>
+      {!compact && <span className="hidden sm:inline">Xato bor</span>}
     </button>
-    {open && <DrillReportSheet topicId={topicId} attemptId={attemptId} drillId={drillId} kind={kind}
+    {open && <ReportSheet send={send} translation={translation} title={title}
       onClose={() => setOpen(false)}
-      onSent={() => { setSent(old => new Set(old).add(drillId)); setOpen(false) }} />}
+      onSent={() => { setDone(true); setOpen(false) }} />}
   </>
 }
 
-function DrillReportSheet({ topicId, attemptId, drillId, kind, onClose, onSent }: {
-  topicId: string; attemptId: string; drillId: number; kind: GrammarDrill['kind']
-  onClose: () => void; onSent: () => void
+function ReportSheet({ send: deliver, translation, title, onClose, onSent }: {
+  send: Send; translation: boolean; title: string; onClose: () => void; onSent: () => void
 }) {
   const [reason, setReason] = useState<DrillReportReason | null>(null)
   const [comment, setComment] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const reasons = REASONS.filter(r => !r.orderOnly || kind === 'order' || kind === 'translate')
+  const reasons = REASONS.filter(r => !r.orderOnly || translation)
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') onClose() }
@@ -54,7 +69,7 @@ function DrillReportSheet({ topicId, attemptId, drillId, kind, onClose, onSent }
     if (!reason || busy) return
     setBusy(true); setError(null)
     try {
-      await drillReports.report(topicId, { attempt_id: attemptId, drill_id: drillId, reason, comment: comment.trim() })
+      await deliver(reason, comment.trim())
       toast('Rahmat! Xabaringiz yuborildi, mashqni tekshirib chiqamiz.', 'success', '⚠️')
       onSent()
     } catch (caught) {
@@ -65,11 +80,11 @@ function DrillReportSheet({ topicId, attemptId, drillId, kind, onClose, onSent }
   return createPortal(
     <div className="animate-fade fixed inset-0 z-[66] flex items-end justify-center bg-black/60 p-3 sm:items-center"
       onClick={event => { if (event.target === event.currentTarget) onClose() }}>
-      <div role="dialog" aria-modal="true" aria-label="Mashqda xato bor"
+      <div role="dialog" aria-modal="true" aria-label={title}
         className="w-full max-w-md space-y-4 rounded-2xl border border-line/15 bg-ink-900 p-4 shadow-2xl"
         style={{ marginBottom: 'env(safe-area-inset-bottom, 0px)' }}>
         <div>
-          <p className="text-base font-bold text-mist-50">Mashqda xato bormi?</p>
+          <p className="text-base font-bold text-mist-50">{title}</p>
           <p className="mt-0.5 text-xs text-mist-400">Nima notoʼgʼri ekanini tanlang.</p>
         </div>
         <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label="Sabab">

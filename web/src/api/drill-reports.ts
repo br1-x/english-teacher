@@ -11,12 +11,16 @@ export interface DrillReportGroup {
   drill_key: string
   /** The drill as the learner saw it, including its answer (admins only). */
   drill: {
-    id: number; kind: 'choose' | 'order' | 'gap'; answer: string; explanation_uz?: string
+    id: number; kind: string; answer?: string; explanation_uz?: string
     prompt_uz?: string; options?: string[]; translation_uz?: string; tokens?: string[]
     sentence?: string; hint?: string; alternatives?: string[]
+    /** listen, spot and translate drills */
+    audio_text?: string; correction?: string; source_uz?: string
+    /** story lines (kind story_line) */
+    speaker?: string; text_en?: string; text_uz?: string
   }
-  /** 'local' drills come from the lesson theory; regenerating only replaces AI drills. */
-  source: 'ai' | 'local'
+  /** 'local' drills come from the lesson theory; regenerating only replaces AI drills. 'story': a grammar story. */
+  source: 'ai' | 'local' | 'story'
   /** False when the cached lesson no longer has this drill (already regenerated). */
   in_cache: boolean
   count: number
@@ -46,6 +50,10 @@ export const drillReports = {
   list: () => call<{ groups: DrillReportGroup[] }>('/api/admin/drill-reports'),
   regenerate: (topicId: string) =>
     call<{ topic_id: string; drills: number; resolved: number }>(`/api/admin/drill-reports/${encodeURIComponent(topicId)}/regenerate`, {}),
+  storyReport: (topicId: string, body: { attempt_id: string; target: 'line' | 'question'; item_id: number; reason: DrillReportReason; comment: string }) =>
+    call<{ ok: true }>(`/api/grammar/${encodeURIComponent(topicId)}/story/report`, body),
+  regenerateStory: (topicId: string) =>
+    call<{ topic_id: string; lines: number; questions: number; resolved: number }>(`/api/admin/drill-reports/${encodeURIComponent(topicId)}/regenerate-story`, {}),
   dismiss: (topicId: string, drillKey: string) =>
     call<{ topic_id: string; resolved: number }>(`/api/admin/drill-reports/${encodeURIComponent(topicId)}/dismiss`, { drill_key: drillKey }),
 }
