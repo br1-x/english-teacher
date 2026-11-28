@@ -520,3 +520,5 @@ changes, review the staged diff, commit, and push to your own GitHub repository.
 Do not upload a ZIP containing your entire local working directory: it can
 include ignored personal data and API keys. GitHub's source archive contains
 the committed source; first-time users can follow this guide after extracting it.
+
+<!-- setup note -->
