@@ -1689,3 +1689,5 @@ async def set_listening_transcript(
     await session.commit()
     await session.refresh(row)
     return row
+
+# crud end
