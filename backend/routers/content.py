@@ -680,3 +680,5 @@ async def tools() -> dict[str, list[dict]]:
     sxemasini o'zgartirsangiz, natija shu yerda darhol ko'rinadi.
     """
     return {"tools": registry.descriptors()}
+
+# content router
