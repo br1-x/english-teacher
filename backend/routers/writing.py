@@ -362,5 +362,3 @@ async def writing_improve(
     row.improved_changes = parsed["changes"]
     await session.commit()
     return WritingImproveResponse(id=row.id, **parsed)
-
-# writing router

@@ -1441,5 +1441,3 @@ class GrammarStory(Base):
     version: Mapped[int] = mapped_column(Integer, default=1)
     payload: Mapped[dict] = mapped_column(JSON)
     generated_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now(), nullable=False)
-
-# models end

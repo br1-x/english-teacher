@@ -28,5 +28,3 @@ async def require_admin(user: User = Depends(get_current_user)) -> User:
     if user.is_admin or email in settings.admin_email_list:
         return user
     raise HTTPException(status_code=403, detail='Admin huquqi talab qilinadi.')
-
-# deps module

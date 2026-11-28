@@ -300,5 +300,3 @@ function DeepLinkBridge() {
 export default function App() {
   return <BrowserRouter><DeepLinkBridge /><OpenInAppBanner /><InstallIosBanner /><ConnectivityBanner /><AuthGate><LearnerApp /></AuthGate></BrowserRouter>
 }
-
-// app root

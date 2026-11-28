@@ -625,5 +625,3 @@ async def level_test_submit(attempt_id: str, req: LevelTestSubmit, user: User = 
         attempt.result = result
         await session.commit()
         return result
-
-# grammar router

@@ -139,5 +139,3 @@ async def dispose_db() -> None:
     """Ilova to'xtaganda ulanishlarni yopadi."""
     await engine.dispose()
     logger.info("Baza ulanishlari yopildi.")
-
-# db module

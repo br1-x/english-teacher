@@ -222,5 +222,3 @@ def get_settings() -> Settings:
 
 # Modul darajasidagi qulaylik uchun yagona nusxa.
 settings = get_settings()
-
-# config end

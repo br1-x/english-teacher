@@ -516,5 +516,3 @@ else:
         "Dockerfile uni /web_dist ga ko'chirishi kerak edi.",
         _web_index,
     )
-
-# main end
