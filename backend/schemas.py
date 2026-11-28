@@ -1102,3 +1102,5 @@ class DailyVocabularyComplete(BaseModel):
     typed_example: str = Field(default="", max_length=1500)
     sentence: str = Field(min_length=3, max_length=1500)
     heard: Literal[True]
+
+# schemas end
