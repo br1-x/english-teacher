@@ -164,3 +164,5 @@ SelfENG is licensed under the [MIT License](LICENSE). Third-party licenses and
 CLIP retrieval attribution are preserved in [third_party/](third_party/).
 Downloaded model weights and externally sourced images, articles and audio
 retain their own licenses and terms; they are not bundled with the source code.
+
+<!-- note: local dev -->
