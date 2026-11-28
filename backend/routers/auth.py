@@ -155,3 +155,5 @@ async def logout(request: Request, response: Response, session: AsyncSession = D
     await session.commit()
     response.delete_cookie(COOKIE_NAME, path='/')
     return {'ok': True}
+
+# auth router
