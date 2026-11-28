@@ -134,3 +134,5 @@ Configure the host with `SERVER` and `SSH_KEY` (defaults live in
 `scripts/build-apk.sh` builds and publishes the Android APK. Gradle runs
 detached on the build host and is polled, so a dropped SSH connection neither
 stops the build nor leaves the script waiting.
+
+<!-- prod note -->
