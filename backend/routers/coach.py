@@ -113,3 +113,5 @@ async def hint(
     )
 
     return HintResponse(hint=text, model=settings.active_model)
+
+# coach router
