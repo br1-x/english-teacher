@@ -24,3 +24,5 @@ createRoot(container).render(
   </StrictMode>,
 )
 requestAnimationFrame(() => hideBootSplash())
+
+// main entry
