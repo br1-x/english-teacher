@@ -10,7 +10,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-API_BASE="${VITE_API_BASE:-https://selfeng.duckdns.org}"
+API_BASE="${VITE_API_BASE:-https://selfeng.app}"
 PUBLISH="${PUBLISH:-1}"
 REMOTE_DIR="apk-build-ci"
 # shellcheck source=scripts/remote.sh

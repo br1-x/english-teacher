@@ -36,6 +36,9 @@ import { useAsync } from './hooks/useAsync.ts'
 import { AuthGate, useAccount } from './features/auth/AuthGate.tsx'
 import { ConnectivityBanner } from './components/ConnectivityBanner.tsx'
 import { NetworkError } from './api/auth-fetch.ts'
+import { GuestLanding, GuestLessonPage } from './features/guest/GuestExperience.tsx'
+import { SharedQuestionPage } from './features/guest/SharedQuestionPage.tsx'
+import { ListeningDiscovery } from './features/guest/ListeningDiscovery.tsx'
 
 const TutorPage = lazy(() => import('./features/chat/TutorPage.tsx').then(m => ({ default: m.TutorPage })))
 const GrammarPage = lazy(() => import('./features/grammar/GrammarPage.tsx').then(m => ({ default: m.GrammarPage })))
@@ -298,5 +301,13 @@ function DeepLinkBridge() {
 }
 
 export default function App() {
-  return <BrowserRouter><DeepLinkBridge /><OpenInAppBanner /><InstallIosBanner /><ConnectivityBanner /><AuthGate><LearnerApp /></AuthGate></BrowserRouter>
+  return <BrowserRouter><DeepLinkBridge /><OpenInAppBanner /><InstallIosBanner />
+    <Routes>
+      <Route path="/question/:lessonId/:questionId" element={<SharedQuestionPage />} />
+      <Route path="/question/*" element={<SharedQuestionPage />} />
+      <Route path="/free/nega-eshitmadim" element={<ListeningDiscovery />} />
+      <Route path="/free/:lessonId" element={<GuestLessonPage />} />
+      <Route path="*" element={<AuthGate guestLanding={<GuestLanding />}><ConnectivityBanner /><LearnerApp /></AuthGate>} />
+    </Routes>
+  </BrowserRouter>
 }

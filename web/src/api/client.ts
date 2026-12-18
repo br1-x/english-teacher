@@ -1085,6 +1085,13 @@ export const api = {
       source?: string
     }) => post<VocabularyCard>('/api/progress/vocabulary', body),
 
+    /** Suratdan so'zlar: funksiya yoqilganmi va serverda OCR (tesseract) bormi. */
+    photoWordsStatus: () => get<{ enabled: boolean; ocr_available: boolean }>('/api/progress/photo-words/status'),
+
+    /** Rasmdan so'z nomzodlarini o'qiydi (lokal OCR). Rasm serverda saqlanmaydi. */
+    photoWords: (body: { image_base64: string; mime?: string }) =>
+      post<{ ocr_available: boolean; words: string[] }>('/api/progress/photo-words', body),
+
     /**
      * Takrorlash natijasini qayd etadi va keyingi sanani belgilaydi.
      *

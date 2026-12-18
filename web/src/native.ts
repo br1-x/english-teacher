@@ -142,7 +142,7 @@ export function bootPlatform() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Deep links: selfeng://lesson, https://selfeng.duckdns.org/review … */
+/* Deep links: selfeng://lesson, https://selfeng.app/review … */
 
 const DEEP_LINKS: Record<string, string> = {
   lesson: '/vocabulary', review: '/vocabulary?view=review', game: '/game', today: '/today',

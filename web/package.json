@@ -6,6 +6,8 @@
   "description": "SelfENG — Personal English and IELTS tutor (React + Vite + TypeScript)",
   "scripts": {
     "dev": "vite",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "test:guest-browser": "playwright test --config playwright.guest.config.ts",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
@@ -31,6 +33,7 @@
     "react-router-dom": "^7.9.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/vite": "^4.1.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",

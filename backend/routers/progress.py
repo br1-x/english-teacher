@@ -35,8 +35,11 @@ from crud import (
     touch_activity,
     upsert_vocabulary,
 )
+from config import settings
 from database import get_session
 from deps import get_current_user
+from services import photo_words as photo_words_service
+from services.ai_rate_limit import throttle_ai
 from models import User, Vocabulary
 from crud import schedule_next_review
 from schemas import DailyVocabularyComplete, DailyVocabularyExtend, DailyVocabularyReroll, VocabularySentenceRequest
@@ -51,6 +54,9 @@ from schemas import (
     SaveTestRequest,
     SkillStatOut,
     TestResultOut,
+    PhotoWordsOut,
+    PhotoWordsRequest,
+    PhotoWordsStatus,
     VocabularyCard,
     VocabularyCreate,
     VocabularyReview,
@@ -412,6 +418,31 @@ async def vocabulary_add(
         source=body.source,
     )
     return _serialize_vocab(card).model_copy(update={'created': created})
+
+
+@router.get("/photo-words/status", response_model=PhotoWordsStatus, summary="Suratdan so'zlar holati")
+async def photo_words_status(user: User = Depends(get_current_user)) -> PhotoWordsStatus:
+    """Funksiya yoqilganmi va serverda OCR (tesseract) bormi."""
+    return PhotoWordsStatus(
+        enabled=settings.photo_words_enabled,
+        ocr_available=photo_words_service.ocr_available(),
+    )
+
+
+@router.post("/photo-words", response_model=PhotoWordsOut, summary="Rasmdan so'zlarni o'qish")
+async def photo_words_read(
+    body: PhotoWordsRequest,
+    user: User = Depends(get_current_user),
+) -> PhotoWordsOut:
+    """Rasmni lokal OCR bilan o'qib, so'z nomzodlarini qaytaradi. Rasm saqlanmaydi."""
+    if not settings.photo_words_enabled:
+        raise HTTPException(status_code=403, detail="Suratdan so'zlar hozircha yoqilmagan.")
+    throttle_ai(user.id)
+    try:
+        ocr_ok, words = await photo_words_service.read_words(body.image_base64, body.mime)
+    except photo_words_service.PhotoWordsError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=exc.message) from None
+    return PhotoWordsOut(ocr_available=ocr_ok, words=words)
 
 
 @router.post(

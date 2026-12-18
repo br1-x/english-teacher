@@ -336,6 +336,25 @@ class VocabularySuggestResponse(BaseModel):
     model: str
 
 
+class PhotoWordsStatus(BaseModel):
+    """Suratdan so'zlar funksiyasi holati."""
+
+    enabled: bool
+    ocr_available: bool
+
+
+class PhotoWordsRequest(BaseModel):
+    """Base64 kodlangan rasm (JPEG/PNG/WEBP). Rasm saqlanmaydi."""
+
+    image_base64: str = Field(..., min_length=1, max_length=7_000_000)
+    mime: str | None = Field(default=None, max_length=40)
+
+
+class PhotoWordsOut(BaseModel):
+    ocr_available: bool
+    words: list[str]
+
+
 class VocabularyReview(BaseModel):
     """SRS takrorlash natijasi. quality: 0..5 (5 = oson esladi)."""
 

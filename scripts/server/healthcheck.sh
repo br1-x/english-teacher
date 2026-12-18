@@ -2,7 +2,7 @@
 # Checks the public site and disk; alerts once on failure and once on recovery via Telegram.
 # Telegram is optional: put TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in ~/.selfeng-monitor.env
 set -uo pipefail
-URL="${URL:-https://selfeng.duckdns.org/api/live}"
+URL="${URL:-https://selfeng.app/api/live}"
 STATE="$HOME/.selfeng-monitor.state"
 LOG="$HOME/selfeng-monitor.log"
 [ -f "$HOME/.selfeng-monitor.env" ] && . "$HOME/.selfeng-monitor.env"

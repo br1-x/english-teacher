@@ -36,6 +36,8 @@ class Settings(BaseSettings):
     student_level: str = "A1"
     log_level: str = "INFO"
     vocabulary_image_min_similarity: float = 0.23
+    # Suratdan so'zlar (lokal tesseract OCR). Sukut: o'chiq; backend image'da tesseract yo'q.
+    photo_words_enabled: bool = False
 
     # ------------------------------------------------------------- LLM Provayder
     # "groq", "mistral", "openrouter", "dahl", "intern" yoki "ollama".
@@ -160,7 +162,7 @@ class Settings(BaseSettings):
     telegram_channel: str = "@IELTSwithSelf"
     # Comma separated Telegram user/chat IDs allowed to use /status.
     telegram_admin_ids: str = ""
-    public_site_url: str = "https://selfeng.duckdns.org"
+    public_site_url: str = "https://selfeng.app"
     # Bot growth scheduler (services/bot_growth.py); it runs only together with the bot (token set).
     # Private messages: evening reminder (Tashkent hour) and the Sunday weekly report. Opt-out: /eslatma.
     telegram_reminders_enabled: bool = True

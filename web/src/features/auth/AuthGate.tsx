@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState, type FormEvent, type ReactNode } from 'react'
-import { Navigate, useLocation, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { api, ApiError, type Account } from '../../api/client.ts'
 import { Brand } from '../../components/Brand.tsx'
 import { Button, ErrorBox, Loading } from '../../components/ui.tsx'
@@ -37,7 +37,7 @@ function takeReturnPath() {
   return '/today'
 }
 
-export function AuthGate({ children }: { children: ReactNode }) {
+export function AuthGate({ children, guestLanding }: { children: ReactNode; guestLanding?: ReactNode }) {
   const [account, setAccount] = useState<Account | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -99,6 +99,10 @@ export function AuthGate({ children }: { children: ReactNode }) {
     } finally { setBusy(false) }
   }
 
+  // Public entry stays usable while session detection runs or the backend is unavailable.
+  // Only the root has this fallback; private deep links still pass through the auth gate.
+  if (!account && location.pathname === '/' && guestLanding) return guestLanding
+
   if (loading) return (
     <div className="grid min-h-screen place-items-center bg-ink-950">
       <Loading label="Hisob tekshirilmoqda…" />
@@ -154,6 +158,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
 
       {/* Auth card */}
       <div className="flex flex-1 flex-col items-center px-5 pb-10">
+        <Link to="/" className="mb-5 inline-flex min-h-11 items-center text-sm font-semibold text-mist-300 hover:underline">← Bepul darslarni sinab ko‘rish</Link>
         <div className="w-full max-w-sm overflow-hidden rounded-3xl border border-line/10 bg-ink-900 shadow-2xl">
           {/* Tabs */}
           <div className="flex border-b border-line/10">

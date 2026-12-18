@@ -12,7 +12,7 @@ test('duel scoring matches the server rules', () => {
 })
 
 test('duel links always point at the public site', () => {
-  assert.equal(duelLink('abc-123', 'https://selfeng.duckdns.org/'), 'https://selfeng.duckdns.org/game/duel/abc-123')
+  assert.equal(duelLink('abc-123', 'https://selfeng.app/'), 'https://selfeng.app/game/duel/abc-123')
   assert.equal(duelLink('a b', 'https://x.test'), 'https://x.test/game/duel/a%20b')
 })
 

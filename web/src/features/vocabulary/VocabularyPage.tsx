@@ -16,6 +16,7 @@
 import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { DailyLesson } from './DailyLesson.tsx'
+import { PhotoWords } from './PhotoWords.tsx'
 
 import { api, type VocabularyCard } from '../../api/client.ts'
 import {
@@ -162,7 +163,12 @@ function BankTab({ onAdded }: { onAdded: () => void }) {
         <SectionTitle
           title="So'z banki"
           subtitle="Har bir so'zning holati va keyingi takrorlash sanasi."
-          action={<AddWordForm onAdded={() => { setReloadKey((key) => key + 1); onAdded() }} />}
+          action={
+            <div className="flex flex-wrap items-start gap-2">
+              <AddWordForm onAdded={() => { setReloadKey((key) => key + 1); onAdded() }} />
+              <PhotoWords onAdded={() => { setReloadKey((key) => key + 1); onAdded() }} />
+            </div>
+          }
         />
 
         <div className="mt-5 flex flex-wrap items-center gap-3">

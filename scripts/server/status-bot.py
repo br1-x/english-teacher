@@ -6,7 +6,7 @@ Settings come from ~/.selfeng-monitor.env:
     TELEGRAM_BOT_TOKEN=...      bot token (shared with the healthcheck alerts)
     TELEGRAM_CHAT_ID=...        alert chat; also allowed to use /status
     TELEGRAM_ADMIN_IDS=...      optional extra Telegram user/chat IDs, comma separated
-    SELFENG_DIR=/home/ubuntu/selfeng   SITE_URL=https://selfeng.duckdns.org/   (optional)
+    SELFENG_DIR=/home/ubuntu/selfeng   SITE_URL=https://selfeng.app/   (optional)
 Install: sudo cp scripts/server/selfeng-status-bot.service /etc/systemd/system/ &&
          sudo systemctl daemon-reload && sudo systemctl enable --now selfeng-status-bot
 The database and AI checks run inside the backend container (`docker exec`), so API keys stay there.
@@ -41,7 +41,7 @@ def load_env(path: Path = ENV_FILE) -> dict[str, str]:
 ENV = load_env()
 TOKEN = ENV.get("TELEGRAM_BOT_TOKEN", "")
 SELFENG_DIR = Path(ENV.get("SELFENG_DIR", str(Path.home() / "selfeng")))
-SITE_URL = ENV.get("SITE_URL", "https://selfeng.duckdns.org/")
+SITE_URL = ENV.get("SITE_URL", "https://selfeng.app/")
 API = f"https://api.telegram.org/bot{TOKEN}"
 
 _spec = importlib.util.spec_from_file_location("system_status", SELFENG_DIR / "backend/services/system_status.py")
