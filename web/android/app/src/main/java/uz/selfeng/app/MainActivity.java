@@ -7,6 +7,8 @@ import com.getcapacitor.BridgeActivity;
 public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
+        // Local plugin: must be registered before the bridge is built in super.onCreate.
+        registerPlugin(SelfSpeechPlugin.class);
         super.onCreate(savedInstanceState);
         // The bundled app runs on https://localhost while the API lives on the backend domain,
         // so the session cookie is third-party; media elements need it too (listening audio).

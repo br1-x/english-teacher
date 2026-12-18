@@ -9,6 +9,8 @@ import { shadowingApi, type ShadowingResult, type ShadowingSet } from './speakin
 import { clock, Meter, MicButton, micBlocked, MicHelp } from './speaking-ui.tsx'
 import { PronunciationPanel } from './Pronunciation.tsx'
 import { useRecorder } from './useRecorder.ts'
+import { LiveLine } from '../speech/LiveLine.tsx'
+import { useLiveTranscript } from '../speech/useLiveTranscript.ts'
 import '../shared/play.css'
 
 const LEVELS = ['A2', 'B1', 'B2', 'C1']
@@ -29,6 +31,7 @@ function Drill({ set, speeds, maxSeconds, pass, onBack, onScore }: {
   const [error, setError] = useState<string | null>(null)
   const recorder = useRecorder(maxSeconds)
   const tts = useTts()
+  const live = useLiveTranscript()
   const key = useRef(attemptId())
   const sentence = set.sentences[index]!
   const voiceKey = `shadow-${set.id}-${index}-${speed}`
@@ -60,6 +63,11 @@ function Drill({ set, speeds, maxSeconds, pass, onBack, onScore }: {
     if (recorded && !result) void send()
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once per recording
   }, [recorded])
+
+  // The recorder also stops itself at the time limit or after a discard; the live transcript must follow.
+  useEffect(() => {
+    if (recorder.status !== 'recording' && recorder.status !== 'requesting') void live.stop()
+  }, [recorder.status, live.stop])
 
   const stopVoice = tts.stop
   useEffect(() => { if (recordingNow) stopVoice() }, [recordingNow, stopVoice])
@@ -142,8 +150,9 @@ function Drill({ set, speeds, maxSeconds, pass, onBack, onScore }: {
             </div>
           </div> : <>
             <Meter level={recorder.level} active={recordingNow} />
-            <MicButton size="md" recording={recordingNow} disabled={recorder.status === 'requesting'} onClick={() => recordingNow ? recorder.stop() : void recorder.start()} />
+            <MicButton size="md" recording={recordingNow} disabled={recorder.status === 'requesting'} onClick={() => { if (recordingNow) { recorder.stop(); void live.stop() } else { void recorder.start(); void live.start() } }} />
             <p className="text-sm font-bold text-mist-400">{recordingNow ? `${clock(recorder.seconds)} · tugatgach toʼxtating` : 'Bosing va gapni takrorlang'}</p>
+            <LiveLine active={recordingNow} status={live.status} progress={live.progress} partial={live.partial} />
           </>}
         </div>}
     <div className="flex justify-between text-xs font-bold">

@@ -3,6 +3,8 @@ import type { GrammarDrill, GrammarDrillFeedback } from '../../api/client.ts'
 import { useRecorder } from '../speaking/useRecorder.ts'
 import { clock, Meter, MicButton, MicHelp, micBlocked, SpeakButton } from '../speaking/speaking-ui.tsx'
 import { useTts } from '../tts/useTts.ts'
+import { LiveLine } from '../speech/LiveLine.tsx'
+import { useLiveTranscript } from '../speech/useLiveTranscript.ts'
 
 type SayDrill = Extract<GrammarDrill, { kind: 'say' }>
 
@@ -19,8 +21,14 @@ export function SayPanel({ drill, busy, done, onRecorded, onSkip }: {
 }) {
   const recorder = useRecorder(MAX_SECONDS)
   const tts = useTts()
+  const live = useLiveTranscript()
   const sent = useRef<Blob | null>(null)
   const recording = recorder.status === 'recording'
+
+  // The recorder also stops itself at the time limit; the live transcript must follow.
+  useEffect(() => {
+    if (recorder.status !== 'recording' && recorder.status !== 'requesting') void live.stop()
+  }, [recorder.status, live.stop])
 
   // A finished recording is sent once; recording again replaces it.
   useEffect(() => {
@@ -40,10 +48,11 @@ export function SayPanel({ drill, busy, done, onRecorded, onSkip }: {
       ? <MicHelp status={recorder.status} onRetry={() => void recorder.start()} />
       : <div className="space-y-2 text-center">
         <MicButton size="md" recording={recording} disabled={busy || recorder.status === 'requesting'}
-          onClick={() => { tts.stop(); if (recording) recorder.stop(); else void recorder.start() }} />
+          onClick={() => { tts.stop(); if (recording) { recorder.stop(); void live.stop() } else { void recorder.start(); void live.start() } }} />
         {recording
           ? <><Meter level={recorder.level} active /><p className="text-xs font-bold text-mist-300">{clock(recorder.seconds)} · tugatgach yana bosing</p></>
           : <p className="text-xs font-bold text-mist-400">{busy ? 'Tekshiryapman…' : 'Bosing va gapni oʼqing'}</p>}
+        <LiveLine active={recording} status={live.status} progress={live.progress} partial={live.partial} />
       </div>)}
     {!done && <button type="button" className="play-btn w-full" data-tone="ghost" disabled={busy || recording} onClick={onSkip}>
       Hozir gapira olmayman

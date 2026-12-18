@@ -8,6 +8,7 @@
     "dev": "vite",
     "gen:grammar-scenes": "node scripts/gen-grammar-scenes.mjs",
     "gen:guide-scenes": "node scripts/gen-guide-scenes.mjs",
+    "fetch:speech-model": "sh scripts/fetch-speech-model.sh",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "test:guest-browser": "playwright test --config playwright.guest.config.ts",
     "build": "tsc --noEmit && vite build",
@@ -24,6 +25,7 @@
     "@capacitor/core": "^6.2.0",
     "@capacitor/filesystem": "^6.0.4",
     "@capacitor/haptics": "^6.0.0",
+    "@capacitor/ios": "^6.2.4",
     "@capacitor/local-notifications": "^6.0.0",
     "@capacitor/network": "^6.0.4",
     "@capacitor/share": "^6.0.4",
@@ -32,7 +34,8 @@
     "lottie-web": "^5.12.2",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "react-router-dom": "^7.9.0"
+    "react-router-dom": "^7.9.0",
+    "vosk-browser": "0.0.8"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",

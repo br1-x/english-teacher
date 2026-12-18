@@ -1,20 +1,35 @@
 import type { ReactNode } from 'react'
 import './mascot.css'
+import './motion.css'
 import { OutfitBack, OutfitFront, type Outfit } from './outfits.tsx'
+import { EXTRA_MOODS, ExtraBody, type ExtraMood } from './poses.tsx'
 
-export const MOODS = [
+const LEGACY_MOODS = [
   'happy', 'wave', 'thinking', 'celebrate', 'sad', 'sleep',
   'teach', 'point', 'read', 'write', 'listen', 'idea', 'confused', 'surprised',
   'clap', 'dance', 'proud', 'streak', 'love', 'cheer', 'oops', 'run', 'timer', 'search',
 ] as const
+type LegacyMood = typeof LEGACY_MOODS[number]
+export const MOODS = [...LEGACY_MOODS, ...EXTRA_MOODS] as const
 export type MascotMood = typeof MOODS[number]
 export type MascotAnimation = 'idle' | 'bounce' | 'wiggle' | 'jump' | 'float' | 'spin' | 'shake' | 'none'
+/** Whole-figure motion from motion.css, without the `mascot-m-` prefix. */
+export type MotionName = 'breathe' | 'tilt' | 'sway' | 'proud' | 'sink' | 'tremble' | 'celebrate'
+  | 'double-bounce' | 'head-shake' | 'sleepy-nod' | 'shimmer' | 'talk' | 'lean-in' | 'pump' | 'recoil'
+  | 'sparkle-pulse' | 'page-flip' | 'pencil-scribble' | 'arrive' | 'wave-out'
+
+function isExtraMood(mood: MascotMood): mood is ExtraMood {
+  return (EXTRA_MOODS as readonly string[]).includes(mood)
+}
 
 const DEFAULT_ANIMATION: Record<MascotMood, MascotAnimation> = {
   happy: 'idle', wave: 'idle', thinking: 'float', celebrate: 'jump', sad: 'float', sleep: 'float',
   teach: 'idle', point: 'bounce', read: 'idle', write: 'idle', listen: 'wiggle', idea: 'bounce',
   confused: 'wiggle', surprised: 'shake', clap: 'bounce', dance: 'wiggle', proud: 'bounce',
   streak: 'bounce', love: 'float', cheer: 'jump', oops: 'shake', run: 'bounce', timer: 'idle', search: 'idle',
+  curious: 'wiggle', nervous: 'shake', laughing: 'bounce', encouraging: 'idle', fist_pump: 'bounce',
+  sorry: 'float', surprised_happy: 'jump', listening_hard: 'idle', yawning: 'float', nightcap: 'float',
+  trophy: 'jump', shy: 'wiggle',
 }
 
 const BODY = '#58cc5a'
@@ -32,7 +47,7 @@ const PURPLE = '#ce82ff'
 type EyeStyle = 'open' | 'smile' | 'closed' | 'wide' | 'heart' | 'star' | 'determined'
 type Look = { dx: number; dy: number }
 
-const EYES: Record<MascotMood, { style: EyeStyle; look?: Look; brows?: 'sad' | 'worried' | 'raised' | 'focus' }> = {
+const EYES: Record<LegacyMood, { style: EyeStyle; look?: Look; brows?: 'sad' | 'worried' | 'raised' | 'focus' }> = {
   happy: { style: 'smile' }, wave: { style: 'open' }, thinking: { style: 'open', look: { dx: 3, dy: -3 } },
   celebrate: { style: 'smile' }, sad: { style: 'open', look: { dx: 0, dy: 3 }, brows: 'sad' }, sleep: { style: 'closed' },
   teach: { style: 'open', look: { dx: 3, dy: -1 } }, point: { style: 'open', look: { dx: 4, dy: 0 } },
@@ -59,7 +74,7 @@ function Star({ x, y, r, fill = GOLD }: { x: number; y: number; r: number; fill?
   return <polygon points={points} fill={fill} />
 }
 
-function Eyes({ mood }: { mood: MascotMood }) {
+function Eyes({ mood }: { mood: LegacyMood }) {
   const { style, look = { dx: 1, dy: 0 }, brows } = EYES[mood]
   const browPaths = {
     sad: ['M35 49l13-5', 'M85 49l-13-5'],
@@ -226,47 +241,61 @@ function Front({ mood }: { mood: MascotMood }) {
 }
 
 /** Selfi, SelfENG's original mascot: a sprout bud with a leaf on top. Pure SVG, no assets. */
-export function Mascot({ mood, size = 96, className = '', animate, outfit = null }: {
+export function Mascot({ mood, size = 96, className = '', animate, motion, outfit = null }: {
   mood: MascotMood; size?: number; className?: string; animate?: MascotAnimation
+  /** Optional whole-figure motion from motion.css, applied on an inner group so it can stack with `animate`. */
+  motion?: MotionName
   /** A shop outfit drawn over Selfi; none by default. */
   outfit?: Outfit | null
 }) {
   // The listening mood already wears headphones.
   const wear = outfit === 'headphones' && mood === 'listen' ? null : outfit
-  const motion = animate ?? DEFAULT_ANIMATION[mood] ?? 'idle'
-  const blush = !['sad', 'sleep', 'oops', 'surprised'].includes(mood)
+  const anim = animate ?? DEFAULT_ANIMATION[mood] ?? 'idle'
+  const figure = isExtraMood(mood) ? <>
+    {wear && <OutfitBack outfit={wear} />}
+    <ExtraBody mood={mood} />
+    {wear && <OutfitFront outfit={wear} />}
+  </> : <LegacyFigure mood={mood} wear={wear} />
   return (
     <svg viewBox="-12 -8 152 136" width={size} height={size * 136 / 152} role="img" overflow="visible"
       aria-label={`SelfENG maskoti Selfi (${mood})`} className={`mascot mascot--${mood} ${className}`}>
       <ellipse cx="60" cy="122" rx="30" ry="5" fill="#000" opacity=".12" className="mascot-shadow" />
-      <g className={`mascot-body mascot-anim-${motion}`}>
-        <Back mood={mood} />
-        {wear && <OutfitBack outfit={wear} />}
-        <path d="M60 14c-4-12-18-16-26-10 8 2 14 8 18 14z" fill={LEAF} />
-        <path d="M62 16c6-14 22-16 30-8-10 1-18 6-24 13z" fill="#4cbb4f" className={mood === 'dance' || mood === 'cheer' ? 'mascot-leaf' : undefined} />
-        <path d="M60 22c-28 0-42 20-42 46 0 28 18 46 42 46s42-18 42-46c0-26-14-46-42-46z" fill={BODY} />
-        <path d="M60 114c24 0 42-18 42-46 0-4-.4-8-1.2-11.6C98 86 82 104 60 104S22 86 19.2 56.4C18.4 60 18 64 18 68c0 28 18 46 42 46z" fill={BODY_DARK} />
-        {mood !== 'read' && <ellipse cx="60" cy="92" rx="22" ry="15" fill={BELLY} />}
-        <ellipse cx="40" cy="36" rx="9" ry="5" fill="#fff" opacity=".35" transform="rotate(-30 40 36)" />
-        <Eyes mood={mood} />
-        {blush && <g fill={CHEEK} opacity=".7"><ellipse cx="34" cy="74" rx="6" ry="4" /><ellipse cx="86" cy="74" rx="6" ry="4" /></g>}
-        <Mouth mood={mood} />
-        <Arms mood={mood} />
-        <Front mood={mood} />
-        {wear && <OutfitFront outfit={wear} />}
+      <g className={`mascot-body mascot-anim-${anim}`}>
+        {motion ? <g className={`mascot-m-${motion}`}>{figure}</g> : figure}
       </g>
     </svg>
   )
 }
 
+/** The original Selfi figure for the legacy moods (everything in MOODS before the extra poses). */
+function LegacyFigure({ mood, wear }: { mood: LegacyMood; wear: Outfit | null }) {
+  const blush = !['sad', 'sleep', 'oops', 'surprised'].includes(mood)
+  return <>
+    <Back mood={mood} />
+    {wear && <OutfitBack outfit={wear} />}
+    <path d="M60 14c-4-12-18-16-26-10 8 2 14 8 18 14z" fill={LEAF} />
+    <path d="M62 16c6-14 22-16 30-8-10 1-18 6-24 13z" fill="#4cbb4f" className={mood === 'dance' || mood === 'cheer' ? 'mascot-leaf' : undefined} />
+    <path d="M60 22c-28 0-42 20-42 46 0 28 18 46 42 46s42-18 42-46c0-26-14-46-42-46z" fill={BODY} />
+    <path d="M60 114c24 0 42-18 42-46 0-4-.4-8-1.2-11.6C98 86 82 104 60 104S22 86 19.2 56.4C18.4 60 18 64 18 68c0 28 18 46 42 46z" fill={BODY_DARK} />
+    {mood !== 'read' && <ellipse cx="60" cy="92" rx="22" ry="15" fill={BELLY} />}
+    <ellipse cx="40" cy="36" rx="9" ry="5" fill="#fff" opacity=".35" transform="rotate(-30 40 36)" />
+    <Eyes mood={mood} />
+    {blush && <g fill={CHEEK} opacity=".7"><ellipse cx="34" cy="74" rx="6" ry="4" /><ellipse cx="86" cy="74" rx="6" ry="4" /></g>}
+    <Mouth mood={mood} />
+    <Arms mood={mood} />
+    <Front mood={mood} />
+    {wear && <OutfitFront outfit={wear} />}
+  </>
+}
+
 /** Mascot with a speech, thought or shout bubble, for empty states, tips and lesson moments. */
-export function MascotBubble({ mood = 'happy', size = 88, children, className = '', align = 'left', variant = 'speech', animate, outfit = null }: {
+export function MascotBubble({ mood = 'happy', size = 88, children, className = '', align = 'left', variant = 'speech', animate, motion, outfit = null }: {
   mood?: MascotMood; size?: number; children: ReactNode; className?: string; align?: 'left' | 'center'
-  variant?: 'speech' | 'thought' | 'shout'; animate?: MascotAnimation; outfit?: Outfit | null
+  variant?: 'speech' | 'thought' | 'shout'; animate?: MascotAnimation; motion?: MotionName; outfit?: Outfit | null
 }) {
   return (
     <div className={`flex ${align === 'center' ? 'flex-col items-center text-center' : 'items-end'} gap-3 ${className}`}>
-      <Mascot mood={mood} size={size} animate={animate} outfit={outfit} className="shrink-0" />
+      <Mascot mood={mood} size={size} animate={animate} motion={motion} outfit={outfit} className="shrink-0" />
       <div className={`mascot-bubble bubble-${variant} relative min-w-0 rounded-2xl border-2 border-line/20 bg-ink-900 px-4 py-3 text-sm leading-relaxed text-mist-100 ${align === 'center' ? 'bubble-up' : 'bubble-left'}`}>
         {children}
       </div>

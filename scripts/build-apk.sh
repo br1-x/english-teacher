@@ -22,6 +22,8 @@ echo "==> 1/4 web build (capacitor mode, API $API_BASE) + cap sync"
 docker run --rm -e VITE_API_BASE="$API_BASE" -v "$ROOT/web:/web" -w /web node:22-alpine sh -euc "
   npm ci --no-audit --no-fund >/dev/null
   npm run build:apk >/dev/null
+  # The speech model ships once, from android assets; never copy the public browser copy into the APK.
+  rm -rf /web/dist/speech-model
   npx cap sync android
   chown -R $(id -u):$(id -g) /web/node_modules /web/dist /web/android
 "

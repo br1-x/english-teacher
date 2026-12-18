@@ -1,0 +1,191 @@
+/*
+ * Selfi motion set. Pure CSS, no JS. Each utility class sets its own animation and
+ * transform-origin in SVG view-box units (viewBox "-12 -8 152 136"), except the
+ * classes marked fill-box, which pivot on the element's own bounding box.
+ * Apply each class to a single SVG <g> or shape. Do not combine with mascot-anim-*
+ * on the same element, because both set `animation`.
+ */
+
+/* Idle and posture */
+
+.mascot-m-breathe { transform-box: view-box; transform-origin: 60px 114px; animation: mascot-m-breathe 4.5s ease-in-out infinite; }
+@keyframes mascot-m-breathe {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.018, 1.028); }
+}
+
+.mascot-m-tilt { transform-box: view-box; transform-origin: 60px 100px; animation: mascot-m-tilt 4s ease-in-out infinite; }
+@keyframes mascot-m-tilt {
+  0%, 25%, 100% { transform: rotate(0deg); }
+  40%, 65% { transform: rotate(-6deg); }
+  80% { transform: rotate(0deg); }
+}
+
+.mascot-m-sway { transform-box: view-box; transform-origin: 60px 114px; animation: mascot-m-sway 3.5s ease-in-out infinite; }
+@keyframes mascot-m-sway {
+  0%, 50%, 100% { transform: rotate(0deg) translateX(0); }
+  25% { transform: rotate(-2.5deg) translateX(-1px); }
+  75% { transform: rotate(2.5deg) translateX(1px); }
+}
+
+.mascot-m-proud { transform-box: view-box; transform-origin: 60px 114px; animation: mascot-m-proud 4.2s ease-in-out infinite; }
+@keyframes mascot-m-proud {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  35%, 65% { transform: translateY(-3px) scale(1.02, 1.035); }
+}
+
+.mascot-m-sink { transform-box: view-box; transform-origin: 60px 114px; animation: mascot-m-sink 5.5s ease-in-out infinite; }
+@keyframes mascot-m-sink {
+  0%, 100% { transform: translateY(0) rotate(0deg) scale(1, 1); }
+  50% { transform: translateY(3px) rotate(-2deg) scale(1.01, .97); }
+}
+
+/* Feedback: nervous, correct, wrong, sleepy */
+
+.mascot-m-tremble { transform-box: view-box; transform-origin: 60px 114px; animation: mascot-m-tremble 3s linear infinite; }
+@keyframes mascot-m-tremble {
+  0% { transform: translate(0, 0); }
+  2% { transform: translate(-1px, 0); }
+  4% { transform: translate(1px, 0); }
+  6% { transform: translate(-1px, 0); }
+  8% { transform: translate(1px, 0); }
+  10%, 100% { transform: translate(0, 0); }
+}
+
+/* The only fast motion in the set: a hop with a full turn in the air. */
+.mascot-m-celebrate { transform-box: view-box; transform-origin: 60px 100px; animation: mascot-m-celebrate 1.2s ease-in-out infinite; }
+@keyframes mascot-m-celebrate {
+  0% { transform: translateY(0) rotate(0deg); }
+  40% { transform: translateY(-14px) rotate(180deg); }
+  70% { transform: translateY(0) rotate(300deg); }
+  100% { transform: translateY(0) rotate(360deg); }
+}
+
+.mascot-m-double-bounce { transform-box: view-box; transform-origin: 60px 114px; animation: mascot-m-double-bounce 2.8s ease-in-out infinite; }
+@keyframes mascot-m-double-bounce {
+  0%, 100% { transform: translateY(0); }
+  8% { transform: translateY(-8px); }
+  16% { transform: translateY(0); }
+  24% { transform: translateY(-5px); }
+  32%, 100% { transform: translateY(0); }
+}
+
+.mascot-m-head-shake { transform-box: view-box; transform-origin: 60px 100px; animation: mascot-m-head-shake 4s ease-in-out infinite; }
+@keyframes mascot-m-head-shake {
+  0%, 70%, 100% { transform: rotate(0deg); }
+  10% { transform: rotate(-7deg); }
+  22% { transform: rotate(7deg); }
+  34% { transform: rotate(-5deg); }
+  46% { transform: rotate(4deg); }
+  58% { transform: rotate(-2deg); }
+}
+
+.mascot-m-sleepy-nod { transform-box: view-box; transform-origin: 60px 110px; animation: mascot-m-sleepy-nod 5s ease-in-out infinite; }
+@keyframes mascot-m-sleepy-nod {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  45% { transform: rotate(7deg) translateY(3px); }
+  55% { transform: rotate(0deg) translateY(0); }
+}
+
+/* Status: loading, speaking, listening, encouraging, surprised */
+
+.mascot-m-shimmer { animation: mascot-m-shimmer 2.4s ease-in-out infinite; }
+@keyframes mascot-m-shimmer {
+  0%, 100% { opacity: .75; filter: brightness(1); }
+  50% { opacity: 1; filter: brightness(1.18); }
+}
+
+.mascot-m-talk { transform-box: view-box; transform-origin: 60px 114px; animation: mascot-m-talk 2.4s ease-in-out infinite; }
+@keyframes mascot-m-talk {
+  0%, 50%, 100% { transform: translateY(0) scale(1, 1); }
+  10%, 30% { transform: translateY(-1.5px) scale(1.01, 1.015); }
+  20%, 40% { transform: translateY(0) scale(1, 1); }
+}
+
+.mascot-m-lean-in { transform-box: view-box; transform-origin: 60px 114px; animation: mascot-m-lean-in 5s ease-in-out infinite; }
+@keyframes mascot-m-lean-in {
+  0%, 100% { transform: scale(1) translateY(0); }
+  40%, 70% { transform: scale(1.04) translateY(1px); }
+}
+
+/* Pivots on the right shoulder (98, 84), so it targets the right arm path. */
+.mascot-m-pump { transform-box: view-box; transform-origin: 98px 84px; animation: mascot-m-pump 2.4s ease-in-out infinite; }
+@keyframes mascot-m-pump {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  15%, 45% { transform: rotate(-24deg); }
+  30% { transform: rotate(0deg); }
+}
+
+.mascot-m-recoil { transform-box: view-box; transform-origin: 60px 114px; animation: mascot-m-recoil 3.5s ease-out infinite; }
+@keyframes mascot-m-recoil {
+  0%, 28%, 100% { transform: translate(0, 0) rotate(0deg) scale(1, 1); }
+  6% { transform: translate(-2px, -4px) rotate(-5deg) scale(.97, 1.04); }
+  18% { transform: translate(0, 0) rotate(1deg) scale(1.02, .98); }
+}
+
+/* Decoration: sparkle, page turn, pencil, entrance and exit */
+
+.mascot-m-sparkle-pulse { transform-box: fill-box; transform-origin: 50% 50%; animation: mascot-m-sparkle-pulse 2.4s ease-in-out infinite; }
+@keyframes mascot-m-sparkle-pulse {
+  0%, 100% { transform: scale(.6) rotate(0deg); opacity: .4; }
+  50% { transform: scale(1.12) rotate(45deg); opacity: 1; }
+}
+
+/* Fill-box: pivots on the left edge of the page shape. */
+.mascot-m-page-flip { transform-box: fill-box; transform-origin: 0% 50%; animation: mascot-m-page-flip 3.6s ease-in-out infinite; }
+@keyframes mascot-m-page-flip {
+  0% { transform: perspective(160px) rotateY(0deg); opacity: 1; }
+  40% { transform: perspective(160px) rotateY(-180deg); opacity: 1; }
+  60%, 100% { transform: perspective(160px) rotateY(-180deg); opacity: 0; }
+}
+
+.mascot-m-pencil-scribble { transform-box: fill-box; transform-origin: 50% 50%; animation: mascot-m-pencil-scribble 1.6s ease-in-out infinite; }
+@keyframes mascot-m-pencil-scribble {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(3px, -2px) rotate(-6deg); }
+  50% { transform: translate(0, -3px) rotate(4deg); }
+  75% { transform: translate(-3px, -1px) rotate(-3deg); }
+}
+
+/* Plays once and holds its end state. */
+.mascot-m-arrive { animation: mascot-m-arrive 1.2s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes mascot-m-arrive {
+  0% { transform: translateX(-40px); opacity: 0; }
+  70% { transform: translateX(4px); opacity: 1; }
+  85% { transform: translateX(-1px); opacity: 1; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+/* Plays once and stays off-stage. */
+.mascot-m-wave-out { transform-box: view-box; transform-origin: 60px 114px; animation: mascot-m-wave-out 2.4s ease-in forwards; }
+@keyframes mascot-m-wave-out {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  15% { transform: translate(0, 0) rotate(-4deg); opacity: 1; }
+  30% { transform: translate(0, 0) rotate(3deg); opacity: 1; }
+  45% { transform: translate(0, 0) rotate(-4deg); opacity: 1; }
+  60% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  100% { transform: translate(60px, 0) rotate(0deg); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot-m-breathe,
+  .mascot-m-tilt,
+  .mascot-m-sway,
+  .mascot-m-proud,
+  .mascot-m-sink,
+  .mascot-m-tremble,
+  .mascot-m-celebrate,
+  .mascot-m-double-bounce,
+  .mascot-m-head-shake,
+  .mascot-m-sleepy-nod,
+  .mascot-m-shimmer,
+  .mascot-m-talk,
+  .mascot-m-lean-in,
+  .mascot-m-pump,
+  .mascot-m-recoil,
+  .mascot-m-sparkle-pulse,
+  .mascot-m-page-flip,
+  .mascot-m-pencil-scribble,
+  .mascot-m-arrive,
+  .mascot-m-wave-out { animation: none; }
+}

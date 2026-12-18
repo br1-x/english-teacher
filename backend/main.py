@@ -255,7 +255,7 @@ def _security_headers(*, is_secure: bool = False) -> dict[str, str]:
         "Referrer-Policy": "strict-origin-when-cross-origin",
         "Content-Security-Policy": (
             "default-src 'self'; "
-            "script-src 'self'; "
+            "script-src 'self' 'wasm-unsafe-eval'; "
             "style-src 'self' 'unsafe-inline'; "
             "img-src 'self' data: blob: https://upload.wikimedia.org https://thumb.wikimedia.org https://new-api.wisdomedu.uz; "
             "media-src 'self' blob: https://new-api.wisdomedu.uz; "

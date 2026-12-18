@@ -130,7 +130,8 @@ function QuickCheck({ step, lesson, onResult }: {
     finally { setBusy(false) }
   }
   return <div className="space-y-4">
-    <MascotBubble mood={result ? result.correct ? 'clap' : 'oops' : 'thinking'} variant={result ? 'shout' : 'thought'} size={76}>
+    <MascotBubble mood={result ? result.correct ? 'clap' : 'oops' : 'thinking'} variant={result ? 'shout' : 'thought'} size={76}
+      animate={result ? 'none' : undefined} motion={result ? (result.correct ? 'celebrate' : 'head-shake') : undefined}>
       <p className="text-sm font-semibold text-mist-100">{result ? result.correct ? 'Barakalla! Toʼgʼri topdingiz.' : 'Hechqisi yoʼq — mana toʼgʼrisi:' : 'Tezkor tekshiruv! Qaysi biri toʼgʼri?'}</p>
     </MascotBubble>
     <p className="ex-prompt">{step.drill.prompt_uz}</p>

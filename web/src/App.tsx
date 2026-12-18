@@ -56,6 +56,7 @@ const LearnHubPage = lazy(() => import('./features/learn/LearnHubPage.tsx').then
 const PractiseHubPage = lazy(() => import('./features/practise/PractiseHubPage.tsx').then(m => ({ default: m.PractiseHubPage })))
 const AdminPage = lazy(() => import('./features/admin/AdminPage.tsx').then(m => ({ default: m.AdminPage })))
 const ListeningGuide = lazy(() => import('./features/guides/routes.tsx').then(m => ({ default: m.ListeningGuide })))
+const OfflineGrammarPage = lazy(() => import('./features/offline/OfflineGrammarPage.tsx').then(m => ({ default: m.OfflineGrammarPage })))
 const ListeningGuideSection = lazy(() => import('./features/guides/routes.tsx').then(m => ({ default: m.ListeningGuideSection })))
 const ReadingGuide = lazy(() => import('./features/guides/routes.tsx').then(m => ({ default: m.ReadingGuide })))
 const ReadingGuideSection = lazy(() => import('./features/guides/routes.tsx').then(m => ({ default: m.ReadingGuideSection })))
@@ -196,6 +197,7 @@ function AppRoutes() {
         <Route path="/grammar/handbook/:topicId" element={<HandbookPage />} />
         <Route path="/learn/listening" element={<ListeningGuide />} />
         <Route path="/learn/listening/:sectionId" element={<ListeningGuideSection />} />
+        <Route path="/offline/grammar" element={<OfflineGrammarPage />} />
         <Route path="/learn/reading" element={<ReadingGuide />} />
         <Route path="/learn/reading/:sectionId" element={<ReadingGuideSection />} />
         <Route path="/learn/writing" element={<WritingGuide />} />
