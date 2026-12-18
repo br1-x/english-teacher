@@ -1,0 +1,296 @@
+{
+  "title": "Tense va aspect: ma’no nozikliklari",
+  "material": "Zamon (tense) vaqtni, aspect esa harakatning davomiyligi, tugallanganligi yoki hozirgi natijaga ta’sirini ko‘rsatadi. C1 darajasida I have lived va I lived, yoki I was living va I have been living kabi farqlar gapning ma’nosini o‘zgartiradi. Tanlov kontekst va nutqiy niyatga bog‘liq.",
+  "examples": [
+    "I have lived in Tashkent for ten years. — Men o‘n yildan beri Toshkentda yashayman.",
+    "I have been reading all morning, so I'm tired. — Ertalabdan beri o‘qiyapman, shuning uchun charchadim.",
+    "By next June, I will have finished my degree. — Kelgusi iyunga borib, men diplomimni tugatgan bo‘laman."
+  ],
+  "teaching": {
+    "objective_uz": "Harakatning davomiyligi, natijasi va vaqt nuqtasi farqini aniq ifodalash uchun to‘g‘ri zamon-aspektni tanlash.",
+    "formula": "subject + have / has + V3 (present perfect) / subject + have / has been + V-ing (present perfect continuous)",
+    "usage_uz": "Hozirgi vaqtga ta’sir qiladigan yoki hozirgacha davom etayotgan harakat haqida gapirilganda present perfect ishlatiladi; davomiylik urg‘ulansa, continuous tanlanadi.",
+    "explanation_uz": "Tense va aspect – ma’no nozikliklari: zamon (tense) va harakatning davomiyligi yoki natijasi (aspect) farqi shu darsda o‘rgatiladi. Present perfect (have + V3) o‘tmishdagi harakatni hozirgi vaqt bilan bog‘laydi. “I have lost my keys” — kalitlar hozir yo‘qligini bildiradi. Past simple (lost) esa aniq o‘tmish vaqt bilan ishlatiladi: “I lost my keys yesterday.”\n\nPresent perfect continuous (have been + V-ing) harakatning davomiyligi va natijasini urg‘ulaydi: “I have been studying” — hali ham o‘qiyapman yoki yaqinda o‘qigan edim va charchadim. O‘zbek tilida bu farq ko‘pincha -yapman va -b bo‘ldim shakllari bilan beriladi.\n\nKelajak aspekti: will have done (kelajakdagi vaqtgacha tugallanadi) va will be doing (kelajakdagi aniq vaqtda davom etadi). C1 da past perfect va past perfect continuous ham muhim: “had been waiting” — o‘tmishdagi boshqa voqeadan oldin davom etgan harakat.\n\nMuhim: “I have lived here since 2020” to‘g‘ri, lekin “I have lived here in 2020” noto‘g‘ri, chunki aniq o‘tmish vaqt bilan present perfect ishlatilmaydi. Vaqt ifodasini tekshiring.",
+    "forms": [
+      {
+        "label_uz": "Present perfect (natija)",
+        "pattern": "have / has + V3",
+        "example": "I have lost my keys, so I can't enter."
+      },
+      {
+        "label_uz": "Present perfect continuous (davomiylik)",
+        "pattern": "have / has been + V-ing",
+        "example": "She has been working here since May."
+      },
+      {
+        "label_uz": "Past perfect continuous (o‘tmishdan oldingi davomiylik)",
+        "pattern": "had been + V-ing",
+        "example": "They had been waiting for an hour when the bus came."
+      },
+      {
+        "label_uz": "Future perfect (kelajakdagi tugallanish)",
+        "pattern": "will have + V3",
+        "example": "By June, I will have finished my course."
+      }
+    ],
+    "usage_cases_uz": [
+      "Hozirgi natijani aytganda: “I have broken my phone, so I can't call you.”",
+      "Davomiylikni urg‘ulaganda: “I have been learning English for three years.”",
+      "Kelajakdagi tugallangan holatni aytganda: “By 2030, scientists will have developed new treatments.”"
+    ],
+    "signal_words": [
+      "since",
+      "for",
+      "already",
+      "by next year"
+    ],
+    "examples": [
+      {
+        "en": "I have visited London twice.",
+        "uz": "Men Londonga ikki marta borganman.",
+        "note_uz": "Present perfect: tajriba, vaqt aniq emas."
+      },
+      {
+        "en": "I visited London in 2019.",
+        "uz": "Men Londonga 2019 yilda borganman.",
+        "note_uz": "Past simple: aniq o‘tmish vaqt bor."
+      },
+      {
+        "en": "She has been writing her thesis since January.",
+        "uz": "U dissertatsiyasini yanvardan beri yozmoqda.",
+        "note_uz": "Present perfect continuous: davomiylik hozirgacha davom etadi."
+      },
+      {
+        "en": "They had been waiting for an hour before the train arrived.",
+        "uz": "Poyezd kelguncha ular bir soat kutib turgan edi.",
+        "note_uz": "Past perfect continuous: o‘tmishdagi ikki voqea orasidagi davomiylik."
+      },
+      {
+        "en": "By next summer, we will have saved enough money.",
+        "uz": "Kelgusi yozga borib, biz yetarli pul yig‘gan bo‘lamiz.",
+        "note_uz": "Future perfect: kelajakdagi vaqtgacha tugallangan natija."
+      },
+      {
+        "en": "He has been sneezing all day, so he has caught a cold.",
+        "uz": "U kun bo‘yi aksirmoqda, demak, shamollagan.",
+        "note_uz": "Continuous davomiylik va present perfect natijasi bog‘langan."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I have lived here in 2020.",
+        "right": "I lived here in 2020.",
+        "why_uz": "Aniq o‘tmish vaqt (2020) bilan past simple ishlatiladi."
+      },
+      {
+        "wrong": "I have been knowing him for years.",
+        "right": "I have known him for years.",
+        "why_uz": "Know holat fe’li; continuous ishlatilmaydi."
+      },
+      {
+        "wrong": "I am living here since 2020.",
+        "right": "I have lived here since 2020.",
+        "why_uz": "Since bilan hozirgacha davom etgan holat present perfect bilan keladi."
+      },
+      {
+        "wrong": "She had been arriving when the phone rang.",
+        "right": "She was arriving when the phone rang.",
+        "why_uz": "Arrive punktual harakat; o‘tmish davomiy holat past continuous bilan ifodalanadi."
+      }
+    ],
+    "compare": {
+      "topic": "Present perfect va past simple",
+      "explanation_uz": "Present perfect hozirgi vaqt bilan bog‘liq yoki vaqti noma’lum harakatni bildiradi. Past simple tugagan, aniq vaqtdagi harakat uchun. Gapda yesterday, in 2019 bo‘lsa past simple; already, yet, ever, just bo‘lsa odatda present perfect.",
+      "examples": [
+        {
+          "en": "I have read this book.",
+          "uz": "Men bu kitobni o‘qiganman."
+        },
+        {
+          "en": "I read this book last summer.",
+          "uz": "Men bu kitobni o‘tgan yozda o‘qiganman."
+        }
+      ]
+    },
+    "ielts_tip_uz": "Speaking Part 2 da hayot tajribasini aytganda: “I have been studying English since school, so I can talk about it confidently.” Writing Task 1 da o‘tmish trendlarni past simple, hozirgacha davom etgan o‘sishni present perfect bilan yozing.",
+    "discovery": {
+      "context_uz": "Ikki do‘st bir xil mavzuda ikkita gap aytdi. Birinchisi hozirgi natija haqida, ikkinchisi aniq vaqt haqida.",
+      "examples": [
+        {
+          "en": "I have lost my wallet, so I can't pay.",
+          "uz": "Hamyonimni yo‘qotib qo‘ydim, shuning uchun to‘lay olmayman."
+        },
+        {
+          "en": "I lost my wallet on the bus yesterday.",
+          "uz": "Hamyonimni kecha avtobusda yo‘qotganman."
+        }
+      ],
+      "question": {
+        "prompt": "Birinchi gapda present perfect ishlatilgani nimani ko‘rsatadi?",
+        "options": [
+          "Hozirgi natija: hozir hamyon yo‘q",
+          "Aniq kecha: vaqt bor",
+          "Kelajakdagi reja"
+        ],
+        "answer": "Hozirgi natija: hozir hamyon yo‘q",
+        "explanation_uz": "Present perfect hozirgi holatga ta’sirni bildiradi: hamyon hozir yo‘q."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "I ___ in this city since I was a child.",
+        "options": [
+          "have lived",
+          "lived",
+          "am living",
+          "had lived"
+        ],
+        "answer": "have lived",
+        "explanation_uz": "Since bilan bolalikdan hozirgacha davom etgan holat: have lived.",
+        "hint_uz": "Holat hozir ham davom etyapti; since bilan present perfect kerak."
+      },
+      {
+        "prompt": "By the time you read this, I ___ the project.",
+        "options": [
+          "will have finished",
+          "have finished",
+          "had finished",
+          "finished"
+        ],
+        "answer": "will have finished",
+        "explanation_uz": "Kelajakdagi vaqtgacha tugallanish: will have finished.",
+        "hint_uz": "Gap kelajakdagi vaqt bilan boshlangan (by the time)."
+      }
+    ],
+    "production": {
+      "prompt_uz": "Present perfect yoki past simple dan birini ishlatib, o‘zingiz haqida bitta gap yozing.",
+      "context_uz": "Do‘stingiz sizdan o‘qish yoki ish tajribangiz haqida so‘radi.",
+      "starter": "I have"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "She ___ in London since 2018, so she knows the city well.",
+      "options": [
+        "has lived",
+        "lived",
+        "was living",
+        "has living"
+      ],
+      "answer": "has lived",
+      "level": "C1",
+      "explanation_uz": "Since bilan hozirgacha davom etgan holat: has lived."
+    },
+    {
+      "prompt": "When the taxi arrived, we ___ for two hours.",
+      "options": [
+        "had been waiting",
+        "have been waiting",
+        "are waiting",
+        "had waiting"
+      ],
+      "answer": "had been waiting",
+      "level": "C1",
+      "explanation_uz": "O‘tmishdagi ikki voqea: taksi kelishidan oldingi davomiylik — past perfect continuous."
+    },
+    {
+      "prompt": "By the end of this year, he ___ three books.",
+      "options": [
+        "will have written",
+        "has written",
+        "had written",
+        "is writing"
+      ],
+      "answer": "will have written",
+      "level": "C1",
+      "explanation_uz": "Kelajakdagi tugallangan natija: will have written."
+    },
+    {
+      "prompt": "He ___ football since he was six, and he still plays every weekend.",
+      "options": [
+        "has been playing",
+        "played",
+        "had played",
+        "is playing"
+      ],
+      "answer": "has been playing",
+      "level": "C1",
+      "explanation_uz": "Since bilan hozirgacha davom etgan davomiylik: has been playing."
+    },
+    {
+      "prompt": "When I arrived, the children ___ the garden, and it was a mess.",
+      "options": [
+        "had been painting",
+        "have been painting",
+        "are painting",
+        "had painting"
+      ],
+      "answer": "had been painting",
+      "level": "C1",
+      "explanation_uz": "Mening kelishimdan oldingi davomiy harakat: had been painting."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "I have known him for years.",
+        "I am knowing him for years."
+      ],
+      "answer": "I have known him for years.",
+      "explanation_uz": "Know holat fe’li; continuous ishlatilmaydi."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "I lived in Paris in 2019.",
+        "I have lived in Paris in 2019."
+      ],
+      "answer": "I lived in Paris in 2019.",
+      "explanation_uz": "Aniq o‘tmish vaqt bilan past simple."
+    },
+    {
+      "kind": "order",
+      "answer": "She has been studying English since September.",
+      "distractors": [
+        "was",
+        "have"
+      ],
+      "translation_uz": "U sentyabrdan beri ingliz tilini o‘rganmoqda.",
+      "explanation_uz": "Since bilan present perfect continuous."
+    },
+    {
+      "kind": "order",
+      "answer": "By next year, I will have graduated.",
+      "distractors": [
+        "graduate",
+        "had"
+      ],
+      "translation_uz": "Kelgusi yilga borib, men bitiruvchi bo‘lgan bo‘laman.",
+      "explanation_uz": "Kelajakdagi tugallanish: will have graduated."
+    },
+    {
+      "kind": "gap",
+      "sentence": "We ___ this café since it opened in 2015.",
+      "answer": "have visited",
+      "hint": "(visit)",
+      "explanation_uz": "Since bilan present perfect."
+    },
+    {
+      "kind": "gap",
+      "sentence": "He had been ___ for an hour when the call finally came.",
+      "answer": "waiting",
+      "hint": "(wait)",
+      "explanation_uz": "Past perfect continuous: had been + V-ing."
+    },
+    {
+      "kind": "spot",
+      "sentence": "She have been working here since May.",
+      "wrong": "have",
+      "correction": "has",
+      "explanation_uz": "Ega she bilan yordamchi fe’l has bo‘ladi."
+    }
+  ]
+}

@@ -1,0 +1,278 @@
+{
+  "title": "Mixed conditionals: aralash shartli gaplar",
+  "material": "Mixed conditional gapda shart va natija turli vaqtga tegishli bo‘ladi. Eng ko‘p uchraydigani o‘tmishdagi shart va hozirgi natija: «If I had studied, I would be a doctor now». Teskari holat ham bo‘ladi: hozirgi holat va o‘tmishdagi natija. Bunda shart qismi had + V3 yoki were/V2 bilan, natija qismi would + V1 yoki would have + V3 bilan ifodalanadi.",
+  "examples": [
+    "If I had studied medicine, I would be a doctor now. — Agar tibbiyotni o‘qiganimda, hozir shifokor bo‘lardim.",
+    "If she were more patient, she would not have quit the team last year. — Agar u sabrliroq bo‘lganida, o‘tgan yili jamoadan ketmagan bo‘lardi.",
+    "If we had left earlier, we would not be stuck in traffic now. — Agar erta chiqqanimizda, hozir tirbandlikda qolmagan bo‘lardik."
+  ],
+  "teaching": {
+    "objective_uz": "O‘tmishdagi shart va hozirgi natija (yoki hozirgi shart va o‘tmishdagi natija) haqida to‘g‘ri gap tuzish",
+    "formula": "If + had + V3, would + V1 (now)  /  If + V2/were, would have + V3 (last year)",
+    "usage_uz": "Mixed conditional shartli vaziyatning vaqti va natijasining vaqti farq qilganda ishlatiladi. Gapning ikki qismi turli vaqtda bo‘ladi.",
+    "explanation_uz": "Oddiy shartli gaplarda shart va natija bir vaqtda bo‘ladi. Mixed conditional esa shartning vaqti natijadan farq qiladi. Masalan, «If I had studied (o‘tmishda), I would be a doctor now (hozir)».\n\nShart qismi o‘tmishdagi bo‘lsa, had + V3 ishlatiladi. Natija qismi hozirgi bo‘lsa, would + V1 ishlatiladi. Teskari holatda shart hozirgi shaxs yoki holat haqida bo‘ladi (were/V2), natija esa o‘tmishda bo‘lgan (would have + V3).\n\nO‘zbek tilida bunday gaplar «agar … bo‘lganida, hozir … bo‘lardim» ko‘rinishida bo‘ladi. Ingliz tilida ham shu mantiq saqlanadi, faqat vaqtni fe’l shakli bilan belgilash kerak.\n\nB2 darajasida muhim xato: if qismida would ishlatilmaydi. «If I would have studied» noto‘g‘ri, to‘g‘risi «If I had studied».",
+    "forms": [
+      {
+        "label_uz": "O‘tmish shart, hozirgi natija",
+        "pattern": "If + subject + had + V3, subject + would + V1",
+        "example": "If I had taken the job, I would live in London now."
+      },
+      {
+        "label_uz": "Hozirgi holat, o‘tmish natija",
+        "pattern": "If + subject + were/V2, subject + would have + V3",
+        "example": "If I were more careful, I would have saved money last year."
+      },
+      {
+        "label_uz": "So‘roq",
+        "pattern": "If + had + V3, would + subject + V1?",
+        "example": "If you had listened to me, would you be happier now?"
+      }
+    ],
+    "usage_cases_uz": [
+      "O‘tmishda qilingan qaror hozirgi hayotga qanday ta’sir qilganini aytganda",
+      "Hozirgi xarakter yoki holat o‘tmishdagi voqeaga qanday olib kelganini tushuntirganda",
+      "Afsus yoki xulosa chiqarganda: nima bo‘lardi degan savollar"
+    ],
+    "signal_words": [
+      "now",
+      "today",
+      "last year",
+      "that day",
+      "if I had"
+    ],
+    "examples": [
+      {
+        "en": "If I had studied medicine, I would be a doctor now.",
+        "uz": "Agar tibbiyotni o‘qiganimda, hozir shifokor bo‘lardim.",
+        "note_uz": "Shart o‘tmishda, natija hozir: had + V3 va would + V1."
+      },
+      {
+        "en": "If she were more patient, she would not have quit the team last year.",
+        "uz": "Agar u sabrliroq bo‘lganida, o‘tgan yili jamoadan ketmagan bo‘lardi.",
+        "note_uz": "Shart hozirgi xarakter, natija o‘tmishda: were va would have + V3."
+      },
+      {
+        "en": "If we had left earlier, we would not be stuck in traffic now.",
+        "uz": "Agar erta chiqqanimizda, hozir tirbandlikda qolmagan bo‘lardik.",
+        "note_uz": "O‘tmish shart, hozirgi natija: would not be."
+      },
+      {
+        "en": "If he had not missed the bus, he would be here already.",
+        "uz": "Agar avtobusni o‘tkazib yubormaganida, u allaqachon shu yerda bo‘lardi.",
+        "note_uz": "Inkor shartda had not + V3, natija hozirgi ‘would be’."
+      },
+      {
+        "en": "If I were you, I would have apologized yesterday.",
+        "uz": "Agar men sen bo‘lganimda, kecha kechirim so‘ragan bo‘lardim.",
+        "note_uz": "Hozirgi maslahat (were) va o‘tmishdagi natija (would have apologized)."
+      },
+      {
+        "en": "Would you be calmer today if you had slept well last night?",
+        "uz": "Agar kecha yaxshi uxlaganingizda, bugun xotirjamroq bo‘lardingizmi?",
+        "note_uz": "So‘roq gapda would gap boshiga chiqadi, shart qismi had + V3."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "If I would have studied, I would be a doctor now.",
+        "right": "If I had studied, I would be a doctor now.",
+        "why_uz": "Shart qismida would ishlatilmaydi, had + V3 kerak."
+      },
+      {
+        "wrong": "If I studied harder last year, I would be a doctor now.",
+        "right": "If I had studied harder last year, I would be a doctor now.",
+        "why_uz": "O‘tmishdagi shart uchun past perfect (had + V3) kerak."
+      },
+      {
+        "wrong": "If I had not been sick, I will be at the party now.",
+        "right": "If I had not been sick, I would be at the party now.",
+        "why_uz": "Shartli gapning natija qismida will emas, would ishlatiladi."
+      }
+    ],
+    "compare": {
+      "topic": "Uchinchi turdagi shartli gap (ikkala qism o‘tmish)",
+      "explanation_uz": "Uchinchi turda shart va natija ikkalasi ham o‘tmishda bo‘ladi. Mixed conditional da natija hozirgi vaqtga tegishli bo‘ladi.",
+      "examples": [
+        {
+          "en": "If I had studied, I would have passed the exam.",
+          "uz": "Agar o‘qiganimda, imtihondan o‘tgan bo‘lardim (o‘tmish)."
+        },
+        {
+          "en": "If I had studied, I would be a doctor now.",
+          "uz": "Agar o‘qiganimda, hozir shifokor bo‘lardim (hozirgi natija)."
+        }
+      ]
+    },
+    "ielts_tip_uz": "IELTS Speaking Part 3da o‘tmishdagi qarorlarning hozirgi oqibatini tushuntiring: «If I had taken the scholarship, I would be studying in Canada now». Bu murakkab grammatikani tabiiy ishlatish ko‘rsatkichidir.",
+    "discovery": {
+      "context_uz": "Ikki do‘st o‘tgan yili imtihonga yaxshi tayyorlanmagani haqida gaplashmoqda va hozir ular qanday hayot kechirayotgani haqida o‘ylashmoqda.",
+      "examples": [
+        {
+          "en": "If I had studied harder, I would have passed the exam.",
+          "uz": "Agar ko‘proq o‘qiganimda, imtihondan o‘tgan bo‘lardim."
+        },
+        {
+          "en": "If I had studied harder, I would have a better job now.",
+          "uz": "Agar ko‘proq o‘qiganimda, hozir yaxshiroq ishim bo‘lardi."
+        }
+      ],
+      "question": {
+        "prompt": "Ikkinchi jumlada natija qaysi vaqtga tegishli?",
+        "options": [
+          "Natija hozirgi vaqtga tegishli",
+          "Ikkala jumlada ham natija faqat o‘tmishga tegishli",
+          "Ikkala jumlada ham shart hozirgi vaqtda"
+        ],
+        "answer": "Natija hozirgi vaqtga tegishli",
+        "explanation_uz": "‘Now’ bilan natija hozirgi vaqtda ko‘rsatilgan, shart esa o‘tmishda bo‘lgan. Birinchi jumlada natija o‘tmishda."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "If I ___ the earlier train, I would not be late now.",
+        "options": [
+          "had caught",
+          "caught",
+          "would catch",
+          "have caught"
+        ],
+        "answer": "had caught",
+        "explanation_uz": "Shart o‘tmishda bo‘lgan (erta poyezdni tutish), natija hozir. Shuning uchun had + V3.",
+        "hint_uz": "Shart qismi o‘tmish voqea haqida. Shu voqea uchun qaysi zamon kerak?"
+      },
+      {
+        "prompt": "If she ___ more careful yesterday, she would not be in trouble now.",
+        "options": [
+          "had been",
+          "was",
+          "would be",
+          "has been"
+        ],
+        "answer": "had been",
+        "explanation_uz": "‘Yesterday’ shart o‘tmishda, ‘now’ natija hozirda. O‘tmish shart uchun had been to‘g‘ri.",
+        "hint_uz": "‘Yesterday’ va ‘now’ so‘zlarini solishtiring: shart qaysi vaqtda, natija qaysi vaqtda?"
+      }
+    ],
+    "production": {
+      "prompt_uz": "Bitta aralash shartli gap yozing: o‘tmishdagi bir qarorni va uning hozirgi oqibatini ko‘rsating.",
+      "context_uz": "Ish, o‘qish yoki sayohat bilan bog‘liq bir qarorni o‘ylang.",
+      "starter": "If I had"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "If I ___ the invitation last week, I would be at the party now.",
+      "options": [
+        "had accepted",
+        "accepted",
+        "would accept",
+        "have accepted"
+      ],
+      "answer": "had accepted",
+      "level": "B2",
+      "explanation_uz": "Shart o‘tmishda (taklifni qabul qilish), natija hozir (partiyadamiz). Shu sababli had + V3."
+    },
+    {
+      "prompt": "If I ___ so nervous, I would have given the speech yesterday.",
+      "options": [
+        "were not",
+        "had not been",
+        "would not be",
+        "did not be"
+      ],
+      "answer": "were not",
+      "level": "B2",
+      "explanation_uz": "Shart hozirgi holat (nervoz emasman), natija kecha o‘tmishda. Hozirgi holat uchun were/V2 kerak."
+    },
+    {
+      "prompt": "If you ___ the map with you, you would not be lost now.",
+      "options": [
+        "had brought",
+        "brought",
+        "would bring",
+        "have brought"
+      ],
+      "answer": "had brought",
+      "level": "B2",
+      "explanation_uz": "Shart o‘tmishda (xarita olish), natija hozir (adashgansiz). Shuning uchun had brought."
+    },
+    {
+      "prompt": "If I had trained harder last year, I ___ in the team today.",
+      "options": [
+        "would be playing",
+        "would have played",
+        "played",
+        "will play"
+      ],
+      "answer": "would be playing",
+      "level": "B2",
+      "explanation_uz": "Shart o‘tgan yil, natija bugun. Natija qismida would + V-ing (hozirgi) ishlatiladi."
+    },
+    {
+      "prompt": "If the company had invested in new technology five years ago, it ___ more customers today.",
+      "options": [
+        "would attract",
+        "would have",
+        "would have attracted",
+        "has attracted"
+      ],
+      "answer": "would attract",
+      "level": "B2",
+      "explanation_uz": "‘Five years ago’ shart o‘tmishda, ‘today’ natija hozir. Natija qismida would + V1 kerak."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi jumla to‘g‘ri?",
+      "options": [
+        "If I had studied, I would be a doctor now.",
+        "If I would have studied, I would be a doctor now."
+      ],
+      "answer": "If I had studied, I would be a doctor now.",
+      "explanation_uz": "Shart qismida had + V3 ishlatiladi, would emas."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi jumla to‘g‘ri?",
+      "options": [
+        "If he had listened, he would be happier today.",
+        "If he would have listened, he would be happier today."
+      ],
+      "answer": "If he had listened, he would be happier today.",
+      "explanation_uz": "O‘tmish shart uchun had listened kerak. ‘Would have listened’ shart qismida xato."
+    },
+    {
+      "kind": "gap",
+      "sentence": "If I ___ the flight, I would be in Paris today.",
+      "answer": "had not missed",
+      "hint": "Shart o‘tmishda bo‘lgan: parvoz.",
+      "explanation_uz": "O‘tmishdagi shart inkor shaklda: had not missed. Natija hozirgi: would be."
+    },
+    {
+      "kind": "gap",
+      "sentence": "If we ___ a taxi yesterday, we would not be sitting here now.",
+      "answer": "had taken",
+      "hint": "‘Yesterday’ — shart o‘tmishda.",
+      "explanation_uz": "‘Yesterday’ bilan shart qismi had taken, natija qismi hozirgi."
+    },
+    {
+      "kind": "order",
+      "answer": "If I had known about the test, I would be prepared now.",
+      "distractors": [
+        "will"
+      ],
+      "explanation_uz": "Tartib: If + had known (o‘tmish shart), would be prepared now (hozirgi natija).",
+      "translation_uz": "Agar testdan xabardor bo‘lganimda, hozir tayyor bo‘lardim."
+    },
+    {
+      "kind": "order",
+      "answer": "If she had trained harder, she would be the champion now.",
+      "distractors": [
+        "have"
+      ],
+      "explanation_uz": "Shart had trained, natija would be ... now. Natija qismida ‘would be’ hozirgi vaqtni bildiradi.",
+      "translation_uz": "Agar ko‘proq mashq qilganida, hozir chempion bo‘lardi."
+    }
+  ]
+}

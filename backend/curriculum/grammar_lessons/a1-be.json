@@ -1,0 +1,289 @@
+{
+  "title": "To be: am, is, are",
+  "material": "‘To be’ (bo‘lmoq) fe’li ingliz tilida eng ko‘p ishlatiladigan fe’llardan biri. U odam, narsa yoki holat haqida gapirganda ishlatiladi. Egaga qarab am (I bilan), is (he, she, it va birlik ot bilan) yoki are (you, we, they va ko‘plik ot bilan) shakli tanlanadi: I am, she is, they are.",
+  "examples": [
+    "I am a student. — Men talabaman.",
+    "She is at home. — U uyda.",
+    "They are my friends. — Ular mening do‘stlarim."
+  ],
+  "teaching": {
+    "objective_uz": "Odam, narsa va holat haqida oddiy gap tuzish: ‘I am’, ‘he is’, ‘they are’.",
+    "formula": "Subject + am / is / are + complement",
+    "usage_uz": "Odam yoki narsaning ismini, kasbini, holatini, joyini yoki tavsifini aytganda ‘to be’ ishlatiladi. Egaga mos shakl tanlanadi.",
+    "explanation_uz": "To be fe’li uch shaklda keladi: am (faqat I bilan), is (he, she, it va bitta ism bilan), are (you, we, they va ko‘plik ot bilan). Masalan: I am tired. He is tired. We are tired.\n\nO‘zbek tilida ‘-man, -san, -dir’ qo‘shimchalari shu vazifani bajaradi, lekin ingliz tilida bu alohida so‘z bo‘lib yoziladi. O‘zbekcha ‘Men talabaman’ ingliz tilida ‘I am a student’ bo‘ladi. Ko‘p o‘quvchilar ‘I a student’ deb xato yozadi.\n\nGapda am, is yoki are egadan keyin turadi. Inkor shakli uchun not qo‘shiladi: I am not, she is not (isn’t), they are not (aren’t). So‘roq gapda fe’l egadan oldinga chiqadi: Are you ready? Is he at school?\n\nQisqa shakllar (I’m, he’s, they’re) og‘zaki nutqda ko‘p uchraydi. Yozma ishda esa to‘liq shakllarni ishlatish yaxshiroq.",
+    "forms": [
+      {
+        "label_uz": "Darak gap",
+        "pattern": "Subject + am/is/are + ...",
+        "example": "She is my teacher."
+      },
+      {
+        "label_uz": "Inkor gap",
+        "pattern": "Subject + am/is/are + not + ...",
+        "example": "They are not late."
+      },
+      {
+        "label_uz": "So‘roq gap",
+        "pattern": "Am/Is/Are + Subject + ...?",
+        "example": "Is he your brother?"
+      }
+    ],
+    "usage_cases_uz": [
+      "Kim yoki nima ekanini aytish: I am Ali.",
+      "Holatni aytish: She is tired.",
+      "Joyni aytish: We are in Tashkent."
+    ],
+    "signal_words": [
+      "now",
+      "today"
+    ],
+    "examples": [
+      {
+        "en": "I am a teacher.",
+        "uz": "Men o‘qituvchiman.",
+        "note_uz": "I bilan faqat am ishlatiladi."
+      },
+      {
+        "en": "He is very tall.",
+        "uz": "U juda baland bo‘yli.",
+        "note_uz": "He bilan is."
+      },
+      {
+        "en": "The books are on the table.",
+        "uz": "Kitoblar stolda.",
+        "note_uz": "Ko‘plik ot (books) bilan are."
+      },
+      {
+        "en": "She is not at home now.",
+        "uz": "U hozir uyda emas.",
+        "note_uz": "is dan keyin not keladi."
+      },
+      {
+        "en": "Are they your neighbours?",
+        "uz": "Ular sizning qo‘shnilaringizmi?",
+        "note_uz": "So‘roqda fe’l egadan oldin keladi."
+      },
+      {
+        "en": "We are not ready yet.",
+        "uz": "Biz hali tayyor emasmiz.",
+        "note_uz": "We bilan are va not."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I is a student.",
+        "right": "I am a student.",
+        "why_uz": "I bilan faqat am ishlatiladi."
+      },
+      {
+        "wrong": "She are happy.",
+        "right": "She is happy.",
+        "why_uz": "She (uchinchi shaxs birlik) bilan is."
+      },
+      {
+        "wrong": "They is at school.",
+        "right": "They are at school.",
+        "why_uz": "They ko‘plik, shuning uchun are."
+      },
+      {
+        "wrong": "Is you ready?",
+        "right": "Are you ready?",
+        "why_uz": "You bilan are; so‘roqda ham fe’l ega bilan mos bo‘lishi kerak."
+      }
+    ],
+    "compare": {
+      "topic": "To be va to have",
+      "explanation_uz": "To be holat, kim yoki qanday ekanini bildiradi (I am tired). To have esa ega bo‘lishni bildiradi (I have a sister). Ularni almashtirib bo‘lmaydi.",
+      "examples": [
+        {
+          "en": "I am hungry.",
+          "uz": "Men ochman."
+        },
+        {
+          "en": "I have a sister.",
+          "uz": "Menda bir opam bor."
+        }
+      ]
+    },
+    "ielts_tip_uz": "",
+    "discovery": {
+      "context_uz": "Malika yangi sinfdoshi bilan tanishmoqda. U o‘zi haqida ikki gap yozdi. Gaplarni o‘qing va ega bilan qaysi fe’l shakli ishlatilganini solishtiring.",
+      "examples": [
+        {
+          "en": "I am from Namangan.",
+          "uz": "Men Namangandanman."
+        },
+        {
+          "en": "My friends are from Samarkand.",
+          "uz": "Do‘stlarim Samarqanddan."
+        }
+      ],
+      "question": {
+        "prompt": "‘Am’ va ‘are’ nimaga bog‘liq holda almashgan?",
+        "options": [
+          "Egaga (I yoki my friends)",
+          "Gap uzunligiga",
+          "Gapdagi vaqtga"
+        ],
+        "answer": "Egaga (I yoki my friends)",
+        "explanation_uz": "‘I’ bilan am, ko‘plik ega (my friends) bilan are ishlatiladi. Ega o‘zgarsa, fe’lning shakli ham o‘zgaradi."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "My brother ___ a doctor.",
+        "options": [
+          "am",
+          "is",
+          "are",
+          "be"
+        ],
+        "answer": "is",
+        "explanation_uz": "My brother — bitta odam, uchinchi shaxs. Shuning uchun is.",
+        "hint_uz": "Ega bitta odammi yoki ko‘pmi? Uchinchi shaxsmi?"
+      },
+      {
+        "prompt": "We ___ not late for class.",
+        "options": [
+          "am not",
+          "are not",
+          "is not",
+          "not are"
+        ],
+        "answer": "are not",
+        "explanation_uz": "We — ko‘plik ega, shuning uchun are, inkor shakli are not.",
+        "hint_uz": "‘We’ egasi bilan qaysi fe’l shakli va not qayerda turishini o‘ylang."
+      }
+    ],
+    "production": {
+      "prompt_uz": "Ingliz tilida o‘zingiz yoki do‘stingiz haqida bitta gap yozing, am, is yoki are dan foydalaning.",
+      "context_uz": "Yangi guruhga kelgan o‘quvchi sizdan o‘zingiz haqida qisqa ma’lumot so‘radi.",
+      "starter": "My name is"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "She ___ from Uzbekistan.",
+      "options": [
+        "is",
+        "am",
+        "are",
+        "be"
+      ],
+      "answer": "is",
+      "level": "A1",
+      "explanation_uz": "She — uchinchi shaxs birlik, shuning uchun is."
+    },
+    {
+      "prompt": "I ___ hungry right now.",
+      "options": [
+        "am",
+        "is",
+        "are",
+        "be"
+      ],
+      "answer": "am",
+      "level": "A1",
+      "explanation_uz": "I bilan faqat am ishlatiladi."
+    },
+    {
+      "prompt": "The children ___ in the garden.",
+      "options": [
+        "is",
+        "am",
+        "are",
+        "be"
+      ],
+      "answer": "are",
+      "level": "A1",
+      "explanation_uz": "The children — ko‘plik, shuning uchun are."
+    },
+    {
+      "prompt": "Where ___ my keys?",
+      "options": [
+        "is",
+        "am",
+        "are",
+        "be"
+      ],
+      "answer": "are",
+      "level": "A1",
+      "explanation_uz": "Keys — ko‘plik, so‘roq gapda ham fe’l ega bilan mos keladi: are."
+    },
+    {
+      "prompt": "___ you a student at this school?",
+      "options": [
+        "Are",
+        "Is",
+        "Am",
+        "Be"
+      ],
+      "answer": "Are",
+      "level": "A1",
+      "explanation_uz": "You bilan are, so‘roq gapda fe’l egadan oldinga chiqadi."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "She is my friend.",
+        "She are my friend."
+      ],
+      "answer": "She is my friend.",
+      "explanation_uz": "She bilan is ishlatiladi."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "Are you ready?",
+        "Is you ready?"
+      ],
+      "answer": "Are you ready?",
+      "explanation_uz": "You bilan are ishlatiladi, so‘roqda ham."
+    },
+    {
+      "kind": "gap",
+      "sentence": "They ___ at school now.",
+      "answer": "are",
+      "hint": "(they — ko‘plik)",
+      "explanation_uz": "They bilan are."
+    },
+    {
+      "kind": "gap",
+      "sentence": "I ___ not tired.",
+      "answer": "am",
+      "hint": "(I bilan qaysi shakl?)",
+      "explanation_uz": "I bilan faqat am ishlatiladi: I am not tired."
+    },
+    {
+      "kind": "order",
+      "answer": "I am a teacher.",
+      "distractors": [
+        "is"
+      ],
+      "explanation_uz": "I am bilan boshlanadi, keyin a teacher.",
+      "translation_uz": "Men o‘qituvchiman."
+    },
+    {
+      "kind": "order",
+      "answer": "The bags are in the car.",
+      "distractors": [
+        "is"
+      ],
+      "explanation_uz": "Ko‘plik ega bags bilan are ishlatiladi.",
+      "translation_uz": "Sumkalar mashinada."
+    },
+    {
+      "kind": "order",
+      "answer": "Is he at home today?",
+      "distractors": [
+        "am"
+      ],
+      "explanation_uz": "He bilan is, so‘roqda fe’l boshda keladi.",
+      "translation_uz": "U bugun uydami?"
+    }
+  ]
+}

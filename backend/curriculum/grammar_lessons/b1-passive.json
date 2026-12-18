@@ -1,0 +1,294 @@
+{
+  "title": "Passive Voice: asosiy zamonlar",
+  "material": "Passive voice (be + V3) ish bajaruvchi kim ekanligi muhim bo‘lmaganda yoki noma’lum bo‘lganda ishlatiladi. Gapda ob’ekt ega o‘rniga keladi, fe’l esa be + V3 shaklida bo‘ladi. O‘zbek tilidagi \"...lanmoq / ...ilmoq\" yoki \"...ildi\" qo‘shimchali fe’llarga yaqin ma’no beradi.",
+  "examples": [
+    "The letter was sent yesterday. — Xat kecha jo‘natildi.",
+    "English is spoken in many countries. — Ingliz tili ko‘p mamlakatlarda gapiriladi.",
+    "The bridge has been repaired. — Ko‘prik ta’mirlangan."
+  ],
+  "teaching": {
+    "objective_uz": "Harakat kimga tegishli ekanligini emas, nimaga tegishli ekanligini ta’kidlab ayta olish",
+    "formula": "subject + be (zamonga mos) + V3 (+ by + ega)",
+    "usage_uz": "Passive voice ish bajaruvchi noma’lum yoki ahamiyatsiz bo‘lganda, yoki harakat qilingan narsa muhim bo‘lganda ishlatiladi.",
+    "explanation_uz": "Active gapda ega harakatni bajaradi: Ali wrote the letter. Passive gapda esa xat (harakatning ob’ekti) gap boshiga chiqadi: The letter was written (by Ali). Passive tuzilmada be fe’li zamonni ko‘rsatadi, V3 esa asosiy ma’noni beradi.\n\nPassive ishlatiladigan asosiy holatlar: ish bajaruvchi noma’lum (The window was broken), ahamiyatsiz (The room is cleaned every day) yoki ob’ekt muhim (The new bridge was built in 2020). By bilan ega faqat zarur bo‘lganda aytiladi.\n\nZamonlarda be fe’li o‘zgaradi: present simple — is/are, past simple — was/were, present perfect — has/have been, future — will be. V3 o‘zgarmaydi.\n\nO‘zbek tilida passive ko‘pincha \"...ildi\", \"...lanadi\" qo‘shimchasi bilan aytiladi. Ingliz tilida esa be + V3 aniq ko‘rsatadi: bu harakatni kimdir qilgani emas, nimaga bo‘lganini ta’kidlaydi.",
+    "forms": [
+      {
+        "label_uz": "Present simple passive",
+        "pattern": "subject + am/is/are + V3",
+        "example": "English is taught in this school."
+      },
+      {
+        "label_uz": "Past simple passive",
+        "pattern": "subject + was/were + V3",
+        "example": "The letter was sent yesterday."
+      },
+      {
+        "label_uz": "Present perfect passive",
+        "pattern": "subject + has/have been + V3",
+        "example": "The bridge has been repaired."
+      },
+      {
+        "label_uz": "Future passive",
+        "pattern": "subject + will be + V3",
+        "example": "The results will be announced tomorrow."
+      }
+    ],
+    "usage_cases_uz": [
+      "Ish bajaruvchi noma’lum: derazaga tosh tegdi, kim tashlagani aytilmaydi",
+      "Jarayon muhim: bu ish har kuni tozalanadi",
+      "Natija yoki ob’ekt muhim: yangi maktab 2020-yilda qurildi"
+    ],
+    "signal_words": [
+      "yesterday",
+      "every day",
+      "in 2020",
+      "already",
+      "recently",
+      "by",
+      "tomorrow"
+    ],
+    "examples": [
+      {
+        "en": "The room is cleaned every morning.",
+        "uz": "Xona har ertalab tozalanadi.",
+        "note_uz": "Present simple passive: is + cleaned, odatiy jarayon."
+      },
+      {
+        "en": "The new library was opened last month.",
+        "uz": "Yangi kutubxona o‘tgan oy ochildi.",
+        "note_uz": "Past simple passive: was + opened."
+      },
+      {
+        "en": "Many mistakes have been found in the report.",
+        "uz": "Hisobotda ko‘p xatolar topilgan.",
+        "note_uz": "Present perfect passive: have been + found, natija hozir ham bor."
+      },
+      {
+        "en": "The bridge will be finished next year.",
+        "uz": "Ko‘prik kelasi yili tugatiladi.",
+        "note_uz": "Future passive: will be + finished."
+      },
+      {
+        "en": "The thief was arrested by the police.",
+        "uz": "O‘g‘ri politsiya tomonidan hibsga olingan.",
+        "note_uz": "By bilan ish bajaruvchi aytiladi, chunki u muhim."
+      },
+      {
+        "en": "The students are given a test every Friday.",
+        "uz": "O‘quvchilarga har juma kuni test beriladi.",
+        "note_uz": "Ob’ekt (students) gap boshida, odatiy jarayon."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "The letter was write yesterday.",
+        "right": "The letter was written yesterday.",
+        "why_uz": "Passive da V3 kerak: written, write emas."
+      },
+      {
+        "wrong": "The window is breaked.",
+        "right": "The window is broken.",
+        "why_uz": "Break ning V3 shakli muntazam emas: broken."
+      },
+      {
+        "wrong": "The house is building now.",
+        "right": "The house is being built now.",
+        "why_uz": "Hozir qurilayotgan narsa uchun passive: is being + V3."
+      }
+    ],
+    "compare": {
+      "topic": "Active voice",
+      "explanation_uz": "Active gapda ega harakatni bajaradi va u gapning boshida turadi: Ali wrote the letter. Passive gapda esa harakat ob’ekti boshda, ish bajaruvchi kerak bo‘lsa by bilan aytiladi. Ikkala tuzilma ham bir xil ma’noni, lekin boshqa urg‘u bilan beradi.",
+      "examples": [
+        {
+          "en": "Ali wrote the letter.",
+          "uz": "Ali xatni yozdi (active)."
+        },
+        {
+          "en": "The letter was written by Ali.",
+          "uz": "Xat Ali tomonidan yozildi (passive)."
+        }
+      ]
+    },
+    "ielts_tip_uz": "IELTS Writing Task 1da jarayon va ma’lumotlarni tasvirlashda passive juda muhim: Over 500 houses were built in 2015. Speaking Part 2da esa ish bajaruvchi noma’lum bo‘lsa, passive bilan javob tabiiy chiqadi.",
+    "discovery": {
+      "context_uz": "Ikki yangilik xabari o‘qilmoqda. Har birida bir xil voqea haqida gap bor. Ularni o‘qing va farqni ko‘ring.",
+      "examples": [
+        {
+          "en": "Someone broke the window last night.",
+          "uz": "Kecha kimdir derazani sindirdi."
+        },
+        {
+          "en": "The window was broken last night.",
+          "uz": "Kecha deraza sindirildi."
+        }
+      ],
+      "question": {
+        "prompt": "Ikkinchi gapda ish bajaruvchi haqida nima deyilgan?",
+        "options": [
+          "Ish bajaruvchi aniq ko‘rsatilgan",
+          "Ish bajaruvchi aytilmagan, e’tibor deraza ustida",
+          "Ish bajaruvchi kecha gapirgan"
+        ],
+        "answer": "Ish bajaruvchi aytilmagan, e’tibor deraza ustida",
+        "explanation_uz": "Ikkinchi gapda was broken bor va by bilan kim ekanligi yo‘q, shuning uchun e’tibor derazaga qaratilgan."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "The new bridge ___ last year.",
+        "options": [
+          "was built",
+          "was build",
+          "built",
+          "has build"
+        ],
+        "answer": "was built",
+        "explanation_uz": "O‘tgan yil, passive: was + built (V3). Build ning V3 shakli built.",
+        "hint_uz": "Passive uchun be fe’li va asosiy fe’lning uchinchi shakli kerak. O‘tgan zamon uchun be shakli qanday?"
+      },
+      {
+        "prompt": "The homework ___ by the students every evening.",
+        "options": [
+          "is done",
+          "does",
+          "is doing",
+          "has done"
+        ],
+        "answer": "is done",
+        "explanation_uz": "Har kechki odatiy jarayon, passive: is + done. Ish muhim, kim bajarishi ahamiyatsiz.",
+        "hint_uz": "Vazifa bajariladi, lekin kim bajarishi muhim emas. Qaysi passive shakl odatiy holatni beradi?"
+      }
+    ],
+    "production": {
+      "prompt_uz": "Bitta passive gap yozing: sizning hayotingizda yoki shahringizda biror narsa qilingani haqida gapiring.",
+      "context_uz": "Yangi qurilgan bino, ochilgan do‘kon yoki o‘tkazilgan tadbir haqida o‘ylang.",
+      "starter": "A new school was"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "The documents ___ yesterday by the manager.",
+      "options": [
+        "were signed",
+        "were sign",
+        "signed",
+        "have signed"
+      ],
+      "answer": "were signed",
+      "level": "B1",
+      "explanation_uz": "Kecha imzolangan: were + signed (V3), passive past simple."
+    },
+    {
+      "prompt": "English ___ in many countries around the world.",
+      "options": [
+        "is spoken",
+        "speaks",
+        "is speaking",
+        "has spoken"
+      ],
+      "answer": "is spoken",
+      "level": "B1",
+      "explanation_uz": "Odatiy holat, ish bajaruvchi noma’lum: is spoken (passive present simple)."
+    },
+    {
+      "prompt": "The report ___ by Friday.",
+      "options": [
+        "will be finished",
+        "will finish",
+        "is finished since",
+        "finished"
+      ],
+      "answer": "will be finished",
+      "level": "B1",
+      "explanation_uz": "Kelajakdagi passive: will be + V3."
+    },
+    {
+      "prompt": "Several new hospitals ___ in the city recently.",
+      "options": [
+        "have been built",
+        "have built",
+        "were build",
+        "are building"
+      ],
+      "answer": "have been built",
+      "level": "B1",
+      "explanation_uz": "Yaqinda qurilgan, hozir natijasi bor: have been built (present perfect passive)."
+    },
+    {
+      "prompt": "The cake ___ by my sister this morning.",
+      "options": [
+        "was made",
+        "was make",
+        "made",
+        "is making"
+      ],
+      "answer": "was made",
+      "level": "B1",
+      "explanation_uz": "Bu ertalab tayyorlangan: was + made (V3), passive past simple."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap passive shaklda to‘g‘ri?",
+      "options": [
+        "The car was repaired last week.",
+        "The car was repair last week.",
+        "The car repaired was last week."
+      ],
+      "answer": "The car was repaired last week.",
+      "explanation_uz": "Passive: was + repaired (V3)."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Hozir qurilayotgan narsa uchun qaysi gap to‘g‘ri?",
+      "options": [
+        "The house is being built now.",
+        "The house is building now.",
+        "The house was being build now."
+      ],
+      "answer": "The house is being built now.",
+      "explanation_uz": "Hozir jarayon davom etayotgan passive: is being + V3."
+    },
+    {
+      "kind": "gap",
+      "sentence": "The letters ___ to the office every morning.",
+      "answer": "are delivered",
+      "hint": "(deliver)",
+      "explanation_uz": "Odatiy jarayon, passive present simple: are delivered."
+    },
+    {
+      "kind": "gap",
+      "sentence": "The museum has ___ renovated twice in the last ten years.",
+      "answer": "been",
+      "hint": "(be)",
+      "explanation_uz": "Present perfect passive: has been + V3. Been bu yerda be ning V3 shakli."
+    },
+    {
+      "kind": "order",
+      "answer": "The new road will be opened in June.",
+      "translation_uz": "Yangi yo‘l iyunda ochiladi.",
+      "distractors": [
+        "has"
+      ],
+      "explanation_uz": "Kelajakdagi passive: will be opened. has bu gapda kerak emas."
+    },
+    {
+      "kind": "spot",
+      "sentence": "The window was break last night.",
+      "wrong": "break",
+      "correction": "broken",
+      "explanation_uz": "Passive da V3 kerak: broken."
+    },
+    {
+      "kind": "translate",
+      "source_uz": "Hisobot kecha yozildi.",
+      "answer": "The report was written yesterday.",
+      "distractors": [
+        "has"
+      ],
+      "explanation_uz": "O‘tgan zamon passive: was written."
+    }
+  ]
+}

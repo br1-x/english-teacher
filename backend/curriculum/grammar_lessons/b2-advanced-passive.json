@@ -1,0 +1,278 @@
+{
+  "title": "Murakkab passive: being done, had been done, reporting passive",
+  "material": "Passive ning murakkab shakllari yanada aniq va rasmiy gap tuzishga yordam beradi. Being + V3 ko‘pincha hozirgi holatni yoki bir ishning qilinishini bildiradi (I hate being interrupted). Had been + V3 o‘tmishda boshqa voqeadan oldin bajarilgan ishni bildiradi. Reporting passive esa umumiy fikr va xabarlarni (it is said, it is believed) bildiradi.",
+  "examples": [
+    "I hate being interrupted when I am working. — Ishlayotganimda bezovta qilinishni yoqtirmayman.",
+    "The house had been built before the war. — Uy urushdan oldin qurilgan edi.",
+    "The new bridge is said to be finished by next year. — Yangi ko‘prik kelasi yilga borib tugallanar emish."
+  ],
+  "teaching": {
+    "objective_uz": "Being + V3, had been + V3 va reporting passive yordamida rasmiy va aniq gap tuzish",
+    "formula": "being + V3 (I hate being ignored)  /  had been + V3 (It had been closed)  /  subject + is said + to + V1 (It is said that ...)",
+    "usage_uz": "Murakkab passive ish yoki holatning o‘zi muhim bo‘lgan, kim bajargani esa ikkinchi darajali bo‘lgan vaziyatlarda ishlatiladi. Shu bilan birga, umumiy fikrlarni rasmiy tarzda aytish mumkin.",
+    "explanation_uz": "Being + V3 passive gerund bo‘lib, fe’ldan keyin yoki predlogdan keyin ishlatiladi: «I enjoy being praised», «He hates being ignored». Bu shakl oddiy passive dan farq qiladi, chunki u harakatni davom etayotgan jarayon sifatida ko‘rsatadi.\n\nHad been + V3 o‘tmishda ikki voqea bo‘lganda ishlatiladi: birinchi voqea passive holatda bo‘lgan, ikkinchi voqea undan keyin bo‘lgan. Masalan, «The room had been cleaned before the guests arrived».\n\nReporting passive esa umumiy fikr yoki xabarni aytishda qo‘llaniladi: «It is believed that …» yoki «The company is said to …». O‘zbek tilida bu «deyishadi», «ishonishadi» kabi so‘zlar bilan beriladi.\n\nB2 darajasida bu shakllarni aniq ajratish muhim: being + V3 ni to‘liq fe’l sifatida, had been + V3 ni o‘tmishdagi holat sifatida, reporting passive ni esa rasmiy fikr sifatida ishlatish kerak.",
+    "forms": [
+      {
+        "label_uz": "Being + V3 (passive gerund)",
+        "pattern": "subject + verb (enjoy, hate, avoid) + being + V3",
+        "example": "I hate being told what to do."
+      },
+      {
+        "label_uz": "Had been + V3 (o‘tmish passive)",
+        "pattern": "subject + had been + V3",
+        "example": "The report had been finished before the meeting."
+      },
+      {
+        "label_uz": "Reporting passive",
+        "pattern": "subject + is/are said/believed + to + V1",
+        "example": "The mayor is said to resign soon."
+      }
+    ],
+    "usage_cases_uz": [
+      "Biror ish bizga qilinishini yoqtirmasligingizni yoki qabul qilishingizni aytganda",
+      "O‘tmishda boshqa voqeadan oldin bajarilgan ishni tasvirlaganda",
+      "Rasmiy yoki ilmiy matnda umumiy fikrni keltirganda"
+    ],
+    "signal_words": [
+      "by the time",
+      "already",
+      "before",
+      "it is said",
+      "it is believed"
+    ],
+    "examples": [
+      {
+        "en": "I hate being interrupted when I am working.",
+        "uz": "Ishlayotganimda bezovta qilinishni yoqtirmayman.",
+        "note_uz": "‘Hate’ dan keyin being + V3."
+      },
+      {
+        "en": "The house had been built before the war.",
+        "uz": "Uy urushdan oldin qurilgan edi.",
+        "note_uz": "Urushdan oldingi o‘tmish holat: had been + V3."
+      },
+      {
+        "en": "By the time we arrived, the tickets had already been sold.",
+        "uz": "Biz kelganimizda chiptalar allaqachon sotilgan edi.",
+        "note_uz": "Ikki o‘tmish voqea: avval sotilgan, keyin biz kelganmiz."
+      },
+      {
+        "en": "The new bridge is said to be finished by next year.",
+        "uz": "Yangi ko‘prik kelasi yilga borib tugallanar emish.",
+        "note_uz": "Reporting passive: is said to + be + V3."
+      },
+      {
+        "en": "Many students enjoy being given a second chance.",
+        "uz": "Ko‘p talabalar ikkinchi imkon berilishini yoqtiradi.",
+        "note_uz": "‘Enjoy’ dan keyin being given."
+      },
+      {
+        "en": "It is believed that the city was founded in the fifth century.",
+        "uz": "Shahar beshinchi asrda asos solingan deb ishoniladi.",
+        "note_uz": "Reporting passive: it is believed that."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I hate be told what to do.",
+        "right": "I hate being told what to do.",
+        "why_uz": "Hate dan keyin passive gerund kerak: being + V3."
+      },
+      {
+        "wrong": "The letter had been wrote before the deadline.",
+        "right": "The letter had been written before the deadline.",
+        "why_uz": "Passive shakl V3 bilan: written, wrote emas."
+      },
+      {
+        "wrong": "It is said the mayor resigns.",
+        "right": "The mayor is said to resign.",
+        "why_uz": "Reporting passive da ‘to + V1’ kerak, oddiy gap emas."
+      }
+    ],
+    "compare": {
+      "topic": "Oddiy passive (was done)",
+      "explanation_uz": "Oddiy passive ish qilingan vaqtni ko‘rsatadi. Had been + V3 esa ikki o‘tmish voqeadan birinchisini, ya’ni boshqa voqeadan oldin bajarilganini bildiradi.",
+      "examples": [
+        {
+          "en": "The report was finished on Monday.",
+          "uz": "Hisobot dushanba kuni tugatildi."
+        },
+        {
+          "en": "The report had been finished before the meeting started.",
+          "uz": "Yig‘ilish boshlanishidan oldin hisobot tugatilgan edi."
+        }
+      ]
+    },
+    "ielts_tip_uz": "IELTS Writing Task 2da reporting passive ishlating: «It is widely believed that technology has changed education». Bu akademik ohangni kuchaytiradi.",
+    "discovery": {
+      "context_uz": "Muzey gidi ekskursiya paytida bir rasm haqida gapiradi: u qachon tiklangani va ko‘rgazmadan oldin nima bo‘lgani haqida.",
+      "examples": [
+        {
+          "en": "The painting was restored in 2019.",
+          "uz": "Rasm 2019-yilda tiklangan."
+        },
+        {
+          "en": "The painting had been restored before the exhibition opened.",
+          "uz": "Ko‘rgazma ochilishidan oldin rasm tiklangan edi."
+        }
+      ],
+      "question": {
+        "prompt": "Ikkinchi jumlada ‘had been restored’ nimani bildiradi?",
+        "options": [
+          "Avvalgi o‘tmishda bajarilgan ish, boshqa voqeadan oldin",
+          "Kelajakda bajariladigan ish",
+          "Hozirgi vaqtda davom etayotgan ish"
+        ],
+        "answer": "Avvalgi o‘tmishda bajarilgan ish, boshqa voqeadan oldin",
+        "explanation_uz": "Had been + V3 ikki o‘tmish voqeadan oldingi birinchisini bildiradi. Birinchisi oddiy o‘tmish passive."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "The documents ___ before the meeting started.",
+        "options": [
+          "had been signed",
+          "had signed",
+          "were been signed",
+          "have been sign"
+        ],
+        "answer": "had been signed",
+        "explanation_uz": "Hujjatlar yig‘ilishdan oldin imzolangan — passive, avval yuz bergan. Shuning uchun had been + V3.",
+        "hint_uz": "Hujjat imzolangan (passive). Bu ish yig‘ilishdan oldin bo‘lgan. Shu ikki narsa uchun qaysi shakl kerak?"
+      },
+      {
+        "prompt": "I don’t like ___ when I am cooking.",
+        "options": [
+          "being disturbed",
+          "to disturb",
+          "disturbed",
+          "being disturb"
+        ],
+        "answer": "being disturbed",
+        "explanation_uz": "‘Don’t like’ dan keyin passive gerund kerak: being disturbed. ‘To disturb’ active va boshqa ma’no.",
+        "hint_uz": "Like dan keyin -ing shakli ishlatiladi. Bezovta qilinish passive bo‘lgani uchun gap qanday tuziladi?"
+      }
+    ],
+    "production": {
+      "prompt_uz": "Passive bilan bitta gap yozing: umumiy fikr yoki o‘tmish voqeasini aytib bering.",
+      "context_uz": "Ish, maktab yoki shahringizdagi biror narsa haqida o‘ylang.",
+      "starter": "It is said that"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "Nobody likes ___ at the airport for hours.",
+      "options": [
+        "being kept waiting",
+        "to keep waiting",
+        "being kept to wait",
+        "kept waiting"
+      ],
+      "answer": "being kept waiting",
+      "level": "B2",
+      "explanation_uz": "‘Like’ dan keyin passive gerund: being kept waiting."
+    },
+    {
+      "prompt": "The old theatre ___ before the new one was opened.",
+      "options": [
+        "had been closed",
+        "had closed",
+        "was been closed",
+        "has been closed"
+      ],
+      "answer": "had been closed",
+      "level": "B2",
+      "explanation_uz": "Eski teatr yangisi ochilishidan oldin yopilgan. Passive, o‘tmishdagi birinchi voqea: had been closed."
+    },
+    {
+      "prompt": "The thief ___ to have escaped from the country.",
+      "options": [
+        "is believed",
+        "believes",
+        "believed",
+        "is believing"
+      ],
+      "answer": "is believed",
+      "level": "B2",
+      "explanation_uz": "Reporting passive: is believed to have escaped. Umumiy fikr passive shaklda."
+    },
+    {
+      "prompt": "She is not used to ___ so early in the morning.",
+      "options": [
+        "being woken up",
+        "to wake up",
+        "being wake up",
+        "to being woken up"
+      ],
+      "answer": "being woken up",
+      "level": "B2",
+      "explanation_uz": "‘Used to’ dan keyin -ing va passive ma’no: being woken up."
+    },
+    {
+      "prompt": "The company ___ to be planning a merger next year.",
+      "options": [
+        "is said",
+        "says",
+        "said",
+        "is saying"
+      ],
+      "answer": "is said",
+      "level": "B2",
+      "explanation_uz": "Reporting passive: the company is said to be planning. Umumiy xabar passive bilan."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi jumla to‘g‘ri?",
+      "options": [
+        "I hate being ignored.",
+        "I hate be ignored."
+      ],
+      "answer": "I hate being ignored.",
+      "explanation_uz": "Hate dan keyin being + V3 kerak."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi jumla to‘g‘ri?",
+      "options": [
+        "The room had been cleaned before the guests arrived.",
+        "The room had been clean before the guests arrived."
+      ],
+      "answer": "The room had been cleaned before the guests arrived.",
+      "explanation_uz": "Passive uchun V3: cleaned. Sifat ‘clean’ bu yerda mos emas."
+    },
+    {
+      "kind": "gap",
+      "sentence": "The results ___ yesterday, and everyone was happy.",
+      "answer": "were announced",
+      "hint": "Natijalar kecha e’lon qilingan.",
+      "explanation_uz": "Passive o‘tmish: were announced (natijalar e’lon qilingan)."
+    },
+    {
+      "kind": "gap",
+      "sentence": "The street ___ before the workers started digging.",
+      "answer": "had been closed",
+      "hint": "Ishchilar kelishidan oldingi o‘tmish.",
+      "explanation_uz": "Ikki o‘tmish voqea: avval yopilgan, keyin qazish boshlangan. Had been closed."
+    },
+    {
+      "kind": "order",
+      "answer": "The new hospital is said to open next spring.",
+      "distractors": [
+        "are"
+      ],
+      "explanation_uz": "Reporting passive: is said to open. Umumiy fikr.",
+      "translation_uz": "Yangi kasalxona kelasi bahorda ochilar emish."
+    },
+    {
+      "kind": "order",
+      "answer": "She had been given the job before the interview.",
+      "distractors": [
+        "was"
+      ],
+      "explanation_uz": "Had been given: passive o‘tmish, intervyudan oldin.",
+      "translation_uz": "Suhbatdan oldin unga ish berilgan edi."
+    }
+  ]
+}

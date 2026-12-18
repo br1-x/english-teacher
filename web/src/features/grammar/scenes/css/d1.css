@@ -1,0 +1,497 @@
+/* Designer d1: A1 and A2 grammar scene animations. Motion only under no-preference; reduced motion shows the final readable state. */
+
+.gs-a1-parts-of-speech, .gs-a1-word-order, .gs-a1-be, .gs-a1-pronouns, .gs-a1-object-pronouns,
+.gs-a1-possessive-adjectives, .gs-a1-articles, .gs-a1-plurals, .gs-a1-adjectives, .gs-a1-demonstratives,
+.gs-a1-possessives, .gs-a1-have, .gs-a1-there-is, .gs-a1-present-simple, .gs-a1-present-questions,
+.gs-a1-question-words, .gs-a1-frequency, .gs-a1-adverbs-basic, .gs-a1-imperatives, .gs-a1-can,
+.gs-a1-prepositions-place, .gs-a1-prepositions-time, .gs-a1-present-continuous, .gs-a1-some-any,
+.gs-a2-past-be, .gs-a2-past-simple, .gs-a2-past-questions, .gs-a2-past-continuous, .gs-a2-past-contrast,
+.gs-a2-future-going-to, .gs-a2-future-will, .gs-a2-future-arrangements, .gs-a2-comparatives,
+.gs-a2-superlatives {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+.gs-a1-parts-of-speech svg, .gs-a1-word-order svg, .gs-a1-be svg, .gs-a1-pronouns svg,
+.gs-a1-object-pronouns svg, .gs-a1-possessive-adjectives svg, .gs-a1-articles svg, .gs-a1-plurals svg,
+.gs-a1-adjectives svg, .gs-a1-demonstratives svg, .gs-a1-possessives svg, .gs-a1-have svg,
+.gs-a1-there-is svg, .gs-a1-present-simple svg, .gs-a1-present-questions svg, .gs-a1-question-words svg,
+.gs-a1-frequency svg, .gs-a1-adverbs-basic svg, .gs-a1-imperatives svg, .gs-a1-can svg,
+.gs-a1-prepositions-place svg, .gs-a1-prepositions-time svg, .gs-a1-present-continuous svg,
+.gs-a1-some-any svg, .gs-a2-past-be svg, .gs-a2-past-simple svg, .gs-a2-past-questions svg,
+.gs-a2-past-continuous svg, .gs-a2-past-contrast svg, .gs-a2-future-going-to svg, .gs-a2-future-will svg,
+.gs-a2-future-arrangements svg, .gs-a2-comparatives svg, .gs-a2-superlatives svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Static fallback: alternate states are hidden, the first state is the readable one */
+.gs-a1-possessive-adjectives-alt, .gs-a1-there-is-slotb, .gs-a1-present-questions-alt {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* ---------- A1 ---------- */
+
+  /* a1-parts-of-speech */
+  .gs-a1-parts-of-speech-show {
+    animation: gs-a1-parts-of-speech-in 6s ease-in-out infinite both;
+  }
+  @keyframes gs-a1-parts-of-speech-in {
+    0% { opacity: 0; transform: translateY(8px); }
+    12% { opacity: 1; transform: translateY(0); }
+    84% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(0); }
+  }
+
+  /* a1-word-order */
+  .gs-a1-word-order-show {
+    animation: gs-a1-word-order-in 6s ease-in-out infinite both;
+  }
+  @keyframes gs-a1-word-order-in {
+    0% { opacity: 0; transform: translateX(-18px); }
+    10% { opacity: 1; transform: translateX(0); }
+    84% { opacity: 1; transform: translateX(0); }
+    100% { opacity: 0; transform: translateX(0); }
+  }
+
+  /* a1-be */
+  .gs-a1-be-show {
+    animation: gs-a1-be-in 6s ease-in-out infinite both;
+  }
+  @keyframes gs-a1-be-in {
+    0% { opacity: 0; transform: translateY(6px); }
+    10% { opacity: 1; transform: translateY(0); }
+    80% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(0); }
+  }
+
+  /* a1-pronouns */
+  .gs-a1-pronouns-pop {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: gs-a1-pronouns-in 6s ease-in-out infinite both;
+  }
+  @keyframes gs-a1-pronouns-in {
+    0% { opacity: 0; transform: scale(0.6); }
+    10% { opacity: 1; transform: scale(1.08); }
+    14% { opacity: 1; transform: scale(1); }
+    84% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1); }
+  }
+
+  /* a1-object-pronouns */
+  .gs-a1-object-pronouns-show {
+    animation: gs-a1-object-pronouns-in 6s ease-in-out infinite both;
+  }
+  @keyframes gs-a1-object-pronouns-in {
+    0% { opacity: 0; transform: translateX(-10px); }
+    10% { opacity: 1; transform: translateX(0); }
+    84% { opacity: 1; transform: translateX(0); }
+    100% { opacity: 0; transform: translateX(0); }
+  }
+
+  /* a1-possessive-adjectives: seven tags take turns on one book (7s loop) */
+  .gs-a1-possessive-adjectives-tag {
+    animation: gs-a1-possessive-adjectives-slot 7s linear infinite both;
+  }
+  @keyframes gs-a1-possessive-adjectives-slot {
+    0% { opacity: 0; }
+    2% { opacity: 1; }
+    14% { opacity: 1; }
+    15% { opacity: 0; }
+    100% { opacity: 0; }
+  }
+
+  /* a1-articles */
+  .gs-a1-articles-show {
+    animation: gs-a1-articles-in 6s ease-in-out infinite both;
+  }
+  @keyframes gs-a1-articles-in {
+    0% { opacity: 0; transform: translateY(8px); }
+    10% { opacity: 1; transform: translateY(0); }
+    84% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(0); }
+  }
+
+  /* a1-plurals */
+  .gs-a1-plurals-show {
+    animation: gs-a1-plurals-in 6s ease-in-out infinite both;
+  }
+  @keyframes gs-a1-plurals-in {
+    0% { opacity: 0; transform: scale(0.9); }
+    10% { opacity: 1; transform: scale(1); }
+    84% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1); }
+  }
+
+  /* a1-adjectives */
+  .gs-a1-adjectives-show {
+    animation: gs-a1-adjectives-in 6s ease-in-out infinite both;
+  }
+  @keyframes gs-a1-adjectives-in {
+    0% { opacity: 0; transform: translateY(6px); }
+    8% { opacity: 1; transform: translateY(0); }
+    88% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(0); }
+  }
+
+  /* a1-demonstratives */
+  .gs-a1-demonstratives-show {
+    animation: gs-a1-demonstratives-in 6s ease-in-out infinite both;
+  }
+  @keyframes gs-a1-demonstratives-in {
+    0% { opacity: 0; transform: translateY(6px); }
+    10% { opacity: 1; transform: translateY(0); }
+    84% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(0); }
+  }
+
+  /* a1-possessives */
+  .gs-a1-possessives-show {
+    animation: gs-a1-possessives-in 6s ease-in-out infinite both;
+  }
+  @keyframes gs-a1-possessives-in {
+    0% { opacity: 0; transform: translateY(6px); }
+    10% { opacity: 1; transform: translateY(0); }
+    84% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(0); }
+  }
+
+  /* a1-have: items drop into the boxes */
+  .gs-a1-have-show {
+    animation: gs-a1-have-in 6s ease-in-out infinite both;
+  }
+  @keyframes gs-a1-have-in {
+    0% { opacity: 0; transform: translateY(-30px); }
+    12% { opacity: 1; transform: translateY(0); }
+    84% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(0); }
+  }
+
+  /* a1-there-is: one item vs three items */
+  .gs-a1-there-is-slota {
+    animation: gs-a1-there-is-a 6s linear infinite both;
+  }
+  @keyframes gs-a1-there-is-a {
+    0% { opacity: 1; }
+    44% { opacity: 1; }
+    48% { opacity: 0; }
+    92% { opacity: 0; }
+    96% { opacity: 1; }
+    100% { opacity: 1; }
+  }
+  .gs-a1-there-is-slotb {
+    animation: gs-a1-there-is-b 6s linear infinite both;
+  }
+  @keyframes gs-a1-there-is-b {
+    0% { opacity: 0; }
+    50% { opacity: 0; }
+    54% { opacity: 1; }
+    94% { opacity: 1; }
+    98% { opacity: 0; }
+    100% { opacity: 0; }
+  }
+
+  /* a1-present-simple: habit dots fill in */
+  .gs-a1-present-simple-dot {
+    animation: gs-a1-present-simple-fill 6s ease-in-out infinite both;
+  }
+  @keyframes gs-a1-present-simple-fill {
+    0% { fill: #1f2c33; }
+    10% { fill: #58cc02; }
+    90% { fill: #58cc02; }
+    100% { fill: #1f2c33; }
+  }
+
+  /* a1-present-questions: statement, negative, question take turns */
+  .gs-a1-present-questions-slot {
+    animation: gs-a1-present-questions-slot 6s linear infinite both;
+  }
+  @keyframes gs-a1-present-questions-slot {
+    0% { opacity: 0; }
+    2% { opacity: 1; }
+    30% { opacity: 1; }
+    34% { opacity: 0; }
+    100% { opacity: 0; }
+  }
+
+  /* a1-question-words */
+  .gs-a1-question-words-pop {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: gs-a1-question-words-in 6s ease-in-out infinite both;
+  }
+  @keyframes gs-a1-question-words-in {
+    0% { opacity: 0; transform: scale(0.6); }
+    10% { opacity: 1; transform: scale(1.08); }
+    14% { opacity: 1; transform: scale(1); }
+    84% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1); }
+  }
+
+  /* a1-frequency: dot slides along the scale */
+  .gs-a1-frequency-dot {
+    animation: gs-a1-frequency-move 6s ease-in-out infinite both;
+  }
+  @keyframes gs-a1-frequency-move {
+    0% { transform: translateX(0); }
+    40% { transform: translateX(260px); }
+    50% { transform: translateX(260px); }
+    90% { transform: translateX(0); }
+    100% { transform: translateX(0); }
+  }
+
+  /* a1-adverbs-basic: word cards fall into their bins */
+  .gs-a1-adverbs-basic-fall {
+    animation: gs-a1-adverbs-basic-fall 6s ease-in infinite both;
+  }
+  @keyframes gs-a1-adverbs-basic-fall {
+    0% { opacity: 0; transform: translateY(0); }
+    8% { opacity: 1; transform: translateY(0); }
+    30% { opacity: 1; transform: translateY(70px); }
+    36% { opacity: 0; transform: translateY(70px); }
+    100% { opacity: 0; transform: translateY(70px); }
+  }
+
+  /* a1-imperatives */
+  .gs-a1-imperatives-show {
+    animation: gs-a1-imperatives-in 6s ease-in-out infinite both;
+  }
+  @keyframes gs-a1-imperatives-in {
+    0% { opacity: 0; transform: scale(0.96); }
+    10% { opacity: 1; transform: scale(1); }
+    84% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1); }
+  }
+
+  /* a1-can */
+  .gs-a1-can-show {
+    animation: gs-a1-can-in 6s ease-in-out infinite both;
+  }
+  @keyframes gs-a1-can-in {
+    0% { opacity: 0; transform: translateY(6px); }
+    10% { opacity: 1; transform: translateY(0); }
+    84% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(0); }
+  }
+
+  /* a1-prepositions-place: objects drop onto their position */
+  .gs-a1-prepositions-place-drop {
+    animation: gs-a1-prepositions-place-in 6s ease-in-out infinite both;
+  }
+  @keyframes gs-a1-prepositions-place-in {
+    0% { opacity: 0; transform: translateY(-24px); }
+    12% { opacity: 1; transform: translateY(0); }
+    84% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(0); }
+  }
+
+  /* a1-prepositions-time */
+  .gs-a1-prepositions-time-show {
+    animation: gs-a1-prepositions-time-in 6s ease-in-out infinite both;
+  }
+  @keyframes gs-a1-prepositions-time-in {
+    0% { opacity: 0; transform: translateX(-10px); }
+    10% { opacity: 1; transform: translateX(0); }
+    84% { opacity: 1; transform: translateX(0); }
+    100% { opacity: 0; transform: translateX(0); }
+  }
+
+  /* a1-present-continuous: moving action crosses the "now" marker */
+  .gs-a1-present-continuous-move {
+    animation: gs-a1-present-continuous-move 6s ease-in-out infinite alternate both;
+  }
+  @keyframes gs-a1-present-continuous-move {
+    0% { transform: translateX(-60px); }
+    100% { transform: translateX(60px); }
+  }
+
+  /* a1-some-any */
+  .gs-a1-some-any-pop {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: gs-a1-some-any-in 6s ease-in-out infinite both;
+  }
+  @keyframes gs-a1-some-any-in {
+    0% { opacity: 0; transform: scale(0.6); }
+    10% { opacity: 1; transform: scale(1.08); }
+    14% { opacity: 1; transform: scale(1); }
+    84% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1); }
+  }
+
+  /* ---------- A2 ---------- */
+
+  /* a2-past-be */
+  .gs-a2-past-be-show {
+    animation: gs-a2-past-be-in 6s ease-in-out infinite both;
+  }
+  @keyframes gs-a2-past-be-in {
+    0% { opacity: 0; transform: translateY(6px); }
+    10% { opacity: 1; transform: translateY(0); }
+    84% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(0); }
+  }
+
+  /* a2-past-simple */
+  .gs-a2-past-simple-show {
+    animation: gs-a2-past-simple-in 6s ease-in-out infinite both;
+  }
+  @keyframes gs-a2-past-simple-in {
+    0% { opacity: 0; transform: translateX(-10px); }
+    10% { opacity: 1; transform: translateX(0); }
+    84% { opacity: 1; transform: translateX(0); }
+    100% { opacity: 0; transform: translateX(0); }
+  }
+
+  /* a2-past-questions: chips for statement, negative, question */
+  .gs-a2-past-questions-show {
+    animation: gs-a2-past-questions-in 6s ease-in-out infinite both;
+  }
+  @keyframes gs-a2-past-questions-in {
+    0% { opacity: 0; transform: translateY(8px); }
+    10% { opacity: 1; transform: translateY(0); }
+    84% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(0); }
+  }
+
+  /* a2-past-continuous: long bar with an interrupting event */
+  .gs-a2-past-continuous-bar {
+    transform-box: fill-box;
+    transform-origin: left center;
+    animation: gs-a2-past-continuous-grow 6s ease-in-out infinite both;
+  }
+  @keyframes gs-a2-past-continuous-grow {
+    0% { transform: scaleX(0); }
+    20% { transform: scaleX(1); }
+    84% { transform: scaleX(1); }
+    100% { transform: scaleX(0); }
+  }
+  .gs-a2-past-continuous-show {
+    animation: gs-a2-past-continuous-in 6s ease-in-out infinite both;
+  }
+  @keyframes gs-a2-past-continuous-in {
+    0% { opacity: 0; transform: scale(0.8); }
+    10% { opacity: 1; transform: scale(1); }
+    84% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1); }
+  }
+
+  /* a2-past-contrast */
+  .gs-a2-past-contrast-pop {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: gs-a2-past-contrast-in 6s ease-in-out infinite both;
+  }
+  @keyframes gs-a2-past-contrast-in {
+    0% { opacity: 0; transform: scale(0.6); }
+    10% { opacity: 1; transform: scale(1.08); }
+    14% { opacity: 1; transform: scale(1); }
+    84% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1); }
+  }
+  .gs-a2-past-contrast-bar {
+    transform-box: fill-box;
+    transform-origin: left center;
+    animation: gs-a2-past-contrast-grow 6s ease-in-out infinite both;
+  }
+  @keyframes gs-a2-past-contrast-grow {
+    0% { transform: scaleX(0); }
+    20% { transform: scaleX(1); }
+    84% { transform: scaleX(1); }
+    100% { transform: scaleX(0); }
+  }
+
+  /* a2-future-going-to: a ball travels along the plan */
+  .gs-a2-future-going-to-ball {
+    animation: gs-a2-future-going-to-move 6s ease-in-out infinite both;
+  }
+  @keyframes gs-a2-future-going-to-move {
+    0% { transform: translate(0, 0); }
+    60% { transform: translate(240px, -80px); }
+    90% { transform: translate(240px, -80px); }
+    100% { transform: translate(0, 0); }
+  }
+
+  /* a2-future-will: the bulb lights up at the decision */
+  .gs-a2-future-will-bulb {
+    animation: gs-a2-future-will-bulb 6s ease-in-out infinite both;
+  }
+  @keyframes gs-a2-future-will-bulb {
+    0% { fill: #1f2c33; }
+    15% { fill: #ffb020; }
+    85% { fill: #ffb020; }
+    100% { fill: #1f2c33; }
+  }
+  .gs-a2-future-will-show {
+    animation: gs-a2-future-will-in 6s ease-in-out infinite both;
+  }
+  @keyframes gs-a2-future-will-in {
+    0% { opacity: 0; transform: translateY(6px); }
+    10% { opacity: 1; transform: translateY(0); }
+    84% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(0); }
+  }
+
+  /* a2-future-arrangements: the planned day pulses */
+  .gs-a2-future-arrangements-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: gs-a2-future-arrangements-pulse 6s ease-in-out infinite both;
+  }
+  @keyframes gs-a2-future-arrangements-pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+  }
+  .gs-a2-future-arrangements-show {
+    animation: gs-a2-future-arrangements-in 6s ease-in-out infinite both;
+  }
+  @keyframes gs-a2-future-arrangements-in {
+    0% { opacity: 0; transform: translateX(8px); }
+    10% { opacity: 1; transform: translateX(0); }
+    84% { opacity: 1; transform: translateX(0); }
+    100% { opacity: 0; transform: translateX(0); }
+  }
+
+  /* a2-comparatives: the taller bar grows */
+  .gs-a2-comparatives-grow {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: gs-a2-comparatives-grow 6s ease-in-out infinite both;
+  }
+  @keyframes gs-a2-comparatives-grow {
+    0% { transform: scaleY(0); }
+    25% { transform: scaleY(1); }
+    85% { transform: scaleY(1); }
+    100% { transform: scaleY(0); }
+  }
+
+  /* a2-superlatives: podium bars grow in turn */
+  .gs-a2-superlatives-grow {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: gs-a2-superlatives-grow 6s ease-in-out infinite both;
+  }
+  @keyframes gs-a2-superlatives-grow {
+    0% { transform: scaleY(0); }
+    15% { transform: scaleY(1); }
+    85% { transform: scaleY(1); }
+    100% { transform: scaleY(0); }
+  }
+  .gs-a2-superlatives-show {
+    animation: gs-a2-superlatives-in 6s ease-in-out infinite both;
+  }
+  @keyframes gs-a2-superlatives-in {
+    0% { opacity: 0; transform: translateY(6px); }
+    10% { opacity: 1; transform: translateY(0); }
+    84% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(0); }
+  }
+}

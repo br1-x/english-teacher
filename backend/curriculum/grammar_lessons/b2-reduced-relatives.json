@@ -1,0 +1,276 @@
+{
+  "title": "Reduced relative clauses",
+  "material": "Ot haqida aniqlovchi gap (who, which, that) qisqartirilib, faqat -ing yoki V3 shakli bilan berilishi mumkin. Agar nisbiy gapda ‘who is’ yoki ‘which was’ kabi ‘be’ fe’li bo‘lsa, ular tushiriladi va qolgan fe’l shakli ot haqida ma’lumot beradi. Bu usul nutqni va yozuvni ixchamroq qiladi.",
+  "examples": [
+    "The boy sitting by the window is my cousin. — Deraza yonida o‘tirgan bola mening amakivachchamdir.",
+    "The report written last week needs revision. — O‘tgan hafta yozilgan hisobot qayta ko‘rib chiqilishi kerak.",
+    "Anyone not holding a ticket must wait outside. — Chiptasi bo‘lmagan har kim tashqarida kutishi kerak."
+  ],
+  "teaching": {
+    "objective_uz": "Ot haqida aniqlovchi gapni ixcham va tabiiy tarzda tuzish",
+    "formula": "Noun + V-ing / V3 + (rest of the clause)",
+    "usage_uz": "Aniqlovchi gapda ‘who/which/that + be’ bo‘lsa, ular tushiriladi va fe’l -ing yoki V3 shaklida qoldiriladi. Bu ko‘pincha ot haqida qisqa ma’lumot berganda ishlatiladi.",
+    "explanation_uz": "Nisbiy gap otni aniqlaydi. Masalan, ‘The man who is standing there is my uncle’ gapida ‘who is standing there’ qismi qaysi odam haqida gap ketayotganini bildiradi. Shu qismni qisqartirish mumkin: ‘The man standing there is my uncle.’\n\nFaol ma’noli fe’l (ot harakatni bajaradi) -ing shakliga aylanadi: ‘the girl who is singing’ → ‘the girl singing’. Passiv ma’noli fe’l (ot harakatga duchor bo‘ladi) V3 shaklida qoladi: ‘the book which was written’ → ‘the book written’.\n\nO‘zbek tilida bu ma’no sifatdosh (-gan, -ayotgan) orqali beriladi. Ingliz tilida esa qisqartirilgan shakl otdan keyin keladi: ‘a book written by…’. Shuning uchun aniqlovchi ibora ot ortidan joylashadi.\n\nIstisno: nisbiy olmosh gapda ob’yekt bo‘lsa (‘the book (that) I read’), uni faqat tushirish mumkin, -ing yoki V3 bilan qisqartirib bo‘lmaydi. B2 darajasida asosiy qoida – aniqlovchi gapdagi ‘be’ va nisbiy olmoshni tushirish.",
+    "forms": [
+      {
+        "label_uz": "Faol — -ing shakli",
+        "pattern": "Noun + V-ing + …",
+        "example": "The students sitting in the hall are ready."
+      },
+      {
+        "label_uz": "Passiv — V3 shakli",
+        "pattern": "Noun + V3 + …",
+        "example": "The house built in 1990 needs repairs."
+      },
+      {
+        "label_uz": "Maxsus — only / first / last + to + V1",
+        "pattern": "Noun + to + V1",
+        "example": "She was the first to arrive."
+      }
+    ],
+    "usage_cases_uz": [
+      "Ot haqida aniq ma’lumotni ixcham aytish (IELTS Writing uchun zich yozuv)",
+      "Kitob, hisobot yoki yo‘riqnoma matnlarida qisqa sifatlovchi ibora yasash",
+      "Og‘zaki nutqda tabiiy javob berish: ‘The man standing there…’"
+    ],
+    "signal_words": [],
+    "examples": [
+      {
+        "en": "The woman waiting at the bus stop is my teacher.",
+        "uz": "Otobus bekatida kutib turgan ayol mening o‘qituvchim.",
+        "note_uz": "‘who is waiting’ → ‘waiting’: faol fe’l, shuning uchun -ing."
+      },
+      {
+        "en": "The documents signed by the director are on my desk.",
+        "uz": "Direktor imzolagan hujjatlar mening stolimda.",
+        "note_uz": "‘which were signed’ → ‘signed’: passiv, V3."
+      },
+      {
+        "en": "Students not bringing their books will lose points.",
+        "uz": "Darsliklarini olib kelmagan talabalar ball yo‘qotadi.",
+        "note_uz": "Inkor: ‘not’ -ing shakl oldida qoladi."
+      },
+      {
+        "en": "Do you know the girl sitting in the back row?",
+        "uz": "Orqa qatorda o‘tirgan qizni taniysizmi?",
+        "note_uz": "So‘roq gapda ham qisqartirish mumkin; ‘who is sitting’ dan ixchamroq."
+      },
+      {
+        "en": "The cake baked by my grandmother was delicious.",
+        "uz": "Buvim pishirgan tort juda mazali edi.",
+        "note_uz": "Passiv: ‘which was baked’ → ‘baked’; ‘by’ bilan bajaruvchi ko‘rsatiladi."
+      },
+      {
+        "en": "He is the only person to understand the problem.",
+        "uz": "U muammoni tushunadigan yagona odam.",
+        "note_uz": "Only / first / last dan keyin to + V1 keladi."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "The man is standing there is my uncle.",
+        "right": "The man standing there is my uncle.",
+        "why_uz": "Gapda ikkita asosiy fe’l bo‘lmasligi kerak: ‘who is’ tushirilganda ‘is’ ham ketadi."
+      },
+      {
+        "wrong": "The letter writing by my friend was long.",
+        "right": "The letter written by my friend was long.",
+        "why_uz": "Xat yozilgan, ya’ni passiv ma’no bor; shuning uchun -ing emas, V3 ishlatiladi."
+      },
+      {
+        "wrong": "The students who sitting in the hall are ready.",
+        "right": "The students sitting in the hall are ready.",
+        "why_uz": "Qisqartirilganda ‘who’ ham tushiriladi; ‘who sitting’ to‘g‘ri emas."
+      }
+    ],
+    "compare": {
+      "topic": "Full relative clauses (who / which / that)",
+      "explanation_uz": "To‘liq nisbiy gapda ‘who/which/that + fe’l’ to‘liq yoziladi. Qisqartirilgan shakl ma’noni o‘zgartirmasa ishlatiladi; to‘liq gap aniqroq va rasmiyroq bo‘lishi mumkin.",
+      "examples": [
+        {
+          "en": "The man who lives next door is a doctor.",
+          "uz": "Qo‘shni uyda yashaydigan odam shifokor."
+        },
+        {
+          "en": "The car that my father bought is very fast.",
+          "uz": "Otam sotib olgan mashina juda tez."
+        }
+      ]
+    },
+    "ielts_tip_uz": "IELTS Writing Task 2 da ixcham aniqlovchi iboralar matnni zichlashtiradi: ‘Students studying abroad face many challenges’ kabi gaplar ortiqcha ‘who are’ ni qisqartiradi. Speaking Part 2 da ‘the place visited last year’ kabi iboralar tabiiy eshitiladi.",
+    "discovery": {
+      "context_uz": "Siz do‘stingizga ofisdagi yangi xodimlar haqida yozyapsiz va ikki kishini tanitmoqchisiz.",
+      "examples": [
+        {
+          "en": "The man wearing a blue shirt is our new manager.",
+          "uz": "Ko‘k ko‘ylak kiygan odam bizning yangi menejerimiz."
+        },
+        {
+          "en": "The woman hired last month works in finance.",
+          "uz": "O‘tgan oy ishga olingan ayol moliya bo‘limida ishlaydi."
+        }
+      ],
+      "question": {
+        "prompt": "Birinchi gapdagi ‘wearing’ va ikkinchi gapdagi ‘hired’ o‘rtasidagi farq nimada?",
+        "options": [
+          "Birinchisi faol, ikkinchisi passiv ma’noda",
+          "Ikkalasi ham kelajak zamonni bildiradi",
+          "Ikkalasi ham o‘tgan zamon, faqat ko‘plikda"
+        ],
+        "answer": "Birinchisi faol, ikkinchisi passiv ma’noda",
+        "explanation_uz": "‘Wearing’ kiyib turgan odamni (faol), ‘hired’ esa ishga olingan odamni (passiv) bildiradi. Shuning uchun birinchisida -ing, ikkinchisida V3."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "The girl ___ near the door is my sister.",
+        "options": [
+          "standing",
+          "stand",
+          "stood",
+          "to stand"
+        ],
+        "answer": "standing",
+        "explanation_uz": "‘The girl who is standing near the door’ — faol ma’no, shuning uchun -ing.",
+        "hint_uz": "Qiz o‘zi harakat qilyaptimi, yoki unga biror narsa qilinyaptimi?"
+      },
+      {
+        "prompt": "The applicant ___ by the university last year will start in September.",
+        "options": [
+          "accepted",
+          "accepting",
+          "accept",
+          "to accept"
+        ],
+        "answer": "accepted",
+        "explanation_uz": "Ariza beruvchi universitet tomonidan qabul qilingan: passiv, shuning uchun V3 (accepted).",
+        "hint_uz": "Ariza beruvchi o‘zi qabul qiladimi, yoki unga qaror qilinganmi?"
+      }
+    ],
+    "production": {
+      "prompt_uz": "Ot haqida bitta gap yozing, unda -ing yoki V3 bilan qisqartirilgan aniqlovchi bo‘lsin.",
+      "context_uz": "Siz tanish odam yoki o‘zingiz sotib olgan narsa haqida gapirmoqchisiz.",
+      "starter": "The book"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "The photos ___ in Samarkand are hanging on the wall.",
+      "options": [
+        "taken",
+        "taking",
+        "take",
+        "to take"
+      ],
+      "answer": "taken",
+      "level": "B2",
+      "explanation_uz": "Suratlar olingan: passiv, shuning uchun V3."
+    },
+    {
+      "prompt": "Anyone ___ the rules will be asked to leave.",
+      "options": [
+        "breaking",
+        "broken",
+        "break",
+        "to break"
+      ],
+      "answer": "breaking",
+      "level": "B2",
+      "explanation_uz": "Qoidani buzayotgan kishi: faol ma’no, -ing."
+    },
+    {
+      "prompt": "The house ___ by my grandfather still stands on the hill.",
+      "options": [
+        "built",
+        "building",
+        "build",
+        "to build"
+      ],
+      "answer": "built",
+      "level": "B2",
+      "explanation_uz": "Uy qurilgan: passiv ma’no, V3 (built)."
+    },
+    {
+      "prompt": "The only person ___ the answer knew was the teacher.",
+      "options": [
+        "to know",
+        "knowing",
+        "known",
+        "knows"
+      ],
+      "answer": "to know",
+      "level": "B2",
+      "explanation_uz": "Only dan keyin to + V1 keladi: ‘who knew’ qisqartirilgan."
+    },
+    {
+      "prompt": "The bread ___ this morning is still warm.",
+      "options": [
+        "baked",
+        "baking",
+        "bake",
+        "to bake"
+      ],
+      "answer": "baked",
+      "level": "B2",
+      "explanation_uz": "Non pishirilgan: passiv, V3 (baked)."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "The girl sitting next to me is Dilnoza.",
+        "The girl sat next to me is Dilnoza."
+      ],
+      "answer": "The girl sitting next to me is Dilnoza.",
+      "explanation_uz": "Qiz o‘tiribdi (faol), shuning uchun -ing. ‘Sat’ esa o‘tmish fe’l bo‘lib, qisqartirilgan aniqlovchida ishlatilmaydi."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "The book written by Karimov is on the shelf.",
+        "The book writing by Karimov is on the shelf."
+      ],
+      "answer": "The book written by Karimov is on the shelf.",
+      "explanation_uz": "Kitob yozilgan: passiv, V3 (written)."
+    },
+    {
+      "kind": "gap",
+      "sentence": "The house ___ by my uncle in 1975 is still in good condition.",
+      "answer": "built",
+      "alternatives": [],
+      "hint": "(build)",
+      "explanation_uz": "Uy qurilgan: passiv ma’no, shuning uchun V3."
+    },
+    {
+      "kind": "gap",
+      "sentence": "Students ___ in the library are preparing for the IELTS test.",
+      "answer": "studying",
+      "alternatives": [],
+      "hint": "(study)",
+      "explanation_uz": "Talabalar o‘qiyapti: faol ma’no, -ing shakli."
+    },
+    {
+      "kind": "order",
+      "answer": "The man waiting outside is our new driver.",
+      "distractors": [
+        "who",
+        "was"
+      ],
+      "translation_uz": "Tashqarida kutib turgan odam bizning yangi haydovchimiz.",
+      "explanation_uz": "‘Who is waiting’ → ‘waiting’: faol shakl. ‘Who’ va ‘was’ ortiqcha."
+    },
+    {
+      "kind": "order",
+      "answer": "The report sent yesterday works perfectly now.",
+      "distractors": [
+        "is",
+        "who"
+      ],
+      "translation_uz": "Kecha yuborilgan hisobot hozir mukammal ishlaydi.",
+      "explanation_uz": "‘Which was sent’ → ‘sent’: passiv, V3."
+    }
+  ]
+}

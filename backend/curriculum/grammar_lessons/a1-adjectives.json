@@ -1,0 +1,286 @@
+{
+  "title": "Sifat (adjective) nima va gapda qayerda turadi",
+  "material": "Sifat (adjective) otning xususiyatini ko‘rsatadi: big (katta), red (qizil), happy (xursand), cheap (arzon). Ingliz tilida sifat ot oldida keladi: a big house. Yoki be fe’lidan keyin: The house is big. Sifat -s qo‘shimchasini olmaydi va ko‘plikda o‘zgarmaydi: a big house, big houses.",
+  "examples": [
+    "She has a new bag. — Uning yangi sumkasi bor.",
+    "The soup is hot. — Sho‘rva issiq.",
+    "We live in a small village. — Biz kichik qishloqda yashaymiz."
+  ],
+  "teaching": {
+    "objective_uz": "Sifatni to‘g‘ri joyda ishlatish: ot oldida yoki be fe’lidan keyin.",
+    "formula": "a + adjective + noun / noun + be + adjective",
+    "usage_uz": "Narsa yoki odamning qanday ekanini aytish uchun sifat ishlatiladi. Sifat otni ta’riflaydi, fe’lni emas.",
+    "explanation_uz": "Sifat otning rangini, hajmini, holatini yoki xususiyatini ko‘rsatadi: big (katta), small (kichik), red (qizil), happy (xursand), cheap (arzon). Ingliz tilida sifat ot bilan birga ishlatiladi, ko‘pincha ot oldida keladi.\n\nIkki asosiy joy bor: birinchisi ot oldida (a big car, a red bag); ikkinchisi be fe’lidan keyin (The car is big, She is happy). Ikkinchi holatda sifat ega haqida ma’lumot beradi.\n\nO‘zbek tilidan farq: o‘zbekcha sifat ot oldida ham, keyin ham kelishi mumkin (katta uy / uy katta). Ingliz tilida ot oldida qat’iy turadi: ‘house big’ emas, ‘big house’. Ko‘p sifat bo‘lsa, odatda hajm keyin rang keladi: a small red bag.\n\nSifatni ravish bilan adashtirmang: good — sifat (yaxshi), well — ravish (yaxshi qilib). Bu farq keyingi mavzuda o‘rganiladi.",
+    "forms": [
+      {
+        "label_uz": "Ot oldida",
+        "pattern": "adjective + noun",
+        "example": "a big house"
+      },
+      {
+        "label_uz": "Be fe’lidan keyin",
+        "pattern": "subject + be + adjective",
+        "example": "The house is big."
+      },
+      {
+        "label_uz": "Inkor gap",
+        "pattern": "subject + be + not + adjective",
+        "example": "The room is not clean."
+      }
+    ],
+    "usage_cases_uz": [
+      "Narsani ta’riflash: “a red car” — qizil mashina; sifat ot oldida turadi.",
+      "Holat yoki his-tuyg‘u: “I am tired” — men charchadim; bu yerda sifat fe’l bilan keladi.",
+      "Narx yoki hajm: “The shop is cheap.” — do‘kon arzon ekan."
+    ],
+    "signal_words": [],
+    "examples": [
+      {
+        "en": "She has a red bag.",
+        "uz": "Uning qizil sumkasi bor.",
+        "note_uz": "red — ot oldida sifat."
+      },
+      {
+        "en": "This coffee is hot.",
+        "uz": "Bu kofe issiq.",
+        "note_uz": "be dan keyin sifat."
+      },
+      {
+        "en": "My brother is very tall.",
+        "uz": "Akam juda baland.",
+        "note_uz": "be dan keyin sifat; very sifatni kuchaytiradi."
+      },
+      {
+        "en": "They live in a small house.",
+        "uz": "Ular kichik uyda yashaydi.",
+        "note_uz": "small — ot oldida."
+      },
+      {
+        "en": "The room is not clean.",
+        "uz": "Xona toza emas.",
+        "note_uz": "be + not + sifat."
+      },
+      {
+        "en": "We have a big, old dog.",
+        "uz": "Bizda katta, eski it bor.",
+        "note_uz": "Ikki sifat vergul bilan."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I have a house beautiful.",
+        "right": "I have a beautiful house.",
+        "why_uz": "Sifat ot oldida keladi."
+      },
+      {
+        "wrong": "The car is fastly.",
+        "right": "The car is fast.",
+        "why_uz": "Sifat -ly olmaydi; fastly so‘zi yo‘q."
+      },
+      {
+        "wrong": "She is beautifuls.",
+        "right": "She is beautiful.",
+        "why_uz": "Sifat ko‘plikda o‘zgarmaydi."
+      },
+      {
+        "wrong": "He drives very careful.",
+        "right": "He drives very carefully.",
+        "why_uz": "Fe’lni ta’riflash uchun ravish kerak: carefully."
+      }
+    ],
+    "compare": {
+      "topic": "Sifat va ravish (good / well)",
+      "explanation_uz": "Sifat otni ta’riflaydi: a good teacher. Ravish fe’lni ta’riflaydi: He teaches well.",
+      "examples": [
+        {
+          "en": "She is a good dancer.",
+          "uz": "U yaxshi raqqosa."
+        },
+        {
+          "en": "She dances well.",
+          "uz": "U yaxshi raqs tushadi."
+        }
+      ]
+    },
+    "ielts_tip_uz": "",
+    "discovery": {
+      "context_uz": "Malika yangi uy sotib olishni rejalashtirmoqda. U do‘stiga ikki gap yozdi. Gaplarni o‘qing va ‘big’ so‘zi qayerda turganini kuzating.",
+      "examples": [
+        {
+          "en": "I want a big house.",
+          "uz": "Menga katta uy kerak."
+        },
+        {
+          "en": "This house is big.",
+          "uz": "Bu uy katta."
+        }
+      ],
+      "question": {
+        "prompt": "‘Big’ so‘zi ikkala gapda qayerda turibdi?",
+        "options": [
+          "Birinchi gapda ot oldida, ikkinchisida be fe’lidan keyin",
+          "Ikkala gapda ham gap oxirida",
+          "Ikkala gapda ham ot oldida"
+        ],
+        "answer": "Birinchi gapda ot oldida, ikkinchisida be fe’lidan keyin",
+        "explanation_uz": "Birinchi gapda ‘big house’, ikkinchi gapda ‘is big’. Sifat ikki xil joyda keladi."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "She has a ___ dog.",
+        "options": [
+          "beautiful",
+          "beautifully",
+          "beauty",
+          "beautify"
+        ],
+        "answer": "beautiful",
+        "explanation_uz": "Dog — ot. Uni ta’riflaydigan sifat kerak: beautiful.",
+        "hint_uz": "Gapda ot (dog) bor. Uni qanday ta’riflaydigan so‘z kerak: sifatmi yoki ravishmi?"
+      },
+      {
+        "prompt": "She is a ___ girl.",
+        "options": [
+          "happy",
+          "happily",
+          "happiness",
+          "happen"
+        ],
+        "answer": "happy",
+        "explanation_uz": "Girl — ot, uni ta’riflaydigan sifat happy.",
+        "hint_uz": "Girl haqida: qanday qiz? Sifat kerak."
+      }
+    ],
+    "production": {
+      "prompt_uz": "Ingliz tilida bitta gap yozing, unda sifat ishlatilsin va u ot oldida yoki be fe’lidan keyin tursin.",
+      "context_uz": "Do‘stingiz sizdan sevimli narsangiz haqida so‘radi.",
+      "starter": "My favourite thing is"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "I have ___ car.",
+      "options": [
+        "a new",
+        "new a",
+        "a news",
+        "news a"
+      ],
+      "answer": "a new",
+      "level": "A1",
+      "explanation_uz": "Ot oldida sifat: a new car."
+    },
+    {
+      "prompt": "The film was ___.",
+      "options": [
+        "interesting",
+        "interestingly",
+        "interest",
+        "interested"
+      ],
+      "answer": "interesting",
+      "level": "A1",
+      "explanation_uz": "Film narsa, qiziqarli: interesting (kishini qiziqtiradigan)."
+    },
+    {
+      "prompt": "They have ___ cats.",
+      "options": [
+        "two black",
+        "black two",
+        "two blacks",
+        "blacks two"
+      ],
+      "answer": "two black",
+      "level": "A1",
+      "explanation_uz": "Son, keyin sifat, keyin ot: two black cats."
+    },
+    {
+      "prompt": "Our new teacher is very ___.",
+      "options": [
+        "friendly",
+        "friendlily",
+        "friendliness",
+        "friend"
+      ],
+      "answer": "friendly",
+      "level": "A1",
+      "explanation_uz": "Be dan keyin sifat: friendly."
+    },
+    {
+      "prompt": "The water in the lake is ___.",
+      "options": [
+        "cold",
+        "coldly",
+        "coldness",
+        "colds"
+      ],
+      "answer": "cold",
+      "level": "A1",
+      "explanation_uz": "Be dan keyin sifat: cold."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "I have a beautiful house.",
+        "I have a house beautiful."
+      ],
+      "answer": "I have a beautiful house.",
+      "explanation_uz": "Sifat ot oldida keladi: beautiful house."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "The car is fast.",
+        "The car is fastly."
+      ],
+      "answer": "The car is fast.",
+      "explanation_uz": "Be dan keyin sifat, -ly qo‘shilmaydi."
+    },
+    {
+      "kind": "gap",
+      "sentence": "The room is very ___.",
+      "answer": "clean",
+      "hint": "(be dan keyin qaysi so‘z?)",
+      "explanation_uz": "Be dan keyin sifat keladi: clean."
+    },
+    {
+      "kind": "gap",
+      "sentence": "We have a ___ house.",
+      "answer": "big",
+      "hint": "(ot oldida sifat)",
+      "explanation_uz": "Ot oldida sifat: big house."
+    },
+    {
+      "kind": "order",
+      "answer": "She has a small black dog.",
+      "distractors": [
+        "blacks"
+      ],
+      "explanation_uz": "Ega, fe’l, ot oldida ikki sifat, keyin ot.",
+      "translation_uz": "Uning kichik qora iti bor."
+    },
+    {
+      "kind": "order",
+      "answer": "This is an interesting book.",
+      "distractors": [
+        "interest"
+      ],
+      "explanation_uz": "This is, artikl, sifat, ot.",
+      "translation_uz": "Bu qiziqarli kitob."
+    },
+    {
+      "kind": "order",
+      "answer": "My sister is very friendly.",
+      "distractors": [
+        "friendlily"
+      ],
+      "explanation_uz": "Egalik, ot, be, ravish, sifat.",
+      "translation_uz": "Opam juda mehribon."
+    }
+  ]
+}

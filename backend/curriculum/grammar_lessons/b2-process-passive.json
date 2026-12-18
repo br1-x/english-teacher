@@ -1,0 +1,279 @@
+{
+  "title": "Process description: passive bilan jarayonni tasvirlash",
+  "material": "Jarayonni tasvirlashda (masalan, ishlab chiqarish yoki tayyorlash) passive ko‘p ishlatiladi, chunki asosiy e’tibor qadamlarga qaratiladi, kim bajarganiga emas. Gapning tartibi first, then, after that, finally kabi so‘zlar bilan bog‘lanadi. Shakllar: is/are + V3 (hozirgi), was/were + V3 (o‘tgan), will be + V3 (kelajak).",
+  "examples": [
+    "First, the cotton is picked and then it is cleaned. — Avval paxta teriladi, keyin tozalanadi.",
+    "The water is heated to 100 degrees. — Suv 100 darajagacha isitiladi.",
+    "The seeds were planted in spring and the plants were watered daily. — Urug‘lar bahorda ekildi, o‘simliklar esa har kuni sug‘orildi."
+  ],
+  "teaching": {
+    "objective_uz": "Jarayonning bosqichlarini passive yordamida ketma-ketlikda tasvirlash",
+    "formula": "First, X is V3. Then, Y is V3. Finally, Z is V3.",
+    "usage_uz": "Jarayon tasvirlanganda gap ishning bajarilishiga qaratiladi: kim bajargani muhim bo‘lmaganda passive ishlatiladi. Bu ilmiy, texnik va jarayon diagrammalarini tasvirlashda juda kerak.",
+    "explanation_uz": "Jarayon tavsifi ketma-ket bosqichlardan iborat. Har bir bosqich uchun passive ishlatiladi, chunki ish nima bo‘layotgani muhim, uni kim bajarayotgani esa ko‘pincha noma’lum yoki ahamiyatsiz. Masalan, «The grapes are picked in September» — uzumlar sentabrda terilar.\n\nBosqichlarni bog‘lash uchun first, then, after that, finally kabi so‘zlar ishlatiladi. Ular gapning ketma-ketligini ko‘rsatadi va o‘quvchiga jarayonni kuzatishga yordam beradi.\n\nO‘zbek tilida jarayon «-iladi», «-ilgan» shakllari bilan tasvirlanadi. Ingliz tilida esa be + V3 bu ma’noni beradi. Ko‘p hollarda by + kim qilgani qo‘shilmaydi, chunki bu jarayonda muhim emas.\n\nB2 darajasida muhim: is being + V3 bosqich hozir bajarilayotganini bildiradi. Masalan, «The mixture is being stirred» — aralashma hozir aralashtirilmoqda.",
+    "forms": [
+      {
+        "label_uz": "Hozirgi jarayon",
+        "pattern": "subject + is/are + V3",
+        "example": "The grain is harvested in August."
+      },
+      {
+        "label_uz": "O‘tgan jarayon",
+        "pattern": "subject + was/were + V3",
+        "example": "The bricks were baked in kilns last year."
+      },
+      {
+        "label_uz": "Kelajak jarayon",
+        "pattern": "subject + will be + V3",
+        "example": "The product will be tested before release."
+      }
+    ],
+    "usage_cases_uz": [
+      "Ishlab chiqarish yoki tayyorlash jarayonini bosqichma-bosqich tasvirlaganda",
+      "Ilmiy tajriba yoki texnik jarayonni aytganda",
+      "Diagramma yoki jadvaldagi jarayonni IELTS Task 1da tasvirlaganda"
+    ],
+    "signal_words": [
+      "first",
+      "then",
+      "after that",
+      "finally",
+      "during",
+      "at the end"
+    ],
+    "examples": [
+      {
+        "en": "First, the cotton is picked and then it is cleaned.",
+        "uz": "Avval paxta teriladi, keyin esa tozalanadi.",
+        "note_uz": "Ketma-ketlik va hozirgi passive: is picked, is cleaned."
+      },
+      {
+        "en": "The water is heated to 100 degrees.",
+        "uz": "Suv 100 darajagacha isitiladi.",
+        "note_uz": "Kim isitgani muhim emas: passive, agentsiz."
+      },
+      {
+        "en": "The seeds were planted in spring and the plants were watered daily.",
+        "uz": "Urug‘lar bahorda ekildi va o‘simliklar har kuni sug‘orildi.",
+        "note_uz": "O‘tgan jarayon: were planted, were watered."
+      },
+      {
+        "en": "After that, the mixture is being stirred for ten minutes.",
+        "uz": "Shundan keyin aralashma o‘n daqiqa davomida aralashtirilmoqda.",
+        "note_uz": "‘Is being + V3’ jarayon hozir davom etayotganini bildiradi."
+      },
+      {
+        "en": "Finally, the bread will be sold in local shops.",
+        "uz": "Nihoyat, non mahalliy do‘konlarda sotiladi.",
+        "note_uz": "Kelajak jarayon: will be sold."
+      },
+      {
+        "en": "The sample is dried, weighed, and then recorded.",
+        "uz": "Namuna quritiladi, tortiladi va keyin qayd etiladi.",
+        "note_uz": "Bir nechta bosqich ketma-ket, har biri passive."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "The cotton is pick first.",
+        "right": "The cotton is picked first.",
+        "why_uz": "Passive uchun V3 kerak: picked."
+      },
+      {
+        "wrong": "First, the cotton picks.",
+        "right": "First, the cotton is picked.",
+        "why_uz": "Jarayon passive bilan tasvirlanadi, ‘picks’ esa active."
+      },
+      {
+        "wrong": "The bread is baked by the bakers.",
+        "right": "The bread is baked every morning.",
+        "why_uz": "Jarayonda kim bajarganini ko‘rsatish shart emas, passive yetarli."
+      }
+    ],
+    "compare": {
+      "topic": "Active jarayon (kim bajarishi muhim)",
+      "explanation_uz": "Kim bajargani muhim bo‘lsa, active ishlatiladi. Jarayon nuqtai nazaridan esa passive qulayroq.",
+      "examples": [
+        {
+          "en": "Workers pick the cotton in August.",
+          "uz": "Ishchilar avgustda paxtani terishadi."
+        },
+        {
+          "en": "The cotton is picked in August.",
+          "uz": "Avgustda paxta teriladi."
+        }
+      ]
+    },
+    "ielts_tip_uz": "IELTS Writing Task 1 jarayon diagrammasida passive ishlating: «The raw materials are collected, and then they are processed». Bu tasvirning aniqligini oshiradi.",
+    "discovery": {
+      "context_uz": "Muzey gidi non tayyorlash jarayonini tushuntirmoqda va sizga ikki xil jumla o‘qib beradi.",
+      "examples": [
+        {
+          "en": "The dough is kneaded first, and then it is left to rise.",
+          "uz": "Xamir avval uvaladi, keyin ko‘tarilishi uchun qoldiriladi."
+        },
+        {
+          "en": "Bakers knead the dough first, and then they leave it to rise.",
+          "uz": "Novvoylar xamirni avval uvalaydi, keyin ko‘tarilishi uchun qoldiradi."
+        }
+      ],
+      "question": {
+        "prompt": "Birinchi jumlada passive nimaga e’tibor qaratadi?",
+        "options": [
+          "Ishning bajarilishi va qadamlar ketma-ketligiga",
+          "Ishchining ismiga",
+          "Kelajakdagi rejaga"
+        ],
+        "answer": "Ishning bajarilishi va qadamlar ketma-ketligiga",
+        "explanation_uz": "Passive jarayonga e’tibor beradi, kim bajarganini esa aytmaydi. Active jumlada esa novvoylar aniq ko‘rsatilgan."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "First, the sand ___ with water, and then it is shaped.",
+        "options": [
+          "is mixed",
+          "mixes",
+          "is mixing",
+          "mix"
+        ],
+        "answer": "is mixed",
+        "explanation_uz": "Jarayonning bosqichi passive bilan: is mixed. Kim aralashtirgani muhim emas.",
+        "hint_uz": "Bu jarayonning bir bosqichi, ish qilingan. Passive shaklni tanlang."
+      },
+      {
+        "prompt": "The cake ___ in the oven for forty minutes at 180 degrees.",
+        "options": [
+          "is baked",
+          "bakes",
+          "is bake",
+          "baking"
+        ],
+        "answer": "is baked",
+        "explanation_uz": "Pirog pechda pishiriladi — passive. Shakl be + V3 bo‘lishi kerak.",
+        "hint_uz": "Pishirish jarayoni passive. Be fe’li va V3 shaklini eslang."
+      }
+    ],
+    "production": {
+      "prompt_uz": "Passive bilan bitta gap yozing: jarayonning bir bosqichini tasvirlang.",
+      "context_uz": "Oshxona, ish joyi yoki fabrikadagi biror jarayon haqida o‘ylang.",
+      "starter": "First, the"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "The coffee beans ___ in the morning and roasted in the afternoon.",
+      "options": [
+        "are picked",
+        "pick",
+        "are picking",
+        "picked up"
+      ],
+      "answer": "are picked",
+      "level": "B2",
+      "explanation_uz": "Jarayon passive bilan: are picked. Kim terishi muhim emas."
+    },
+    {
+      "prompt": "The metal ___ at a high temperature before it is shaped.",
+      "options": [
+        "is heated",
+        "heats",
+        "is heating",
+        "heat"
+      ],
+      "answer": "is heated",
+      "level": "B2",
+      "explanation_uz": "Metall isitiladi: passive. Jarayon bosqichi uchun is heated."
+    },
+    {
+      "prompt": "The fish ___ in the river last week, and then it was cooked.",
+      "options": [
+        "was caught",
+        "caught",
+        "catches",
+        "is catching"
+      ],
+      "answer": "was caught",
+      "level": "B2",
+      "explanation_uz": "O‘tgan hafta baliq tutilgan: was caught. V3 passive kerak."
+    },
+    {
+      "prompt": "Next, the samples ___ by the lab staff.",
+      "options": [
+        "will be tested",
+        "will test",
+        "are testing",
+        "tested"
+      ],
+      "answer": "will be tested",
+      "level": "B2",
+      "explanation_uz": "Kelajakdagi jarayon: will be tested. Passive kelajak shakli."
+    },
+    {
+      "prompt": "The clay is still ___ when the artist paints it.",
+      "options": [
+        "being shaped",
+        "shaping",
+        "shaped by",
+        "to shape"
+      ],
+      "answer": "being shaped",
+      "level": "B2",
+      "explanation_uz": "Loy hali shakllantirilmoqda: is still being shaped. Davom etayotgan passive jarayon."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi jumla to‘g‘ri?",
+      "options": [
+        "First, the dough is kneaded.",
+        "First, the dough kneads."
+      ],
+      "answer": "First, the dough is kneaded.",
+      "explanation_uz": "Jarayon passive bilan tasvirlanadi: is kneaded."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi jumla to‘g‘ri?",
+      "options": [
+        "The water is boiled for five minutes.",
+        "The water is boil for five minutes."
+      ],
+      "answer": "The water is boiled for five minutes.",
+      "explanation_uz": "Passive uchun V3: boiled."
+    },
+    {
+      "kind": "gap",
+      "sentence": "The grapes ___ in September, and then they are pressed.",
+      "answer": "are harvested",
+      "hint": "Uzumning yig‘ilishi jarayon bosqichi.",
+      "explanation_uz": "Uzum sentabrda yig‘iladi: are harvested."
+    },
+    {
+      "kind": "gap",
+      "sentence": "The paper ___ into small pieces before it is recycled.",
+      "answer": "is cut",
+      "hint": "Qog‘oz qayta ishlashdan oldin kesiladi.",
+      "explanation_uz": "Qog‘oz kesiladi: is cut. Passive hozirgi."
+    },
+    {
+      "kind": "order",
+      "answer": "First, the wheat is cut and then it is threshed.",
+      "distractors": [
+        "are"
+      ],
+      "explanation_uz": "Tartib: First, the wheat is cut, and then it is threshed. Jarayon ketma-ketligi.",
+      "translation_uz": "Avval bug‘doy o‘riladi, keyin esa yanchiladi."
+    },
+    {
+      "kind": "order",
+      "answer": "The eggs are cleaned and then they are packed.",
+      "distractors": [
+        "were"
+      ],
+      "explanation_uz": "Passive jarayon: are cleaned, then are packed.",
+      "translation_uz": "Tuxumlar tozalanadi, keyin esa qadoqlanadi."
+    }
+  ]
+}

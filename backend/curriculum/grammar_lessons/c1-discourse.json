@@ -1,0 +1,303 @@
+{
+  "title": "Discourse markers va matn bog‘lanishi",
+  "material": "Discourse marker — gaplar va fikrlar orasidagi munosabatni ko‘rsatuvchi bog‘lovchi ibora: qarama-qarshilik (however, nevertheless), qo‘shimcha (moreover, furthermore), natija (consequently, therefore), taqqoslash (whereas). Ularni to‘g‘ri punktuatsiya bilan ishlatish akademik matnning ravonligini oshiradi.",
+  "examples": [
+    "The plan was expensive; however, it was popular. — Reja qimmat edi; biroq, u mashhur bo‘ldi.",
+    "Moreover, the results were confirmed by a second study. — Bundan tashqari, natijalar ikkinchi tadqiqot bilan tasdiqlandi.",
+    "Consequently, the city reduced traffic on the main road. — Natijada, shahar asosiy yo‘ldagi harakatni kamaytirdi."
+  ],
+  "teaching": {
+    "objective_uz": "Fikrlar orasidagi munosabatni aniq ko‘rsatuvchi bog‘lovchi iboralarni to‘g‘ri joylashtirish va punktuatsiya qilish.",
+    "formula": "Clause 1. However, clause 2. / Clause 1; however, clause 2. / Clause 1, whereas clause 2.",
+    "usage_uz": "Oldingi fikr bilan keyingi fikr orasidagi munosabat (qarshilik, qo‘shimcha yoki natija) aniq bo‘lishi kerak bo‘lganda discourse marker ishlatiladi.",
+    "explanation_uz": "Discourse marker gap boshida, o‘rtasida yoki oxirida kelishi mumkin. Ammo punktuatsiya muhim: however kabi markerlar odatda vergul bilan ajratiladi, va ikki mustaqil gap orasida nuqtali vergul yoki nuqta ishlatiladi: “It was late; however, we continued.” O‘zbek tilida ham “biroq”, “shunga qaramay” kabi so‘zlar bor, lekin ingliz tilida ularni punktuatsiya bilan birga ishlatamiz.\n\nHar bir vazifa uchun turli marker: qarama-qarshilik — however, nevertheless, still; qo‘shimcha — moreover, furthermore, in addition; natija — therefore, consequently, as a result; taqqoslash — whereas, while. Whereas ikki guruhni solishtiradi: “The first group improved, whereas the second did not.” However bilan but birga ishlatilmaydi.\n\nIkki mustaqil gap orasida “but” va “however” birga kelmaydi: “The plan was cheap, but however it failed” xato. Yana bir xato: however ni vergulsiz gap boshiga qo‘yish — “However the team worked hard” boshqa ma’no beradi (qanday bo‘lmasin).\n\nC1 darajasida matnda markerlar ko‘p bo‘lsa, o‘quvchi charchaydi. Har bir paragrafda bir yoki ikki marker kifoya, va ular haqiqiy mantiqiy bog‘lanishni ko‘rsatishi kerak.",
+    "forms": [
+      {
+        "label_uz": "Qarama-qarshilik",
+        "pattern": "Clause 1; however, clause 2.",
+        "example": "The plan was expensive; however, it became popular."
+      },
+      {
+        "label_uz": "Qo‘shimcha",
+        "pattern": "Clause 1. Moreover, clause 2.",
+        "example": "The method is cheap. Moreover, it is easy to use."
+      },
+      {
+        "label_uz": "Natija",
+        "pattern": "Clause 1; therefore / consequently, clause 2.",
+        "example": "Demand rose; consequently, prices increased."
+      },
+      {
+        "label_uz": "Taqqoslash",
+        "pattern": "Clause 1, whereas clause 2.",
+        "example": "Cities grew quickly, whereas villages declined."
+      }
+    ],
+    "usage_cases_uz": [
+      "Qarshi fikrni kiritganda however yoki nevertheless ishlatiladi, bunda vergul kerak bo‘ladi: “The data look promising; nevertheless, more research is needed.”",
+      "Qo‘shimcha dalilni qo‘shganda moreover yoki furthermore ishlatiladi: “The policy is cheap. Furthermore, it reduces waste.”",
+      "Sabab-natijani ko‘rsatganda as a result yoki therefore ishlatiladi: “Costs rose sharply; as a result, many families moved to smaller homes.”"
+    ],
+    "signal_words": [
+      "however",
+      "moreover",
+      "therefore",
+      "whereas",
+      "nevertheless"
+    ],
+    "examples": [
+      {
+        "en": "The task was difficult; however, we finished it on time.",
+        "uz": "Vazifa qiyin edi; biroq, biz uni vaqtida tugatdik.",
+        "note_uz": "However ikki mustaqil gap orasida, nuqtali vergul bilan."
+      },
+      {
+        "en": "Moreover, the teachers supported the new idea.",
+        "uz": "Bundan tashqari, o‘qituvchilar yangi g‘oyani qo‘llab-quvvatladi.",
+        "note_uz": "Moreover qo‘shimcha dalil; gap boshida, vergul bilan."
+      },
+      {
+        "en": "Therefore, we decided to postpone the trip.",
+        "uz": "Shu sababli, sayohatni kechiktirishga qaror qildik.",
+        "note_uz": "Therefore natijani bildiradi; gap boshida vergul."
+      },
+      {
+        "en": "Some students prefer online lessons, whereas others prefer classrooms.",
+        "uz": "Ba’zi talabalar onlayn darslarni, boshqalari esa sinfda o‘qishni afzal ko‘radi.",
+        "note_uz": "Whereas ikki guruhni solishtiradi; vergul bilan."
+      },
+      {
+        "en": "The first draft was too long. Nevertheless, the editor liked its ideas.",
+        "uz": "Birinchi qoralama juda uzun edi. Shunga qaramay, muharrirga uning g‘oyalari yoqdi.",
+        "note_uz": "Nevertheless qarama-qarshi natija; yangi gap boshida."
+      },
+      {
+        "en": "The car is old; in addition, it uses a lot of fuel.",
+        "uz": "Mashina eski; bundan tashqari, u ko‘p yoqilg‘i sarflaydi.",
+        "note_uz": "In addition qo‘shimcha ma’lumot; nuqtali vergul bilan bog‘langan."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "It was late, however we continued.",
+        "right": "It was late; however, we continued.",
+        "why_uz": "Ikki mustaqil gapni vergul bilan bog‘lab bo‘lmaydi; nuqtali vergul yoki nuqta kerak."
+      },
+      {
+        "wrong": "The plan was cheap, but however it failed.",
+        "right": "The plan was cheap; however, it failed.",
+        "why_uz": "However va but birga ishlatilmaydi; bittasi tanlanadi."
+      },
+      {
+        "wrong": "Moreover the cost is high and also the time is long.",
+        "right": "Moreover, the cost is high, and the time is long.",
+        "why_uz": "Moreover dan keyin vergul kerak; also bilan takrorlash ortiqcha."
+      },
+      {
+        "wrong": "Consequently I was late, consequently I missed the bus.",
+        "right": "Consequently, I was late and missed the bus.",
+        "why_uz": "Bir xil marker takrorlansa, matn sun’iy bo‘ladi; ikkinchisini tushirib, fe’l bilan bog‘lang."
+      }
+    ],
+    "compare": {
+      "topic": "However va although",
+      "explanation_uz": "However mustaqil gap boshida yoki o‘rtasida keladi va ikki alohida fikrni bog‘laydi. Although esa bir gap ichida qo‘shimcha (bog‘liq) gap yasaydi. Although bilan however birga ishlatilmaydi.",
+      "examples": [
+        {
+          "en": "It was raining. However, we went out.",
+          "uz": "Yomg‘ir yog‘ayotgan edi. Biroq, biz tashqariga chiqdik."
+        },
+        {
+          "en": "Although it was raining, we went out.",
+          "uz": "Yomg‘ir yog‘ayotgan bo‘lsa-da, biz tashqariga chiqdik."
+        }
+      ]
+    },
+    "ielts_tip_uz": "Writing Task 2 da argumentlarni bog‘lash uchun: “Some people prefer public transport; however, others rely on cars.” va “Moreover, it reduces pollution.” Markerlarni har bir paragrafda bir-ikki marta ishlating, aks holda baho tushadi. Speaking Part 3 da “On the other hand” kabi iboralar javobni tartibli qiladi.",
+    "discovery": {
+      "context_uz": "Ikki talaba yozgan esse xulosasi. Biri ikki gapni bir xil bog‘lagan, ikkinchisi boshqacha.",
+      "examples": [
+        {
+          "en": "The project was expensive; however, it helped many families.",
+          "uz": "Loyiha qimmat edi; biroq, u ko‘plab oilalarga yordam berdi."
+        },
+        {
+          "en": "The project was expensive, and it helped many families.",
+          "uz": "Loyiha qimmat edi va u ko‘plab oilalarga yordam berdi."
+        }
+      ],
+      "question": {
+        "prompt": "Birinchi gapda however qanday munosabatni ko‘rsatmoqda?",
+        "options": [
+          "Qarama-qarshilik: qimmat, lekin foydali",
+          "Sabab: qimmat bo‘lgani uchun",
+          "Ketma-ketlik: vaqt bo‘yicha"
+        ],
+        "answer": "Qarama-qarshilik: qimmat, lekin foydali",
+        "explanation_uz": "However qimmatlik va foydalilik o‘rtasidagi qarama-qarshilikni ko‘rsatadi."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "The road was closed; ___, we took a longer route.",
+        "options": [
+          "therefore",
+          "however",
+          "while",
+          "because"
+        ],
+        "answer": "therefore",
+        "explanation_uz": "Natijani bildiradi: therefore, nuqtali vergul bilan bog‘lanadi. However qarshilik, because esa gap ichida.",
+        "hint_uz": "Yo‘l yopilgani sabab bo‘ldi; markerning ma’nosi natija bo‘lsin."
+      },
+      {
+        "prompt": "The bus was full ___ we walked home.",
+        "options": [
+          "; so",
+          ", so",
+          ", however",
+          "; however"
+        ],
+        "answer": ", so",
+        "explanation_uz": "Sabab-natija gapida vergul + so to‘g‘ri; nuqtali vergul bilan so ishlatilmaydi.",
+        "hint_uz": "Bu bitta natija: so bilan vergul kerak; nuqtali vergul bu yerda xato."
+      }
+    ],
+    "production": {
+      "prompt_uz": "Discourse marker ishlatib, ikki gapli fikr yozing: birinchi gapda afzallik, ikkinchisida kamchilik.",
+      "context_uz": "Siz yangi kutubxona haqida qisqa baho yozmoqdasiz.",
+      "starter": "The new library is quiet; however,"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "The second study used a larger sample; ___, its conclusions were similar.",
+      "options": [
+        "nevertheless",
+        "therefore",
+        "whereas",
+        "for example"
+      ],
+      "answer": "nevertheless",
+      "level": "C1",
+      "explanation_uz": "Katta namuna bo‘lsa ham xulosalar o‘xshash: nevertheless qarama-qarshilikni ko‘rsatadi."
+    },
+    {
+      "prompt": "Public transport is cheaper, ___ private cars offer more comfort.",
+      "options": [
+        "whereas",
+        "therefore",
+        "moreover",
+        "for instance"
+      ],
+      "answer": "whereas",
+      "level": "C1",
+      "explanation_uz": "Ikki variantni solishtiradi: whereas."
+    },
+    {
+      "prompt": "The company lost money last year. ___, it hired more staff this year.",
+      "options": [
+        "Nevertheless",
+        "Therefore",
+        "Whereas",
+        "Furthermore"
+      ],
+      "answer": "Nevertheless",
+      "level": "C1",
+      "explanation_uz": "Zarar bo‘lsa ham xodim yollash: nevertheless (qarama-qarshilik)."
+    },
+    {
+      "prompt": "She missed the bus; ___, she was late for the meeting.",
+      "options": [
+        "consequently",
+        "however",
+        "whereas",
+        "nevertheless"
+      ],
+      "answer": "consequently",
+      "level": "C1",
+      "explanation_uz": "Avtobusni o‘tkazgani natijasida kech qoldi: consequently."
+    },
+    {
+      "prompt": "The first chapter explains the theory, ___ the second chapter gives practical examples.",
+      "options": [
+        "whereas",
+        "consequently",
+        "nevertheless",
+        "for example"
+      ],
+      "answer": "whereas",
+      "level": "C1",
+      "explanation_uz": "Ikki bobni solishtirish uchun whereas."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri punktuatsiya qilingan?",
+      "options": [
+        "The plan was cheap; however, it failed.",
+        "The plan was cheap, however it failed."
+      ],
+      "answer": "The plan was cheap; however, it failed.",
+      "explanation_uz": "However ikki mustaqil gap orasida nuqtali vergul va vergul bilan yoziladi."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "The results were good; however, more tests are needed.",
+        "The results were good, but however more tests are needed."
+      ],
+      "answer": "The results were good; however, more tests are needed.",
+      "explanation_uz": "But va however birga ishlatilmaydi."
+    },
+    {
+      "kind": "order",
+      "answer": "Moreover, the new bridge reduces traffic in the city.",
+      "distractors": [
+        "however",
+        "because"
+      ],
+      "translation_uz": "Bundan tashqari, yangi ko‘prik shahardagi tirbandlikni kamaytiradi.",
+      "explanation_uz": "Moreover qo‘shimcha dalil bo‘lib gap boshida keladi."
+    },
+    {
+      "kind": "order",
+      "answer": "Some people prefer trains, whereas others prefer buses.",
+      "distractors": [
+        "although",
+        "therefore"
+      ],
+      "translation_uz": "Ba’zilar poyezdni, boshqalar avtobusni afzal ko‘radi.",
+      "explanation_uz": "Whereas ikki guruhni solishtiradi."
+    },
+    {
+      "kind": "gap",
+      "sentence": "The meeting was long; ___, we finished on time.",
+      "answer": "nevertheless",
+      "alternatives": [
+        "however"
+      ],
+      "hint": "(qarama-qarshilik markeri)",
+      "explanation_uz": "Uzoq davom etgan bo‘lsa ham vaqtida tugatdik: nevertheless yoki however."
+    },
+    {
+      "kind": "gap",
+      "sentence": "The bus was late; ___, we walked to school.",
+      "answer": "therefore",
+      "alternatives": [
+        "consequently"
+      ],
+      "hint": "(natija markeri)",
+      "explanation_uz": "Avtobus kechikdi, natijada piyoda ketdik: therefore yoki consequently."
+    },
+    {
+      "kind": "spot",
+      "sentence": "The plan was cheap. Moreover it failed.",
+      "wrong": "Moreover",
+      "correction": "However,",
+      "explanation_uz": "Ma’no qarama-qarshilik: however, gap boshida vergul bilan."
+    }
+  ]
+}

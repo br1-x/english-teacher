@@ -1,0 +1,297 @@
+{
+  "title": "Past Simple: regular va irregular fe‘llar",
+  "material": "Past Simple o‘tmishda boshlanib tugagan, aniq vaqti bo‘lgan harakatlarni bildiradi. Oddiy (regular) fe‘llar -ed qo‘shimchasini oladi, irregular fe‘llar esa o‘z shaklini o‘zgartiradi va ularni yodlash kerak. O‘zbekcha ‘-di’ qo‘shimchasiga mos keladi.",
+  "examples": [
+    "I visited my grandmother last week. — Men o‘tgan hafta buvimnikiga bordim.",
+    "She went to Paris in 2018. — U 2018-yilda Parijga bordi.",
+    "I made a cake yesterday. — Men kecha tort pishirdim."
+  ],
+  "teaching": {
+    "objective_uz": "O‘tmishda tugagan harakatni regular va irregular fe‘llar bilan to‘g‘ri aytish.",
+    "formula": "Subject + V2 (verb + -ed yoki irregular shakl)",
+    "usage_uz": "O‘tmishda aniq vaqtda sodir bo‘lgan va tugagan ishni aytish uchun ishlatiladi, masalan ‘kecha’, ‘o‘tgan yili’.",
+    "explanation_uz": "Past Simple o‘tmishdagi tugagan harakat yoki voqeani bildiradi: I visited my grandmother last week. Bu zamonda fe‘lning ikkinchi shakli (V2) ishlatiladi, u egaga bog‘liq emas: I worked, she worked, they worked.\n\nRegular fe‘llar -ed oladi: work → worked, play → played. Yozilishida qoidalar bor: -e bilan tugasa faqat -d qo‘shiladi (like → liked); undosh + y bilan tugasa y i ga aylanadi (study → studied); qisqa urg‘uli fe‘lda so‘nggi undosh ikkilanadi (stop → stopped).\n\nIrregular fe‘llar o‘z shaklini o‘zgartiradi: go → went, have → had, make → made, take → took. Bu fe‘llarni ro‘yxat bo‘yicha yodlash kerak, eng ko‘p ishlatiladiganlarini avval o‘rganish foydali.\n\nO‘zbek tilidagi ‘-di’ qo‘shimchasi hamma fe‘lga bir xil qo‘shiladi, ingliz tilida esa fe‘lning o‘zi o‘zgaradi. Eslatma: did, went, saw kabi shakllar bilan yana V2 ni takrorlamang: ‘I didn’t went’ noto‘g‘ri.",
+    "forms": [
+      {
+        "label_uz": "Darak gap",
+        "pattern": "Subject + V2",
+        "example": "I visited my aunt."
+      },
+      {
+        "label_uz": "Inkor gap",
+        "pattern": "Subject + didn’t + V1",
+        "example": "I didn’t visit my aunt."
+      },
+      {
+        "label_uz": "So‘roq gap",
+        "pattern": "Did + subject + V1 + ...?",
+        "example": "Did you visit your aunt?"
+      }
+    ],
+    "usage_cases_uz": [
+      "Kecha, o‘tgan hafta yoki 2019-yilda bo‘lgan voqea: ‘I watched a film yesterday.’",
+      "O‘tmishdagi ketma-ket harakatlar: ‘I got up, had breakfast and left.’",
+      "O‘tmishdagi odat yoki tajriba: ‘She lived in Bukhara as a child.’"
+    ],
+    "signal_words": [
+      "yesterday",
+      "last week",
+      "ago",
+      "in 2015",
+      "when I was a child"
+    ],
+    "examples": [
+      {
+        "en": "I worked at a hospital last year.",
+        "uz": "O‘tgan yili men kasalxonada ishladim.",
+        "note_uz": "Regular fe‘l: work → worked."
+      },
+      {
+        "en": "She went to Paris in 2018.",
+        "uz": "U 2018-yilda Parijga bordi.",
+        "note_uz": "Irregular fe‘l: go → went."
+      },
+      {
+        "en": "We didn’t have time for lunch.",
+        "uz": "Bizda tushlik uchun vaqt bo‘lmadi.",
+        "note_uz": "Inkor gap: didn’t + V1 (have)."
+      },
+      {
+        "en": "Did they finish the project on time?",
+        "uz": "Ular loyihani vaqtida tugatdilarmi?",
+        "note_uz": "So‘roq gap: did + V1."
+      },
+      {
+        "en": "He stopped smoking two years ago.",
+        "uz": "U ikki yil oldin chekishni tashladi.",
+        "note_uz": "Qisqa fe‘l stop: undosh ikkilanadi."
+      },
+      {
+        "en": "I made a cake for her birthday.",
+        "uz": "Men uning tug‘ilgan kuni uchun tort pishirdim.",
+        "note_uz": "Irregular fe‘l: make → made."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I goed to school yesterday.",
+        "right": "I went to school yesterday.",
+        "why_uz": "Go irregular fe‘l, V2 shakli went."
+      },
+      {
+        "wrong": "He studyed English.",
+        "right": "He studied English.",
+        "why_uz": "Undosh + y bilan tugagan fe‘lda y i ga aylanadi."
+      },
+      {
+        "wrong": "We didn’t went there.",
+        "right": "We didn’t go there.",
+        "why_uz": "didn’t dan keyin fe‘l V1 shaklida bo‘ladi."
+      },
+      {
+        "wrong": "I have a meeting yesterday.",
+        "right": "I had a meeting yesterday.",
+        "why_uz": "O‘tmishda have irregular: had."
+      }
+    ],
+    "compare": {
+      "topic": "Present Simple",
+      "explanation_uz": "Present Simple hozirgi odat yoki doimiy holatni bildiradi, Past Simple esa o‘tmishda tugagan aniq ishni. Gapdagi every day yoki yesterday kabi vaqt so‘zlari farqni ko‘rsatadi.",
+      "examples": [
+        {
+          "en": "I walk to work every day.",
+          "uz": "Men har kuni ishga piyoda boraman."
+        },
+        {
+          "en": "I walked to work yesterday.",
+          "uz": "Men kecha ishga piyoda bordim."
+        }
+      ]
+    },
+    "ielts_tip_uz": "IELTS Speaking Part 2 da o‘tgan voqeani hikoya qilganda Past Simple asosiy zamon bo‘ladi: ‘Last summer, I visited my cousin in Tashkent and we went to the park.’",
+    "discovery": {
+      "context_uz": "Malika ertalab ishga kech qolgani haqida do‘stiga yozmoqda. Quyidagi ikki gapda fe‘l shakllariga e’tibor bering.",
+      "examples": [
+        {
+          "en": "I walked to the bus stop.",
+          "uz": "Men avtobus bekatiga piyoda bordim."
+        },
+        {
+          "en": "Then I took a taxi to the office.",
+          "uz": "Keyin ofisga taksida bordim."
+        }
+      ],
+      "question": {
+        "prompt": "Ikki gapdagi o‘tgan zamon fe‘llari orasidagi farq nimada?",
+        "options": [
+          "Birinchisi -ed oladi, ikkinchisi shaklini o‘zgartiradi",
+          "Ikkalasi ham hozirgi zamonda",
+          "Ikkalasi ham bir xil shaklda yoziladi"
+        ],
+        "answer": "Birinchisi -ed oladi, ikkinchisi shaklini o‘zgartiradi",
+        "explanation_uz": "Walked — regular, -ed qo‘shilgan. Took — irregular, shakli o‘zgargan."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "Yesterday, we ___ a long walk in the park.",
+        "options": [
+          "take",
+          "took",
+          "taked",
+          "takes"
+        ],
+        "answer": "took",
+        "explanation_uz": "Take irregular fe‘l, o‘tmish shakli took.",
+        "hint_uz": "Gap kecha sodir bo‘lgan. Bu fe‘l -ed olmaydi, uning o‘tmish shaklini eslang."
+      },
+      {
+        "prompt": "My brother ___ his keys at the office last week.",
+        "options": [
+          "losed",
+          "lost",
+          "loses",
+          "was loose"
+        ],
+        "answer": "lost",
+        "explanation_uz": "Lose irregular fe‘l: lost. ‘Losed’ noto‘g‘ri.",
+        "hint_uz": "Bu fe‘l -ed bilan yasalmaydi, o‘tmishda o‘z shaklini o‘zgartiradi."
+      }
+    ],
+    "production": {
+      "prompt_uz": "Kecha yoki o‘tgan hafta qilgan bitta ishingizni Past Simple bilan yozing.",
+      "context_uz": "Siz do‘stingizga kechagi kuningiz qanday o‘tganini yozyapsiz.",
+      "starter": "Yesterday, I"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "Last year, my sister ___ to London for work.",
+      "options": [
+        "goes",
+        "went",
+        "gone",
+        "is going"
+      ],
+      "answer": "went",
+      "level": "A2",
+      "explanation_uz": "Last year o‘tmish; go irregular, V2 went."
+    },
+    {
+      "prompt": "They ___ a new car in 2020.",
+      "options": [
+        "buy",
+        "buyed",
+        "bought",
+        "buying"
+      ],
+      "answer": "bought",
+      "level": "A2",
+      "explanation_uz": "Buy irregular fe‘l: bought."
+    },
+    {
+      "prompt": "We ___ the test very late last night.",
+      "options": [
+        "finish",
+        "finished",
+        "finishing",
+        "finishes"
+      ],
+      "answer": "finished",
+      "level": "A2",
+      "explanation_uz": "Finish regular fe‘l, -ed oladi."
+    },
+    {
+      "prompt": "He ___ a beautiful picture for his mother last summer.",
+      "options": [
+        "paint",
+        "painted",
+        "painting",
+        "paints"
+      ],
+      "answer": "painted",
+      "level": "A2",
+      "explanation_uz": "Paint regular fe‘l, o‘tmishda painted."
+    },
+    {
+      "prompt": "I ___ my homework before dinner yesterday.",
+      "options": [
+        "do",
+        "did",
+        "done",
+        "doing"
+      ],
+      "answer": "did",
+      "level": "A2",
+      "explanation_uz": "Do irregular fe‘l, o‘tmish shakli did."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap o‘tgan zamonda to‘g‘ri yozilgan?",
+      "options": [
+        "I saw my friend yesterday.",
+        "I seed my friend yesterday."
+      ],
+      "answer": "I saw my friend yesterday.",
+      "explanation_uz": "See → saw, irregular."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "To‘g‘ri gapni tanlang: ular kecha mehmonxonada qolishdi.",
+      "options": [
+        "They stayed in a hotel last night.",
+        "They stays in a hotel last night."
+      ],
+      "answer": "They stayed in a hotel last night.",
+      "explanation_uz": "Stay regular fe‘l, -ed oladi."
+    },
+    {
+      "kind": "gap",
+      "sentence": "We ___ dinner at a restaurant last Friday.",
+      "answer": "had",
+      "hint": "Have irregular fe‘l.",
+      "explanation_uz": "Have → had."
+    },
+    {
+      "kind": "gap",
+      "sentence": "She ___ her friend in the park yesterday.",
+      "answer": "met",
+      "hint": "Bu fe‘l irregular.",
+      "explanation_uz": "Meet → met."
+    },
+    {
+      "kind": "order",
+      "answer": "I bought a new bag last week.",
+      "distractors": [
+        "buy"
+      ],
+      "explanation_uz": "Buy → bought.",
+      "translation_uz": "O‘tgan hafta men yangi sumka sotib oldim."
+    },
+    {
+      "kind": "order",
+      "answer": "He didn’t finish his work on time.",
+      "distractors": [
+        "finished"
+      ],
+      "explanation_uz": "Inkor: didn’t + V1.",
+      "translation_uz": "U ishini vaqtida tugatmadi."
+    },
+    {
+      "kind": "spot",
+      "sentence": "My parents goed to Samarkand last year.",
+      "wrong": "goed",
+      "correction": "went",
+      "explanation_uz": "Go irregular, V2 = went."
+    },
+    {
+      "kind": "translate",
+      "source_uz": "Men kecha kitob o‘qidim.",
+      "answer": "I read a book last night.",
+      "alternatives": [],
+      "explanation_uz": "Read o‘tmish shakli ham read, lekin yozilishi bir xil bo‘ladi."
+    }
+  ]
+}

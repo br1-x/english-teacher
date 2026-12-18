@@ -1,0 +1,290 @@
+{
+  "title": "All, both, either, neither, each, every",
+  "material": "All, both, either, neither, each va every so‘zlari ‘hammasi’, ‘ikkalasi’, ‘har biri’ kabi ma’nolarni beradi. Ularning ma’nosi va ulardan keyingi fe’lning ko‘plik yoki birlik shakli farq qiladi.",
+  "examples": [
+    "All the students passed the test. — Barcha talabalar testdan o‘tdi.",
+    "Either option is fine with me. — Ikki variantdan biri ham menga mos keladi.",
+    "Every room has a window. — Har bir xonada deraza bor."
+  ],
+  "teaching": {
+    "objective_uz": "All, both, either, neither, each va everyni to‘g‘ri ma’noda va to‘g‘ri fe’l bilan ishlatish",
+    "formula": "All / Both + (of) + plural noun + plural verb  |  Each / Every / Either / Neither + singular noun + singular verb",
+    "usage_uz": "Guruh yoki juftlik haqida gapirganda so‘zning ma’nosini tanlang: hammasi (all, every), ikkalasi (both), ikkisidan biri (either/neither), har biri alohida (each). Fe’l ham shu so‘zga mos bo‘lishi kerak.",
+    "explanation_uz": "All, both, either, neither, each va every – ularning ma’nosi o‘xshash ko‘rinsa ham, fe’l bilan bog‘lanishi boshqacha. Eng katta xato – shu so‘zlardan keyin noto‘g‘ri fe’l shaklini tanlash.\n\n‘All’ va ‘both’ ko‘plik otlar bilan keladi va ko‘plik fe’l oladi (‘All the books are old’). ‘Both’ faqat ikkita narsa uchun ishlatiladi. ‘Either’ va ‘neither’ ham ikkita narsa uchun, ‘either’ – ikkisidan biri, ‘neither’ – ikkisidan hech biri ma’nosida, odatda birlik fe’l bilan keladi.\n\n‘Each’ va ‘every’ ko‘pincha birlik ot bilan keladi va fe’l birlikda bo‘ladi (‘Every student has a card’). ‘Each’ har birini alohida ko‘rsatadi, ‘every’ esa guruhning hammasini umumiy ko‘rsatadi. O‘zbek tilida ikkalasi ham ‘har biri’ deb tarjima qilinadi, shuning uchun aralashtirish oson.\n\nIstisno: ‘all’ vaqt ma’nosida birlik bilan ham keladi: ‘all day’, ‘all the time’ (butun kun, doim). ‘Each of’ dan keyin ko‘plik ot kelishi mumkin (‘each of the students’), lekin fe’l baribir birlikda bo‘ladi.",
+    "forms": [
+      {
+        "label_uz": "Hammasi / ikkalasi — all, both (ko‘plik fe’l)",
+        "pattern": "All / Both (of) + the / my + ko‘plik ot + ko‘plik fe’l",
+        "example": "Both of my brothers are engineers."
+      },
+      {
+        "label_uz": "Ikkisidan biri / hech biri — either, neither (birlik fe’l)",
+        "pattern": "Either / Neither (of) + ot + birlik fe’l",
+        "example": "Neither answer is correct."
+      },
+      {
+        "label_uz": "Har biri alohida — each",
+        "pattern": "Each (of the) + birlik ot + birlik fe’l",
+        "example": "Each member of the team has a role."
+      },
+      {
+        "label_uz": "Guruhning hammasi — every",
+        "pattern": "Every + birlik ot + birlik fe’l",
+        "example": "Every day is a new chance."
+      }
+    ],
+    "usage_cases_uz": [
+      "Guruh haqida umumiy fikr: ‘All the candidates were qualified.’",
+      "Ikki variantni solishtirish: ‘Either train will take you there.’",
+      "Qoidalarni yozish (IELTS Task 1 va 2): ‘Each country has its own system.’"
+    ],
+    "signal_words": [
+      "all",
+      "both",
+      "either",
+      "neither",
+      "each",
+      "every"
+    ],
+    "examples": [
+      {
+        "en": "All the windows were open when I arrived.",
+        "uz": "Men kelganimda barcha derazalar ochiq edi.",
+        "note_uz": "All + ko‘plik ot: fe’l ko‘plikda (were)."
+      },
+      {
+        "en": "Both of the doctors agreed with the decision.",
+        "uz": "Ikkala shifokor ham qarorga rozi bo‘ldi.",
+        "note_uz": "Both of + ko‘plik: fe’l ko‘plikda (agreed)."
+      },
+      {
+        "en": "Neither of my friends has visited me this month.",
+        "uz": "Do‘stlarimning hech biri bu oy menikiga kelmadi.",
+        "note_uz": "Neither of + ot: fe’l birlikda (has)."
+      },
+      {
+        "en": "Each child received a small gift.",
+        "uz": "Har bir bola kichik sovg‘a oldi.",
+        "note_uz": "Each + birlik ot: fe’l birlikda (received)."
+      },
+      {
+        "en": "Every student must bring a pen to the exam.",
+        "uz": "Har bir talaba imtihonga ruchka olib kelishi kerak.",
+        "note_uz": "Every + birlik ot + must."
+      },
+      {
+        "en": "Did either of the drivers see the accident?",
+        "uz": "Haydovchilardan biri ham avariyani ko‘rdimi?",
+        "note_uz": "So‘roqda ‘did’ bilan, either of + ot."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "All the students is ready.",
+        "right": "All the students are ready.",
+        "why_uz": "All + ko‘plik ot bo‘lsa, fe’l ham ko‘plik bo‘ladi."
+      },
+      {
+        "wrong": "Each students have a book.",
+        "right": "Each student has a book.",
+        "why_uz": "Each dan keyin birlik ot va birlik fe’l keladi."
+      },
+      {
+        "wrong": "Both of my cousins is living abroad.",
+        "right": "Both of my cousins are living abroad.",
+        "why_uz": "Both ikki kishiga taalluqli, shuning uchun fe’l ko‘plik bo‘ladi."
+      }
+    ],
+    "compare": {
+      "topic": "Every / all (hammasi)",
+      "explanation_uz": "‘All’ ko‘plik yoki sanalmas narsalar bilan keladi va ‘barcha’ ma’nosini beradi. ‘Every’ esa faqat birlik ot bilan keladi va ‘har bir’ ma’nosini beradi. ‘All the water’ to‘g‘ri, ‘every water’ esa noto‘g‘ri.",
+      "examples": [
+        {
+          "en": "All the milk is in the fridge.",
+          "uz": "Barcha sut muzlatgichda."
+        },
+        {
+          "en": "Every bag in the room is mine.",
+          "uz": "Xonadagi har bir sumka menikidir."
+        }
+      ]
+    },
+    "ielts_tip_uz": "IELTS Writing Task 2 da ‘each of the countries’, ‘both sides’ va ‘all of these’ kabi iboralar argumentni aniq qiladi. Fe’l shaklini tekshiring: ‘Both arguments are valid’. Speaking Part 1 da ‘Both of my parents work in education’ tabiiy eshitiladi.",
+    "discovery": {
+      "context_uz": "Siz do‘stingizga ikki ish taklifi va jamoangizdagi har bir kishi haqida yozyapsiz.",
+      "examples": [
+        {
+          "en": "Both of the jobs pay well.",
+          "uz": "Ikkala ish ham yaxshi maosh to‘laydi."
+        },
+        {
+          "en": "Each of the jobs has a different schedule.",
+          "uz": "Ish jadvallaridan har biri boshqacha."
+        }
+      ],
+      "question": {
+        "prompt": "Ikkala gapdagi fe’l nega farq qiladi: birinchisida ‘pay’, ikkinchisida ‘has’?",
+        "options": [
+          "Both ko‘plik, each birlik fe’l bilan keladi",
+          "Ikkalasi ham birlik fe’l bilan keladi",
+          "Ikkalasi ham ko‘plik fe’l bilan keladi"
+        ],
+        "answer": "Both ko‘plik, each birlik fe’l bilan keladi",
+        "explanation_uz": "‘Both’ ikki narsaning ikkalasini ko‘rsatadi, shuning uchun fe’l ko‘plik. ‘Each’ har birini alohida ko‘rsatadi, shuning uchun birlik fe’l."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "___ of the two candidates is ready for the interview.",
+        "options": [
+          "Neither",
+          "All",
+          "Every",
+          "Both"
+        ],
+        "answer": "Neither",
+        "explanation_uz": "‘Neither’ ikkisidan hech biri ma’nosida, fe’l birlikda (is).",
+        "hint_uz": "Gapda ikki nomzod bor. Qaysi so‘z ‘ikkisidan hech biri’ ma’nosini beradi?"
+      },
+      {
+        "prompt": "___ student in the class has finished the project.",
+        "options": [
+          "Every",
+          "All",
+          "Both",
+          "Either"
+        ],
+        "answer": "Every",
+        "explanation_uz": "Every + birlik ot, fe’l birlikda (has). ‘All student’ noto‘g‘ri.",
+        "hint_uz": "‘Student’ birlikda. Qaysi so‘z birlik ot bilan keladi?"
+      }
+    ],
+    "production": {
+      "prompt_uz": "All, both, either, neither, each yoki every dan birini ishlatib, guruh yoki juftlik haqida bir gap yozing.",
+      "context_uz": "Siz oilangiz yoki o‘qish guruhingiz haqida gapirmoqchisiz.",
+      "starter": ""
+    }
+  },
+  "questions": [
+    {
+      "prompt": "I have two sisters, and ___ of them is married.",
+      "options": [
+        "neither",
+        "both",
+        "every",
+        "all"
+      ],
+      "answer": "neither",
+      "level": "B2",
+      "explanation_uz": "Ikki opa-singil, ‘hech biri turmushga chiqmagan’: neither, fe’l birlikda."
+    },
+    {
+      "prompt": "___ room in this hotel has a balcony.",
+      "options": [
+        "Every",
+        "All",
+        "Both",
+        "Neither"
+      ],
+      "answer": "Every",
+      "level": "B2",
+      "explanation_uz": "Every + birlik ot: barcha xonalar, fe’l birlikda."
+    },
+    {
+      "prompt": "The two bridges were built in 1990, and ___ of them still stand today.",
+      "options": [
+        "Both",
+        "Each",
+        "Every",
+        "Neither"
+      ],
+      "answer": "Both",
+      "level": "B2",
+      "explanation_uz": "Ikki ko‘prik: both, fe’l ko‘plikda (stand)."
+    },
+    {
+      "prompt": "Please check ___ page carefully before you sign the form.",
+      "options": [
+        "each",
+        "all",
+        "both",
+        "neither"
+      ],
+      "answer": "each",
+      "level": "B2",
+      "explanation_uz": "Har bir sahifa alohida tekshiriladi: each + birlik ot."
+    },
+    {
+      "prompt": "Tom has three cats, and ___ cat has a different name.",
+      "options": [
+        "each",
+        "both",
+        "all",
+        "neither"
+      ],
+      "answer": "each",
+      "level": "B2",
+      "explanation_uz": "Uchta mushuk: each + birlik ot."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi fe’l to‘g‘ri?",
+      "options": [
+        "All the guests were happy.",
+        "All the guests was happy."
+      ],
+      "answer": "All the guests were happy.",
+      "explanation_uz": "All + ko‘plik ot: fe’l ‘were’."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "Each of the players has a locker.",
+        "Each of the players have a locker."
+      ],
+      "answer": "Each of the players has a locker.",
+      "explanation_uz": "Each birlik fe’l bilan keladi: has."
+    },
+    {
+      "kind": "gap",
+      "sentence": "I asked two friends for help, but ___ of them could come.",
+      "answer": "neither",
+      "alternatives": [],
+      "hint": "(ikkisidan hech biri)",
+      "explanation_uz": "Ikki do‘st, ‘hech biri kela olmadi’: neither."
+    },
+    {
+      "kind": "gap",
+      "sentence": "___ student must sign the form before leaving.",
+      "answer": "Every",
+      "alternatives": [
+        "Each"
+      ],
+      "hint": "(har bir)",
+      "explanation_uz": "Har bir talaba: every yoki each, fe’l birlikda."
+    },
+    {
+      "kind": "order",
+      "answer": "Both of my sisters work in the hospital.",
+      "distractors": [
+        "is",
+        "neither"
+      ],
+      "translation_uz": "Ikkala opam ham kasalxonada ishlaydi.",
+      "explanation_uz": "Both + ko‘plik ot: fe’l ‘work’ ko‘plikda."
+    },
+    {
+      "kind": "order",
+      "answer": "Every answer in the exam needs a reason.",
+      "distractors": [
+        "are",
+        "all"
+      ],
+      "translation_uz": "Imtihondagi har bir javob sababni talab qiladi.",
+      "explanation_uz": "Every + birlik ot: fe’l ‘needs’ birlikda."
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "title": "Purpose and result clauses",
+  "material": "Maqsad (to, in order to, so that) va natija (so … that, such … that) gaplari. Maqsad ‘nima uchun’ savoliga, natija ‘qanday oqibat bilan’ savoliga javob beradi. Har biri o‘z tuzilishiga ega.",
+  "examples": [
+    "She saves money to buy a new laptop. — U yangi noutbuk sotib olish uchun pul tejaydi.",
+    "The lecture was so interesting that nobody left early. — Ma’ruza shunchalik qiziqarli ediki, hech kim erta ketmadi.",
+    "I wrote the address down so that I wouldn't forget it. — Unutmaslik uchun manzilni yozib qo‘ydim."
+  ],
+  "teaching": {
+    "objective_uz": "Harakatning maqsadini va oqibatini ingliz tilida aniq bog‘lash",
+    "formula": "S + V + to / in order to + V1  |  S + V + so … that + S + V",
+    "usage_uz": "Maqsadni aytish uchun ‘to’ yoki ‘in order to’, oqibatni ko‘rsatish uchun ‘so … that’ yoki ‘such … that’ ishlatiladi. Bu IELTS Writing argumentida sabab-oqibatni aniq bog‘laydi.",
+    "explanation_uz": "Bu dars purpose clauses (maqsad gaplari) va result clauses (natija gaplari) mavzusini o‘rgatadi. Maqsad gaplari ‘nima uchun’ savoliga javob beradi. Ingliz tilida ‘to’ + V1 eng oddiy shakl, gapning boshida ham, oxirida ham kelishi mumkin. Rasmiy yozuvda ‘in order to’ ko‘proq uchraydi.\n\nNatija gaplari harakat qanday oqibatga olib kelganini ko‘rsatadi: ‘shunchalik … ki, … bo‘ldi’. Buning uchun ‘so’ dan keyin sifat yoki ravish, ‘such’ dan keyin esa ot guruhi (such a / an + sifat + ot) keladi.\n\nMuhim farq: ‘so that’ maqsad ham, natija ham bo‘lishi mumkin. Agar undan keyin can, will, could kelsa – bu maqsad. Agar faqat fakt bayon qilinsa – natija. O‘zbek tilidagi ‘shunda’ va ‘shunchalik’ so‘zlari bu farqni eslashga yordam beradi.\n\nIstisno: ‘to’ + V1 faqat asosiy gapning subjecti bilan bir xil subjekt uchun ishlatiladi. Agar subjektlar boshqa bo‘lsa, ‘so that’ ishlatiladi: ‘I explained it slowly so that everyone could follow.’",
+    "forms": [
+      {
+        "label_uz": "Maqsad — to + V1 / in order to + V1",
+        "pattern": "S + V + to / in order to + V1",
+        "example": "She went to the bank to open an account."
+      },
+      {
+        "label_uz": "Maqsad — so that + can / will",
+        "pattern": "S + V + so that + S + can / will + V1",
+        "example": "I wrote it down so that I wouldn't forget."
+      },
+      {
+        "label_uz": "Natija — so + sifat + that",
+        "pattern": "S + V + so + adj / adv + that + S + V",
+        "example": "The film was so long that we fell asleep."
+      },
+      {
+        "label_uz": "Natija — such + (a/an) + sifat + ot + that",
+        "pattern": "S + V + such + (a/an) + adj + noun + that + S + V",
+        "example": "It was such a boring lecture that many students left."
+      }
+    ],
+    "usage_cases_uz": [
+      "Nima uchun qilganingizni aytish: “I study hard to get a scholarship.” gapida stipendiya olish maqsadi to bilan ifodalangan.",
+      "Harakatning oqibatini ta’kidlash: “The traffic was so heavy that I missed the bus.” gapida tirbandlik shunchalik kuchli ediki, men avtobusdan qolib ketdim.",
+      "Rasmiy yozuvda maqsadni aniq ko‘rsatish: “in order to reduce costs” iborasi xarajatlarni kamaytirish maqsadini aniq bildiradi."
+    ],
+    "signal_words": [
+      "to",
+      "in order to",
+      "so as to",
+      "so that",
+      "so … that",
+      "such … that"
+    ],
+    "examples": [
+      {
+        "en": "He practises every day to improve his pronunciation.",
+        "uz": "U talaffuzini yaxshilash uchun har kuni mashq qiladi.",
+        "note_uz": "To + V1: maqsad, subject bir xil."
+      },
+      {
+        "en": "They left early in order to avoid the traffic.",
+        "uz": "Ular tirbandlikdan qochish uchun erta ketishdi.",
+        "note_uz": "In order to: rasmiyroq maqsad."
+      },
+      {
+        "en": "She didn't call so that she wouldn't wake the baby.",
+        "uz": "U bolani uyg‘otmaslik uchun qo‘ng‘iroq qilmadi.",
+        "note_uz": "Inkor maqsad: so that + wouldn't."
+      },
+      {
+        "en": "It was so cold that the lake froze completely.",
+        "uz": "Havo shunchalik sovuq ediki, ko‘l butunlay muzlab qoldi.",
+        "note_uz": "So + sifat + that: natija."
+      },
+      {
+        "en": "She is such a talented musician that everyone admires her.",
+        "uz": "U shunchalik iqtidorli musiqachiki, hamma uni hurmat qiladi.",
+        "note_uz": "Such a + sifat + ot + that: ot guruhi bo‘lgani uchun such."
+      },
+      {
+        "en": "Did you bring an umbrella so that you could walk home in the rain?",
+        "uz": "Yomg‘irda uyga piyoda qaytish uchun soyabon olib keldingizmi?",
+        "note_uz": "So‘roq: so that + can / could."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I went to the shop for buy some bread.",
+        "right": "I went to the shop to buy some bread.",
+        "why_uz": "Maqsadni ‘for’ + V-ing bilan emas, ‘to’ + V1 bilan bildiramiz."
+      },
+      {
+        "wrong": "It was so a good film that everyone liked it.",
+        "right": "It was such a good film that everyone liked it.",
+        "why_uz": "Ot guruhi (a good film) oldida ‘such’ kerak; ‘so’ sifat oldida keladi."
+      },
+      {
+        "wrong": "He saved money to he could buy a car.",
+        "right": "He saved money so that he could buy a car.",
+        "why_uz": "‘To’ dan keyin fe’l keladi; to‘liq gap uchun ‘so that’ ishlatiladi."
+      }
+    ],
+    "compare": {
+      "topic": "Too / enough (juda … / yetarli)",
+      "explanation_uz": "‘Too’ va ‘enough’ ham natija ma’nosini beradi, lekin ularda ‘that’ kerak emas: ‘too + sifat + to + V1’ yoki ‘sifat + enough + to + V1’. ‘So … that’ esa to‘liq gap bilan ketadi.",
+      "examples": [
+        {
+          "en": "The box is too heavy to lift.",
+          "uz": "Quti shunchalik og‘irki, uni ko‘tarib bo‘lmaydi."
+        },
+        {
+          "en": "He is old enough to vote.",
+          "uz": "U ovoz berish uchun yetarlicha katta."
+        }
+      ]
+    },
+    "ielts_tip_uz": "IELTS Writing Task 2 da sabab-oqibat argumenti uchun ‘so … that’ va ‘in order to’ ishlating: ‘Governments should invest in public transport in order to reduce traffic congestion.’ Speaking Part 2 da ‘such … that’ bilan hikoyangizni kuchli ta’kidlashingiz mumkin.",
+    "discovery": {
+      "context_uz": "Siz do‘stingizga dam olish kunida nima uchun erta turganingizni va sayohat qanchalik zo‘r bo‘lganini yozyapsiz.",
+      "examples": [
+        {
+          "en": "I woke up early to catch the first train.",
+          "uz": "Birinchi poyezdga ulgurish uchun erta uyg‘ondim."
+        },
+        {
+          "en": "The train was so crowded that I could hardly move.",
+          "uz": "Poyezd shunchalik tiqilinch ediki, zo‘rg‘a qimirlay oldim."
+        }
+      ],
+      "question": {
+        "prompt": "Birinchi gapdagi ‘to catch’ va ikkinchi gapdagi ‘so crowded that’ qaysi ma’noni bildiradi?",
+        "options": [
+          "Birinchisi maqsad, ikkinchisi oqibat",
+          "Ikkalasi ham faqat vaqtni bildiradi",
+          "Ikkalasi ham shart ma’nosini bildiradi"
+        ],
+        "answer": "Birinchisi maqsad, ikkinchisi oqibat",
+        "explanation_uz": "‘To catch’ nima uchun erta uyg‘onganini (maqsad), ‘so crowded that’ esa poyezd qanday bo‘lganini (oqibat) ko‘rsatadi."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "She saved her money ___ buy a new bike.",
+        "options": [
+          "to",
+          "so",
+          "such",
+          "too"
+        ],
+        "answer": "to",
+        "explanation_uz": "Maqsad: to + V1.",
+        "hint_uz": "Savol: nima uchun pul tejadi? Maqsad bo‘lsa, qaysi bog‘lovchi?"
+      },
+      {
+        "prompt": "The noise was ___ loud that the neighbours complained.",
+        "options": [
+          "so",
+          "such",
+          "too",
+          "enough"
+        ],
+        "answer": "so",
+        "explanation_uz": "‘Loud’ sifat, shuning uchun ‘so’. ‘Such’ ot guruhi bilan keladi (such a loud noise).",
+        "hint_uz": "‘Loud’ sifatmi yoki ot guruhimi? Shunga mos so‘zni tanlang."
+      }
+    ],
+    "production": {
+      "prompt_uz": "to yoki so … that bilan bitta gap yozing: o‘zingiz haqida, masalan ingliz tilini o‘rganish sababingiz.",
+      "context_uz": "Siz ingliz tilini o‘rganish uchun qilgan ishingiz yoki kuchli tajribangiz haqida gapirmoqchisiz.",
+      "starter": "I practise English every day"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "She took a taxi ___ arrive before the meeting started.",
+      "options": [
+        "in order to",
+        "so that",
+        "such",
+        "too"
+      ],
+      "answer": "in order to",
+      "level": "B2",
+      "explanation_uz": "‘Arrive’ fe’l shakli: maqsad in order to + V1."
+    },
+    {
+      "prompt": "The coffee was ___ hot that I couldn't drink it.",
+      "options": [
+        "so",
+        "too",
+        "such",
+        "very"
+      ],
+      "answer": "so",
+      "level": "B2",
+      "explanation_uz": "‘Hot’ sifat, ‘so … that’ natija bildiradi; ‘too hot that’ noto‘g‘ri."
+    },
+    {
+      "prompt": "It was ___ difficult question that nobody answered it.",
+      "options": [
+        "such a",
+        "so a",
+        "too",
+        "so"
+      ],
+      "answer": "such a",
+      "level": "B2",
+      "explanation_uz": "Ot guruhi (a difficult question): such a + sifat + ot."
+    },
+    {
+      "prompt": "We left the window open ___ the room would be fresh.",
+      "options": [
+        "so that",
+        "so",
+        "such",
+        "to"
+      ],
+      "answer": "so that",
+      "level": "B2",
+      "explanation_uz": "Maqsad: so that + would be fresh."
+    },
+    {
+      "prompt": "The trip was ___ exciting that we didn't want it to end.",
+      "options": [
+        "so",
+        "such",
+        "too",
+        "enough"
+      ],
+      "answer": "so",
+      "level": "B2",
+      "explanation_uz": "‘Exciting’ sifat: so + sifat + that."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap maqsadni to‘g‘ri ifodalaydi?",
+      "options": [
+        "He called his mother to say happy birthday.",
+        "He called his mother for say happy birthday."
+      ],
+      "answer": "He called his mother to say happy birthday.",
+      "explanation_uz": "Maqsad ‘to’ + V1 bilan beriladi. ‘For say’ noto‘g‘ri."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap natijani to‘g‘ri ifodalaydi?",
+      "options": [
+        "It was such a long journey that we slept all the way.",
+        "It was such long journey that we slept all the way."
+      ],
+      "answer": "It was such a long journey that we slept all the way.",
+      "explanation_uz": "Such + a + sifat + ot. ‘A’ tushib qolsa, gap noto‘g‘ri bo‘ladi."
+    },
+    {
+      "kind": "gap",
+      "sentence": "I'm learning English ___ get a better job.",
+      "answer": "to",
+      "alternatives": [
+        "in order to"
+      ],
+      "hint": "(maqsad)",
+      "explanation_uz": "Maqsad: to + V1. ‘In order to’ variantini ham qabul qilish mumkin."
+    },
+    {
+      "kind": "gap",
+      "sentence": "The coat was ___ warm that I didn't need a scarf.",
+      "answer": "so",
+      "alternatives": [],
+      "hint": "(sifat)",
+      "explanation_uz": "‘Warm’ sifat: so + sifat + that."
+    },
+    {
+      "kind": "order",
+      "answer": "She turned off the lights so that the baby could sleep.",
+      "distractors": [
+        "such",
+        "too"
+      ],
+      "translation_uz": "Bola uxlashi uchun u chiroqlarni o‘chirdi.",
+      "explanation_uz": "‘So that’ + could: maqsad. ‘Such’ va ‘too’ bu yerda kerak emas."
+    },
+    {
+      "kind": "order",
+      "answer": "The exam was so hard that most students gave up.",
+      "distractors": [
+        "to",
+        "such"
+      ],
+      "translation_uz": "Imtihon shunchalik qiyin ediki, ko‘pchilik talabalar taslim bo‘ldi.",
+      "explanation_uz": "So + sifat + that: natija."
+    }
+  ]
+}

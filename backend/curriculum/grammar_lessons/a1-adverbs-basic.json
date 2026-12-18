@@ -1,0 +1,292 @@
+{
+  "title": "Adverb (ravish) nima: qanday, qachon, qayerda",
+  "material": "Ravish fe’lni aniqlashtirib, ish qanday, qachon yoki qayerda bajarilganini ko‘rsatadi. Ko‘p ravishlar sifatdan -ly qo‘shib yasaladi, masalan slow → slowly. Gapda ravish odatda fe’ldan keyin yoki gap oxirida keladi.",
+  "examples": [
+    "She speaks English slowly. — U ingliz tilida sekin gapiradi.",
+    "I will see you tomorrow. — Ertaga ko‘rishamiz.",
+    "The students are waiting outside. — Talabalar tashqarida kutishmoqda."
+  ],
+  "teaching": {
+    "objective_uz": "Fe’l qanday, qachon yoki qayerda bajarilganini ravish bilan aytish",
+    "formula": "Subject + verb + adverb (how / when / where)",
+    "usage_uz": "Ravish fe’lni aniqlashtiradi: ish qanday, qachon yoki qayerda bo‘lganini bildiradi. Gapda ravish ko‘pincha fe’ldan keyin yoki gap oxirida keladi.",
+    "explanation_uz": "Ravish (adverb) fe’lga, sifatga yoki boshqa ravishga ma’no qo‘shadi. Uning asosiy vazifalari: qanday (how), qachon (when) va qayerda (where). O‘zbek tilida bu so‘zlar ‘tez’, ‘hozir’, ‘uyda’ kabi fe’ldan oldin yoki keyin kelishi mumkin.\n\nKo‘p ravishlar sifatdan yasaladi. Odatda sifatning oxiriga -ly qo‘shiladi: slow → slowly, careful → carefully. Ba’zi ravishlar sifatga o‘xshaydi, masalan fast (tez) va early (erta).\n\nGapda ravish odatda fe’ldan keyin keladi: She speaks slowly. Qachon yoki qayerda ravishlari gap oxirida turadi: We meet here. I will call you tomorrow.\n\nDiqqat: sifat ot oldida turadi (a quick student), ravish esa fe’lni aniqlaydi (he runs quickly). A1 darajasida bu farqni yodda tutish muhim.",
+    "forms": [
+      {
+        "label_uz": "Qanday (how)",
+        "pattern": "Subject + verb + -ly",
+        "example": "She speaks English slowly."
+      },
+      {
+        "label_uz": "Qachon (when)",
+        "pattern": "Subject + verb + time word",
+        "example": "He called me yesterday."
+      },
+      {
+        "label_uz": "Qayerda (where)",
+        "pattern": "Subject + verb + place word",
+        "example": "The children play outside."
+      },
+      {
+        "label_uz": "Sifatdan ravish",
+        "pattern": "adjective + -ly",
+        "example": "He walks slowly."
+      }
+    ],
+    "usage_cases_uz": [
+      "Ish qanday bajarilganini aytish: He drives carefully.",
+      "Qachon bo‘lganini aytish: I finished my work yesterday.",
+      "Qayerda bo‘lganini aytish: My keys are inside."
+    ],
+    "signal_words": [
+      "yesterday",
+      "today",
+      "here",
+      "outside"
+    ],
+    "examples": [
+      {
+        "en": "She speaks English slowly.",
+        "uz": "U ingliz tilida sekin gapiradi.",
+        "note_uz": "Qanday ravish fe’ldan keyin, -ly bilan."
+      },
+      {
+        "en": "I will see you tomorrow.",
+        "uz": "Ertaga ko‘rishamiz.",
+        "note_uz": "Qachon ravishi gap oxirida."
+      },
+      {
+        "en": "The students are waiting outside.",
+        "uz": "Talabalar tashqarida kutishmoqda.",
+        "note_uz": "Qayerda ravishi, be fe’lidan keyin."
+      },
+      {
+        "en": "He drives very carefully.",
+        "uz": "U juda ehtiyotkorlik bilan haydaydi.",
+        "note_uz": "Very ravishni kuchaytiradi, careful → carefully."
+      },
+      {
+        "en": "We met here last week.",
+        "uz": "Biz o‘tgan hafta shu yerda uchrashdik.",
+        "note_uz": "Here qayerda, last week qachon ravishidir."
+      },
+      {
+        "en": "My brother cooks well.",
+        "uz": "Akam yaxshi ovqat pishiradi.",
+        "note_uz": "Well — good ning ravish shakli."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "He speaks slow.",
+        "right": "He speaks slowly.",
+        "why_uz": "Fe’lni aniqlash uchun ravish kerak; slow sifat, slowly ravish."
+      },
+      {
+        "wrong": "She runs quick.",
+        "right": "She runs quickly.",
+        "why_uz": "Fe’l uchun ravish kerak, sifat emas."
+      },
+      {
+        "wrong": "He drives good.",
+        "right": "He drives well.",
+        "why_uz": "Good sifat; fe’l uchun ravish shakli well."
+      }
+    ],
+    "compare": {
+      "topic": "Sifat (adjective)",
+      "explanation_uz": "Sifat ot haqida gapiradi: a careful driver (ehtiyotkor haydovchi). Ravish esa fe’l haqida: She drives carefully (u ehtiyotkorlik bilan haydaydi). Ot oldida sifat, fe’ldan keyin ravish turadi.",
+      "examples": [
+        {
+          "en": "She is a careful driver.",
+          "uz": "U ehtiyotkor haydovchi."
+        },
+        {
+          "en": "She drives carefully.",
+          "uz": "U ehtiyotkorlik bilan haydaydi."
+        }
+      ]
+    },
+    "ielts_tip_uz": "",
+    "discovery": {
+      "context_uz": "Ikki do‘st yangi restoran haqida gapiryapti. Ular ofitsiant qanday xizmat qilganini tasvirlamoqchi.",
+      "examples": [
+        {
+          "en": "The waiter spoke politely.",
+          "uz": "Ofitsiant muloyimlik bilan gapirdi."
+        },
+        {
+          "en": "The waiter was polite.",
+          "uz": "Ofitsiant muloyim edi."
+        }
+      ],
+      "question": {
+        "prompt": "Birinchi gapda ‘politely’ fe’l haqida nima deydi?",
+        "options": [
+          "qanday gapirgani",
+          "kim ekani",
+          "qayerdaligi"
+        ],
+        "answer": "qanday gapirgani",
+        "explanation_uz": "Politely fe’l spoke ni aniqlaydi va u qanday gapirganini bildiradi. Ikkinchi gapda polite ot haqida (sifat)."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "She dances ___ at parties.",
+        "options": [
+          "beautiful",
+          "beautifully",
+          "beauty",
+          "beautify"
+        ],
+        "answer": "beautifully",
+        "explanation_uz": "Fe’l dances qanday bajarilishini ko‘rsatish uchun ravish kerak. Sifat emas, -ly shakl.",
+        "hint_uz": "Fe’lni aniqlaydigan so‘z kerak. Sifatdan qanday shakl yasaladi?"
+      },
+      {
+        "prompt": "The kids are playing ___ in the yard.",
+        "options": [
+          "outside",
+          "outdoor",
+          "outsides",
+          "in outside"
+        ],
+        "answer": "outside",
+        "explanation_uz": "Bolalar qayerda o‘ynayapti? Outside ravish, outdoor esa sifat — fe’lni aniqlash uchun ravish kerak.",
+        "hint_uz": "Bu o‘rinda fe’lni aniqlaydigan so‘z kerak: joy ravishi."
+      }
+    ],
+    "production": {
+      "prompt_uz": "Ravish ishlatib bitta gap yozing. Gapda qanday, qachon yoki qayerda ni ko‘rsating.",
+      "context_uz": "O‘zingiz yoki do‘stingiz qanday ishlarni tez yoki sekin bajarishini tasvirlang.",
+      "starter": "My friend"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "The children are playing ___ in the park.",
+      "options": [
+        "happy",
+        "happily",
+        "happiness",
+        "happier"
+      ],
+      "answer": "happily",
+      "level": "A1",
+      "explanation_uz": "Playing fe’lini aniqlash uchun ravish kerak: happily."
+    },
+    {
+      "prompt": "My sister sings ___.",
+      "options": [
+        "loud",
+        "loudly",
+        "loudness",
+        "louder"
+      ],
+      "answer": "loudly",
+      "level": "A1",
+      "explanation_uz": "Sings fe’li qanday kuylashini ko‘rsatish uchun loudly."
+    },
+    {
+      "prompt": "The school bus leaves ___ in the morning.",
+      "options": [
+        "early",
+        "earlier",
+        "earliness",
+        "more early"
+      ],
+      "answer": "early",
+      "level": "A1",
+      "explanation_uz": "Early ravish, u leaves fe’lini aniqlaydi."
+    },
+    {
+      "prompt": "Please speak ___, the baby is sleeping.",
+      "options": [
+        "quietly",
+        "quiet",
+        "quietness",
+        "quieter"
+      ],
+      "answer": "quietly",
+      "level": "A1",
+      "explanation_uz": "Speak fe’lini aniqlash uchun ravish kerak: quietly."
+    },
+    {
+      "prompt": "Ali walks ___ to school every morning.",
+      "options": [
+        "slow",
+        "slowly",
+        "slowness",
+        "slower"
+      ],
+      "answer": "slowly",
+      "level": "A1",
+      "explanation_uz": "Walks fe’lini aniqlaydigan ravish — slowly."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "To‘g‘ri gapni tanlang.",
+      "options": [
+        "He drives careful.",
+        "He drives carefully.",
+        "He drive carefully."
+      ],
+      "answer": "He drives carefully.",
+      "explanation_uz": "Fe’lni aniqlash uchun ravish kerak: carefully."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "The baby sleeps quiet.",
+        "The baby sleeps quietly."
+      ],
+      "answer": "The baby sleeps quietly.",
+      "explanation_uz": "Sleeps fe’lini aniqlash uchun ravish kerak."
+    },
+    {
+      "kind": "gap",
+      "sentence": "Ali speaks English ___.",
+      "answer": "well",
+      "hint": "(yaxshi)",
+      "explanation_uz": "Good sifat, speaks fe’li uchun ravish shakli well."
+    },
+    {
+      "kind": "gap",
+      "sentence": "Please sit ___.",
+      "answer": "down",
+      "hint": "(o‘tirish)",
+      "explanation_uz": "Sit down — o‘tirmoq, down ravish."
+    },
+    {
+      "kind": "order",
+      "answer": "They talk quietly in the library.",
+      "distractors": [
+        "quiet",
+        "loudly"
+      ],
+      "translation_uz": "Ular kutubxonada sekin gaplashishadi.",
+      "explanation_uz": "Talk fe’lini aniqlash uchun quietly ravishi."
+    },
+    {
+      "kind": "order",
+      "answer": "Our teacher explains everything clearly.",
+      "distractors": [
+        "clear",
+        "well"
+      ],
+      "translation_uz": "Bizning o‘qituvchimiz hamma narsani aniq tushuntiradi.",
+      "explanation_uz": "Explains fe’lidan keyin clearly ravishi keladi."
+    },
+    {
+      "kind": "spot",
+      "sentence": "She dances beautiful at parties.",
+      "wrong": "beautiful",
+      "correction": "beautifully",
+      "explanation_uz": "Dances fe’lini aniqlash uchun sifat emas, ravish kerak."
+    }
+  ]
+}

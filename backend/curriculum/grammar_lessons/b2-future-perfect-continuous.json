@@ -1,0 +1,278 @@
+{
+  "title": "Future Perfect Continuous",
+  "material": "Future Perfect Continuous kelajakdagi biror vaqt nuqtasigacha davom etadigan harakatni bildiradi. Shakli: will have been + V-ing. Ko‘pincha muddat (for, since) va kelajakdagi aniq vaqt (by June, by 2030, by the time) bilan birga keladi. Asosiy ma’nosi — kelajakda ma’lum vaqtda harakat qancha davom etgan bo‘lishini aytish.",
+  "examples": [
+    "By next June, I will have been teaching for ten years. — Kelasi iyunga borib, men o‘n yildan beri dars bergan bo‘laman.",
+    "By noon, the team will have been working for six hours. — Tushgacha jamoa olti soatdan beri ishlagan bo‘ladi.",
+    "Will you have been living here for five years by 2030? — 2030-yilga kelib, siz bu yerda besh yildan beri yashagan bo‘lasizmi?"
+  ],
+  "teaching": {
+    "objective_uz": "Kelajakdagi vaqt nuqtasigacha davom etadigan muddatni aytish",
+    "formula": "subject + will have been + V-ing (+ for/since + vaqt, by + vaqt)",
+    "usage_uz": "Future Perfect Continuous kelajakda ma’lum vaqtgacha harakat qancha davom etganini aytadi. Asosiy urg‘u muddatda.",
+    "explanation_uz": "Bu zamon kelajakdagi ikki narsani bog‘laydi: kelajakdagi aniq vaqt nuqtasi (by June, by the time) va o‘sha nuqtagacha davom etadigan harakat. Masalan, «By 2030, I will have been working here for ten years» — 2030-yilga borib, men shu yerda o‘n yildan beri ishlagan bo‘laman.\n\nBu zamonning eng muhim belgisi by bilan kelgan vaqt va for yoki since bilan kelgan muddatdir. Harakat hali tugamagan bo‘lishi mumkin, shuning uchun u kelajak nuqtasida davom etadi.\n\nO‘zbek tilida kelajakdagi muddat «-gan bo‘lib qoladi» yoki «-ib bo‘lgan bo‘lasiz» kabi konstruksiyalar bilan aytiladi. Ingliz tilida esa will have been + V-ing shu ma’noni bitta shaklda beradi.\n\nB2 darajasida bu zamonni Future Perfect (will have + V3) bilan adashtirmaslik muhim. Agar muddat urg‘u bo‘lsa, V-ing ishlatiladi.",
+    "forms": [
+      {
+        "label_uz": "Darak gap",
+        "pattern": "subject + will have been + V-ing",
+        "example": "By June, I will have been working here for a year."
+      },
+      {
+        "label_uz": "Inkor",
+        "pattern": "subject + won’t have been + V-ing",
+        "example": "They won’t have been waiting long when the train arrives."
+      },
+      {
+        "label_uz": "So‘roq",
+        "pattern": "Will + subject + have been + V-ing?",
+        "example": "Will you have been living here for ten years by next year?"
+      }
+    ],
+    "usage_cases_uz": [
+      "Kelajakdagi muddatni aytganda (by next year, by 2030)",
+      "Rejalar va taxminlar haqida gapirganda, masalan kelajakda qancha ishlagan bo‘lishingizni",
+      "Kelajakdagi vaqt nuqtasigacha davom etgan jarayonni tasvirlaganda"
+    ],
+    "signal_words": [
+      "by next June",
+      "by 2030",
+      "by the time",
+      "for ten years",
+      "since"
+    ],
+    "examples": [
+      {
+        "en": "By next June, I will have been teaching for ten years.",
+        "uz": "Kelasi iyunga borib, men o‘n yildan beri dars bergan bo‘laman.",
+        "note_uz": "‘By next June’ kelajakdagi nuqta, ‘for ten years’ muddat."
+      },
+      {
+        "en": "They won’t have been waiting long when the train arrives.",
+        "uz": "Poyezd kelganda ular uzoq kutib turgan bo‘lishmaydi.",
+        "note_uz": "Inkor: won’t have been + V-ing."
+      },
+      {
+        "en": "Will you have been living in Tashkent for five years by 2030?",
+        "uz": "2030-yilga kelib siz Toshkentda besh yildan beri yashagan bo‘lasizmi?",
+        "note_uz": "So‘roq gapda ‘will’ boshga chiqadi."
+      },
+      {
+        "en": "By the time you get home, I will have been cooking for two hours.",
+        "uz": "Siz uyga kelguningizcha, men ikki soatdan beri ovqat pishirib turgan bo‘laman.",
+        "note_uz": "‘By the time’ kelajakdagi nuqta, davomiylik ‘for two hours’ bilan."
+      },
+      {
+        "en": "On Monday, he will have been driving for twelve hours without a break.",
+        "uz": "Dushanbaga kelib, u to‘xtamasdan o‘n ikki soatdan beri haydagan bo‘ladi.",
+        "note_uz": "Muddat ko‘rsatilgan, harakat jarayon sifatida davom etadi."
+      },
+      {
+        "en": "At noon, the workers will have been building the bridge for three months.",
+        "uz": "Tushga borib, ishchilar ko‘prikni uch oydan beri qurib turgan bo‘lishadi.",
+        "note_uz": "‘For three months’ muddatni, ‘at noon’ kelajakdagi nuqtani beradi."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "By 2028, I will work here for ten years.",
+        "right": "By 2028, I will have been working here for ten years.",
+        "why_uz": "Kelajakdagi nuqtagacha davom etgan muddat uchun will have been + V-ing kerak."
+      },
+      {
+        "wrong": "I will have been work here since 2025.",
+        "right": "I will have been working here since 2025.",
+        "why_uz": "‘have been’ dan keyin V-ing kerak, base form emas."
+      },
+      {
+        "wrong": "She will have been study English.",
+        "right": "She will have been studying English.",
+        "why_uz": "Shakl ‘have been’ + V-ing bo‘lishi kerak, ‘study’ noto‘g‘ri."
+      }
+    ],
+    "compare": {
+      "topic": "Future Perfect (simple)",
+      "explanation_uz": "Future Perfect oddiy shakli kelajakdagi nuqtagacha tugaydigan ishni aytadi. Future Perfect Continuous esa o‘sha nuqtagacha ish qancha davom etganini ta’kidlaydi.",
+      "examples": [
+        {
+          "en": "By June, I will have finished my course.",
+          "uz": "Iyunga borib, men kursimni tugatgan bo‘laman."
+        },
+        {
+          "en": "By June, I will have been studying for two years.",
+          "uz": "Iyunga borib, men ikki yildan beri o‘qib turgan bo‘laman."
+        }
+      ]
+    },
+    "ielts_tip_uz": "IELTS Speaking Part 3da kelajakdagi rejalarni ayting: «By the time I graduate, I will have been studying English for six years». Bu sizning fikringizni aniq va tabiiy qiladi.",
+    "discovery": {
+      "context_uz": "Sizning do‘stingiz 2030-yilga borib, o‘z kasbi bo‘yicha qanday tajribaga ega bo‘lishini rejalashtirmoqda. U bu haqida gapiradi.",
+      "examples": [
+        {
+          "en": "By 2030, I will have studied English for ten years.",
+          "uz": "2030-yilga borib, men ingliz tilini o‘n yil o‘rgangan bo‘laman."
+        },
+        {
+          "en": "By 2030, I will have finished my English course.",
+          "uz": "2030-yilga borib, men ingliz tili kursini tugatgan bo‘laman."
+        }
+      ],
+      "question": {
+        "prompt": "Birinchi jumlada qaysi jihat ta’kidlanadi, ikkinchisida-chi?",
+        "options": [
+          "Birinchisida davomiylik, ikkinchisida tugagan ish ta’kidlanadi",
+          "Ikkalasi ham hozirgi vaqtdagi ishni bildiradi",
+          "Ikkala jumlada ham o‘tmish haqida gap boradi"
+        ],
+        "answer": "Birinchisida davomiylik, ikkinchisida tugagan ish ta’kidlanadi",
+        "explanation_uz": "‘Studied for ten years’ muddatni, ‘finished’ esa tugallangan natijani bildiradi. Bu farq zamonning asosiy mazmunini ko‘rsatadi."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "By 8 p.m., Sara ___ for the exam for six hours.",
+        "options": [
+          "will have been studying",
+          "will study",
+          "will have studied",
+          "is studying"
+        ],
+        "answer": "will have been studying",
+        "explanation_uz": "‘By 8 p.m.’ kelajakdagi nuqta, ‘for six hours’ esa davomiylik. Shu sababli will have been + V-ing kerak.",
+        "hint_uz": "Gapda ham kelajakdagi vaqt, ham muddat bor. Qaysi zamon ikkalasini birga ifodalaydi?"
+      },
+      {
+        "prompt": "By next June, we ___ in this city for ten years.",
+        "options": [
+          "will have been living",
+          "have been living",
+          "will have living",
+          "are living"
+        ],
+        "answer": "will have been living",
+        "explanation_uz": "Kelajakdagi nuqta bilan davomiy muddat birga bo‘lsa, will have been + V-ing to‘g‘ri. ‘Have been living’ hozirgi vaqtga bog‘lanadi.",
+        "hint_uz": "‘By next June’ kelajakka ishora qiladi. Yordamchi fe’l ham kelajak vaqtini ko‘rsatishi kerak."
+      }
+    ],
+    "production": {
+      "prompt_uz": "Future Perfect Continuous bilan kelajakdagi o‘z rejangiz haqida bitta gap yozing.",
+      "context_uz": "Kelgusi yil yoki 2030-yilga borib qancha vaqt biror ish bilan shug‘ullangan bo‘lishingizni o‘ylang.",
+      "starter": "By next year, I will have been"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "By the time the concert starts, the band ___ for three hours.",
+      "options": [
+        "will have been rehearsing",
+        "will rehearse",
+        "will be rehearsing",
+        "rehearsed"
+      ],
+      "answer": "will have been rehearsing",
+      "level": "B2",
+      "explanation_uz": "Konsert boshlanish nuqtasigacha davom etgan muddat bor. ‘Will be rehearsing’ faqat bir paytdagi holatni bildiradi."
+    },
+    {
+      "prompt": "In August, my brother ___ at the same company for twenty years.",
+      "options": [
+        "will have been working",
+        "will be working",
+        "has been working",
+        "will work"
+      ],
+      "answer": "will have been working",
+      "level": "B2",
+      "explanation_uz": "Avgustga borib, aka yigirma yildan beri shu kompaniyada ishlagan bo‘ladi. Kelajakdagi nuqta va muddat birga keladi."
+    },
+    {
+      "prompt": "She ___ for the IELTS exam for two months by the time she takes it.",
+      "options": [
+        "will have been preparing",
+        "will prepare",
+        "is preparing",
+        "prepared"
+      ],
+      "answer": "will have been preparing",
+      "level": "B2",
+      "explanation_uz": "‘By the time she takes it’ kelajakdagi nuqta, ‘two months’ muddat. Shu sababli will have been preparing to‘g‘ri."
+    },
+    {
+      "prompt": "By 2035, scientists ___ on this disease for thirty years.",
+      "options": [
+        "will have been researching",
+        "will research",
+        "are researching",
+        "have researched"
+      ],
+      "answer": "will have been researching",
+      "level": "B2",
+      "explanation_uz": "2035-yilga borib, olimlar o‘ttiz yildan beri tadqiqot olib borgan bo‘lishadi. Davomiylik va kelajakdagi nuqta birga keladi."
+    },
+    {
+      "prompt": "When you arrive, I ___ dinner for hours.",
+      "options": [
+        "will have been cooking",
+        "will cook",
+        "am cooking",
+        "cooked"
+      ],
+      "answer": "will have been cooking",
+      "level": "B2",
+      "explanation_uz": "Siz kelgan nuqtagacha men soatlab ovqat pishirib turgan bo‘laman. Kelajakdagi nuqta va muddat birga."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi jumla to‘g‘ri?",
+      "options": [
+        "By June, I will have been working here for a year.",
+        "By June, I will have working here for a year."
+      ],
+      "answer": "By June, I will have been working here for a year.",
+      "explanation_uz": "‘will have been’ dan keyin V-ing kerak."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi jumla to‘g‘ri?",
+      "options": [
+        "They will have been waiting for an hour by then.",
+        "They will been waiting for an hour by then."
+      ],
+      "answer": "They will have been waiting for an hour by then.",
+      "explanation_uz": "‘will’ dan keyin ‘have been’ kerak, ‘will been’ noto‘g‘ri."
+    },
+    {
+      "kind": "gap",
+      "sentence": "By next summer, she ___ English for five years.",
+      "answer": "will have been studying",
+      "hint": "Kelajakdagi yoz oxirigacha davom etadigan muddat.",
+      "explanation_uz": "‘By next summer’ kelajakdagi nuqta, ‘for five years’ davomiylik. Shu sababli will have been studying kerak."
+    },
+    {
+      "kind": "gap",
+      "sentence": "By the end of the week, we ___ the new software for two days.",
+      "answer": "will have been testing",
+      "hint": "Dasturni sinash jarayoni.",
+      "explanation_uz": "‘By the end of the week’ kelajakdagi nuqta va ‘for two days’ muddat. Testing jarayonni bildiradi."
+    },
+    {
+      "kind": "order",
+      "answer": "By noon, the team will have been working for six hours.",
+      "distractors": [
+        "was"
+      ],
+      "explanation_uz": "Tartib: By noon + subject + will have been + V-ing + for six hours.",
+      "translation_uz": "Tushgacha jamoa olti soatdan beri ishlagan bo‘ladi."
+    },
+    {
+      "kind": "order",
+      "answer": "By the time you wake up, I will have been driving for hours.",
+      "distractors": [
+        "am"
+      ],
+      "explanation_uz": "‘By the time’ kelajakdagi nuqtani beradi, ‘will have been driving’ esa davomiylikni.",
+      "translation_uz": "Siz uyg‘onguningizcha men soatlab haydab yurgan bo‘laman."
+    }
+  ]
+}

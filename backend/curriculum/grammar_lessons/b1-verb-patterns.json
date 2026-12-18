@@ -1,0 +1,303 @@
+{
+  "title": "Verb Patterns: Gerund and Infinitive",
+  "material": "Ingliz tilidagi ba’zi fe’llardan keyin -ing shakli (gerund), ba’zilaridan keyin to + fe’l (infinitive) keladi. Masalan, enjoy va avoid dan keyin -ing, decide va hope dan keyin to + fe’l keladi. Bu qoidani eslab qolish B1 darajasida muhim, chunki gap ma’nosi va grammatikasi shunga bog‘liq.",
+  "examples": [
+    "I enjoy swimming in the morning. — Ertalab suzishni yoqtiraman.",
+    "She decided to take the job. — U ishni qabul qilishga qaror qildi.",
+    "The teacher advised us to start early. — O‘qituvchi bizga erta boshlashni maslahat berdi."
+  ],
+  "teaching": {
+    "objective_uz": "Fe’ldan keyin to‘g‘ri shakl (-ing yoki to + fe’l) ni tanlab, aniq gap tuzish.",
+    "formula": "Verb + -ing  /  Verb + to + infinitive  /  Verb + object + to + infinitive",
+    "usage_uz": "Biror fe’l bilan boshqa harakatni ifodalaganda ishlatiladi. Asosiy g‘oya: har bir fe’lning o‘z sxemasi bor, uni yodlash kerak.",
+    "explanation_uz": "Ingliz tilida ba’zi fe’llar -ing (gerund) bilan, ba’zilari to + fe’l (infinitive) bilan keladi. Masalan, enjoy, avoid, finish, consider, suggest dan keyin -ing; decide, hope, plan, promise, agree dan keyin to + fe’l keladi.\n\nBa’zi fe’llar obyekt bilan keladi: want, advise, allow, tell dan keyin odam (me, us, him) va so‘ng to + fe’l: I want you to come. The teacher advised us to start early.\n\nO‘zbek tilida ‘-moq, -ish’ qo‘shimchasi ko‘pincha bitta shakl bo‘ladi, ingliz tilida esa fe’lga qarab tanlanadi. Shuning uchun har bir fe’lni alohida eslab qolish kerak.\n\nBa’zi fe’llar (stop, remember, try) ikki shakl bilan keladi, lekin ma’no o‘zgaradi: stop smoking (chekishni tashlash) va stop to smoke (chekish uchun to‘xtash). B1 darajasida asosiy ro‘yxatni yodlash yetarli.",
+    "forms": [
+      {
+        "label_uz": "Fe’l + -ing",
+        "pattern": "Verb (enjoy, avoid, finish, suggest) + -ing",
+        "example": "She avoids walking late at night."
+      },
+      {
+        "label_uz": "Fe’l + to + V",
+        "pattern": "Verb (decide, hope, plan, promise) + to + V",
+        "example": "They planned to build a new house."
+      },
+      {
+        "label_uz": "Fe’l + obyekt + to + V",
+        "pattern": "Verb (want, advise, allow) + object + to + V",
+        "example": "I want you to call me later."
+      },
+      {
+        "label_uz": "Predlogdan keyin",
+        "pattern": "Preposition + -ing",
+        "example": "She is interested in learning languages."
+      }
+    ],
+    "usage_cases_uz": [
+      "Yoqtirish, yomon ko‘rish va odatlar haqida gapirganda",
+      "Reja, qaror va umid haqida gapirganda",
+      "Boshqa odamga maslahat yoki buyruq berganda"
+    ],
+    "signal_words": [
+      "enjoy",
+      "avoid",
+      "decide",
+      "hope",
+      "want",
+      "advise",
+      "suggest"
+    ],
+    "examples": [
+      {
+        "en": "I enjoy swimming in the morning.",
+        "uz": "Ertalab suzishni yoqtiraman.",
+        "note_uz": "Enjoy dan keyin -ing."
+      },
+      {
+        "en": "She decided to take the job in Tashkent.",
+        "uz": "U Toshkentdagi ishni qabul qilishga qaror qildi.",
+        "note_uz": "Decide dan keyin to + fe’l."
+      },
+      {
+        "en": "We suggested meeting at the café.",
+        "uz": "Biz kafeda uchrashishni taklif qildik.",
+        "note_uz": "Suggest dan keyin -ing."
+      },
+      {
+        "en": "The doctor advised me to rest for a week.",
+        "uz": "Shifokor menga bir hafta dam olishni maslahat berdi.",
+        "note_uz": "Advise + obyekt + to + fe’l."
+      },
+      {
+        "en": "I can't afford to buy a new car this year.",
+        "uz": "Bu yil yangi mashina sotib olishga qodir emasman.",
+        "note_uz": "Afford dan keyin to + fe’l."
+      },
+      {
+        "en": "We avoided talking about the problem.",
+        "uz": "Biz muammo haqida gapirishdan qochdik.",
+        "note_uz": "Avoid dan keyin -ing."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I enjoy to swim every day.",
+        "right": "I enjoy swimming every day.",
+        "why_uz": "Enjoy dan keyin -ing shakli keladi, to + fe’l emas."
+      },
+      {
+        "wrong": "She decided going home early.",
+        "right": "She decided to go home early.",
+        "why_uz": "Decide dan keyin to + fe’l kerak."
+      },
+      {
+        "wrong": "I want that you come with me.",
+        "right": "I want you to come with me.",
+        "why_uz": "Want + obyekt + to + fe’l tuzilmasi, that ishlatilmaydi."
+      },
+      {
+        "wrong": "He suggested to go out tonight.",
+        "right": "He suggested going out tonight.",
+        "why_uz": "Suggest dan keyin -ing keladi."
+      }
+    ],
+    "compare": {
+      "topic": "Stop + -ing vs stop + to + V",
+      "explanation_uz": "Stop + -ing — biror ishni butunlay tashlash. Stop + to + V — boshqa ish uchun to‘xtash. Ma’no o‘zgaradi.",
+      "examples": [
+        {
+          "en": "I stopped smoking last year.",
+          "uz": "Men o‘tgan yili chekishni tashladim."
+        },
+        {
+          "en": "I stopped to smoke near the door.",
+          "uz": "Men eshik yonida chekish uchun to‘xtadim."
+        }
+      ]
+    },
+    "ielts_tip_uz": "Speaking Part 2 va 3da ‘I enjoy reading’ yoki ‘I decided to study’ kabi tuzilmalar javobni ravon qiladi. Writing Task 2da ‘Governments should consider investing in...’ va ‘allow people to...’ kabi ifodalar fikrni aniq ko‘rsatadi.",
+    "discovery": {
+      "context_uz": "Ikki do‘st hafta oxiri rejasi haqida gaplashmoqda. Ular ikki xil gap ishlatmoqda.",
+      "examples": [
+        {
+          "en": "We decided to visit our grandmother.",
+          "uz": "Biz buvimizni ko‘rishga qaror qildik."
+        },
+        {
+          "en": "We enjoy visiting our grandmother.",
+          "uz": "Biz buvimizni ko‘rishni yoqtiramiz."
+        }
+      ],
+      "question": {
+        "prompt": "Ikkala gapda fe’ldan keyin qanday shakl ishlatilgan?",
+        "options": [
+          "Birinchi gapda to + fe’l, ikkinchisida -ing shakl",
+          "Ikkala gapda ham -ing shakl",
+          "Ikkala gapda ham to + fe’l"
+        ],
+        "answer": "Birinchi gapda to + fe’l, ikkinchisida -ing shakl",
+        "explanation_uz": "Decide dan keyin to + fe’l, enjoy dan keyin -ing keladi."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "We hope ___ the new museum next Saturday.",
+        "options": [
+          "to visit",
+          "visiting",
+          "visit",
+          "to visiting"
+        ],
+        "answer": "to visit",
+        "explanation_uz": "Hope dan keyin to + fe’l keladi: hope to visit.",
+        "hint_uz": "Umid qilish fe’li keyin qaysi shakl keladi, eslang."
+      },
+      {
+        "prompt": "I considered ___ abroad, but I stayed here.",
+        "options": [
+          "studying",
+          "to study",
+          "study",
+          "to studying"
+        ],
+        "answer": "studying",
+        "explanation_uz": "Consider dan keyin -ing keladi: considered studying.",
+        "hint_uz": "Consider fe’li bilan keladigan shakl -ing yoki to + fe’lmi?"
+      }
+    ],
+    "production": {
+      "prompt_uz": "Gerund (-ing) yoki infinitive (to + fe’l) ishlatilgan bitta gap yozing: yoqtirgan yoki rejalashtirgan ishingiz haqida.",
+      "context_uz": "Kelgusi hafta yoki yozgi ta’tilingiz haqida reja tuzing.",
+      "starter": "I plan to"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "She avoids ___ late at night.",
+      "options": [
+        "walking",
+        "to walk",
+        "walk",
+        "to be walking"
+      ],
+      "answer": "walking",
+      "level": "B1",
+      "explanation_uz": "Avoid dan keyin -ing: avoids walking."
+    },
+    {
+      "prompt": "They planned ___ a new house next year.",
+      "options": [
+        "to build",
+        "building",
+        "build",
+        "to building"
+      ],
+      "answer": "to build",
+      "level": "B1",
+      "explanation_uz": "Plan dan keyin to + fe’l: planned to build."
+    },
+    {
+      "prompt": "Would you mind ___ the window?",
+      "options": [
+        "opening",
+        "to open",
+        "open",
+        "to opening"
+      ],
+      "answer": "opening",
+      "level": "B1",
+      "explanation_uz": "Mind dan keyin -ing: would you mind opening."
+    },
+    {
+      "prompt": "I promised ___ you with the homework.",
+      "options": [
+        "to help",
+        "helping",
+        "help",
+        "to helping"
+      ],
+      "answer": "to help",
+      "level": "B1",
+      "explanation_uz": "Promise dan keyin to + fe’l: promised to help."
+    },
+    {
+      "prompt": "The teacher advised us ___ early.",
+      "options": [
+        "to start",
+        "starting",
+        "start",
+        "to starting"
+      ],
+      "answer": "to start",
+      "level": "B1",
+      "explanation_uz": "Advise + obyekt + to + fe’l: advised us to start."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri? (U chet tillarni o‘rganishni yoqtiradi.)",
+      "options": [
+        "She enjoys learning foreign languages.",
+        "She enjoys to learn foreign languages.",
+        "She enjoys learn foreign languages."
+      ],
+      "answer": "She enjoys learning foreign languages.",
+      "explanation_uz": "Enjoy dan keyin -ing shakl keladi."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "I want you to call me later.",
+        "I want you calling me later.",
+        "I want that you call me later."
+      ],
+      "answer": "I want you to call me later.",
+      "explanation_uz": "Want + obyekt + to + fe’l tuzilmasi."
+    },
+    {
+      "kind": "gap",
+      "sentence": "I can't afford ___ a new car this year.",
+      "answer": "to buy",
+      "alternatives": [],
+      "hint": "(afford + to + fe’l)",
+      "explanation_uz": "Afford dan keyin to + fe’l keladi: afford to buy."
+    },
+    {
+      "kind": "gap",
+      "sentence": "Please stop ___ noise; I am trying to sleep.",
+      "answer": "making",
+      "alternatives": [],
+      "hint": "(stop + -ing: to‘xtatmoq)",
+      "explanation_uz": "Stop + -ing: shovqin qilishni to‘xtatmoq, stop making noise."
+    },
+    {
+      "kind": "order",
+      "answer": "They suggested meeting at the cafe.",
+      "distractors": [
+        "to",
+        "meet"
+      ],
+      "translation_uz": "Ular kafeda uchrashishni taklif qilishdi.",
+      "explanation_uz": "Suggest dan keyin -ing keladi."
+    },
+    {
+      "kind": "order",
+      "answer": "She decided to take the job in Tashkent.",
+      "distractors": [
+        "taking",
+        "for"
+      ],
+      "translation_uz": "U Toshkentdagi ishni qabul qilishga qaror qildi.",
+      "explanation_uz": "Decide dan keyin to + fe’l keladi."
+    },
+    {
+      "kind": "spot",
+      "sentence": "She enjoys learn languages.",
+      "wrong": "learn",
+      "correction": "learning",
+      "explanation_uz": "Enjoy dan keyin -ing shakl keladi: learning."
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import { IconSpeaker } from '../../components/icons.tsx'
 import { MascotBubble, type MascotAnimation, type MascotMood } from '../../components/mascot/Mascot.tsx'
 import { MySelfi, MySelfiBubble } from '../economy/MySelfi.tsx'
 import { TopicScene } from '../../components/scenes/TopicScene.tsx'
+import { TopicSceneLazy } from './TopicSceneLazy.tsx'
 import { Button } from '../../components/ui.tsx'
 import { useHaptics } from '../../hooks/useHaptics.ts'
 import { ChoiceTiles } from '../shared/Exercise.tsx'
@@ -175,7 +176,7 @@ export function LessonIntro({ lesson, onDone, onDrill }: {
 
   if (index < 0) return <div className="lesson-intro lesson-stage animate-rise space-y-6">
     <div className="sl-scene">
-      <TopicScene topicId={lesson.topic_id} size={220} />
+      <TopicSceneLazy topicId={lesson.topic_id} fallback={<TopicScene topicId={lesson.topic_id} size={220} />} />
       <MySelfi mood="wave" size={110} className="sl-scene-mascot" />
     </div>
     <div className="lesson-bubble mx-auto text-center">

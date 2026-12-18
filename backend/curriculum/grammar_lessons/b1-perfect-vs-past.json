@@ -1,0 +1,309 @@
+{
+  "title": "Present Perfect va Past Simple: qachon qaysi biri",
+  "material": "Present perfect (have/has + V3) o‘tmishda boshlangan va hozirgacha ta’sir yoki davom etayotgan ishni, past simple (V2) esa aniq vaqtda tugagan ishni bildiradi. Asosiy savol: vaqt aniq aytilganmi? Aniq vaqt bo‘lsa past simple, vaqt noma’lum yoki hozirgi natija muhim bo‘lsa present perfect ishlatiladi.",
+  "examples": [
+    "I have visited Paris. — Men Parijda bo‘lganman (hozir ham tajriba bor).",
+    "I visited Paris in 2019. — Men Parijga 2019-yilda borganman.",
+    "She has lost her keys, so she cannot open the door. — U kalitlarini yo‘qotgan, shuning uchun eshikni ocha olmayapti."
+  ],
+  "teaching": {
+    "objective_uz": "Tajriba, hozirgi natija va aniq o‘tgan vaqtdagi ishlarni to‘g‘ri zamonda ayta olish",
+    "formula": "Present perfect: subject + have/has + V3 / Past simple: subject + V2",
+    "usage_uz": "Present perfect vaqti noma’lum yoki hozirgi natijaga aloqador ishlar uchun, past simple aniq o‘tgan vaqtda tugagan ishlar uchun ishlatiladi.",
+    "explanation_uz": "Ingliz tilida ikkita o‘tmish zamoni bor, ular o‘zbek tilidagi \"-gan\" qo‘shimchasi bilan ifodalanadi, lekin ma’nosi boshqa. Present perfect (have/has + V3) o‘tmishdagi ishni hozirgi bilan bog‘laydi: I have lost my phone means telefonim hozir ham yo‘q.\n\nPast simple (V2) aniq o‘tgan vaqtda tugagan ishni aytadi. Vaqt so‘zi bo‘lsa, odatda past simple kerak: I lost my phone yesterday. Ingliz tilida yesterday, last year, in 2020, ago kabi so‘zlar bilan present perfect ishlatilmaydi.\n\nPresent perfect uchun ever, never, already, yet, just, for, since kabi signal so‘zlar keng uchraydi. For davr, since boshlanish nuqtasini bildiradi: I have lived here for five years. She has worked here since 2020.\n\nB1 darajada muhim xato: \"I have seen him yesterday\" noto‘g‘ri. Vaqt aniq bo‘lsa, past simple to‘g‘ri: I saw him yesterday.",
+    "forms": [
+      {
+        "label_uz": "Present perfect: darak",
+        "pattern": "subject + have/has + V3",
+        "example": "I have finished my homework."
+      },
+      {
+        "label_uz": "Present perfect: inkor",
+        "pattern": "subject + have/has not + V3",
+        "example": "She has not called me yet."
+      },
+      {
+        "label_uz": "Present perfect: so‘roq",
+        "pattern": "Have/Has + subject + V3 ?",
+        "example": "Have you ever been to London?"
+      },
+      {
+        "label_uz": "Past simple: darak",
+        "pattern": "subject + V2",
+        "example": "I finished my homework last night."
+      }
+    ],
+    "usage_cases_uz": [
+      "Hayotiy tajriba: men Yaponiyada bo‘lganman (qachon bo‘lganini aytmasdan)",
+      "Hozirgi natija: kalitni yo‘qotgan, shuning uchun eshikni ocha olmayapman",
+      "Aniq vaqtdagi voqea: 2019-yilda Londonga borganman, kecha kino ko‘rdim"
+    ],
+    "signal_words": [
+      "ever",
+      "never",
+      "already",
+      "yet",
+      "just",
+      "for",
+      "since",
+      "yesterday",
+      "last year",
+      "ago",
+      "in 2020"
+    ],
+    "examples": [
+      {
+        "en": "Have you ever tried sushi?",
+        "uz": "Hech sushi tatib ko‘rganmisiz?",
+        "note_uz": "Ever bilan so‘roq: vaqt noma’lum, tajriba haqida so‘ralmoqda, present perfect."
+      },
+      {
+        "en": "I have never been to Samarkand.",
+        "uz": "Men Samarqandda hech bo‘lmaganman.",
+        "note_uz": "Never tajribaning yo‘qligini bildiradi, present perfect."
+      },
+      {
+        "en": "She has already finished her work.",
+        "uz": "U ishini allaqachon tugatgan.",
+        "note_uz": "Already hozirgi natija bilan ishlatiladi: ish hozir tayyor."
+      },
+      {
+        "en": "I went to the cinema last night.",
+        "uz": "Men kecha kinoga bordim.",
+        "note_uz": "Last night aniq vaqt, shuning uchun past simple."
+      },
+      {
+        "en": "We have lived in this city for ten years.",
+        "uz": "Biz bu shaharda o‘n yildan beri yashaymiz.",
+        "note_uz": "For bilan davom etayotgan vaqt: present perfect."
+      },
+      {
+        "en": "He bought this car in 2018.",
+        "uz": "U bu mashinani 2018-yilda sotib olgan.",
+        "note_uz": "In 2018 aniq yil, tugagan ish: past simple."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I have seen him yesterday.",
+        "right": "I saw him yesterday.",
+        "why_uz": "Yesterday aniq vaqt, shuning uchun past simple ishlatiladi."
+      },
+      {
+        "wrong": "Did you ever visit London? (tajriba haqida)",
+        "right": "Have you ever visited London?",
+        "why_uz": "Tajriba va vaqt noma’lum bo‘lsa, present perfect kerak."
+      },
+      {
+        "wrong": "She has bought a car in 2020.",
+        "right": "She bought a car in 2020.",
+        "why_uz": "In 2020 aniq o‘tgan vaqt, past simple to‘g‘ri."
+      },
+      {
+        "wrong": "I have lived here since five years.",
+        "right": "I have lived here for five years.",
+        "why_uz": "For davr uchun, since esa boshlanish nuqtasi uchun ishlatiladi."
+      }
+    ],
+    "compare": {
+      "topic": "Present perfect continuous",
+      "explanation_uz": "Present perfect davrdagi natijaga yoki tajribaga e’tibor beradi, present perfect continuous esa ish qanchalik davom etganini ko‘rsatadi. Birinchisida natija muhim, ikkinchisida jarayon.",
+      "examples": [
+        {
+          "en": "I have written three emails today.",
+          "uz": "Bugun uchta xat yozdim."
+        },
+        {
+          "en": "I have been writing emails all morning.",
+          "uz": "Butun ertalab xat yozib o‘tirdim."
+        }
+      ]
+    },
+    "ielts_tip_uz": "IELTS Speaking Part 1 va 2da tajriba haqida gapirganda present perfect ishlating: I have travelled to three countries. Part 2da aniq vaqt bo‘lsa (when I was ten), past simple bilan hikoya qiling.",
+    "discovery": {
+      "context_uz": "Do‘stingiz telefonda ikki xabar yozgan. Biri uning tajribasi haqida, ikkinchisi kechagi voqea haqida. Ikki gapni o‘qing va farqni ko‘ring.",
+      "examples": [
+        {
+          "en": "I have visited Istanbul three times.",
+          "uz": "Men Istanbulga uch marta borganman."
+        },
+        {
+          "en": "I visited Istanbul in 2022.",
+          "uz": "Men Istanbulga 2022-yilda borganman."
+        }
+      ],
+      "question": {
+        "prompt": "Ikkinchi gapda qaysi fakt farqni ko‘rsatadi?",
+        "options": [
+          "Birinchi gapda vaqt aniq yozilmagan, ikkinchisida aniq yil bor",
+          "Ikkala gapda ham aniq yil yozilgan",
+          "Ikkinchi gapda hech qanday vaqt so‘zi yo‘q"
+        ],
+        "answer": "Birinchi gapda vaqt aniq yozilmagan, ikkinchisida aniq yil bor",
+        "explanation_uz": "Birinchi gap tajriba haqida, vaqt aytilmagan. Ikkinchisida aniq yil bor, bu aniq o‘tgan vaqtdagi voqea."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "I ___ my homework yet, so I can't go out.",
+        "options": [
+          "haven't finished",
+          "didn't finish",
+          "finished",
+          "have finished"
+        ],
+        "answer": "haven't finished",
+        "explanation_uz": "Yet bilan inkor va hozirgi natija (chiqa olmayman): present perfect, haven't finished.",
+        "hint_uz": "Yet so‘zi nimani bildiradi: hali bajarilganmi yoki yo‘qmi? Hozirgi holatga e’tibor bering."
+      },
+      {
+        "prompt": "We ___ to Paris last summer and we loved it.",
+        "options": [
+          "went",
+          "have gone",
+          "have been",
+          "had been"
+        ],
+        "answer": "went",
+        "explanation_uz": "Last summer aniq o‘tgan vaqt, shuning uchun past simple: went. Present perfect bu yerda kerak emas.",
+        "hint_uz": "Vaqt so‘zi aniq o‘tgan yozda. Bu vaqtda qaysi zamon ishlatiladi?"
+      }
+    ],
+    "production": {
+      "prompt_uz": "Bitta gap yozing: o‘tmishdagi tajribangiz haqida present perfect bilan, aniq vaqtdagi voqea haqida past simple bilan.",
+      "context_uz": "Oxirgi marta qayerga borganingiz yoki qachon biror yangi narsa sinab ko‘rganingiz haqida o‘ylang.",
+      "starter": "I have never"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "I ___ this film three times, and I still like it.",
+      "options": [
+        "have seen",
+        "saw",
+        "see",
+        "have seeing"
+      ],
+      "answer": "have seen",
+      "level": "B1",
+      "explanation_uz": "Vaqt aniq emas, takroriy tajriba haqida: present perfect."
+    },
+    {
+      "prompt": "She ___ her first job in 2015.",
+      "options": [
+        "got",
+        "has got",
+        "has gotten",
+        "is getting"
+      ],
+      "answer": "got",
+      "level": "B1",
+      "explanation_uz": "2015-yil aniq vaqt, past simple: got."
+    },
+    {
+      "prompt": "___ you ever ___ to a museum in Tashkent?",
+      "options": [
+        "Have / been",
+        "Did / been",
+        "Have / went",
+        "Did / went"
+      ],
+      "answer": "Have / been",
+      "level": "B1",
+      "explanation_uz": "Ever bilan tajriba so‘ralmoqda: Have + been (V3)."
+    },
+    {
+      "prompt": "They ___ in this village since they were children.",
+      "options": [
+        "have lived",
+        "lived",
+        "live",
+        "had lived"
+      ],
+      "answer": "have lived",
+      "level": "B1",
+      "explanation_uz": "Since bilan boshlanish nuqtasidan hozirgacha davom etgan ish: present perfect."
+    },
+    {
+      "prompt": "The train ___ at 6 a.m. this morning.",
+      "options": [
+        "left",
+        "has left",
+        "has been leaving",
+        "is leaving"
+      ],
+      "answer": "left",
+      "level": "B1",
+      "explanation_uz": "Bugun ertalab aniq vaqt, tugagan ish: past simple, left."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "To‘g‘ri zamonni tanlang: men Londonda bo‘lganman (hozir ham tajriba bor).",
+      "options": [
+        "I have been to London.",
+        "I was to London.",
+        "I went to London yesterday."
+      ],
+      "answer": "I have been to London.",
+      "explanation_uz": "Tajriba haqida, vaqt aytilmagan: present perfect."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap aniq o‘tgan vaqtni to‘g‘ri ifodalaydi?",
+      "options": [
+        "I visited my aunt last week.",
+        "I have visited my aunt last week.",
+        "I was visit my aunt last week."
+      ],
+      "answer": "I visited my aunt last week.",
+      "explanation_uz": "Last week aniq o‘tgan vaqt, shuning uchun past simple: visited."
+    },
+    {
+      "kind": "gap",
+      "sentence": "She ___ her keys, so she can't open the door now.",
+      "answer": "has lost",
+      "hint": "(lose)",
+      "explanation_uz": "Hozirgi natija (eshikni ocha olmayapti): present perfect, has lost."
+    },
+    {
+      "kind": "order",
+      "answer": "I have never seen such a beautiful sunset.",
+      "translation_uz": "Men bunday go‘zal quyosh botishini hech ko‘rmaganman.",
+      "distractors": [
+        "yesterday"
+      ],
+      "explanation_uz": "Never va tajriba: present perfect. yesterday bu gapda vaqt bo‘lib, zamonni buzadi."
+    },
+    {
+      "kind": "gap",
+      "sentence": "We ___ the new office last Monday.",
+      "answer": "visited",
+      "hint": "(visit)",
+      "explanation_uz": "Last Monday aniq o‘tgan kun, shuning uchun past simple: visited."
+    },
+    {
+      "kind": "spot",
+      "sentence": "Yesterday I visit my aunt in the village.",
+      "wrong": "visit",
+      "correction": "visited",
+      "explanation_uz": "Yesterday aniq vaqt bo‘lgani uchun past simple ishlatiladi: visited."
+    },
+    {
+      "kind": "translate",
+      "source_uz": "Men bu kitobni allaqachon o‘qib bo‘ldim.",
+      "answer": "I have already read this book.",
+      "distractors": [
+        "yesterday"
+      ],
+      "explanation_uz": "Allaqachon bilan hozirgi natija: present perfect."
+    },
+    {
+      "kind": "say",
+      "sentence": "I visited my grandmother in 2019.",
+      "translation_uz": "Men buvimni 2019-yilda ziyorat qilganman.",
+      "explanation_uz": "Aniq yil bor, shuning uchun past simple: visited."
+    }
+  ]
+}

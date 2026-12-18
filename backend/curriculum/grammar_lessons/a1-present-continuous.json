@@ -1,0 +1,299 @@
+{
+  "title": "Present Continuous: hozir davom etayotgan ish",
+  "material": "Present Continuous hozir, ayni paytda davom etayotgan ish-harakatni bildiradi. Yasalishi: am, is yoki are + fe‘lning -ing shakli. Inkor uchun not qo‘shiladi, savol uchun be fe‘li gap boshiga chiqadi. O‘zbekcha ‘-yapman, -yapti’ shakllariga to‘g‘ri keladi.",
+  "examples": [
+    "I am reading a book now. — Men hozir kitob o‘qiyapman.",
+    "She is cooking dinner. — U kechki ovqat pishiryapti.",
+    "They are playing outside. — Ular tashqarida o‘ynashyapti."
+  ],
+  "teaching": {
+    "objective_uz": "Hozir, ayni paytda bo‘layotgan ishni ingliz tilida to‘g‘ri aytish.",
+    "formula": "Subject + am / is / are + V-ing",
+    "usage_uz": "Gap hozir, shu daqiqada davom etayotgan ish haqida bo‘lsa ishlatiladi. Vaqtinchalik vaziyatlarni ham shu zamonda aytamiz.",
+    "explanation_uz": "Present Continuous hozir, ayni paytda davom etayotgan harakatni bildiradi. Bu zamonda be fe‘li (am, is, are) va asosiy fe‘lning -ing shakli ishlatiladi: I am working, she is working, they are working.\n\nIngliz tilida am faqat I bilan, is he, she, it va bitta ot bilan, are you, we, they va ko‘plik ot bilan keladi. Asosiy fe‘l o‘zgarmaydi, o‘zbekcha ‘-yapman’ yoki ‘-yapti’ qo‘shimchasi o‘rniga be fe‘li qo‘yiladi.\n\nYozilishda ba’zi qoidalar bor: write → writing (e tushib ketadi), run → running (so‘nggi undosh ikkilanadi), lie → lying. Bu shakllarni misollar bilan yodlab olish kerak.\n\nMuhim farq: know, like, want, have (ega bo‘lmoq ma’nosida) kabi holat fe‘llari odatda bu zamonda ishlatilmaydi. ‘I am knowing’ noto‘g‘ri, ‘I know’ to‘g‘ri.",
+    "forms": [
+      {
+        "label_uz": "Darak gap",
+        "pattern": "Subject + am / is / are + V-ing",
+        "example": "She is reading now."
+      },
+      {
+        "label_uz": "Inkor gap",
+        "pattern": "Subject + am / is / are + not + V-ing",
+        "example": "They are not sleeping."
+      },
+      {
+        "label_uz": "So‘roq gap",
+        "pattern": "Am / Is / Are + subject + V-ing?",
+        "example": "Are you listening to me?"
+      }
+    ],
+    "usage_cases_uz": [
+      "Hozir, shu daqiqada bo‘layotgan ish: ‘I am writing an email.’",
+      "Atrofda ko‘rinib turgan harakat: ‘Look! It is raining.’",
+      "Vaqtinchalik vaziyat: ‘He is staying with his aunt this week.’"
+    ],
+    "signal_words": [
+      "now",
+      "at the moment",
+      "right now",
+      "look!",
+      "listen!"
+    ],
+    "examples": [
+      {
+        "en": "I am studying English now.",
+        "uz": "Men hozir ingliz tilini o‘rganyapman.",
+        "note_uz": "Darak gap; now hozirgi vaqtni bildiradi, I bilan am."
+      },
+      {
+        "en": "She is not watching TV. She is reading.",
+        "uz": "U televizor ko‘rmayapti. U o‘qiyapti.",
+        "note_uz": "Inkor gap: is + not; ikkinchi gapda ham hozirgi davom etayotgan ish."
+      },
+      {
+        "en": "Are they waiting for the bus?",
+        "uz": "Ular avtobusni kutishyaptimi?",
+        "note_uz": "So‘roq gap: be fe‘li gap boshiga chiqadi."
+      },
+      {
+        "en": "We are not eating at the moment.",
+        "uz": "Biz hozir ovqatlanmayapmiz.",
+        "note_uz": "We bilan are va inkorda not at the moment bilan."
+      },
+      {
+        "en": "Look! The children are running in the park.",
+        "uz": "Qarang! Bolalar bog‘da yugurishyapti.",
+        "note_uz": "Look! hozirgi ko‘rinib turgan harakat; ko‘plik ega bilan are."
+      },
+      {
+        "en": "Is it raining right now?",
+        "uz": "Hozir yomg‘ir yog‘yaptimi?",
+        "note_uz": "So‘roq gap; it bilan is, right now signal so‘zi."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I am study English now.",
+        "right": "I am studying English now.",
+        "why_uz": "be fe‘lidan keyin fe‘lning -ing shakli kerak."
+      },
+      {
+        "wrong": "I am knowing the answer.",
+        "right": "I know the answer.",
+        "why_uz": "know holat fe‘li, u Present Continuous da ishlatilmaydi."
+      },
+      {
+        "wrong": "They not are playing.",
+        "right": "They are not playing.",
+        "why_uz": "not be fe‘lidan keyin keladi."
+      },
+      {
+        "wrong": "Are you go home?",
+        "right": "Are you going home?",
+        "why_uz": "So‘roqda ham fe‘l -ing shaklida bo‘ladi."
+      }
+    ],
+    "compare": {
+      "topic": "Present Simple",
+      "explanation_uz": "Present Simple odatiy, takrorlanadigan ish va doimiy faktlar uchun, Present Continuous esa hozir, ayni paytda bo‘layotgan ish uchun ishlatiladi. Gapdagi every day yoki now kabi so‘zlar farqni ko‘rsatadi.",
+      "examples": [
+        {
+          "en": "I drink tea every morning.",
+          "uz": "Men har kuni ertalab choy ichaman."
+        },
+        {
+          "en": "I am drinking tea now.",
+          "uz": "Men hozir choy ichyapman."
+        }
+      ]
+    },
+    "ielts_tip_uz": "",
+    "discovery": {
+      "context_uz": "Dilnoza do‘stiga telefon qilib, hozir nima qilayotganini va odatda kechqurun nima qilishini aytmoqchi. Quyidagi gaplarni o‘qing va farqni kuzating.",
+      "examples": [
+        {
+          "en": "I am cooking dinner right now.",
+          "uz": "Men hozir kechki ovqat pishiryapman."
+        },
+        {
+          "en": "I cook dinner every evening.",
+          "uz": "Men har kechqurun kechki ovqat pishiraman."
+        }
+      ],
+      "question": {
+        "prompt": "Birinchi gapda ‘am cooking’ nimani bildiradi?",
+        "options": [
+          "Har kuni takrorlanadigan odat",
+          "Hozir, ayni paytda bo‘layotgan ish",
+          "O‘tmishda bo‘lgan voqea"
+        ],
+        "answer": "Hozir, ayni paytda bo‘layotgan ish",
+        "explanation_uz": "‘Right now’ bilan birga am cooking hozir davom etayotgan ishni ko‘rsatadi. Ikkinchi gapda esa every evening odat haqida."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "My brother ___ TV now.",
+        "options": [
+          "is watching",
+          "watches",
+          "watch",
+          "is watch"
+        ],
+        "answer": "is watching",
+        "explanation_uz": "My brother bitta kishi, hozir davom etmoqda: is + V-ing.",
+        "hint_uz": "Gap hozir bo‘layotgan ish haqida. Ega birlik, be fe‘lining qaysi shakli kerak?"
+      },
+      {
+        "prompt": "They ___ to music right now.",
+        "options": [
+          "listening",
+          "are listening",
+          "are listen",
+          "listen"
+        ],
+        "answer": "are listening",
+        "explanation_uz": "They ko‘plik, shuning uchun are; fe‘l -ing bilan yoziladi. ‘Are listen’ noto‘g‘ri.",
+        "hint_uz": "Ega ko‘plik. Hozirgi davom etayotgan ish uchun be fe‘li va fe‘lning qaysi shakli kerak?"
+      }
+    ],
+    "production": {
+      "prompt_uz": "Hozir o‘zingiz qilayotgan bitta ishni Present Continuous bilan bitta gapda yozing.",
+      "context_uz": "Siz uyda yoki kutubxonada, hozir nima qilayotganingizni do‘stingizga yozyapsiz.",
+      "starter": "I am"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "Ali and his friends ___ football in the yard now.",
+      "options": [
+        "play",
+        "are playing",
+        "plays",
+        "is playing"
+      ],
+      "answer": "are playing",
+      "level": "A1",
+      "explanation_uz": "Ali and his friends ko‘plik ega, shuning uchun are va fe‘lning -ing shakli kerak."
+    },
+    {
+      "prompt": "Look! The cat ___ on the sofa.",
+      "options": [
+        "sleep",
+        "is sleeping",
+        "sleeps",
+        "sleeping"
+      ],
+      "answer": "is sleeping",
+      "level": "A1",
+      "explanation_uz": "Look! hozir ko‘rinib turgan harakatni ko‘rsatadi: be fe‘li + -ing."
+    },
+    {
+      "prompt": "___ you ___ your homework at the moment?",
+      "options": [
+        "Are / doing",
+        "Do / do",
+        "Is / doing",
+        "Are / does"
+      ],
+      "answer": "Are / doing",
+      "level": "A1",
+      "explanation_uz": "You bilan are, so‘roq gapda be fe‘li boshga chiqadi, fe‘l -ing bo‘ladi."
+    },
+    {
+      "prompt": "My father ___ coffee right now, so he can’t talk.",
+      "options": [
+        "isn’t drinking",
+        "doesn’t drink",
+        "not drinking",
+        "aren’t drinking"
+      ],
+      "answer": "isn’t drinking",
+      "level": "A1",
+      "explanation_uz": "My father birlik, inkor: isn’t + V-ing. ‘Doesn’t drink’ odat uchun."
+    },
+    {
+      "prompt": "Tom ___ a letter at the moment.",
+      "options": [
+        "writes",
+        "is writing",
+        "write",
+        "wrote"
+      ],
+      "answer": "is writing",
+      "level": "A1",
+      "explanation_uz": "At the moment hozirgi davom etayotgan ish: Tom bilan is, write → writing."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "To‘g‘ri gapni tanlang: bolalar hozir uxlayapti.",
+      "options": [
+        "The children are sleeping.",
+        "The children is sleeping."
+      ],
+      "answer": "The children are sleeping.",
+      "explanation_uz": "‘Hozir’ bilan Present Continuous ishlatiladi: are + V-ing."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap inkor shaklda to‘g‘ri yozilgan?",
+      "options": [
+        "She is not reading.",
+        "She not reading."
+      ],
+      "answer": "She is not reading.",
+      "explanation_uz": "Inkor: be fe‘li + not + V-ing."
+    },
+    {
+      "kind": "gap",
+      "sentence": "I ___ a message to my friend now.",
+      "answer": "am writing",
+      "hint": "Men, hozir",
+      "explanation_uz": "I bilan am, write → writing."
+    },
+    {
+      "kind": "gap",
+      "sentence": "Why ___ so fast?",
+      "answer": "are you running",
+      "hint": "Savol: be fe‘li boshga chiqadi.",
+      "explanation_uz": "So‘roq gap: are + you + running."
+    },
+    {
+      "kind": "order",
+      "answer": "We are watching a film now.",
+      "distractors": [
+        "do"
+      ],
+      "explanation_uz": "Ega (we) + are + V-ing + vaqt so‘zi.",
+      "translation_uz": "Biz hozir film tomosha qilyapmiz."
+    },
+    {
+      "kind": "order",
+      "answer": "He is not sleeping at the moment.",
+      "distractors": [
+        "does"
+      ],
+      "explanation_uz": "He bilan is, not inkor shakli be fe‘lidan keyin.",
+      "translation_uz": "U hozir uxlamayapti."
+    },
+    {
+      "kind": "spot",
+      "sentence": "They is playing football now.",
+      "wrong": "is",
+      "correction": "are",
+      "explanation_uz": "They ko‘plik, shuning uchun are."
+    },
+    {
+      "kind": "translate",
+      "source_uz": "Hozir yomg‘ir yog‘yapti.",
+      "answer": "It is raining now.",
+      "alternatives": [
+        "It’s raining now."
+      ],
+      "explanation_uz": "Hozir yog‘ayotgan yomg‘ir: it is + V-ing."
+    }
+  ]
+}

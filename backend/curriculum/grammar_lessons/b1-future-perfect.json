@@ -1,0 +1,288 @@
+{
+  "title": "Future Perfect: kelajakdagi tugallangan ish",
+  "material": "Future perfect (will have + V3) kelajakdagi biror vaqtga qadar tugab bo‘ladigan ishni bildiradi. Ko‘pincha by ... (by Friday, by next year, by the time) so‘zlari bilan keladi. O‘zbek tilidagi \"...tugatgan bo‘laman\" ma’nosiga yaqin.",
+  "examples": [
+    "By next June, I will have finished my course. — Kelasi iyungacha men kursni tugatgan bo‘laman.",
+    "She will have arrived by the time we get there. — Biz u yerga yetib borguncha u yetib kelgan bo‘ladi.",
+    "Will they have completed the project by Friday? — Ular loyihani juma kunigacha tugatgan bo‘lishadimi?"
+  ],
+  "teaching": {
+    "objective_uz": "Kelajakdagi muddatgacha tugab bo‘ladigan ishlarni aniq ayta olish",
+    "formula": "subject + will have + V3 (+ by + vaqt)",
+    "usage_uz": "Future perfect kelajakdagi aniq muddatgacha tugagan ishni, shu muddatdan oldin bo‘lishi kerak bo‘lgan natijani bildiradi.",
+    "explanation_uz": "Future perfect kelajakda biror nuqtagacha tugagan ishni ko‘rsatadi. Tuzilishi will have va V3 dan iborat. Gapda muddat nuqtasi odatda by bilan aytiladi: by Friday, by the end of the year, by the time you come.\n\nBu zamonda asosiy e’tibor natijaga qaratiladi: ish o‘sha muddatgacha bitgan bo‘ladi. Masalan: By 2030, I will have finished university. Demak, 2030 yilga borib universitet tugagan bo‘ladi.\n\nKo‘p talabalar by va until ni almashtirib yuborishadi. By tugash nuqtasini bildiradi, until esa davomiylikni. By bilan future perfect, until bilan odatda future continuous yoki oddiy zamon ishlatiladi.\n\nO‘zbek tilida bu ma’no ko‘pincha \"...ga borib tugagan bo‘ladi\" bilan beriladi. Ingliz tilida esa will have + V3 aniq ko‘rsatadi.",
+    "forms": [
+      {
+        "label_uz": "Darak",
+        "pattern": "subject + will have + V3 (+ by ...)",
+        "example": "I will have finished the report by 5 p.m."
+      },
+      {
+        "label_uz": "Inkor",
+        "pattern": "subject + will not (won't) have + V3",
+        "example": "They won't have left by noon."
+      },
+      {
+        "label_uz": "So‘roq",
+        "pattern": "Will + subject + have + V3 ?",
+        "example": "Will you have repaired the car by Monday?"
+      }
+    ],
+    "usage_cases_uz": [
+      "Muddatli ish: kelasi yilgacha ingliz tilini tugatgan bo‘laman",
+      "Boshqa voqeadan oldin bitgan ish: siz kelguningizcha uyni tozalab bo‘lgan bo‘laman",
+      "Taxmin yoki ehtimol: ular juma kunigacha loyihani tugatgan bo‘lishadimi?"
+    ],
+    "signal_words": [
+      "by Friday",
+      "by next year",
+      "by the time",
+      "by then",
+      "by 2030",
+      "by the end of the month"
+    ],
+    "examples": [
+      {
+        "en": "By next June, I will have finished my course.",
+        "uz": "Kelasi iyungacha men kursni tugatgan bo‘laman.",
+        "note_uz": "By bilan muddat, will have + finished natijasi."
+      },
+      {
+        "en": "We won't have bought the tickets by tomorrow morning.",
+        "uz": "Ertalabgacha biz chiptalarni sotib olmagan bo‘lamiz.",
+        "note_uz": "Inkor: won't have + V3, muddat by bilan."
+      },
+      {
+        "en": "Will you have read the book by the end of the week?",
+        "uz": "Hafta oxirigacha kitobni o‘qib bo‘lgan bo‘lasizmi?",
+        "note_uz": "So‘roq: will + subject + have + V3."
+      },
+      {
+        "en": "By 2035, scientists will have found a cure for this disease.",
+        "uz": "2035-yilga borib olimlar bu kasallikka davo topgan bo‘lishadi.",
+        "note_uz": "Yil bilan muddat, natija tugagan."
+      },
+      {
+        "en": "She will have finished her shift when you arrive.",
+        "uz": "Siz kelguningizcha u smenasini tugatgan bo‘ladi.",
+        "note_uz": "When bilan vaqt, future perfect bilan oldingi ish."
+      },
+      {
+        "en": "By the time the guests come, we will have cleaned the house.",
+        "uz": "Mehmonlar kelguncha biz uyni tozalab bo‘lgan bo‘lamiz.",
+        "note_uz": "By the time bilan natija tugagan bo‘ladi."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "By next year, I will finish my degree.",
+        "right": "By next year, I will have finished my degree.",
+        "why_uz": "Muddatgacha tugagan ish uchun will have + V3 kerak."
+      },
+      {
+        "wrong": "By Friday, they will have to finish the project.",
+        "right": "By Friday, they will have finished the project.",
+        "why_uz": "Have to modal fe’l; tugagan natija uchun have + V3 kerak."
+      },
+      {
+        "wrong": "I will have finish the work by noon.",
+        "right": "I will have finished the work by noon.",
+        "why_uz": "Have dan keyin V3 kerak: finished."
+      }
+    ],
+    "compare": {
+      "topic": "Future continuous",
+      "explanation_uz": "Future perfect muddatgacha natijaga e’tibor beradi: ish tugagan bo‘ladi. Future continuous esa aniq vaqtda ish davom etayotganini aytadi. Birinchisida tugash, ikkinchisida davomiylik.",
+      "examples": [
+        {
+          "en": "By 6 p.m., I will have finished the report.",
+          "uz": "Soat 18:00 gacha hisobotni tugatgan bo‘laman."
+        },
+        {
+          "en": "At 6 p.m., I will be finishing the report.",
+          "uz": "Soat 18:00 da hisobotni tugatib turgan bo‘laman."
+        }
+      ]
+    },
+    "ielts_tip_uz": "IELTS Writing Task 2da kelajak taxminlarini ifodalashda future perfect foydali: By 2050, cities will have become more sustainable. Speaking Part 3da esa rejalar haqida gapirganda muddat bilan ishlating.",
+    "discovery": {
+      "context_uz": "Ikki o‘quvchi kelajakdagi rejalari haqida gapirishmoqda. Ularning ikki gapini o‘qing va farqni ko‘ring.",
+      "examples": [
+        {
+          "en": "I will finish the book tomorrow.",
+          "uz": "Men kitobni ertaga tugataman."
+        },
+        {
+          "en": "I will have finished the book by tomorrow evening.",
+          "uz": "Ertaga kechgacha kitobni tugatgan bo‘laman."
+        }
+      ],
+      "question": {
+        "prompt": "Ikkinchi gapdagi by tomorrow evening nimani bildiradi?",
+        "options": [
+          "Ish o‘sha muddatgacha tugagan bo‘ladi",
+          "Ish o‘sha vaqtda davom etib turadi",
+          "Ish kecha tugagan bo‘lgan"
+        ],
+        "answer": "Ish o‘sha muddatgacha tugagan bo‘ladi",
+        "explanation_uz": "By bilan muddat berilgan va will have finished: ish o‘sha vaqtgacha tugab bo‘ladi."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "By next summer, she ___ her English course.",
+        "options": [
+          "will have finished",
+          "will finish",
+          "will be finishing",
+          "finished"
+        ],
+        "answer": "will have finished",
+        "explanation_uz": "Kelasi yozgacha kurs tugagan bo‘ladi: will have + V3, finished.",
+        "hint_uz": "Muddat (by next summer) bor va ish shu muddatgacha bitgan bo‘ladi. Qaysi zamon bunday natijani beradi?"
+      },
+      {
+        "prompt": "We ___ the house by the time the guests arrive, so please wait a bit.",
+        "options": [
+          "will have cleaned",
+          "will clean",
+          "are cleaning since",
+          "cleaned"
+        ],
+        "answer": "will have cleaned",
+        "explanation_uz": "Mehmonlar kelguncha uy tozalangan bo‘ladi: by the time bilan will have cleaned.",
+        "hint_uz": "By the time mehmonlar kelishidan oldingi natija. Shu muddatgacha bo‘lgan ish qanday aytiladi?"
+      }
+    ],
+    "production": {
+      "prompt_uz": "Bitta gap yozing: kelajakdagi biror muddatgacha tugab bo‘ladigan rejangiz haqida future perfect bilan gapiring.",
+      "context_uz": "O‘qish, ish, til o‘rganish yoki uy ishlari bo‘yicha maqsadingizni o‘ylang.",
+      "starter": "By next year, I will have"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "By the end of this month, we ___ all the exams.",
+      "options": [
+        "will have passed",
+        "will pass",
+        "will be passing",
+        "passed"
+      ],
+      "answer": "will have passed",
+      "level": "B1",
+      "explanation_uz": "Oy oxirigacha imtihonlar tugagan bo‘ladi: by the end of bilan will have passed."
+    },
+    {
+      "prompt": "Carlos ___ the new software by Monday, so he can start training.",
+      "options": [
+        "will have learned",
+        "will learn",
+        "learns",
+        "has learned since"
+      ],
+      "answer": "will have learned",
+      "level": "B1",
+      "explanation_uz": "Dushanbagacha dasturni o‘rgangan bo‘ladi: muddatgacha tugagan natija."
+    },
+    {
+      "prompt": "I ___ the bread by 7 a.m., so the shop can open on time.",
+      "options": [
+        "will have baked",
+        "will bake",
+        "am baking since",
+        "baked"
+      ],
+      "answer": "will have baked",
+      "level": "B1",
+      "explanation_uz": "Soat 7 gacha non pishirib bo‘lingan bo‘ladi: by bilan future perfect."
+    },
+    {
+      "prompt": "___ they ___ the bridge by next spring?",
+      "options": [
+        "Will / have finished",
+        "Will / finish",
+        "Do / have finished",
+        "Are / finishing"
+      ],
+      "answer": "Will / have finished",
+      "level": "B1",
+      "explanation_uz": "Kelasi bahorgacha ko‘prikni tugatgan bo‘lishadimi: so‘roq will have + V3."
+    },
+    {
+      "prompt": "Next year, my sister ___ her driving test.",
+      "options": [
+        "will have taken",
+        "will take",
+        "will be taking",
+        "took"
+      ],
+      "answer": "will have taken",
+      "level": "B1",
+      "explanation_uz": "Kelasi yilga borib haydovchilik guvohnomasi imtihonini topshirgan bo‘ladi: muddat bilan future perfect."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap muddatgacha tugagan ishni to‘g‘ri ifodalaydi?",
+      "options": [
+        "By Friday, I will have finished the essay.",
+        "By Friday, I will finish the essay.",
+        "By Friday, I will have finish the essay."
+      ],
+      "answer": "By Friday, I will have finished the essay.",
+      "explanation_uz": "Muddat bilan tugagan ish: will have + V3 (finished)."
+    },
+    {
+      "kind": "gap",
+      "sentence": "By next winter, the company will ___ its new office.",
+      "answer": "have opened",
+      "hint": "(open)",
+      "explanation_uz": "Kelasi qishgacha ofis ochilgan bo‘ladi: will have opened."
+    },
+    {
+      "kind": "order",
+      "answer": "They will have repaired the road by June.",
+      "translation_uz": "Ular iyungacha yo‘lni ta’mirlab bo‘lishadi.",
+      "distractors": [
+        "will be"
+      ],
+      "explanation_uz": "Muddatgacha ta’mirlab bo‘lish: will have repaired. will be bu yerda ortiqcha."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "To‘g‘ri variantni tanlang: 2030-yilgacha maqsad tugagan bo‘ladi.",
+      "options": [
+        "By 2030, we will have reached our goal.",
+        "By 2030, we reach our goal.",
+        "By 2030, we will reached our goal."
+      ],
+      "answer": "By 2030, we will have reached our goal.",
+      "explanation_uz": "Muddatgacha tugagan natija: will have + reached."
+    },
+    {
+      "kind": "gap",
+      "sentence": "Will you ___ the report by the time I call you?",
+      "answer": "have finished",
+      "hint": "(finish)",
+      "explanation_uz": "Qo‘ng‘iroq qilguncha hisobot tugagan bo‘ladimi: will have finished."
+    },
+    {
+      "kind": "spot",
+      "sentence": "By next year, I will have work here for ten years.",
+      "wrong": "work",
+      "correction": "worked",
+      "explanation_uz": "Have dan keyin V3 kerak: worked. Bu yerda have worked o‘rinli."
+    },
+    {
+      "kind": "translate",
+      "source_uz": "Ertaga kechgacha biz uyni tozalab bo‘lgan bo‘lamiz.",
+      "answer": "By tomorrow evening, we will have cleaned the house.",
+      "distractors": [
+        "going"
+      ],
+      "explanation_uz": "Muddatgacha tugagan ish: will have cleaned."
+    }
+  ]
+}

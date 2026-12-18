@@ -1,0 +1,286 @@
+{
+  "title": "To‘ldiruvchi olmoshlar: me, you, him, her, us, them",
+  "material": "To‘ldiruvchi (object) olmoshlari fe’ldan keyin yoki predlogdan keyin keladi va harakat kimga yoki nimaga yo‘naltirilganini bildiradi: me, you, him, her, it, us, them. Ular ega olmoshlaridan boshqa shaklda: I → me, he → him, she → her, we → us, they → them. Masalan: ‘She helps me.’ — U menga yordam beradi.",
+  "examples": [
+    "She helps me every day. — U menga har kuni yordam beradi.",
+    "I love you. — Men sizni sevaman.",
+    "Tom calls them on Sunday. — Tom ularga yakshanba kuni qo‘ng‘iroq qiladi."
+  ],
+  "teaching": {
+    "objective_uz": "Fe’ldan keyin to‘g‘ri to‘ldiruvchi olmoshni ishlatib, kimga yoki nimaga ekanini aytish.",
+    "formula": "Subject + verb + object pronoun: She calls me.",
+    "usage_uz": "Harakat qilinayotgan odam yoki narsa haqida gapirganda, ism o‘rniga to‘ldiruvchi olmosh ishlatiladi. U fe’ldan yoki predlogdan keyin keladi.",
+    "explanation_uz": "Ega olmoshlari (I, he, she) gap boshida, to‘ldiruvchi olmoshlar (me, him, her) fe’ldan keyin turadi. Ma’nolari bir xil odamlarga tegishli: I — me, you — you, he — him, she — her, it — it, we — us, they — them.\n\nO‘zbek tilida bu farq qo‘shimcha bilan bildiriladi (men → meni, menga). Ingliz tilida esa so‘z shakli o‘zgaradi: ‘I see him’ — ‘Men uni ko‘raman’. ‘Him sees I’ yoki ‘Me see him’ kabi gaplar xato.\n\nTo‘ldiruvchi olmosh predlogdan keyin ham keladi: with me, for you, to them. Masalan: ‘Come with us!’ — Biz bilan keling.\n\nDiqqat: you va it ega va to‘ldiruvchi uchun bir xil shaklda. Gap boshida me, him yoki us ishlatilmaydi: ega shakli kerak.",
+    "forms": [
+      {
+        "label_uz": "Darak gap",
+        "pattern": "Subject + verb + object pronoun",
+        "example": "She calls me."
+      },
+      {
+        "label_uz": "Predlogdan keyin",
+        "pattern": "preposition + object pronoun",
+        "example": "Come with us."
+      },
+      {
+        "label_uz": "Inkor gap",
+        "pattern": "Subject + do not + verb + object pronoun",
+        "example": "I do not know him."
+      }
+    ],
+    "usage_cases_uz": [
+      "Kimni ko‘rishni yoki bilishni aytish: I see him.",
+      "Kimga yordam bergani: She helps us.",
+      "Predlog bilan: with them, for me"
+    ],
+    "signal_words": [],
+    "examples": [
+      {
+        "en": "I see him at school.",
+        "uz": "Men uni maktabda ko‘raman.",
+        "note_uz": "him — he ning to‘ldiruvchi shakli."
+      },
+      {
+        "en": "She helps us every day.",
+        "uz": "U bizga har kuni yordam beradi.",
+        "note_uz": "us — we ning to‘ldiruvchi shakli."
+      },
+      {
+        "en": "Do you know them?",
+        "uz": "Sen ularni taniysanmi?",
+        "note_uz": "So‘roqda them fe’ldan keyin keladi."
+      },
+      {
+        "en": "Please call me tonight.",
+        "uz": "Iltimos, bu kech menga qo‘ng‘iroq qiling.",
+        "note_uz": "me — I ning to‘ldiruvchi shakli."
+      },
+      {
+        "en": "The teacher gives her a book.",
+        "uz": "O‘qituvchi unga kitob beradi.",
+        "note_uz": "her — she ning to‘ldiruvchi shakli."
+      },
+      {
+        "en": "I do not understand you.",
+        "uz": "Men sizni tushunmayman.",
+        "note_uz": "Inkor gap; you ega va to‘ldiruvchi bir xil shakl."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "She helps I.",
+        "right": "She helps me.",
+        "why_uz": "Fe’ldan keyin to‘ldiruvchi shakl: me."
+      },
+      {
+        "wrong": "I like he very much.",
+        "right": "I like him very much.",
+        "why_uz": "He fe’ldan keyin kelmaydi, him ishlatiladi."
+      },
+      {
+        "wrong": "Him is my friend.",
+        "right": "He is my friend.",
+        "why_uz": "Gap boshida ega shakli kerak: he."
+      },
+      {
+        "wrong": "Give the book to we.",
+        "right": "Give the book to us.",
+        "why_uz": "Predlogdan keyin to‘ldiruvchi shakl: us."
+      }
+    ],
+    "compare": {
+      "topic": "Ega olmosh va to‘ldiruvchi olmosh (I / me)",
+      "explanation_uz": "‘I’ gap boshida, egalik uchun keladi. ‘Me’ esa harakatning oxirgi qabul qiluvchisi bo‘lib, fe’ldan yoki predlogdan keyin turadi.",
+      "examples": [
+        {
+          "en": "I know her.",
+          "uz": "Men uni bilaman."
+        },
+        {
+          "en": "She knows me.",
+          "uz": "U meni biladi."
+        }
+      ]
+    },
+    "ielts_tip_uz": "",
+    "discovery": {
+      "context_uz": "Nilufar va do‘sti telefonda gaplashishadi. Ikki gapni o‘qing va olmoshlar gapda qayerda turganini solishtiring.",
+      "examples": [
+        {
+          "en": "My friend calls me every evening.",
+          "uz": "Do‘stim har kuni kechqurun menga qo‘ng‘iroq qiladi."
+        },
+        {
+          "en": "I call her every evening.",
+          "uz": "Men har kuni kechqurun unga qo‘ng‘iroq qilaman."
+        }
+      ],
+      "question": {
+        "prompt": "Ikkala gapda ‘me’ va ‘her’ qayerda turibdi?",
+        "options": [
+          "Ikkalasi ham fe’ldan keyin, kimga degan savolga javob sifatida",
+          "Birinchi gapda gap boshida, ikkinchisida fe’ldan keyin",
+          "Ikkalasi ham gap boshida, ega sifatida"
+        ],
+        "answer": "Ikkalasi ham fe’ldan keyin, kimga degan savolga javob sifatida",
+        "explanation_uz": "‘Me’ va ‘her’ ikkalasi ham fe’ldan keyin turib, harakatning kimga yo‘naltirilganini bildiradi."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "My brother is very kind. I always help ___.",
+        "options": [
+          "him",
+          "he",
+          "his",
+          "himself"
+        ],
+        "answer": "him",
+        "explanation_uz": "Help fe’lidan keyin kim keladi? Akam — erkak, lekin fe’ldan keyin to‘ldiruvchi shakl kerak: him.",
+        "hint_uz": "Fe’ldan keyin qaysi shakl kelishini eslang. ‘He’ gap boshida ishlatiladi."
+      },
+      {
+        "prompt": "Please wait for ___ at the station.",
+        "options": [
+          "we",
+          "us",
+          "our",
+          "ours"
+        ],
+        "answer": "us",
+        "explanation_uz": "Predlog (for) dan keyin to‘ldiruvchi shakl keladi: us.",
+        "hint_uz": "‘For’ predlogidan keyin qaysi olmosh shakli keladi?"
+      }
+    ],
+    "production": {
+      "prompt_uz": "Ingliz tilida bitta gap yozing, unda biror kishiga yordam berish yoki uni ko‘rish haqida to‘ldiruvchi olmosh bo‘lsin.",
+      "context_uz": "Do‘stingiz bugun sizdan yordam so‘radi. Unga nima qilishingizni yozing.",
+      "starter": "I will help"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "Our teacher is very kind. Everyone likes ___.",
+      "options": [
+        "her",
+        "she",
+        "hers",
+        "herself"
+      ],
+      "answer": "her",
+      "level": "A1",
+      "explanation_uz": "Likes fe’lidan keyin to‘ldiruvchi shakl: her."
+    },
+    {
+      "prompt": "The children are noisy. Please tell ___ to be quiet.",
+      "options": [
+        "them",
+        "they",
+        "their",
+        "theirs"
+      ],
+      "answer": "them",
+      "level": "A1",
+      "explanation_uz": "Tell fe’lidan keyin qabul qiluvchi: them (ular)."
+    },
+    {
+      "prompt": "Can you help ___ with this bag?",
+      "options": [
+        "me",
+        "I",
+        "my",
+        "mine"
+      ],
+      "answer": "me",
+      "level": "A1",
+      "explanation_uz": "Help fe’lidan keyin me keladi."
+    },
+    {
+      "prompt": "I have a new bike. My dad bought ___ for me.",
+      "options": [
+        "it",
+        "he",
+        "its",
+        "itself"
+      ],
+      "answer": "it",
+      "level": "A1",
+      "explanation_uz": "Bike — narsa, to‘ldiruvchi shakli it."
+    },
+    {
+      "prompt": "Ali is my friend. I see ___ at school every day.",
+      "options": [
+        "him",
+        "he",
+        "his",
+        "himself"
+      ],
+      "answer": "him",
+      "level": "A1",
+      "explanation_uz": "See fe’lidan keyin Ali uchun to‘ldiruvchi shakl: him."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "She helps me.",
+        "She helps I."
+      ],
+      "answer": "She helps me.",
+      "explanation_uz": "Fe’ldan keyin to‘ldiruvchi shakl: me."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "Give it to us.",
+        "Give it to we."
+      ],
+      "answer": "Give it to us.",
+      "explanation_uz": "Predlogdan keyin to‘ldiruvchi shakl: us."
+    },
+    {
+      "kind": "gap",
+      "sentence": "The dog is hungry. Please give ___ some food.",
+      "answer": "it",
+      "hint": "(narsa yoki hayvon)",
+      "explanation_uz": "Hayvon uchun to‘ldiruvchi shakl: it."
+    },
+    {
+      "kind": "gap",
+      "sentence": "My friends are at home. I will call ___ later.",
+      "answer": "them",
+      "hint": "(ular)",
+      "explanation_uz": "Friends — ko‘plik, to‘ldiruvchi shakli them."
+    },
+    {
+      "kind": "order",
+      "answer": "They invite us to their party.",
+      "distractors": [
+        "invites"
+      ],
+      "explanation_uz": "Ega, fe’l, to‘ldiruvchi, keyin predlog va ega.",
+      "translation_uz": "Ular bizni o‘zlarining ziyofatiga taklif qilishadi."
+    },
+    {
+      "kind": "order",
+      "answer": "Can you help me with my homework?",
+      "distractors": [
+        "mine"
+      ],
+      "explanation_uz": "Savol, fe’l, to‘ldiruvchi, predlog bilan birga.",
+      "translation_uz": "Uy vazifamda menga yordam bera olasizmi?"
+    },
+    {
+      "kind": "order",
+      "answer": "I love you very much.",
+      "distractors": [
+        "your"
+      ],
+      "explanation_uz": "Ega, fe’l, to‘ldiruvchi, keyin ravish.",
+      "translation_uz": "Men sizni juda yaxshi ko‘raman."
+    }
+  ]
+}

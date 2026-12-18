@@ -1,0 +1,295 @@
+{
+  "title": "Gerunds and Infinitives Basics",
+  "material": "Ba’zi fe’llardan keyin -ing shakli (gerund) keladi: enjoy reading. Boshqa fe’llardan keyin to + V (infinitive) keladi: decide to go. Predloglardan keyin esa har doim -ing keladi: good at swimming.",
+  "examples": [
+    "I enjoy watching films at night. — Men kechasi kino tomosha qilishni yoqtiraman.",
+    "We decided to move to a new flat. — Biz yangi kvartiraga ko‘chishga qaror qildik.",
+    "Thank you for helping me. — Menga yordam berganingiz uchun rahmat."
+  ],
+  "teaching": {
+    "objective_uz": "Fe’ldan keyin -ing yoki to + V ni to‘g‘ri tanlash.",
+    "formula": "verb1 + verb-ing (gerund)  |  verb1 + to + base verb (infinitive)  |  preposition + verb-ing",
+    "usage_uz": "Qaysi fe’ldan keyin qaysi shakl kelishi fe’lning o‘ziga bog‘liq. Har bir fe’lni ko‘rib, qaysi shakl bilan ishlashini eslab qolish kerak.",
+    "explanation_uz": "Gerund (-ing) fe’lni ot kabi ishlatishga o‘xshaydi: Swimming is fun — suzish qiziqarli. Ko‘p fe’llar, masalan enjoy, finish, avoid, mind, keyin -ing oladi: She enjoys cooking.\n\nInfinitive (to + V) ba’zi fe’llardan keyin keladi, masalan want, decide, plan, hope, need: They decided to move. Bu o‘zbek tilida “qilishga qaror qildi” ma’nosiga yaqin.\n\nPredloglardan keyin (for, at, in, before, after) faqat -ing keladi: good at drawing, interested in learning. To + V predlogdan keyin ishlatilmaydi.\n\nLike, love, start va begin ikkala shaklni ham qabul qiladi, lekin ma’no deyarli bir xil. Remember va forget esa shakl bilan ma’noni o‘zgartiradi (compare bo‘limiga qarang).",
+    "forms": [
+      {
+        "label_uz": "-ing (gerund) fe’llardan keyin",
+        "pattern": "verb1 + verb-ing",
+        "example": "I enjoy reading books."
+      },
+      {
+        "label_uz": "to + V (infinitive) fe’llardan keyin",
+        "pattern": "verb1 + to + base verb",
+        "example": "I want to learn English."
+      },
+      {
+        "label_uz": "Predlogdan keyin (-ing)",
+        "pattern": "preposition + verb-ing",
+        "example": "She is good at cooking."
+      }
+    ],
+    "usage_cases_uz": [
+      "Yoqtirish yoki yoqtirmaslikni aytganda: “I enjoy swimming.”",
+      "Reja yoki qarorni aytganda: “We plan to travel next year.”",
+      "Predlog bilan gapda: “I am interested in learning languages.”"
+    ],
+    "signal_words": [
+      "enjoy",
+      "finish",
+      "avoid",
+      "decide",
+      "want",
+      "plan",
+      "hope",
+      "good at"
+    ],
+    "examples": [
+      {
+        "en": "I enjoy watching films at night.",
+        "uz": "Men kechasi kino tomosha qilishni yoqtiraman.",
+        "note_uz": "Enjoy dan keyin -ing."
+      },
+      {
+        "en": "We decided to move to a new flat.",
+        "uz": "Biz yangi kvartiraga ko‘chishga qaror qildik.",
+        "note_uz": "Decide dan keyin to + V."
+      },
+      {
+        "en": "He finished writing the letter.",
+        "uz": "U xatni yozib bo‘ldi.",
+        "note_uz": "Finish dan keyin -ing."
+      },
+      {
+        "en": "They hope to visit Italy next year.",
+        "uz": "Ular kelasi yil Italiyaga borishni umid qilishadi.",
+        "note_uz": "Hope dan keyin to + V."
+      },
+      {
+        "en": "Thank you for helping me.",
+        "uz": "Menga yordam berganingiz uchun rahmat.",
+        "note_uz": "Predlog for dan keyin -ing."
+      },
+      {
+        "en": "Do you like to swim or to run?",
+        "uz": "Siz suzishni yoki yugurishni yoqtirasizmi?",
+        "note_uz": "Like ikkala shaklni ham oladi; ma’no deyarli bir xil."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I enjoy to swim.",
+        "right": "I enjoy swimming.",
+        "why_uz": "Enjoy dan keyin -ing keladi."
+      },
+      {
+        "wrong": "She wants going to the park.",
+        "right": "She wants to go to the park.",
+        "why_uz": "Want dan keyin to + V keladi."
+      },
+      {
+        "wrong": "I am good at to draw.",
+        "right": "I am good at drawing.",
+        "why_uz": "At predlogidan keyin -ing keladi."
+      },
+      {
+        "wrong": "He finished to eat.",
+        "right": "He finished eating.",
+        "why_uz": "Finish dan keyin -ing keladi."
+      }
+    ],
+    "compare": {
+      "topic": "Remember / forget + -ing va to + V",
+      "explanation_uz": "Remember va forget ikkala shaklni oladi, lekin ma’no o‘zgaradi. Remember doing — avval qilingan ishni eslash. Remember to do — qilish kerak bo‘lgan ishni eslash.",
+      "examples": [
+        {
+          "en": "I remember locking the door.",
+          "uz": "Eshikni qulflaganimni eslayapman."
+        },
+        {
+          "en": "Please remember to lock the door.",
+          "uz": "Iltimos, eshikni qulflashni unutmang."
+        }
+      ]
+    },
+    "ielts_tip_uz": "",
+    "discovery": {
+      "context_uz": "Siz do‘stingiz bilan yozgi ta’til rejalarini muhokama qilyapsiz. U nimani yoqtirishi va nimani rejalashtirishi haqida gapiryapti.",
+      "examples": [
+        {
+          "en": "She enjoys cooking Uzbek food.",
+          "uz": "U o‘zbek taomlarini pishirishni yoqtiradi."
+        },
+        {
+          "en": "She plans to cook Uzbek food for us.",
+          "uz": "U biz uchun o‘zbek taomlarini pishirishni rejalashtirmoqda."
+        }
+      ],
+      "question": {
+        "prompt": "Ikki gapda fe’llardan keyin qaysi shakl kelganini solishtirsangiz, nima kuzatiladi?",
+        "options": [
+          "enjoy dan keyin -ing, plan dan keyin to + V keladi",
+          "Ikkalasidan keyin ham to + V keladi",
+          "Ikkalasidan keyin ham -ing keladi"
+        ],
+        "answer": "enjoy dan keyin -ing, plan dan keyin to + V keladi",
+        "explanation_uz": "To‘g‘ri. “Enjoys cooking” da -ing, “plans to cook” da to + V keladi."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "I don't mind ___ early in the morning.",
+        "options": [
+          "waking up",
+          "to wake up",
+          "wake up",
+          "woke up"
+        ],
+        "answer": "waking up",
+        "explanation_uz": "Mind dan keyin -ing keladi.",
+        "hint_uz": "Bu fe’l (mind) odatda qaysi shakl bilan keladi?"
+      },
+      {
+        "prompt": "She decided ___ a new job last month.",
+        "options": [
+          "to find",
+          "finding",
+          "find",
+          "to finding"
+        ],
+        "answer": "to find",
+        "explanation_uz": "Decide dan keyin to + V keladi.",
+        "hint_uz": "Qaror qilish fe’lidan keyin qaysi shakl keladi?"
+      }
+    ],
+    "production": {
+      "prompt_uz": "-ing yoki to + V ishlatilgan bitta gap yozing: biror narsani yoqtirasiz yoki rejalashtirasiz.",
+      "context_uz": "Kelgusi hafta yoki yoz oyidagi rejangiz haqida o‘ylab ko‘ring.",
+      "starter": "Next week I plan"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "My brother hopes ___ a doctor when he grows up.",
+      "options": [
+        "to become",
+        "becoming",
+        "become",
+        "to becoming"
+      ],
+      "answer": "to become",
+      "level": "A2",
+      "explanation_uz": "Hope dan keyin to + V."
+    },
+    {
+      "prompt": "They kept ___ about the problem for hours.",
+      "options": [
+        "talking",
+        "to talk",
+        "talk",
+        "talked"
+      ],
+      "answer": "talking",
+      "level": "A2",
+      "explanation_uz": "Keep dan keyin -ing keladi."
+    },
+    {
+      "prompt": "She apologized for ___ late to the meeting.",
+      "options": [
+        "being",
+        "to be",
+        "be",
+        "been"
+      ],
+      "answer": "being",
+      "level": "A2",
+      "explanation_uz": "Predlog for dan keyin -ing: being."
+    },
+    {
+      "prompt": "We want ___ the museum before it closes.",
+      "options": [
+        "to visit",
+        "visiting",
+        "visit",
+        "to visiting"
+      ],
+      "answer": "to visit",
+      "level": "A2",
+      "explanation_uz": "Want dan keyin to + V keladi."
+    },
+    {
+      "prompt": "I am interested in ___ new languages.",
+      "options": [
+        "learning",
+        "to learn",
+        "learn",
+        "learned"
+      ],
+      "answer": "learning",
+      "level": "A2",
+      "explanation_uz": "Predlog in dan keyin -ing keladi."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "She enjoys reading books.",
+        "She enjoys to read books."
+      ],
+      "answer": "She enjoys reading books.",
+      "explanation_uz": "Enjoy dan keyin -ing keladi."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "He wants to buy a car.",
+        "He wants buying a car."
+      ],
+      "answer": "He wants to buy a car.",
+      "explanation_uz": "Want dan keyin to + V keladi."
+    },
+    {
+      "kind": "order",
+      "answer": "I finished writing my essay last night.",
+      "distractors": [
+        "to",
+        "wanted"
+      ],
+      "translation_uz": "Men kecha kechqurun insho yozishni tugatdim.",
+      "explanation_uz": "Finish dan keyin -ing keladi."
+    },
+    {
+      "kind": "order",
+      "answer": "They decided to move to Tashkent.",
+      "distractors": [
+        "moving",
+        "enjoy"
+      ],
+      "translation_uz": "Ular Toshkentga ko‘chishga qaror qilishdi.",
+      "explanation_uz": "Decide dan keyin to + V keladi."
+    },
+    {
+      "kind": "gap",
+      "sentence": "She is good at ___ the piano.",
+      "answer": "playing",
+      "hint": "(play)",
+      "explanation_uz": "At predlogidan keyin -ing: playing."
+    },
+    {
+      "kind": "gap",
+      "sentence": "We plan ___ a cake for his birthday.",
+      "answer": "to make",
+      "hint": "(to + V)",
+      "explanation_uz": "Plan dan keyin to + V keladi: to make."
+    },
+    {
+      "kind": "spot",
+      "sentence": "They want go to the park tomorrow.",
+      "wrong": "go",
+      "correction": "to go",
+      "explanation_uz": "Want dan keyin to + V: to go."
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "title": "Negative inversion",
+  "material": "Salbiy yoki cheklovchi ravish gap boshiga kelganda, yordamchi fe’l subjectdan oldin keladi (teskari tartib, inversion): never, rarely, hardly, no sooner, not only, only after, not until. Bu rasmiy va ta’kidli uslub uchun ishlatiladi.",
+  "examples": [
+    "Never have I seen such a beautiful place. — Men hech qachon bunday go‘zal joyni ko‘rmaganman.",
+    "Rarely do they complain about their work. — Ular o‘z ishlaridan kamdan-kam shikoyat qilishadi.",
+    "Not until the storm passed did we leave the house. — Bo‘ron o‘tgandan keyingina uydan chiqdik."
+  ],
+  "teaching": {
+    "objective_uz": "Rasmiy va ta’kidli gaplar tuzish: salbiy ravish bilan teskari tartibda gapirish",
+    "formula": "Never / Rarely / Not only + aux + S + V  |  No sooner + had + S + V3 + than …",
+    "usage_uz": "Cheklovchi ravishni gap boshiga qo‘yganda, rasmiy yozuvda yoki gapni kuchli ta’kidlash uchun ishlatiladi. Yordamchi fe’l subject oldiga o‘tadi.",
+    "explanation_uz": "Inversion (teskari tartib) – yordamchi fe’l (do, have, will, can) odatda subjectdan oldin chiqadi. Ingliz tilida bu shakl salbiy yoki cheklovchi ravish gap boshida kelganda ishlatiladi.\n\nAsosiy qoida: ravish gap boshida, keyin yordamchi fe’l, keyin subject, keyin asosiy fe’l keladi: ‘I have never seen …’ → ‘Never have I seen …’. Agar gapda yordamchi fe’l bo‘lmasa, ‘do/does/did’ qo‘shiladi: ‘They rarely complain’ → ‘Rarely do they complain’. Be fe’lida esa be o‘zi subject oldiga chiqadi: ‘Never was I so happy’.\n\nO‘zbek tilida bunday teskari tartib deyarli yo‘q, shuning uchun o‘quvchi ‘Never I have seen’ deb yozishi mumkin. Lekin inglizchada bu xato. Inversion odatda yozma va rasmiy nutqda, hikoyada va ta’kidda ishlatiladi.\n\nIstisno: ‘only’ subjectni ta’kidlasa (‘Only John knows’), inversiya kerak emas. Inversiya faqat ‘only’ vaqt yoki holat bilan kelganda (‘Only after …’) bo‘ladi.",
+    "forms": [
+      {
+        "label_uz": "Umumiy salbiy ravish",
+        "pattern": "Never / Rarely / Seldom + aux + S + V",
+        "example": "Seldom does he make mistakes."
+      },
+      {
+        "label_uz": "Ikki holat — not only … but also",
+        "pattern": "Not only + aux + S + V, but (also) …",
+        "example": "Not only did she win, but she also set a record."
+      },
+      {
+        "label_uz": "Ketma-ket hodisa — no sooner … than",
+        "pattern": "No sooner + had + S + V3 + than …",
+        "example": "No sooner had I sat down than the phone rang."
+      },
+      {
+        "label_uz": "Vaqt cheklovi — only after / not until",
+        "pattern": "Only after + clause + aux + S + V",
+        "example": "Only after the rain stopped did we go outside."
+      }
+    ],
+    "usage_cases_uz": [
+      "Rasmiy yozuvda gapni ta’kidlash: “Under no circumstances should you open the door.” gapida hech qanday sharoitda eshikni ochmaslik kerakligi kuchli ta’kidlanadi.",
+      "Hikoyada kutilmagan hodisa: “Hardly had he begun when…” gapida u ishni boshlashi bilanoq kutilmagan voqea sodir bo‘ldi.",
+      "IELTS Writing’da fikrni kuchaytirish: “Not only does technology save time, but it also reduces costs.” gapida texnologiya nafaqat vaqt tejaydi, balki xarajatlarni ham kamaytiradi."
+    ],
+    "signal_words": [
+      "never",
+      "rarely",
+      "seldom",
+      "hardly",
+      "no sooner",
+      "not only",
+      "only after",
+      "not until"
+    ],
+    "examples": [
+      {
+        "en": "Never have I been so embarrassed in my life.",
+        "uz": "Hayotimda hech qachon bunchalik uyalmaganman.",
+        "note_uz": "Never + have + S + been: affirmative ko‘rinishda, salbiy ma’no."
+      },
+      {
+        "en": "Rarely does the bus arrive on time in this area.",
+        "uz": "Bu hududda avtobus kamdan-kam vaqtida keladi.",
+        "note_uz": "Rarely + does + S + V (oddiy zamon)."
+      },
+      {
+        "en": "Hardly had we reached the station when the train left.",
+        "uz": "Biz stansiyaga yetishimiz bilanoq poyezd jo‘nab ketdi.",
+        "note_uz": "Hardly + had + S + V3 + when."
+      },
+      {
+        "en": "Not only was the food cheap, but the service was also excellent.",
+        "uz": "Ovqat nafaqat arzon, balki xizmat ham a’lo edi.",
+        "note_uz": "Not only + be (was) + S."
+      },
+      {
+        "en": "Under no circumstances should you share your password.",
+        "uz": "Hech qanday holatda parolingizni ulashmang.",
+        "note_uz": "Under no circumstances + should + S + V."
+      },
+      {
+        "en": "Little did she know that the surprise was waiting.",
+        "uz": "Uning sovrin kutayotganini u sezmagan edi.",
+        "note_uz": "Little + did + S + know: idiomatik inversiya."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "Never I have seen such a thing.",
+        "right": "Never have I seen such a thing.",
+        "why_uz": "Ravish boshida kelganda yordamchi fe’l subjectdan oldin keladi."
+      },
+      {
+        "wrong": "Rarely they complain about the noise.",
+        "right": "Rarely do they complain about the noise.",
+        "why_uz": "Asosiy fe’l bo‘lsa, ‘do/does/did’ qo‘shiladi va subject undan keyin keladi."
+      },
+      {
+        "wrong": "No sooner I had arrived than it started raining.",
+        "right": "No sooner had I arrived than it started raining.",
+        "why_uz": "No sooner dan keyin had + S + V3 tartibi bo‘ladi."
+      }
+    ],
+    "compare": {
+      "topic": "Ordinary word order (oddiy tartib)",
+      "explanation_uz": "Oddiy gapda subject birinchi, fe’l keyin keladi. Inversiyada esa ravish boshida bo‘lsa, yordamchi fe’l subject oldiga chiqadi. Ma’no o‘xshash, lekin inversiya ancha rasmiy va ta’kidli.",
+      "examples": [
+        {
+          "en": "I have never seen such a thing.",
+          "uz": "Men bunday narsani hech qachon ko‘rmaganman."
+        },
+        {
+          "en": "Never have I seen such a thing.",
+          "uz": "Bunday narsani hech qachon ko‘rmaganman (rasmiy, ta’kidli)."
+        }
+      ]
+    },
+    "ielts_tip_uz": "IELTS Writing Task 2 da bir yoki ikki inversiya gapni rasmiy va kuchli qiladi: ‘Rarely do governments consider long-term effects.’ Ko‘p ishlatmang – har bir paragrafda bittasi yetarli. Speaking da bu tuzilma sun’iy eshitilishi mumkin.",
+    "discovery": {
+      "context_uz": "Siz ustozingizga darsda yaxshi natija olgan o‘quvchi haqida rasmiy tilda qisqa xabar yozyapsiz.",
+      "examples": [
+        {
+          "en": "She rarely misses a class.",
+          "uz": "U darslarni kamdan-kam qoldiradi."
+        },
+        {
+          "en": "Rarely does she miss a class.",
+          "uz": "Darslarni kamdan-kam qoldiradi (rasmiy shakl)."
+        }
+      ],
+      "question": {
+        "prompt": "Ikkinchi gapda ‘rarely’ dan keyin nima o‘zgardi?",
+        "options": [
+          "Yordamchi fe’l ‘does’ subject oldiga chiqdi",
+          "Subject ‘she’ fe’ldan oldin keldi va o‘zgarmadi",
+          "Fe’l ‘miss’ o‘rniga ‘missed’ bo‘ldi"
+        ],
+        "answer": "Yordamchi fe’l ‘does’ subject oldiga chiqdi",
+        "explanation_uz": "Ravish gap boshida bo‘lgani uchun ‘does’ subject (she) oldiga o‘tdi; asosiy fe’l ‘miss’ shakli o‘zgarmadi."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "Never ___ such a delicious meal in my life.",
+        "options": [
+          "have I had",
+          "I have had",
+          "did I have",
+          "I had had"
+        ],
+        "answer": "have I had",
+        "explanation_uz": "Never + have + S + V3 (had): inversiya.",
+        "hint_uz": "Gap boshida ravish bor: yordamchi fe’l subjectdan oldin keladi."
+      },
+      {
+        "prompt": "Not only ___ the food expensive, but the portions were also small.",
+        "options": [
+          "was",
+          "did",
+          "is",
+          "had"
+        ],
+        "answer": "was",
+        "explanation_uz": "Be fe’li inversiyada o‘zi subject oldiga chiqadi; ‘did’ kerak emas.",
+        "hint_uz": "Gapdagi asosiy fe’l sifat (expensive). Be fe’lmi yoki do fe’lmi?"
+      }
+    ],
+    "production": {
+      "prompt_uz": "Never, rarely yoki hardly bilan inversiyali bitta gap yozing.",
+      "context_uz": "Siz kamdan-kam uchraydigan voqea yoki tajribangiz haqida gapirmoqchisiz.",
+      "starter": "Never"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "___ did the manager realize how serious the problem was.",
+      "options": [
+        "Not until",
+        "Until",
+        "Not",
+        "Only"
+      ],
+      "answer": "Not until",
+      "level": "B2",
+      "explanation_uz": "‘Not until’ bilan inversiya: not until … did the manager realize."
+    },
+    {
+      "prompt": "Rarely ___ such a clear example of teamwork.",
+      "options": [
+        "have we seen",
+        "we have seen",
+        "we seen",
+        "have we saw"
+      ],
+      "answer": "have we seen",
+      "level": "B2",
+      "explanation_uz": "Rarely + have + S + V3: yordamchi fe’l subject oldida."
+    },
+    {
+      "prompt": "No sooner ___ the exam started than the students began to complain.",
+      "options": [
+        "had",
+        "did",
+        "has",
+        "was"
+      ],
+      "answer": "had",
+      "level": "B2",
+      "explanation_uz": "No sooner + had + S + V3 + than."
+    },
+    {
+      "prompt": "___ the rain stopped did we notice the rainbow.",
+      "options": [
+        "Only after",
+        "Because",
+        "Since",
+        "While"
+      ],
+      "answer": "Only after",
+      "level": "B2",
+      "explanation_uz": "Only after + clause, keyin inversiya: did we notice."
+    },
+    {
+      "prompt": "Under no ___ should students use their phones during the test.",
+      "options": [
+        "circumstances",
+        "reason",
+        "time",
+        "chance"
+      ],
+      "answer": "circumstances",
+      "level": "B2",
+      "explanation_uz": "Idiom: under no circumstances (hech qanday holatda)."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri inversiya ishlatgan?",
+      "options": [
+        "Never have I heard such a song.",
+        "Never I have heard such a song."
+      ],
+      "answer": "Never have I heard such a song.",
+      "explanation_uz": "Ravish boshida, undan keyin yordamchi fe’l, keyin subject keladi."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "Seldom does he lose his temper.",
+        "Seldom he does lose his temper."
+      ],
+      "answer": "Seldom does he lose his temper.",
+      "explanation_uz": "Seldom + does + subject + asosiy fe’l. Yordamchi fe’l subjectdan oldin keladi."
+    },
+    {
+      "kind": "gap",
+      "sentence": "Little ___ she know about the plan until it was too late.",
+      "answer": "did",
+      "alternatives": [],
+      "hint": "(do)",
+      "explanation_uz": "Little + did + S + know: ‘did’ yordamchi fe’l."
+    },
+    {
+      "kind": "gap",
+      "sentence": "Only after the meeting ___ did she understand the decision.",
+      "answer": "ended",
+      "alternatives": [],
+      "hint": "(end)",
+      "explanation_uz": "Clause ichida oddiy fe’l keladi; inversiya asosiy gapda ‘did she’."
+    },
+    {
+      "kind": "order",
+      "answer": "Hardly had the children gone to bed when the phone rang.",
+      "distractors": [
+        "did",
+        "were"
+      ],
+      "translation_uz": "Bolalar uxlashga yotishi bilanoq telefon jiringladi.",
+      "explanation_uz": "Hardly + had + S + V3 + when."
+    },
+    {
+      "kind": "order",
+      "answer": "Under no circumstances should you leave the building without permission.",
+      "distractors": [
+        "would",
+        "must"
+      ],
+      "translation_uz": "Hech qanday holatda ruxsatsiz binodan chiqmang.",
+      "explanation_uz": "Under no circumstances + should + subject: inversiya."
+    }
+  ]
+}

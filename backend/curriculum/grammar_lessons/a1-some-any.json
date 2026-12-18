@@ -1,0 +1,296 @@
+{
+  "title": "Some va any: nimadandir miqdor",
+  "material": "Some va any ‘bir nechta’, ‘ba’zi’ ma’nosini beradi. Some odatda darak gapda, any esa inkor va so‘roq gapda ishlatiladi. Sanaladigan ko‘plik otlar bilan ular ko‘plikda, sanalmaydigan otlar bilan miqdor sifatida keladi. O‘zbek tilida ko‘pincha alohida tarjima qilinmaydi.",
+  "examples": [
+    "There are some apples on the table. — Stolda bir nechta olma bor.",
+    "I don’t have any money. — Mening pulim yo‘q.",
+    "Is there any milk in the fridge? — Muzlatgichda sut bormi?"
+  ],
+  "teaching": {
+    "objective_uz": "Ot oldida some yoki any ni to‘g‘ri tanlab, nimadir borligini yoki yo‘qligini aytish.",
+    "formula": "Darak: subject + have / there are + some + noun. Inkor va so‘roq: ... + any + noun",
+    "usage_uz": "Darak gapda some, inkor va so‘roq gapda any ishlatiladi. Farq miqdorda emas, gap turida.",
+    "explanation_uz": "Some va any ikkalasi ham noaniq miqdorni bildiradi, lekin ularning ishlatilishi gap turiga bog‘liq. O‘zbek tilida bu so‘zlar ko‘pincha tarjimada ko‘rinmaydi: ‘I have some apples’ — ‘Menda olma bor’.\n\nSome darak gapda ishlatiladi: There are some eggs in the fridge. Any inkor gapda (not bilan) va so‘roq gapda ishlatiladi: There aren’t any eggs. Are there any eggs?\n\nSanaladigan ot ko‘plikda bo‘lishi kerak: some apples, any books. Sanalmaydigan ot (water, milk, bread) bilan ham some yoki any ishlatiladi, lekin ular ko‘plikka o‘tmaydi: some milk, any water.\n\nIstisno: taklif yoki iltimos so‘ralganda some so‘roq gapda ham keladi: Would you like some tea? Bu A1 darajasida tanish bo‘lishi kifoya.",
+    "forms": [
+      {
+        "label_uz": "Darak gap",
+        "pattern": "Subject + have / there are + some + noun",
+        "example": "We have some bread."
+      },
+      {
+        "label_uz": "Inkor gap",
+        "pattern": "Subject + don’t / aren’t + any + noun",
+        "example": "We don’t have any bread."
+      },
+      {
+        "label_uz": "So‘roq gap",
+        "pattern": "Do / Are / Is + subject + any + noun?",
+        "example": "Do we have any bread?"
+      }
+    ],
+    "usage_cases_uz": [
+      "Uyda, do‘konda yoki stolda nimadir borligini aytganda: ‘There is some milk in the fridge.’",
+      "Nimadir yo‘qligini aytganda: ‘There aren’t any chairs.’",
+      "Biror narsa bormi yoki yo‘qmi deb so‘raganda: ‘Is there any sugar?’",
+      "Taklif qilganda: ‘Would you like some tea?’"
+    ],
+    "signal_words": [
+      "some",
+      "any",
+      "not any"
+    ],
+    "examples": [
+      {
+        "en": "There are some apples on the table.",
+        "uz": "Stolda bir nechta olma bor.",
+        "note_uz": "Darak gap, ko‘plik sanaladigan ot bilan some."
+      },
+      {
+        "en": "I don’t have any money.",
+        "uz": "Mening pulim yo‘q.",
+        "note_uz": "Inkor gap: don’t bilan any."
+      },
+      {
+        "en": "Is there any milk in the fridge?",
+        "uz": "Muzlatgichda sut bormi?",
+        "note_uz": "So‘roq gap, sanalmaydigan ot bilan any."
+      },
+      {
+        "en": "We have some bread at home.",
+        "uz": "Uyimizda non bor.",
+        "note_uz": "Darak gap, bread sanalmaydigan ot bo‘lgani uchun ko‘plikka o‘tmaydi."
+      },
+      {
+        "en": "Are there any students in the room?",
+        "uz": "Xonada talabalar bormi?",
+        "note_uz": "So‘roq gap, ko‘plik ot bilan any."
+      },
+      {
+        "en": "Would you like some tea?",
+        "uz": "Choy ichasizmi?",
+        "note_uz": "Taklif qilinganda so‘roq gapda ham some ishlatiladi."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I have any cars.",
+        "right": "I have some cars.",
+        "why_uz": "Darak gapda any emas, some ishlatiladi."
+      },
+      {
+        "wrong": "There aren’t some chairs.",
+        "right": "There aren’t any chairs.",
+        "why_uz": "Inkor gapda any ishlatiladi."
+      },
+      {
+        "wrong": "There is some books.",
+        "right": "There are some books.",
+        "why_uz": "Ko‘plik ot bilan be fe‘li are bo‘ladi."
+      },
+      {
+        "wrong": "Is there some sugar?",
+        "right": "Is there any sugar?",
+        "why_uz": "So‘roq gapda odatda any ishlatiladi."
+      }
+    ],
+    "compare": {
+      "topic": "A / an",
+      "explanation_uz": "A yoki an bitta sanaladigan ot oldida keladi, some va any esa bir nechta yoki noaniq miqdor uchun. Bitta narsa bo‘lsa a, bir nechta bo‘lsa some ishlatiladi.",
+      "examples": [
+        {
+          "en": "I have a pen.",
+          "uz": "Menda bitta qalam bor."
+        },
+        {
+          "en": "I have some pens.",
+          "uz": "Menda bir nechta qalam bor."
+        }
+      ]
+    },
+    "ielts_tip_uz": "",
+    "discovery": {
+      "context_uz": "Sinfdoshingiz Dilnoza yangi uyiga ko‘chib o‘tdi va xonadagi narsalar haqida yozmoqda. Ikki gapni o‘qing va farqni toping.",
+      "examples": [
+        {
+          "en": "There are some cups on the shelf.",
+          "uz": "Javonda bir nechta piyola bor."
+        },
+        {
+          "en": "There aren’t any cups in the kitchen.",
+          "uz": "Oshxonada hech qanday piyola yo‘q."
+        }
+      ],
+      "question": {
+        "prompt": "Ikkinchi gapda nega any ishlatilgan?",
+        "options": [
+          "Gap inkor bo‘lgani uchun",
+          "Gap savol bo‘lgani uchun",
+          "Ot birlik bo‘lgani uchun"
+        ],
+        "answer": "Gap inkor bo‘lgani uchun",
+        "explanation_uz": "‘There aren’t’ inkor gap. Inkor gapda any keladi; ot ikkala gapda ham ko‘plik."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "There is ___ milk in the fridge.",
+        "options": [
+          "some",
+          "any",
+          "a",
+          "an"
+        ],
+        "answer": "some",
+        "explanation_uz": "Gap darak va milk sanalmaydigan ot. Darak gapda some ishlatiladi.",
+        "hint_uz": "Gap darakmi, inkormi yoki savolmi? Shu gap turi qaysi so‘zni talab qiladi?"
+      },
+      {
+        "prompt": "I don’t have ___ time today.",
+        "options": [
+          "some",
+          "any",
+          "a",
+          "many"
+        ],
+        "answer": "any",
+        "explanation_uz": "Gap don’t bilan inkor. Inkor gapda some emas, any ishlatiladi.",
+        "hint_uz": "Gapda ‘don’t’ bor. Inkor gapda qaysi so‘z keladi?"
+      }
+    ],
+    "production": {
+      "prompt_uz": "Uyingizdagi narsalar haqida bitta darak va bitta inkor gap yozing.",
+      "context_uz": "Siz uyingizdagi stol yoki sumka haqida do‘stingizga xabar yozyapsiz.",
+      "starter": "There are some"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "There are ___ eggs in the basket.",
+      "options": [
+        "some",
+        "any",
+        "a",
+        "much"
+      ],
+      "answer": "some",
+      "level": "A1",
+      "explanation_uz": "Darak gap, ko‘plik ot eggs: some."
+    },
+    {
+      "prompt": "We don’t have ___ bread left.",
+      "options": [
+        "some",
+        "any",
+        "a",
+        "many"
+      ],
+      "answer": "any",
+      "level": "A1",
+      "explanation_uz": "Inkor gap (don’t): any ishlatiladi."
+    },
+    {
+      "prompt": "___ there any juice in the glass?",
+      "options": [
+        "Is",
+        "Are",
+        "Do",
+        "Does"
+      ],
+      "answer": "Is",
+      "level": "A1",
+      "explanation_uz": "Juice sanalmaydigan ot, shuning uchun is va any."
+    },
+    {
+      "prompt": "I need ___ paper for my homework.",
+      "options": [
+        "some",
+        "any",
+        "a",
+        "many"
+      ],
+      "answer": "some",
+      "level": "A1",
+      "explanation_uz": "Darak gap, paper sanalmaydigan ot: some."
+    },
+    {
+      "prompt": "Do you have ___ oranges at home?",
+      "options": [
+        "any",
+        "some",
+        "a",
+        "one"
+      ],
+      "answer": "any",
+      "level": "A1",
+      "explanation_uz": "So‘roq gap (do you have): any."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "To‘g‘ri gapni tanlang: uyda sut bor.",
+      "options": [
+        "There is some milk at home.",
+        "There is any milk at home."
+      ],
+      "answer": "There is some milk at home.",
+      "explanation_uz": "Darak gapda some ishlatiladi."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri inkor shaklda?",
+      "options": [
+        "We don’t have any apples.",
+        "We don’t have some apples."
+      ],
+      "answer": "We don’t have any apples.",
+      "explanation_uz": "Inkor gapda any."
+    },
+    {
+      "kind": "gap",
+      "sentence": "I have ___ friends in Tashkent.",
+      "answer": "some",
+      "hint": "Darak gap, ko‘plik ot.",
+      "explanation_uz": "Darak gapda ko‘plik ot bilan some."
+    },
+    {
+      "kind": "gap",
+      "sentence": "Is there ___ water in the bottle?",
+      "answer": "any",
+      "hint": "So‘roq gap.",
+      "explanation_uz": "So‘roq gapda any."
+    },
+    {
+      "kind": "order",
+      "answer": "There are some books on my desk.",
+      "distractors": [
+        "is"
+      ],
+      "explanation_uz": "Ko‘plik ot books bilan are va some.",
+      "translation_uz": "Stolimda bir nechta kitob bor."
+    },
+    {
+      "kind": "order",
+      "answer": "Do you have any questions?",
+      "distractors": [
+        "some"
+      ],
+      "explanation_uz": "So‘roq gap: do + you + have + any + questions.",
+      "translation_uz": "Sizda savollar bormi?"
+    },
+    {
+      "kind": "spot",
+      "sentence": "There is some cats in the garden.",
+      "wrong": "is",
+      "correction": "are",
+      "explanation_uz": "Cats ko‘plik, shuning uchun are."
+    },
+    {
+      "kind": "translate",
+      "source_uz": "Muzlatgichda bir nechta olma bor.",
+      "answer": "There are some apples in the fridge.",
+      "alternatives": [],
+      "explanation_uz": "Darak gap, ko‘plik ot bilan some va are."
+    }
+  ]
+}

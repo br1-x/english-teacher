@@ -1,0 +1,291 @@
+{
+  "title": "Present Simple: darak gap",
+  "material": "Present Simple odatiy, takrorlanadigan ishlar, odatlar va umumiy haqiqatlarni aytish uchun ishlatiladi. Darak gapda fe’l asosiy shaklda turadi, faqat he, she va it bilan fe’lga -s yoki -es qo‘shiladi. Bu shakl har kungi ishlar haqida gapirishda eng ko‘p ishlatiladi.",
+  "examples": [
+    "I get up early every day. — Men har kuni erta turaman.",
+    "She drinks coffee in the morning. — U ertalab kofe ichadi.",
+    "Tom studies English on Mondays. — Tom dushanba kunlari ingliz tilini o‘rganadi."
+  ],
+  "teaching": {
+    "objective_uz": "Har kuni qiladigan ishlar va odatlarni darak gapda aytish",
+    "formula": "I / you / we / they + verb;  he / she / it + verb + -s (-es)",
+    "usage_uz": "Present Simple har kuni takrorlanadigan ishlar, odatlar va doimiy holatlarni aytish uchun ishlatiladi. Fe’lning shakli ega bilan moslashadi.",
+    "explanation_uz": "Present Simple hozir bo‘layotgan ishdan ko‘ra odatiy va muntazam ishlarni bildiradi: I drink tea every morning — Men har kuni ertalab choy ichaman. O‘zbek tilida ham ‘ichaman’ deb odatni aytish mumkin, ingliz tilida esa bu shakl asosiy hozirgi zamon sifatida ishlatiladi.\n\nEga I, you, we yoki they bo‘lsa, fe’l o‘zgarmaydi: They play football. Ega he, she yoki it bo‘lsa, fe’lga -s qo‘shiladi: She plays football. Agar fe’l s, sh, ch, x yoki o bilan tugasa, -es qo‘shiladi: he watches, she goes.\n\nFe’l undosh + y bilan tugasa, y i ga o‘zgaradi va -es qo‘shiladi: he studies (study). Lekin unli + y bo‘lsa, faqat -s qo‘shiladi: he plays (play).\n\nO‘zbek tilidan farqi: ingliz tilida ega va fe’l orasidagi moslik majburiy. A1 darajasida avval -s qo‘shishni yodlash muhim, chunki bu eng ko‘p uchraydigan xatolardan biri.",
+    "forms": [
+      {
+        "label_uz": "Darak gap (I / you / we / they)",
+        "pattern": "Subject + verb",
+        "example": "We live in Tashkent."
+      },
+      {
+        "label_uz": "Darak gap (he / she / it)",
+        "pattern": "Subject + verb + -s / -es",
+        "example": "She works at a school."
+      },
+      {
+        "label_uz": "Undosh + y bilan tugagan fe’l",
+        "pattern": "Subject + verb (y → ies)",
+        "example": "My father studies English at night."
+      }
+    ],
+    "usage_cases_uz": [
+      "Har kungi ishlar: I wake up at seven.",
+      "Odatlar va sevimli narsalar: They like music.",
+      "Umumiy haqiqatlar: Water boils at 100 degrees."
+    ],
+    "signal_words": [
+      "every day",
+      "usually",
+      "on Sundays"
+    ],
+    "examples": [
+      {
+        "en": "I get up early every day.",
+        "uz": "Men har kuni erta turaman.",
+        "note_uz": "I bilan fe’l asosiy shaklda."
+      },
+      {
+        "en": "She drinks coffee in the morning.",
+        "uz": "U ertalab kofe ichadi.",
+        "note_uz": "She bilan fe’lga -s qo‘shiladi."
+      },
+      {
+        "en": "They go to school by bus.",
+        "uz": "Ular maktabga avtobusda borishadi.",
+        "note_uz": "They bilan go o‘zgarmaydi."
+      },
+      {
+        "en": "My brother watches TV after dinner.",
+        "uz": "Akam kechki ovqatdan keyin televizor ko‘radi.",
+        "note_uz": "Watch ch bilan tugaydi, shuning uchun -es."
+      },
+      {
+        "en": "Tom studies English on Mondays.",
+        "uz": "Tom dushanba kunlari ingliz tilini o‘rganadi.",
+        "note_uz": "Study → studies: undosh + y, y i ga aylanadi."
+      },
+      {
+        "en": "We play chess on Sundays.",
+        "uz": "Yakshanba kunlari shaxmat o‘ynaymiz.",
+        "note_uz": "We bilan play, faqat -s yo‘q."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "She go to work every day.",
+        "right": "She goes to work every day.",
+        "why_uz": "She uchinchi shaxs birlik, shuning uchun fe’lga -es qo‘shiladi."
+      },
+      {
+        "wrong": "He watchs TV at night.",
+        "right": "He watches TV at night.",
+        "why_uz": "Ch bilan tugagan fe’lga -es qo‘shiladi."
+      },
+      {
+        "wrong": "My sister studys English.",
+        "right": "My sister studies English.",
+        "why_uz": "Undosh + y bo‘lsa, y ies ga o‘zgaradi."
+      },
+      {
+        "wrong": "They plays football.",
+        "right": "They play football.",
+        "why_uz": "They bilan fe’lga -s qo‘shilmaydi."
+      }
+    ],
+    "compare": {
+      "topic": "Present Continuous (hozir bo‘layotgan ish)",
+      "explanation_uz": "Present Simple odat va muntazam ishlarni, Present Continuous esa hozir, shu lahzada bo‘layotgan ishni bildiradi. Birinchi gap odat, ikkinchi gap hozirgi holat haqida.",
+      "examples": [
+        {
+          "en": "I drink tea every morning.",
+          "uz": "Men har kuni ertalab choy ichaman."
+        },
+        {
+          "en": "I am drinking tea now.",
+          "uz": "Men hozir choy ichyapman."
+        }
+      ]
+    },
+    "ielts_tip_uz": "",
+    "discovery": {
+      "context_uz": "Malika do‘sti haqida gapirmoqda. U do‘stining odatlari va o‘zining odatlarini tasvirlamoqchi.",
+      "examples": [
+        {
+          "en": "Nargiza works at a bank.",
+          "uz": "Nargiza bankda ishlaydi."
+        },
+        {
+          "en": "We work at a bank too.",
+          "uz": "Biz ham bankda ishlaymiz."
+        }
+      ],
+      "question": {
+        "prompt": "Gaplarda fe’l qachon -s bilan ishlatilgan?",
+        "options": [
+          "ega he / she / it bo‘lganda",
+          "ega ko‘plik bo‘lganda",
+          "har doim"
+        ],
+        "answer": "ega he / she / it bo‘lganda",
+        "explanation_uz": "Nargiza she kabi bitta odam bo‘lgani uchun works. We bilan fe’l -s olmagan."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "She ___ English every evening.",
+        "options": [
+          "study",
+          "studies",
+          "studys",
+          "studying"
+        ],
+        "answer": "studies",
+        "explanation_uz": "She uchinchi shaxs birlik. Study undosh + y bilan tugaydi, y i ga o‘zgaradi va -es qo‘shiladi.",
+        "hint_uz": "Ega she bo‘lsa, fe’lning oxiriga nima qo‘shiladi? Fe’l y bilan tugayapti."
+      },
+      {
+        "prompt": "Ali and I ___ to the gym on Fridays.",
+        "options": [
+          "goes",
+          "go",
+          "going",
+          "gos"
+        ],
+        "answer": "go",
+        "explanation_uz": "Ali and I ikki kishi, ya’ni we kabi ko‘plik ega. Bunda fe’l -s olmaydi.",
+        "hint_uz": "Ega bitta kishimi yoki bir nechtami? Bu gapda ega ikki kishi."
+      }
+    ],
+    "production": {
+      "prompt_uz": "Har kuni qiladigan bitta ishingiz haqida Present Simple bilan darak gap yozing.",
+      "context_uz": "Maktab, ish yoki uyingizdagi kundalik ishlaringizdan birini tanlang.",
+      "starter": "I usually"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "My mother ___ breakfast at seven.",
+      "options": [
+        "eat",
+        "eats",
+        "eating",
+        "eatting"
+      ],
+      "answer": "eats",
+      "level": "A1",
+      "explanation_uz": "My mother uchinchi shaxs birlik, shuning uchun eat → eats."
+    },
+    {
+      "prompt": "We ___ to the park on Sundays.",
+      "options": [
+        "go",
+        "goes",
+        "going",
+        "gos"
+      ],
+      "answer": "go",
+      "level": "A1",
+      "explanation_uz": "We bilan fe’l asosiy shaklda qoladi."
+    },
+    {
+      "prompt": "The bus ___ at eight every morning.",
+      "options": [
+        "leave",
+        "leaves",
+        "leaving",
+        "leaved"
+      ],
+      "answer": "leaves",
+      "level": "A1",
+      "explanation_uz": "The bus bitta narsa, ya’ni it kabi, shuning uchun leaves."
+    },
+    {
+      "prompt": "Dilnoza ___ her teeth twice a day.",
+      "options": [
+        "brush",
+        "brushes",
+        "brushing",
+        "brushs"
+      ],
+      "answer": "brushes",
+      "level": "A1",
+      "explanation_uz": "Brush sh bilan tugaydi, shuning uchun -es qo‘shiladi."
+    },
+    {
+      "prompt": "Ulugbek and Sardor ___ football on Saturdays.",
+      "options": [
+        "play",
+        "plays",
+        "playing",
+        "playes"
+      ],
+      "answer": "play",
+      "level": "A1",
+      "explanation_uz": "Ikki kishi, ya’ni they kabi ega bo‘lgani uchun fe’l -s olmaydi."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "To‘g‘ri gapni tanlang.",
+      "options": [
+        "He work every day.",
+        "He works every day.",
+        "He working every day."
+      ],
+      "answer": "He works every day.",
+      "explanation_uz": "He uchinchi shaxs birlik, shuning uchun works."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "They watches TV.",
+        "They watch TV."
+      ],
+      "answer": "They watch TV.",
+      "explanation_uz": "They bilan fe’lga -s qo‘shilmaydi."
+    },
+    {
+      "kind": "gap",
+      "sentence": "My friend ___ to school by bike.",
+      "answer": "goes",
+      "hint": "(he yoki she)",
+      "explanation_uz": "My friend bitta odam, ya’ni she yoki he kabi. Go uchun -es qo‘shiladi."
+    },
+    {
+      "kind": "gap",
+      "sentence": "I ___ coffee in the morning.",
+      "answer": "drink",
+      "hint": "(I)",
+      "explanation_uz": "I bilan fe’l asosiy shaklda qoladi."
+    },
+    {
+      "kind": "order",
+      "answer": "Mira reads books before bed.",
+      "distractors": [
+        "read",
+        "at"
+      ],
+      "translation_uz": "Mira yotishdan oldin kitob o‘qiydi.",
+      "explanation_uz": "Mira she kabi, shuning uchun reads."
+    },
+    {
+      "kind": "order",
+      "answer": "We eat dinner together every night.",
+      "distractors": [
+        "eats",
+        "always"
+      ],
+      "translation_uz": "Biz har kecha birga kechki ovqat yeymiz.",
+      "explanation_uz": "We bilan fe’l asosiy shaklda, -s yo‘q."
+    },
+    {
+      "kind": "spot",
+      "sentence": "She like music very much.",
+      "wrong": "like",
+      "correction": "likes",
+      "explanation_uz": "She bilan fe’lga -s qo‘shiladi."
+    }
+  ]
+}

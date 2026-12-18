@@ -1,0 +1,295 @@
+{
+  "title": "There is / there are",
+  "material": "There is va there are joyda biror narsa yoki odam borligini aytadi. Bitta narsa yoki sanab bo‘lmaydigan narsa bilan there is, ko‘plik bilan there are ishlatiladi. Bu konstruksiya have dan farq qiladi: u egalik emas, joy haqida gapiradi.",
+  "examples": [
+    "There is a park near my house. — Uyimning yonida park bor.",
+    "There are five chairs in the room. — Xonada beshta stul bor.",
+    "Is there a bank here? — Bu yerda bank bormi?"
+  ],
+  "teaching": {
+    "objective_uz": "Xonada, shaharda yoki boshqa joyda nima borligini aytish va so‘rash",
+    "formula": "There is + singular noun / There are + plural noun",
+    "usage_uz": "There is va there are biror joyda narsa yoki odam mavjudligini aytish uchun ishlatiladi. Gapda joy yoki vaqt ko‘rsatilishi mumkin.",
+    "explanation_uz": "There is va there are o‘zbek tilidagi ‘... bor’ degan gapga to‘g‘ri keladi: There is a park near my house — Uyimning yonida park bor. Gap there bilan boshlanadi, lekin haqiqiy ega (a park) fe’ldan keyin turadi.\n\nFe’l ega birlikmi yoki ko‘pligiga qarab tanlanadi: bitta narsa bo‘lsa is, ko‘p narsa bo‘lsa are. Ega gapning oxirida bo‘lgani uchun fe’lni aynan shu egaga moslash kerak.\n\nInkorda is yoki are dan keyin not qo‘yiladi: There isn't a bank here. Savolda is yoki are gap boshiga chiqadi: Is there a bank here? Are there any chairs?\n\nO‘zbek tilidan farqi: o‘zbek tilida ‘bor’ so‘zi gap oxirida turadi, ingliz tilida esa there gap boshida keladi. Savol va inkorda ko‘pincha any ishlatiladi: There aren't any apples.",
+    "forms": [
+      {
+        "label_uz": "Darak gap (bitta narsa)",
+        "pattern": "There is + singular noun",
+        "example": "There is a cat under the table."
+      },
+      {
+        "label_uz": "Darak gap (ko‘p narsa)",
+        "pattern": "There are + plural noun",
+        "example": "There are three books on the desk."
+      },
+      {
+        "label_uz": "Inkor gap",
+        "pattern": "There is / are + not + noun",
+        "example": "There aren't any apples in the fridge."
+      },
+      {
+        "label_uz": "So‘roq gap",
+        "pattern": "Is / Are + there + noun?",
+        "example": "Are there any students in the room?"
+      }
+    ],
+    "usage_cases_uz": [
+      "Xona yoki uy haqida: There is a sofa in the living room.",
+      "Shahar yoki ko‘cha haqida: There are many shops on this street.",
+      "Biror narsa yo‘qligini aytish: There isn't any milk in the fridge."
+    ],
+    "signal_words": [
+      "in the room",
+      "on the street"
+    ],
+    "examples": [
+      {
+        "en": "There is a book on the table.",
+        "uz": "Stolda bitta kitob bor.",
+        "note_uz": "Bitta narsa bo‘lgani uchun is."
+      },
+      {
+        "en": "There are five chairs in the room.",
+        "uz": "Xonada beshta stul bor.",
+        "note_uz": "Ko‘plik ot bilan are ishlatiladi."
+      },
+      {
+        "en": "There isn't any water in the bottle.",
+        "uz": "Shishada suv yo‘q.",
+        "note_uz": "Inkorda isn't; sanab bo‘lmaydigan narsa bilan any."
+      },
+      {
+        "en": "There aren't any students today.",
+        "uz": "Bugun talabalar yo‘q.",
+        "note_uz": "Ko‘plik inkor gap, shuning uchun aren't."
+      },
+      {
+        "en": "Is there a bank near here?",
+        "uz": "Bu yaqinda bank bormi?",
+        "note_uz": "Savolda is gap boshiga chiqadi."
+      },
+      {
+        "en": "Are there any apples in the basket?",
+        "uz": "Savatda olma bormi?",
+        "note_uz": "Ko‘plik savol, shuning uchun are va any."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "There is two apples.",
+        "right": "There are two apples.",
+        "why_uz": "Ko‘plik ot bilan are ishlatiladi."
+      },
+      {
+        "wrong": "There are a bag on the bed.",
+        "right": "There is a bag on the bed.",
+        "why_uz": "Bitta narsa bo‘lsa is ishlatiladi."
+      },
+      {
+        "wrong": "There not is a bank.",
+        "right": "There isn't a bank here.",
+        "why_uz": "Inkor not is yoki are dan keyin keladi, ya’ni isn't yoki aren't."
+      },
+      {
+        "wrong": "Is there some chairs?",
+        "right": "Are there any chairs?",
+        "why_uz": "Ko‘plik savolda are va odatda any ishlatiladi."
+      }
+    ],
+    "compare": {
+      "topic": "Have (egalik)",
+      "explanation_uz": "Have kimdir nimaga ega ekanini aytadi. There is / there are esa joyda nima borligini bildiradi. Birinchi gapda egalik, ikkinchi gapda joy haqida gap boradi.",
+      "examples": [
+        {
+          "en": "I have a car.",
+          "uz": "Menda mashina bor."
+        },
+        {
+          "en": "There is a car in the yard.",
+          "uz": "Hovlida mashina bor."
+        }
+      ]
+    },
+    "ielts_tip_uz": "",
+    "discovery": {
+      "context_uz": "Ikki do‘st kichik kafe haqida gapirmoqda. Ular kafeda nima borligini ayta boshlashadi.",
+      "examples": [
+        {
+          "en": "There is a window near the door.",
+          "uz": "Eshik yonida deraza bor."
+        },
+        {
+          "en": "There are three tables by the window.",
+          "uz": "Deraza yonida uchta stol bor."
+        }
+      ],
+      "question": {
+        "prompt": "Ikkala gapda fe’l qanday tanlangan?",
+        "options": [
+          "is bitta narsa, are ko‘p narsa uchun",
+          "is har doim ishlatiladi",
+          "are faqat savolda ishlatiladi"
+        ],
+        "answer": "is bitta narsa, are ko‘p narsa uchun",
+        "explanation_uz": "Birinchi gapda bitta deraza bor, shuning uchun is. Ikkinchi gapda uchta stol bor, shuning uchun are."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "There ___ a cat in the garden.",
+        "options": [
+          "is",
+          "are",
+          "have",
+          "has"
+        ],
+        "answer": "is",
+        "explanation_uz": "A cat bitta hayvon, shuning uchun there is ishlatiladi.",
+        "hint_uz": "Nechta narsa borligini sanang."
+      },
+      {
+        "prompt": "There ___ any eggs in the fridge.",
+        "options": [
+          "isn't",
+          "aren't",
+          "not",
+          "doesn't"
+        ],
+        "answer": "aren't",
+        "explanation_uz": "Eggs ko‘plik. Inkor bo‘lgani uchun aren't to‘g‘ri, isn't esa bitta narsa uchun.",
+        "hint_uz": "Gapdagi ot birlikmi yoki ko‘plikmi, va bu inkor gap ekanini eslang."
+      }
+    ],
+    "production": {
+      "prompt_uz": "Joy tasvirlash uchun there is yoki there are bilan bitta gap yozing.",
+      "context_uz": "Sinfingiz yoki uyingizdagi biror joyni tasvirlang.",
+      "starter": "There is"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "There ___ a big tree in our yard.",
+      "options": [
+        "is",
+        "are",
+        "has",
+        "have"
+      ],
+      "answer": "is",
+      "level": "A1",
+      "explanation_uz": "A big tree bitta narsa, shuning uchun is."
+    },
+    {
+      "prompt": "There ___ two windows in my room.",
+      "options": [
+        "is",
+        "are",
+        "have",
+        "isn't"
+      ],
+      "answer": "are",
+      "level": "A1",
+      "explanation_uz": "Two windows ko‘plik, shuning uchun are."
+    },
+    {
+      "prompt": "___ there a post office near the station?",
+      "options": [
+        "Is",
+        "Are",
+        "Does",
+        "Has"
+      ],
+      "answer": "Is",
+      "level": "A1",
+      "explanation_uz": "A post office bitta, shuning uchun savolda is."
+    },
+    {
+      "prompt": "There ___ any milk in the bottle.",
+      "options": [
+        "isn't",
+        "aren't",
+        "don't",
+        "hasn't"
+      ],
+      "answer": "isn't",
+      "level": "A1",
+      "explanation_uz": "Milk sanab bo‘lmaydigan narsa, shuning uchun isn't."
+    },
+    {
+      "prompt": "There ___ many apples in the basket.",
+      "options": [
+        "are",
+        "is",
+        "have",
+        "has"
+      ],
+      "answer": "are",
+      "level": "A1",
+      "explanation_uz": "Many apples ko‘plik, shuning uchun are."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "To‘g‘ri gapni tanlang.",
+      "options": [
+        "There is three pens on the desk.",
+        "There are three pens on the desk.",
+        "There have three pens on the desk."
+      ],
+      "answer": "There are three pens on the desk.",
+      "explanation_uz": "Three pens ko‘plik, shuning uchun are."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi savol to‘g‘ri tuzilgan?",
+      "options": [
+        "Is there a shop near here?",
+        "Are there a shop near here?"
+      ],
+      "answer": "Is there a shop near here?",
+      "explanation_uz": "A shop bitta, savolda is gap boshiga chiqadi."
+    },
+    {
+      "kind": "gap",
+      "sentence": "There ___ a clock on the wall.",
+      "answer": "is",
+      "hint": "(bitta narsa)",
+      "explanation_uz": "A clock bitta, shuning uchun is."
+    },
+    {
+      "kind": "gap",
+      "sentence": "There ___ four students in the class.",
+      "answer": "are",
+      "hint": "(ko‘plik)",
+      "explanation_uz": "Four students ko‘plik, shuning uchun are."
+    },
+    {
+      "kind": "order",
+      "answer": "There are some cups on the table.",
+      "distractors": [
+        "is",
+        "has"
+      ],
+      "translation_uz": "Stolda bir nechta piyola bor.",
+      "explanation_uz": "Ko‘plik narsa bilan there are ishlatiladi."
+    },
+    {
+      "kind": "order",
+      "answer": "Is there any sugar in the kitchen?",
+      "distractors": [
+        "are",
+        "have"
+      ],
+      "translation_uz": "Oshxonada shakar bormi?",
+      "explanation_uz": "Savol is bilan boshlanadi, any sanab bo‘lmaydigan narsa bilan keladi."
+    },
+    {
+      "kind": "spot",
+      "sentence": "There is two chairs in the room.",
+      "wrong": "is",
+      "correction": "are",
+      "explanation_uz": "Two chairs ko‘plik, shuning uchun are."
+    }
+  ]
+}

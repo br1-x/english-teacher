@@ -1,0 +1,289 @@
+{
+  "title": "This, that, these, those",
+  "material": "Ko‘rsatish olmoshlari (demonstratives) narsa yoki odamning qayerda ekanini bildiradi. This (bu) va these (bular) yaqin narsa uchun; that (u, anavi) va those (anavilar) uzoqroq narsa uchun. This va that birlik ot bilan, these va those ko‘plik ot bilan keladi.",
+  "examples": [
+    "This is my pen. — Bu mening ruchkam.",
+    "Those houses are very old. — Anavi uylar juda eski.",
+    "These shoes are new. — Bu poyabzallar yangi."
+  ],
+  "teaching": {
+    "objective_uz": "Narsa yaqinda yoki uzoqda ekanini va birlik yoki ko‘plik ekanini ko‘rsatish.",
+    "formula": "This / That + singular noun; These / Those + plural noun",
+    "usage_uz": "Narsani ko‘rsatib gapirganda yoki masofa haqida gapirganda ishlatiladi. Yaqin va uzoq hamda birlik va ko‘plik farqlanadi.",
+    "explanation_uz": "Ko‘rsatish olmoshlari: this (bu) — birlik, yaqin; that (u, anavi) — birlik, uzoq; these (bular) — ko‘plik, yaqin; those (anavilar) — ko‘plik, uzoq. Ikki farq bor: masofa (yaqin yoki uzoq) va son (birlik yoki ko‘plik).\n\nThis yoki that dan keyin ot birlikda bo‘ladi: this book, that car. These va those dan keyin ot ko‘plikda: these books, those cars. O‘zbek tilida ‘bu’ va ‘u’ ko‘plik bilan ham ishlatiladi, shuning uchun ingliz tilida son farqiga e’tibor bering.\n\nUlar ikki xil ishlatiladi: ot oldida (This pen is blue) va ot o‘rnida (This is my pen). This is va That is tanishtirish uchun ko‘p ishlatiladi: ‘This is my mother.’\n\nXato: ‘this books’ yoki ‘these book’ noto‘g‘ri. Ko‘plik uchun these yoki those tanlanadi, this emas.",
+    "forms": [
+      {
+        "label_uz": "Yaqin, birlik",
+        "pattern": "This + singular noun / This is ...",
+        "example": "This is my bag."
+      },
+      {
+        "label_uz": "Uzoq, birlik",
+        "pattern": "That + singular noun",
+        "example": "That car is fast."
+      },
+      {
+        "label_uz": "Ko‘plik (yaqin yoki uzoq)",
+        "pattern": "These / Those + plural noun",
+        "example": "Those are my friends."
+      }
+    ],
+    "usage_cases_uz": [
+      "Yaqindagi narsa: “This is my phone.” — bu mening telefonim.",
+      "Uzoqdagi narsa: “That building is a school.” — u bino maktab ekan.",
+      "Ko‘plik: “These shoes are new.” / “Those children are happy.” — bu poyabzallar yangi, u bolalar esa xursand."
+    ],
+    "signal_words": [
+      "here (yaqin)",
+      "there (uzoq)"
+    ],
+    "examples": [
+      {
+        "en": "This is my brother.",
+        "uz": "Bu mening akam.",
+        "note_uz": "Yaqin, birlik, tanishtirish."
+      },
+      {
+        "en": "These apples are sweet.",
+        "uz": "Bu olmalar shirin.",
+        "note_uz": "Yaqin, ko‘plik."
+      },
+      {
+        "en": "That house is very big.",
+        "uz": "Anavi uy juda katta.",
+        "note_uz": "Uzoq, birlik."
+      },
+      {
+        "en": "Those children are playing over there.",
+        "uz": "Anavi bolalar u yerda o‘ynashyapti.",
+        "note_uz": "Uzoq, ko‘plik."
+      },
+      {
+        "en": "Is this your bag?",
+        "uz": "Bu sizning sumkangizmi?",
+        "note_uz": "So‘roqda this."
+      },
+      {
+        "en": "These are not my keys.",
+        "uz": "Bular mening kalitlarim emas.",
+        "note_uz": "Inkor, ko‘plik."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "This books are new.",
+        "right": "These books are new.",
+        "why_uz": "Ko‘plik ot bilan these ishlatiladi."
+      },
+      {
+        "wrong": "These is my pen.",
+        "right": "This is my pen.",
+        "why_uz": "Birlik: this."
+      },
+      {
+        "wrong": "Those car is red.",
+        "right": "That car is red.",
+        "why_uz": "Birlik ot bilan that."
+      },
+      {
+        "wrong": "That are my shoes.",
+        "right": "Those are my shoes.",
+        "why_uz": "Uzoq ko‘plik: those."
+      }
+    ],
+    "compare": {
+      "topic": "This va it",
+      "explanation_uz": "This narsani ko‘rsatish va tanishtirish uchun ishlatiladi. It esa oldin aytilgan narsa yoki hayvon haqida gapirish uchun ega olmosh.",
+      "examples": [
+        {
+          "en": "This is my bag.",
+          "uz": "Bu mening sumkam."
+        },
+        {
+          "en": "I have a bag. It is black.",
+          "uz": "Menda sumka bor. U qora."
+        }
+      ]
+    },
+    "ielts_tip_uz": "",
+    "discovery": {
+      "context_uz": "Akmal do‘konga kirdi va ko‘ylaklarga qaradi. Ikki gapni o‘qing va ko‘rsatish so‘zlarini solishtiring.",
+      "examples": [
+        {
+          "en": "This shirt is nice.",
+          "uz": "Bu ko‘ylak chiroyli."
+        },
+        {
+          "en": "Those shirts are cheap.",
+          "uz": "Anavi ko‘ylaklar arzon."
+        }
+      ],
+      "question": {
+        "prompt": "Ikkinchi gapda ‘those’ va ‘this’ nimada farq qiladi?",
+        "options": [
+          "Masofa va son: ‘those’ uzoqroq va ko‘plik",
+          "Ikkalasi ham yaqin va birlik, farq yo‘q",
+          "Faqat kiyim turi farq qiladi"
+        ],
+        "answer": "Masofa va son: ‘those’ uzoqroq va ko‘plik",
+        "explanation_uz": "‘This’ yaqin va birlik, ‘those’ uzoq va ko‘plik ko‘rsatadi."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "___ is my new phone in my hand.",
+        "options": [
+          "This",
+          "These",
+          "Those",
+          "That"
+        ],
+        "answer": "This",
+        "explanation_uz": "Telefon qo‘lingizda — yaqin va bitta narsa: This.",
+        "hint_uz": "Narsa yaqinda va bitta. Masofa va son qanday?"
+      },
+      {
+        "prompt": "Look at ___ birds in the sky!",
+        "options": [
+          "that",
+          "those",
+          "this",
+          "these"
+        ],
+        "answer": "those",
+        "explanation_uz": "Osmondagi qushlar uzoq va ko‘plik: those.",
+        "hint_uz": "Qushlar ko‘plik va uzoqda. Qaysi so‘z ikkisiga ham mos keladi?"
+      }
+    ],
+    "production": {
+      "prompt_uz": "Ingliz tilida ikki gap yozing: biri yaqindagi narsa (this/these), ikkinchisi uzoqdagi narsa (that/those) haqida.",
+      "context_uz": "Siz sayohatda rasm olyapsiz va do‘stingizga rasmda nima borligini ko‘rsatyapsiz.",
+      "starter": "This is"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "Look at ___ shoes in the window across the street.",
+      "options": [
+        "those",
+        "this",
+        "that",
+        "these"
+      ],
+      "answer": "those",
+      "level": "A1",
+      "explanation_uz": "Ko‘cha narigi tomonda, uzoqda va ko‘plik: those."
+    },
+    {
+      "prompt": "___ is my best friend, Ali. He sits next to me.",
+      "options": [
+        "This",
+        "These",
+        "Those",
+        "That"
+      ],
+      "answer": "This",
+      "level": "A1",
+      "explanation_uz": "Ali yonimda o‘tiribdi, yaqin va bitta odam: this."
+    },
+    {
+      "prompt": "___ car over there is my uncle’s.",
+      "options": [
+        "That",
+        "This",
+        "Those",
+        "These"
+      ],
+      "answer": "That",
+      "level": "A1",
+      "explanation_uz": "Uzoqdagi bitta mashina: that."
+    },
+    {
+      "prompt": "Please take ___ keys in my hand.",
+      "options": [
+        "these",
+        "this",
+        "that",
+        "those"
+      ],
+      "answer": "these",
+      "level": "A1",
+      "explanation_uz": "Qo‘lidagi kalitlar yaqin va ko‘plik: these."
+    },
+    {
+      "prompt": "Look at the pen on the desk over there. Is ___ your pen?",
+      "options": [
+        "that",
+        "those",
+        "these",
+        "this"
+      ],
+      "answer": "that",
+      "level": "A1",
+      "explanation_uz": "Stol ustidagi uzoqdagi bitta ruchka: that."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "These books are new.",
+        "This books are new."
+      ],
+      "answer": "These books are new.",
+      "explanation_uz": "Ko‘plik ot bilan these."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "That is my school.",
+        "Those is my school."
+      ],
+      "answer": "That is my school.",
+      "explanation_uz": "Birlik: that."
+    },
+    {
+      "kind": "gap",
+      "sentence": "___ is my father over there.",
+      "answer": "That",
+      "hint": "(uzoq, birlik)",
+      "explanation_uz": "Uzoqdagi bitta odam: that."
+    },
+    {
+      "kind": "gap",
+      "sentence": "___ flowers are beautiful.",
+      "answer": "These",
+      "hint": "(yaqin, ko‘plik)",
+      "explanation_uz": "Yaqindagi ko‘plik narsa: these."
+    },
+    {
+      "kind": "order",
+      "answer": "These pens are blue.",
+      "distractors": [
+        "this"
+      ],
+      "explanation_uz": "Ko‘plik ot these bilan boshlanadi.",
+      "translation_uz": "Bu ruchkalar ko‘k."
+    },
+    {
+      "kind": "order",
+      "answer": "Those houses are very old.",
+      "distractors": [
+        "that"
+      ],
+      "explanation_uz": "Uzoq ko‘plik ot: those.",
+      "translation_uz": "Anavi uylar juda eski."
+    },
+    {
+      "kind": "order",
+      "answer": "This is my new bag.",
+      "distractors": [
+        "those"
+      ],
+      "explanation_uz": "This is, egalik, sifat, ot.",
+      "translation_uz": "Bu mening yangi sumkam."
+    }
+  ]
+}

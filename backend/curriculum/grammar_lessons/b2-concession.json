@@ -1,0 +1,291 @@
+{
+  "title": "Despite, in spite of, whereas, even though",
+  "material": "Qarshi ma’noli gaplar: although, though, even though (to‘liq gap bilan) va despite, in spite of (ot yoki -ing bilan). Whereas ikki vaziyatni qarama-qarshi qo‘yadi. Bu bog‘lovchilar ‘but’ bilan birga ishlatilmaydi.",
+  "examples": [
+    "Although it was late, the children were still playing. — Kech bo‘lishiga qaramay, bolalar hali ham o‘ynashardi.",
+    "Despite the heavy traffic, we arrived on time. — Tirbandlikka qaramay, biz vaqtida yetib keldik.",
+    "Tom likes tea, whereas his sister prefers coffee. — Tom choy yoqtiradi, singlisi esa qahvani afzal ko‘radi."
+  ],
+  "teaching": {
+    "objective_uz": "Qarshi ma’noli gapni to‘g‘ri bog‘lovchi bilan tuzish: gap yoki ot bilan",
+    "formula": "Although + S + V, S + V  /  Despite + noun / -ing, S + V",
+    "usage_uz": "Bir narsa bo‘lishiga qaramay, boshqa natija yoki farq bo‘lganini aytish uchun. Gap ichida to‘liq fe’l kerak bo‘lsa although/though; ot yoki -ing bo‘lsa despite/in spite of ishlatiladi.",
+    "explanation_uz": "Concession (qarshilik) gaplarida biror holat bo‘lishiga qaramay, boshqa natija bo‘lganini aytamiz. Bunga ikki asosiy tuzilma bor: gap bilan – although, though, even though; ot bilan – despite, in spite of.\n\nMuhim farq: although/though/even though dan keyin to‘liq gap (subject + verb) keladi. Despite/in spite of dan keyin esa ot, olmosh yoki -ing shakli keladi. ‘Despite’ dan keyin ‘of’ qo‘yilmaydi, ‘in spite of’ da esa ‘of’ bo‘lishi shart.\n\nO‘zbek tilida bu ma’noni ‘-ga qaramay’ yoki ‘garchi … bo‘lsa ham’ bilan ifodalaymiz. Ingliz tilida although bilan ‘but’ ni birga ishlatish xato: ‘Although it was raining, but we went out’ noto‘g‘ri.\n\nWhereas va while ikki faktni solishtiradi. Whereas rasmiyroq va yozma matnda ko‘p uchraydi, while esa vaqt ma’nosini ham berishi mumkin, shuning uchun kontekstga qarang.",
+    "forms": [
+      {
+        "label_uz": "Gap bilan — although / though / even though",
+        "pattern": "Although + S + V, S + V",
+        "example": "Although she studied hard, she failed the exam."
+      },
+      {
+        "label_uz": "Ot bilan — despite / in spite of",
+        "pattern": "Despite + noun / -ing, S + V",
+        "example": "In spite of the bad weather, the match went ahead."
+      },
+      {
+        "label_uz": "Fakt bilan — despite the fact that",
+        "pattern": "Despite the fact that + S + V, S + V",
+        "example": "Despite the fact that the price is high, many people buy it."
+      },
+      {
+        "label_uz": "Qarama-qarshi — whereas / while",
+        "pattern": "Whereas + S + V, S + V",
+        "example": "Whereas London is busy, Oxford feels quiet."
+      }
+    ],
+    "usage_cases_uz": [
+      "Kutilmagan natijani aytish: ‘Although the test was hard, most students passed.’",
+      "Argumentda qarshi fikrni ko‘rsatish: ‘Despite the benefits, the plan has risks.’",
+      "Ikki guruh yoki vaziyatni solishtirish: ‘Whereas the north is cold, the south is warm.’"
+    ],
+    "signal_words": [
+      "although",
+      "though",
+      "even though",
+      "despite",
+      "in spite of",
+      "whereas"
+    ],
+    "examples": [
+      {
+        "en": "Although she studied hard, she failed the exam.",
+        "uz": "U qattiq o‘qiganiga qaramay, imtihondan yiqildi.",
+        "note_uz": "Although + S + V; ikki gapli tuzilma, ‘but’ kerak emas."
+      },
+      {
+        "en": "Even though she didn't have a car, she got to work on time.",
+        "uz": "Mashinasi bo‘lmasa ham, u ishga vaqtida yetib bordi.",
+        "note_uz": "Inkor shakl: ‘didn’t have’ qarshilik gapida ham bo‘ladi."
+      },
+      {
+        "en": "Despite being nervous, the speaker answered every question.",
+        "uz": "Asabiylashgan bo‘lsa ham, ma’ruzachi har bir savolga javob berdi.",
+        "note_uz": "Despite + -ing: bir xil subject bo‘lsa."
+      },
+      {
+        "en": "In spite of the bad weather, the match went ahead.",
+        "uz": "Yomon ob-havoga qaramay, o‘yin o‘tkazildi.",
+        "note_uz": "In spite of + noun; ‘of’ shart."
+      },
+      {
+        "en": "Despite the fact that the price is high, many people buy it.",
+        "uz": "Narx baland bo‘lishiga qaramay, ko‘p odamlar uni sotib oladi.",
+        "note_uz": "Despite the fact that + gap: aniq faktni ta’kidlaydi."
+      },
+      {
+        "en": "Even though the film is long, is it worth watching?",
+        "uz": "Film uzun bo‘lsa ham, uni tomosha qilish arziydimi?",
+        "note_uz": "So‘roq gap: qarshilik gapidan keyin ‘is it’ inversiyasi."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "Although it was raining, but we went out.",
+        "right": "Although it was raining, we went out.",
+        "why_uz": "Although va but bir gapda ikki marta qarshilik beradi; bittasi kifoya."
+      },
+      {
+        "wrong": "Despite of the rain, we stayed at home.",
+        "right": "Despite the rain, we stayed at home.",
+        "why_uz": "‘Despite’ dan keyin ‘of’ kerak emas; ‘in spite of’ esa ‘of’ bilan keladi."
+      },
+      {
+        "wrong": "Although the rain, we stayed at home.",
+        "right": "Although it rained, we stayed at home.",
+        "why_uz": "Although dan keyin to‘liq gap kerak; ot bo‘lsa despite ishlatiladi."
+      }
+    ],
+    "compare": {
+      "topic": "Whereas / while (solishtirish)",
+      "explanation_uz": "‘Whereas’ va ‘while’ ikki qarama-qarshi faktni solishtiradi, ‘although’ esa bir gap ichida qarshilikni bildiradi. ‘Whereas’ rasmiy yozuvda ko‘p uchraydi; ‘while’ esa vaqt ma’nosini ham beradi.",
+      "examples": [
+        {
+          "en": "Whereas my brother loves sports, I prefer reading.",
+          "uz": "Akam sportni yaxshi ko‘rsa, men kitob o‘qishni afzal ko‘raman."
+        },
+        {
+          "en": "She stayed calm, while everyone else was panicking.",
+          "uz": "Hammasi vahimaga tushganda, u tinch qoldi."
+        }
+      ]
+    },
+    "ielts_tip_uz": "IELTS Writing Task 2 da qarshi fikrni ko‘rsatish uchun although, despite va whereas ishlating: ‘Although online learning is convenient, it lacks face-to-face interaction.’ Bu Coherence va Grammatical Range ni kuchaytiradi. Speaking Part 3 da ‘Despite the advantages, …’ tabiiy eshitiladi.",
+    "discovery": {
+      "context_uz": "Siz do‘stingizga kechagi sayohat haqida yozyapsiz: yomg‘ir yog‘gan, lekin reja o‘zgarmagan.",
+      "examples": [
+        {
+          "en": "Although it rained all day, we enjoyed the trip.",
+          "uz": "Kun bo‘yi yomg‘ir yog‘sa ham, sayohatdan zavqlandik."
+        },
+        {
+          "en": "Despite the rain, we enjoyed the trip.",
+          "uz": "Yomg‘irga qaramay, sayohatdan zavqlandik."
+        }
+      ],
+      "question": {
+        "prompt": "Ikkala gapda ham yomg‘ir bor. Birinchi gapda ‘although’ dan keyin nima keladi, ikkinchisida-chi?",
+        "options": [
+          "Birinchisida gap, ikkinchisida ot",
+          "Ikkalasida ham faqat ot keladi",
+          "Ikkalasida ham faqat fe’l keladi"
+        ],
+        "answer": "Birinchisida gap, ikkinchisida ot",
+        "explanation_uz": "‘Although’ dan keyin to‘liq gap (it rained all day) keladi; ‘despite’ dan keyin esa ot (the rain) keladi."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "___ the heavy snow, the flight landed safely.",
+        "options": [
+          "Despite",
+          "Although",
+          "Whereas",
+          "Because"
+        ],
+        "answer": "Despite",
+        "explanation_uz": "‘The heavy snow’ — ot, shuning uchun despite. Although ot bilan kelmaydi.",
+        "hint_uz": "Gapdan keyin ot keladimi yoki to‘liq gap?"
+      },
+      {
+        "prompt": "___ she was very tired, she continued the lesson.",
+        "options": [
+          "Although",
+          "Despite",
+          "Whereas",
+          "Because"
+        ],
+        "answer": "Although",
+        "explanation_uz": "Despite faqat ot yoki -ing bilan keladi; bu yerda subject + verb bor, shuning uchun although.",
+        "hint_uz": "‘She was very tired’ — to‘liq gap. Qaysi bog‘lovchi gap bilan keladi?"
+      }
+    ],
+    "production": {
+      "prompt_uz": "Although yoki despite bilan bitta qarshi ma’noli gap yozing: o‘zingiz yoki kundalik hayotingizdagi qiyinchilik haqida.",
+      "context_uz": "Siz ish yoki o‘qishda qiyin sharoitda ham biror narsani bajarganingizni aytmoqchisiz.",
+      "starter": "Despite"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "___ the price was high, the customers kept buying the phones.",
+      "options": [
+        "Although",
+        "Despite",
+        "Because",
+        "Unless"
+      ],
+      "answer": "Although",
+      "level": "B2",
+      "explanation_uz": "‘The price was high’ to‘liq gap, shuning uchun although."
+    },
+    {
+      "prompt": "___ the lack of sleep, she gave an excellent presentation.",
+      "options": [
+        "Despite",
+        "Although",
+        "However",
+        "Whereas"
+      ],
+      "answer": "Despite",
+      "level": "B2",
+      "explanation_uz": "‘The lack of sleep’ — ot, shuning uchun despite."
+    },
+    {
+      "prompt": "Ali enjoys cooking, ___ his brother hates the kitchen.",
+      "options": [
+        "whereas",
+        "despite",
+        "however",
+        "unless"
+      ],
+      "answer": "whereas",
+      "level": "B2",
+      "explanation_uz": "Ikki qarama-qarshi holatni solishtiradi: whereas."
+    },
+    {
+      "prompt": "___ being very busy, Mina always answers messages quickly.",
+      "options": [
+        "Despite",
+        "Although",
+        "Whereas",
+        "Unless"
+      ],
+      "answer": "Despite",
+      "level": "B2",
+      "explanation_uz": "Despite + -ing: bir xil subject (Mina) bo‘lgani uchun."
+    },
+    {
+      "prompt": "Even ___ the exam was difficult, most students passed.",
+      "options": [
+        "though",
+        "despite",
+        "whereas",
+        "unless"
+      ],
+      "answer": "though",
+      "level": "B2",
+      "explanation_uz": "Even though — to‘liq gap bilan; despite gap bilan kelmaydi."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "Although it was cold, we went for a walk.",
+        "Although the cold, we went for a walk."
+      ],
+      "answer": "Although it was cold, we went for a walk.",
+      "explanation_uz": "Although dan keyin to‘liq gap kerak (it was cold). ‘The cold’ ot bo‘lgani uchun despite ishlatiladi."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "Despite the noise, she slept well.",
+        "Despite that the noise, she slept well."
+      ],
+      "answer": "Despite the noise, she slept well.",
+      "explanation_uz": "Despite dan keyin ot keladi. ‘Despite that’ emas, ‘despite the fact that’ bo‘lishi kerak."
+    },
+    {
+      "kind": "gap",
+      "sentence": "___ it was snowing, the market was full of people.",
+      "answer": "Although",
+      "alternatives": [],
+      "hint": "(clause)",
+      "explanation_uz": "‘It was snowing’ to‘liq gap, shuning uchun although."
+    },
+    {
+      "kind": "gap",
+      "sentence": "He didn't give up, ___ he was losing the game.",
+      "answer": "even though",
+      "alternatives": [
+        "although",
+        "though"
+      ],
+      "hint": "(qarshilik gapi)",
+      "explanation_uz": "‘Even though’ qarshilikni kuchaytiradi va to‘liq gap bilan keladi."
+    },
+    {
+      "kind": "order",
+      "answer": "Despite being nervous, the speaker answered every question.",
+      "distractors": [
+        "although",
+        "of"
+      ],
+      "translation_uz": "Asabiylashgan bo‘lsa ham, ma’ruzachi har bir savolga javob berdi.",
+      "explanation_uz": "Despite + -ing. ‘Although’ bu yerda ortiqcha: despite bilan birga kelmaydi."
+    },
+    {
+      "kind": "order",
+      "answer": "Whereas Anna works in the city, her brother lives in the village.",
+      "distractors": [
+        "although",
+        "but"
+      ],
+      "translation_uz": "Anna shaharda ishlasa, akasi qishloqda yashaydi.",
+      "explanation_uz": "Whereas ikki holatni qarama-qarshi qo‘yadi; ‘but’ bu yerda kerak emas."
+    }
+  ]
+}

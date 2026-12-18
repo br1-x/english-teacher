@@ -1,0 +1,303 @@
+{
+  "title": "And, but, because, so, although: bog‘lovchilar",
+  "material": "Bog‘lovchilar ikki gapni yoki ikki fikrni bog‘lash uchun ishlatiladi. And qo‘shish, but qarama-qarshilik, because sabab, so natija va although ham... ham degan zid ma’noni beradi. To‘g‘ri bog‘lovchi tanlash gap mazmunini aniq qiladi.",
+  "examples": [
+    "I like tea, and my sister likes coffee. — Men choyni yoqtiraman, singlim esa qahvani yoqtiradi.",
+    "She was tired, but she finished the work. — U charchagan edi, lekin ishni tugatdi.",
+    "We stayed home because it was raining. — Yomg‘ir yog‘ayotgani uchun uyda qoldik."
+  ],
+  "teaching": {
+    "objective_uz": "Ikki fikrni to‘g‘ri bog‘lab, sabab, natija va qarama-qarshilikni aniq ayta olish",
+    "formula": "Gap 1 + and/but/so/because/although + gap 2",
+    "usage_uz": "Bog‘lovchi ikki fikrning qanday munosabatda ekanini ko‘rsatadi: qo‘shimcha, zid, sabab yoki natija.",
+    "explanation_uz": "O‘zbek tilida \"va\", \"lekin\", \"chunki\", \"shuning uchun\" so‘zlari gaplarni bog‘laydi. Ingliz tilida ham xuddi shunday: and, but, because, so. Farqi shundaki, har bir bog‘lovchi aniq ma’noni beradi va gap tartibi unga bog‘liq.\n\nAnd ikki o‘xshash fikrni qo‘shadi: I bought bread and milk. But ikki fikr bir-biriga zid bo‘lganda ishlatiladi: It was cheap, but it was not good. Although ham \"...ga qaramay\" degan ma’noni beradi: Although it was cold, we went out. Although va but birga ishlatilmaydi.\n\nBecause sabab bildiradi va gap ichida ham, boshida ham turishi mumkin: We were late because the bus was slow. Because of esa ot bilan keladi: because of the rain. So natija bildiradi: It was late, so we took a taxi. So dan oldin vergul qo‘yiladi.\n\nA2 darajasida asosiy xato: but va so ni almashtirish hamda although bilan but ni birga yozish. Gap ma’nosini o‘ylab, avval sabab yoki zidlikni aniqlang.",
+    "forms": [
+      {
+        "label_uz": "And: qo‘shimcha",
+        "pattern": "Gap 1, and gap 2",
+        "example": "I like tea, and she likes coffee."
+      },
+      {
+        "label_uz": "But: zid",
+        "pattern": "Gap 1, but gap 2",
+        "example": "It was cheap, but it was not good."
+      },
+      {
+        "label_uz": "Because: sabab",
+        "pattern": "Gap 1 because gap 2",
+        "example": "We stayed home because it rained."
+      },
+      {
+        "label_uz": "So: natija",
+        "pattern": "Sabab gap, so natija gap",
+        "example": "It was late, so we took a taxi."
+      },
+      {
+        "label_uz": "Although: zidlik",
+        "pattern": "Although gap 1, gap 2",
+        "example": "Although it was cold, we went out."
+      }
+    ],
+    "usage_cases_uz": [
+      "Ikki narsani qo‘shish: kitob va daftar sotib oldim",
+      "Qarama-qarshi fikrni aytish: chiroyli, lekin qimmat",
+      "Sababni yoki natijani tushuntirish: yomg‘ir bo‘lgani uchun uyda qoldik"
+    ],
+    "signal_words": [
+      "and",
+      "but",
+      "because",
+      "so",
+      "although"
+    ],
+    "examples": [
+      {
+        "en": "I went to the shop, and I bought some milk.",
+        "uz": "Men do‘konga bordim va sut sotib oldim.",
+        "note_uz": "And ikki harakatni oddiy qo‘shadi, vergul bilan."
+      },
+      {
+        "en": "He is smart, but he is very lazy.",
+        "uz": "U aqlli, lekin juda dangasa.",
+        "note_uz": "But ikki fikr o‘rtasidagi zidlikni bildiradi."
+      },
+      {
+        "en": "She was happy because she passed the test.",
+        "uz": "U xursand edi, chunki testdan o‘tdi.",
+        "note_uz": "Because sabab beradi; gap ichida vergulsiz ishlatiladi."
+      },
+      {
+        "en": "It was late, so we took a taxi.",
+        "uz": "Kech bo‘lib qoldi, shuning uchun taksi oldik.",
+        "note_uz": "So natijani bildiradi; oldida vergul bo‘ladi."
+      },
+      {
+        "en": "Although it was raining, we played outside.",
+        "uz": "Yomg‘ir yog‘ayotgan bo‘lsa ham, tashqarida o‘ynadik.",
+        "note_uz": "Although zid ma’noli qism boshida keladi, but bilan birga ishlatilmaydi."
+      },
+      {
+        "en": "We bought apples and oranges at the market.",
+        "uz": "Bozordan olma va apelsin sotib oldik.",
+        "note_uz": "And ikki ot (narsa)ni bir xil ma’noda qo‘shadi."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "It was late but we took a taxi.",
+        "right": "It was late, so we took a taxi.",
+        "why_uz": "Bu yerda zidlik emas, natija bor: so ishlatiladi."
+      },
+      {
+        "wrong": "Although it was cold, but we went out.",
+        "right": "Although it was cold, we went out.",
+        "why_uz": "Although va but bir gapda birga ishlatilmaydi."
+      },
+      {
+        "wrong": "We stayed home because of it was raining.",
+        "right": "We stayed home because it was raining.",
+        "why_uz": "Because dan keyin gap keladi; because of faqat ot bilan ishlatiladi."
+      }
+    ],
+    "compare": {
+      "topic": "Because va because of",
+      "explanation_uz": "Because dan keyin to‘liq gap (ega + fe’l) keladi. Because of dan keyin esa ot yoki ot birikmasi keladi. Ikkalasi ham sabab bildiradi, lekin tuzilishi boshqa.",
+      "examples": [
+        {
+          "en": "We stayed home because it was raining.",
+          "uz": "Yomg‘ir yog‘ayotgani uchun uyda qoldik."
+        },
+        {
+          "en": "We stayed home because of the rain.",
+          "uz": "Yomg‘ir tufayli uyda qoldik."
+        }
+      ]
+    },
+    "ielts_tip_uz": "",
+    "discovery": {
+      "context_uz": "Do‘stingiz kechagi kunini yozmoqda. U bir gapda ikki fikrni bog‘lagan. Ikki gapni o‘qing va ular o‘rtasidagi munosabatni ko‘ring.",
+      "examples": [
+        {
+          "en": "I was tired, so I went to bed early.",
+          "uz": "Charchagan edim, shuning uchun erta yotdim."
+        },
+        {
+          "en": "I was tired, but I stayed up late.",
+          "uz": "Charchagan edim, lekin kech uxladim."
+        }
+      ],
+      "question": {
+        "prompt": "Ikkinchi gapdagi bog‘lovchi bilan birinchi gap o‘rtasidagi munosabat qanday?",
+        "options": [
+          "Ikkinchi gap birinchi gapning natijasi",
+          "Ikkinchi gap birinchi gapga zid",
+          "Ikkala gap bir xil ma’noda"
+        ],
+        "answer": "Ikkinchi gap birinchi gapga zid",
+        "explanation_uz": "Ikkinchi gapda but bor: charchagan bo‘lsa ham kech uxlagan. Bu qarama-qarshilik, shuning uchun ikki fikr bir-biriga zid."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "I wanted to call you, ___ my phone was dead.",
+        "options": [
+          "but",
+          "and",
+          "so",
+          "because"
+        ],
+        "answer": "but",
+        "explanation_uz": "Qo‘ng‘iroq qilish istagi bor edi, lekin telefon o‘chiq edi: bu zid fikr, shuning uchun but.",
+        "hint_uz": "Birinchi fikr rejasi, ikkinchi fikr esa to‘sqinlik. Bu munosabat qanday bog‘lovchi bilan beriladi?"
+      },
+      {
+        "prompt": "It was late, ___ we took a taxi home.",
+        "options": [
+          "so",
+          "because",
+          "and",
+          "although"
+        ],
+        "answer": "so",
+        "explanation_uz": "Birinchi qism sabab, ikkinchi qism natija: kech bo‘lgani uchun taksi oldik. Natija uchun so ishlatiladi.",
+        "hint_uz": "Birinchi gap sabab, ikkinchisi natija. Qaysi bog‘lovchi natijani bildiradi?"
+      }
+    ],
+    "production": {
+      "prompt_uz": "Bog‘lovchilar bilan bitta gap yozing: bir fikr ikkinchi fikrga sabab bo‘lsin.",
+      "context_uz": "Yaqinda qilgan biror ishingizni va uning sababini yozing.",
+      "starter": "I stayed at home because"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "He studied hard, ___ he passed the exam.",
+      "options": [
+        "so",
+        "but",
+        "because",
+        "although"
+      ],
+      "answer": "so",
+      "level": "A2",
+      "explanation_uz": "Ko‘p o‘qish sabab, imtihondan o‘tish natija: so natija bildiradi."
+    },
+    {
+      "prompt": "The shop was closed ___ it was Sunday.",
+      "options": [
+        "because",
+        "but",
+        "so",
+        "although"
+      ],
+      "answer": "because",
+      "level": "A2",
+      "explanation_uz": "Do‘kon yopiq bo‘lishining sababi yakshanba: because sabab bildiradi."
+    },
+    {
+      "prompt": "The road was wet, ___ we drove slowly.",
+      "options": [
+        "so",
+        "but",
+        "and",
+        "because"
+      ],
+      "answer": "so",
+      "level": "A2",
+      "explanation_uz": "Yo‘l ho‘l bo‘lgani natijasida sekin haydadik: so."
+    },
+    {
+      "prompt": "___ it was raining, we played football outside.",
+      "options": [
+        "Although",
+        "Because",
+        "But",
+        "So"
+      ],
+      "answer": "Although",
+      "level": "A2",
+      "explanation_uz": "Yomg‘ir yog‘ayotgan bo‘lsa ham o‘ynadik: zidlik, shuning uchun although."
+    },
+    {
+      "prompt": "I bought a new bag ___ a new hat.",
+      "options": [
+        "and",
+        "but",
+        "because",
+        "so"
+      ],
+      "answer": "and",
+      "level": "A2",
+      "explanation_uz": "Ikkita narsa qo‘shib aytilmoqda, zidlik yo‘q: and."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap mantiqan to‘g‘ri?",
+      "options": [
+        "The bus was full, so we walked home.",
+        "The bus was full, but we walked home.",
+        "The bus was full, because we walked home."
+      ],
+      "answer": "The bus was full, so we walked home.",
+      "explanation_uz": "To‘lib ketgan avtobus sabab, piyoda ketish natija: so."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap sabab va natijani to‘g‘ri bog‘laydi?",
+      "options": [
+        "He was hungry, so he ate a sandwich.",
+        "He was hungry, but he ate a sandwich.",
+        "He was hungry, because he ate a sandwich."
+      ],
+      "answer": "He was hungry, so he ate a sandwich.",
+      "explanation_uz": "Ochlik sabab, sendvich yeyish natija: so bu munosabatni beradi."
+    },
+    {
+      "kind": "gap",
+      "sentence": "She wanted to go out, ___ it was raining.",
+      "answer": "but",
+      "hint": "(zidlik)",
+      "explanation_uz": "Chiqish istagi bor edi, lekin yomg‘ir bor edi: zidlik uchun but."
+    },
+    {
+      "kind": "order",
+      "answer": "I like tea, but I do not like coffee.",
+      "translation_uz": "Men choyni yoqtiraman, lekin qahvani yoqtirmayman.",
+      "distractors": [
+        "because"
+      ],
+      "explanation_uz": "Ikki fikr zid bo‘lgani uchun but kerak. because bu yerda sabab emas."
+    },
+    {
+      "kind": "gap",
+      "sentence": "We stayed at home ___ the weather was bad.",
+      "answer": "because",
+      "hint": "(sabab)",
+      "explanation_uz": "Uyda qolish sababi yomon ob-havo: because."
+    },
+    {
+      "kind": "spot",
+      "sentence": "She was sick, so she went to school.",
+      "wrong": "so",
+      "correction": "but",
+      "explanation_uz": "Kasal bo‘lishga qaramay maktabga bordi: zidlik, shuning uchun but."
+    },
+    {
+      "kind": "translate",
+      "source_uz": "Men charchadim, lekin ishladim.",
+      "answer": "I was tired, but I worked.",
+      "distractors": [
+        "because"
+      ],
+      "explanation_uz": "Charchash va ishlash zid fikrlar: but."
+    },
+    {
+      "kind": "say",
+      "sentence": "Although it was cold, we went for a walk.",
+      "translation_uz": "Sovuq bo‘lsa ham, biz sayrga chiqdik.",
+      "explanation_uz": "Although zidlik beradi: sovuqqa qaramay sayrga chiqdik."
+    }
+  ]
+}

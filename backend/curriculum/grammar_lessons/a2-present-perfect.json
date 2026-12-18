@@ -1,0 +1,295 @@
+{
+  "title": "Present Perfect Basics",
+  "material": "Present Perfect have/has + V3 (past participle) bilan yasaladi va o‘tmishdagi harakatning hozirgi tajriba yoki natijaga aloqasini bildiradi: I have visited Samarkand. Aniq o‘tgan vaqt (yesterday, in 2019) bilan Present Perfect ishlatilmaydi, bunda Past Simple kerak.",
+  "examples": [
+    "I have visited Samarkand three times. — Men Samarqandga uch marta borganman.",
+    "She has lost her keys. — U kalitlarini yo‘qotib qo‘yibdi.",
+    "I went to the market yesterday. — Men kecha bozorga bordim."
+  ],
+  "teaching": {
+    "objective_uz": "Hayotdagi tajriba, hozirgi natija yoki hali tugamagan davrni Present Perfect bilan aytish.",
+    "formula": "S + have / has + V3 (past participle)",
+    "usage_uz": "Present Perfect hozirgacha sodir bo‘lgan tajriba, hozirda ta’sir qilayotgan natija yoki boshlanib hali davom etayotgan ishni bildiradi.",
+    "explanation_uz": "Present Perfect have yoki has va V3 dan tuziladi. I, we, you, they bilan have; he, she, it bilan has ishlatiladi: I have seen, she has seen.\n\nV3 — fe’lning uchinchi shakli. Ko‘pchilik fe’llar -ed oladi (visit → visited), lekin ko‘p ishlatiladigan fe’llar tartibsiz: go → gone, see → seen, have → had, write → written, eat → eaten.\n\nUshbu zamon uch asosiy holatda ishlatiladi: hayotdagi tajriba (I have been to Japan), hozirgi natija (She has lost her keys — hozir kalit yo‘q), va o‘tmishda boshlanib hozirgacha davom etayotgan ish (We have lived here since 2018).\n\nMuhim qoida: aniq o‘tgan vaqt (yesterday, last year, in 2019) bilan Present Perfect ishlatilmaydi. O‘zbek tilida bunday gapda aniq vaqt bo‘lsa ham “-gan” shakli ishlatilishi mumkin, lekin ingliz tilida bu farq muhim.",
+    "forms": [
+      {
+        "label_uz": "Darak gap",
+        "pattern": "I / we / you / they have + V3; he / she / it has + V3",
+        "example": "She has visited London twice."
+      },
+      {
+        "label_uz": "Inkor gap",
+        "pattern": "have / has not (haven't / hasn't) + V3",
+        "example": "We have not finished the project yet."
+      },
+      {
+        "label_uz": "So‘roq gap",
+        "pattern": "Have / Has + subject + V3?",
+        "example": "Have you ever eaten sushi?"
+      }
+    ],
+    "usage_cases_uz": [
+      "Hayotdagi tajribani aytganda: “I have been to Paris.”",
+      "Hozirgi natijani aytganda: “She has lost her keys.”",
+      "Boshlangan va hali davom etayotgan ishni aytganda: “We have lived here for five years.”"
+    ],
+    "signal_words": [
+      "ever",
+      "never",
+      "yet",
+      "already",
+      "just",
+      "since",
+      "for",
+      "so far"
+    ],
+    "examples": [
+      {
+        "en": "I have visited Samarkand three times.",
+        "uz": "Men Samarqandga uch marta borganman.",
+        "note_uz": "Tajriba: hayotda necha marta bo‘lgani aytiladi."
+      },
+      {
+        "en": "She has lost her keys.",
+        "uz": "U kalitlarini yo‘qotib qo‘yibdi.",
+        "note_uz": "Natija hozir ham bor: kalit hozir yo‘q."
+      },
+      {
+        "en": "They have lived here since 2018.",
+        "uz": "Ular 2018-yildan beri shu yerda yashashadi.",
+        "note_uz": "Since — boshlangan vaqt, hali davom etmoqda."
+      },
+      {
+        "en": "We have not finished the report yet.",
+        "uz": "Biz hali hisobotni tugatmadik.",
+        "note_uz": "Not ... yet — hali tugamagan."
+      },
+      {
+        "en": "Have you ever tried Korean food?",
+        "uz": "Siz hech qachon koreys taomini tatib ko‘rganmisiz?",
+        "note_uz": "Ever — hayotda biror marta."
+      },
+      {
+        "en": "I went to the market yesterday.",
+        "uz": "Men kecha bozorga bordim.",
+        "note_uz": "Aniq vaqt (yesterday) bo‘lsa, Past Simple ishlatiladi."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I have went to school yesterday.",
+        "right": "I went to school yesterday.",
+        "why_uz": "Kecha — aniq o‘tmish vaqt, Past Simple ishlatiladi."
+      },
+      {
+        "wrong": "She has go to Paris.",
+        "right": "She has gone to Paris.",
+        "why_uz": "Go fe’lining V3 shakli gone."
+      },
+      {
+        "wrong": "Have you saw the film?",
+        "right": "Have you seen the film?",
+        "why_uz": "Have dan keyin V3 kerak: seen."
+      },
+      {
+        "wrong": "We have live here for five years.",
+        "right": "We have lived here for five years.",
+        "why_uz": "Live fe’lining V3 shakli lived."
+      }
+    ],
+    "compare": {
+      "topic": "Present Perfect va Past Simple",
+      "explanation_uz": "Past Simple aniq o‘tmishda tugagan harakatni aytadi (yesterday, in 2010). Present Perfect esa hozirgacha bo‘lgan tajriba yoki hozirgi natijani aytadi. Aniq vaqt bor bo‘lsa, Past Simple ishlatiladi.",
+      "examples": [
+        {
+          "en": "I visited London in 2019.",
+          "uz": "Men 2019-yilda Londonga borgan edim."
+        },
+        {
+          "en": "I have visited London twice.",
+          "uz": "Men Londonga ikki marta borganman."
+        }
+      ]
+    },
+    "ielts_tip_uz": "",
+    "discovery": {
+      "context_uz": "Siz do‘stingiz bilan safar va o‘qigan kitoblaringiz haqida suhbatlashyapsiz.",
+      "examples": [
+        {
+          "en": "I have read this novel twice.",
+          "uz": "Men bu romanni ikki marta o‘qiganman."
+        },
+        {
+          "en": "I read this novel last month.",
+          "uz": "Men bu romanni o‘tgan oy o‘qiganman."
+        }
+      ],
+      "question": {
+        "prompt": "Ikki gapda o‘tmishdagi o‘qish haqida gap ketyapti. Qaysi farq to‘g‘ri?",
+        "options": [
+          "Birinchisida hozirgacha bo‘lgan tajriba, ikkinchisida aniq o‘tgan vaqt bor",
+          "Ikkalasida ham aniq o‘tgan vaqt bor",
+          "Ikkalasida ham kelasi vaqt bor"
+        ],
+        "answer": "Birinchisida hozirgacha bo‘lgan tajriba, ikkinchisida aniq o‘tgan vaqt bor",
+        "explanation_uz": "To‘g‘ri. “Have read” hozirgacha bo‘lgan tajriba, “last month” esa aniq vaqt bo‘lgani uchun Past Simple ishlatilgan."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "She ___ to Paris three times.",
+        "options": [
+          "has been",
+          "was",
+          "has went",
+          "is"
+        ],
+        "answer": "has been",
+        "explanation_uz": "Uch marta — tajriba. Present Perfect: has + been (V3).",
+        "hint_uz": "Gap tajribani aytyapti: hozirgacha necha marta? Have/has + V3 ishlatiladi."
+      },
+      {
+        "prompt": "I ___ my keys yet, so I cannot open the door.",
+        "options": [
+          "have not found",
+          "did not find",
+          "has found",
+          "have found"
+        ],
+        "answer": "have not found",
+        "explanation_uz": "Yet bilan Present Perfect inkor shaklda ishlatiladi: have not + V3.",
+        "hint_uz": "Gap hozir ham davom etyaptimi? “Yet” so‘zi qaysi zamonga xos?"
+      }
+    ],
+    "production": {
+      "prompt_uz": "Present Perfect bilan bitta gap yozing, unda hayotingizdagi tajriba yoki hozirgacha qilingan ishni ayting.",
+      "context_uz": "Borgan joy, o‘qigan kitob yoki tatib ko‘rgan taom haqida o‘ylab ko‘ring.",
+      "starter": "I have never"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "My brother ___ his first car last year.",
+      "options": [
+        "bought",
+        "has bought",
+        "has buy",
+        "buys"
+      ],
+      "answer": "bought",
+      "level": "A2",
+      "explanation_uz": "Last year — aniq o‘tgan vaqt: Past Simple."
+    },
+    {
+      "prompt": "We ___ our English class since January.",
+      "options": [
+        "have attended",
+        "attended",
+        "attend",
+        "have attend"
+      ],
+      "answer": "have attended",
+      "level": "A2",
+      "explanation_uz": "Since — boshlangan vaqt, Present Perfect."
+    },
+    {
+      "prompt": "Have you ever ___ a horse?",
+      "options": [
+        "ridden",
+        "rode",
+        "ride",
+        "riding"
+      ],
+      "answer": "ridden",
+      "level": "A2",
+      "explanation_uz": "Ever bilan Present Perfect; ride fe’lining V3 shakli ridden."
+    },
+    {
+      "prompt": "The train ___ the station already, so you can get on.",
+      "options": [
+        "has left",
+        "left",
+        "has leave",
+        "was left"
+      ],
+      "answer": "has left",
+      "level": "A2",
+      "explanation_uz": "Already — natija hozir ham bor: Present Perfect."
+    },
+    {
+      "prompt": "He ___ to Tashkent on Monday, so he is back now.",
+      "options": [
+        "went",
+        "has gone",
+        "has went",
+        "goes"
+      ],
+      "answer": "went",
+      "level": "A2",
+      "explanation_uz": "On Monday — aniq vaqt, Past Simple."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "I have seen that film.",
+        "I have saw that film."
+      ],
+      "answer": "I have seen that film.",
+      "explanation_uz": "Have dan keyin V3: seen."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "She has gone home.",
+        "She has go home."
+      ],
+      "answer": "She has gone home.",
+      "explanation_uz": "Go fe’lining V3 shakli gone."
+    },
+    {
+      "kind": "order",
+      "answer": "Have you ever been to Samarkand?",
+      "distractors": [
+        "went",
+        "gone"
+      ],
+      "translation_uz": "Siz hech qachon Samarqandga borganmisiz?",
+      "explanation_uz": "Ever va been bilan Present Perfect so‘roq."
+    },
+    {
+      "kind": "order",
+      "answer": "We have lived in this city for ten years.",
+      "distractors": [
+        "went",
+        "yesterday"
+      ],
+      "translation_uz": "Biz bu shaharda o‘n yildan beri yashayapmiz.",
+      "explanation_uz": "For bilan davomiylik: Present Perfect."
+    },
+    {
+      "kind": "gap",
+      "sentence": "I have ___ my keys, so I cannot open the door.",
+      "answer": "lost",
+      "hint": "(lose)",
+      "explanation_uz": "Lose fe’lining V3 shakli lost."
+    },
+    {
+      "kind": "gap",
+      "sentence": "They have ___ sushi before.",
+      "answer": "eaten",
+      "hint": "(eat)",
+      "explanation_uz": "Eat fe’lining V3 shakli eaten."
+    },
+    {
+      "kind": "spot",
+      "sentence": "We have go to the cinema many times.",
+      "wrong": "go",
+      "correction": "been",
+      "explanation_uz": "Tajriba uchun have been to: been."
+    }
+  ]
+}

@@ -1,0 +1,289 @@
+{
+  "title": "A / an / the artikllari",
+  "material": "Artikllar (articles) ot oldida keladi va otning noaniq yoki aniq ekanini bildiradi. A va an birinchi marta eslatilgan yoki umumiy narsa uchun: a book, an apple. The esa ma’lum, suhbatdoshlar biladigan narsa uchun: the book on the table. O‘zbek tilida artikl yo‘q, shuning uchun bu ko‘p o‘quvchilar uchun qiyin.",
+  "examples": [
+    "I have a dog. — Menda bitta it bor.",
+    "She ate an orange. — U bitta apelsin yedi.",
+    "The sun is very hot today. — Bugun quyosh juda issiq."
+  ],
+  "teaching": {
+    "objective_uz": "Ot oldida to‘g‘ri artiklni (a, an, the) tanlash.",
+    "formula": "a / an + singular noun; the + noun",
+    "usage_uz": "Narsa birinchi marta eslatilsa yoki umumiy bo‘lsa a yoki an, suhbatdoshlar uchun ma’lum bo‘lsa the ishlatiladi.",
+    "explanation_uz": "A va an bitta sanaladigan ot oldida keladi: a dog, a book, a car. Farq yozuvda emas, talaffuzda: undosh tovush oldida a (a teacher, a university), unli tovush oldida an (an apple, an hour, an egg). ‘University’ ‘yu’ tovushi bilan boshlanadi, shuning uchun a.\n\nA/an noaniq: suhbatda birinchi marta aytilgan narsa yoki umumiy ma’no uchun. ‘I want a coffee’ — bitta kofe. The esa aniq: tinglovchi qaysi narsa haqida gap ketayotganini biladi: ‘Open the door’ — qaysi eshik ekanini bilamiz.\n\nQuyosh, oy kabi yagona narsalar uchun ko‘pincha the ishlatiladi: the sun, the world. Umumiy ma’noda gapirilganda artikl tushib qoladi: ‘I like music’ (musiqa umuman).\n\nKo‘plik otda a yoki an ishlatilmaydi: ‘a books’ emas, ‘books’ yoki ‘the books’. Bu haqda keyingi darsda batafsil o‘rganiladi.",
+    "forms": [
+      {
+        "label_uz": "Noaniq (a/an)",
+        "pattern": "a / an + singular countable noun",
+        "example": "I have a pen."
+      },
+      {
+        "label_uz": "Aniq (the)",
+        "pattern": "the + noun",
+        "example": "The pen is on the table."
+      },
+      {
+        "label_uz": "Artiklsiz (umumiy)",
+        "pattern": "noun (ko‘plik yoki sanalmaydigan)",
+        "example": "I like milk."
+      }
+    ],
+    "usage_cases_uz": [
+      "Birinchi marta aytilgan narsa uchun a yoki an ishlatiladi: “There is a cat in the garden.” — bog‘da bitta mushuk bor.",
+      "Hamma uchun ma’lum narsa oldida the turadi: “The sun rises in the east.” — quyosh sharqdan chiqadi.",
+      "Umumiy ma’noda gapirilganda artikl tushib qoladi: “I like music.” — men musiqani umuman yoqtiraman."
+    ],
+    "signal_words": [
+      "a / an (bitta, birinchi marta)",
+      "the (aniq, ma’lum)"
+    ],
+    "examples": [
+      {
+        "en": "I have a cat and a dog.",
+        "uz": "Menda bitta mushuk va bitta it bor.",
+        "note_uz": "Ikkalasi ham birinchi marta aytilgan: a."
+      },
+      {
+        "en": "The cat is black.",
+        "uz": "Mushuk qora.",
+        "note_uz": "Qaysi mushuk ekanini bilamiz: the."
+      },
+      {
+        "en": "She is an engineer.",
+        "uz": "U muhandis.",
+        "note_uz": "engineer unli tovush bilan boshlanadi: an."
+      },
+      {
+        "en": "We live in a big city.",
+        "uz": "Biz katta shaharda yashaymiz.",
+        "note_uz": "city undosh tovush: a."
+      },
+      {
+        "en": "The moon is beautiful tonight.",
+        "uz": "Bugun kechqurun oy go‘zal.",
+        "note_uz": "Yagona narsa: the."
+      },
+      {
+        "en": "I need an umbrella.",
+        "uz": "Menga soyabon kerak.",
+        "note_uz": "umbrella unli tovush bilan boshlanadi: an."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I have a apple.",
+        "right": "I have an apple.",
+        "why_uz": "Apple unli tovush bilan boshlanadi: an."
+      },
+      {
+        "wrong": "The dogs are animals.",
+        "right": "Dogs are animals.",
+        "why_uz": "Umumiy ma’noda the ishlatilmaydi."
+      },
+      {
+        "wrong": "I like the music very much.",
+        "right": "I like music very much.",
+        "why_uz": "Musiqa umuman olinganda artikl kerak emas."
+      },
+      {
+        "wrong": "I saw a film. A film was good.",
+        "right": "I saw a film. The film was good.",
+        "why_uz": "Ikkinchi marta eslatilganda the ishlatiladi."
+      }
+    ],
+    "compare": {
+      "topic": "The va artiklsiz ot",
+      "explanation_uz": "The aniq narsa uchun. Artiklsiz ot umumiy ma’noda ishlatiladi. ‘I like coffee’ — kofe umuman, ‘I like the coffee here’ — shu yerdagi kofe.",
+      "examples": [
+        {
+          "en": "I like coffee.",
+          "uz": "Men kofeni yoqtiraman."
+        },
+        {
+          "en": "I like the coffee here.",
+          "uz": "Men bu yerdagi kofeni yoqtiraman."
+        }
+      ]
+    },
+    "ielts_tip_uz": "",
+    "discovery": {
+      "context_uz": "Aziza bozorga bordi va do‘stiga ikki gap yozib yubordi. Gaplarni o‘qing va sumka oldidagi so‘zni solishtiring.",
+      "examples": [
+        {
+          "en": "I bought a bag yesterday.",
+          "uz": "Men kecha bitta sumka sotib oldim."
+        },
+        {
+          "en": "The bag was very cheap.",
+          "uz": "Sumka juda arzon edi."
+        }
+      ],
+      "question": {
+        "prompt": "Ikkinchi gapda ‘bag’ oldida nima uchun ‘the’ turibdi?",
+        "options": [
+          "Sumka birinchi gapda aytilgan, endi u aniq narsa",
+          "Sumka har doim ‘the’ bilan yoziladi",
+          "Sumka ko‘plik ot bo‘lgani uchun"
+        ],
+        "answer": "Sumka birinchi gapda aytilgan, endi u aniq narsa",
+        "explanation_uz": "Narsa birinchi marta a bag bilan aytilgan. Ikkinchi marta eslatilganda u aniq bo‘ladi: the bag."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "I saw ___ elephant at the zoo.",
+        "options": [
+          "a",
+          "an",
+          "the",
+          "some"
+        ],
+        "answer": "an",
+        "explanation_uz": "Elephant unli tovush bilan boshlanadi: an elephant.",
+        "hint_uz": "Ot qanday tovush bilan boshlanadi: undoshmi yoki unlimi?"
+      },
+      {
+        "prompt": "I bought a shirt. ___ shirt is blue.",
+        "options": [
+          "A",
+          "An",
+          "The",
+          "Some"
+        ],
+        "answer": "The",
+        "explanation_uz": "Ko‘ylak oldin aytilgan, endi aniq: the shirt.",
+        "hint_uz": "Ko‘ylak oldin aytilganmi? Endi u qaysi ko‘ylak?"
+      }
+    ],
+    "production": {
+      "prompt_uz": "Ingliz tilida ikki gap yozing: birinchisida biror narsani birinchi marta aytib, ikkinchisida uni the bilan qayta eslating.",
+      "context_uz": "Do‘stingiz sizdan kecha sotib olgan kiyimingiz haqida so‘radi.",
+      "starter": "I bought a"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "She has ___ umbrella and a hat.",
+      "options": [
+        "an",
+        "a",
+        "the",
+        "some"
+      ],
+      "answer": "an",
+      "level": "A1",
+      "explanation_uz": "Umbrella unli tovush bilan boshlanadi: an."
+    },
+    {
+      "prompt": "___ sun is very bright today.",
+      "options": [
+        "The",
+        "A",
+        "An",
+        "Some"
+      ],
+      "answer": "The",
+      "level": "A1",
+      "explanation_uz": "Quyosh yagona narsa: the."
+    },
+    {
+      "prompt": "Can I borrow ___ pen?",
+      "options": [
+        "a",
+        "the",
+        "an",
+        "two"
+      ],
+      "answer": "a",
+      "level": "A1",
+      "explanation_uz": "Istalgan bitta ruchka haqida: a. Aniq ruchka haqida emas."
+    },
+    {
+      "prompt": "We visited ___ museum in London. It was amazing.",
+      "options": [
+        "a",
+        "an",
+        "the",
+        "some"
+      ],
+      "answer": "a",
+      "level": "A1",
+      "explanation_uz": "Museum undosh tovush (m) bilan boshlanadi: a museum."
+    },
+    {
+      "prompt": "My brother is ___ engineer in Tashkent.",
+      "options": [
+        "an",
+        "a",
+        "the",
+        "some"
+      ],
+      "answer": "an",
+      "level": "A1",
+      "explanation_uz": "Engineer unli tovush bilan boshlanadi: an."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "I have an apple.",
+        "I have a apple."
+      ],
+      "answer": "I have an apple.",
+      "explanation_uz": "Apple unli tovush bilan boshlanadi: an."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "The sun is hot today.",
+        "A sun is hot today."
+      ],
+      "answer": "The sun is hot today.",
+      "explanation_uz": "Quyosh yagona narsa: the."
+    },
+    {
+      "kind": "gap",
+      "sentence": "She is ___ honest teacher.",
+      "answer": "an",
+      "hint": "(honest — talaffuzga qarang)",
+      "explanation_uz": "Honest h tovushini talaffuz qilinmaydi, shuning uchun unli tovush: an honest."
+    },
+    {
+      "kind": "gap",
+      "sentence": "Please open ___ door.",
+      "answer": "the",
+      "hint": "(qaysi eshik ma’lum?)",
+      "explanation_uz": "Eshik aniq bo‘lsa: the door."
+    },
+    {
+      "kind": "order",
+      "answer": "I need a new pen.",
+      "distractors": [
+        "an"
+      ],
+      "explanation_uz": "Noaniq artikl a, sifat new, ot pen.",
+      "translation_uz": "Menga yangi ruchka kerak."
+    },
+    {
+      "kind": "order",
+      "answer": "The cat sleeps on the bed.",
+      "distractors": [
+        "a"
+      ],
+      "explanation_uz": "The cat — aniq mushuk, the bed — aniq karavot.",
+      "translation_uz": "Mushuk karavotda uxlaydi."
+    },
+    {
+      "kind": "order",
+      "answer": "We want an umbrella today.",
+      "distractors": [
+        "the"
+      ],
+      "explanation_uz": "Noaniq artikl an, unli tovush bilan.",
+      "translation_uz": "Bugun bizga soyabon kerak."
+    }
+  ]
+}

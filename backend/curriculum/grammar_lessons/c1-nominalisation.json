@@ -1,0 +1,291 @@
+{
+  "title": "Nominalisation: fe’l va sifatni otga aylantirish",
+  "material": "Nominalisation — fe’l yoki sifatdan ot yasash: decide → decision, efficient → efficiency. Akademik va rasmiy ingliz tilida jarayon, holat yoki natijani ot orqali ifodalash keng tarqalgan. Bu matnni zich va rasmiy qiladi, lekin noto‘g‘ri ot shakli tushunishni qiyinlashtiradi.",
+  "examples": [
+    "The implementation of the policy caused delays. — Siyosatning amalga oshirilishi kechikishlarga olib keldi.",
+    "Their decision to move abroad surprised everyone. — Ularning chet elga ko‘chish qarori hammani hayratga soldi.",
+    "The efficiency of the system improved after the update. — Yangilanishdan keyin tizim samaradorligi oshdi."
+  ],
+  "teaching": {
+    "objective_uz": "Fe’l va sifat o‘rniga ot ishlatib, rasmiy matn yoki akademik ifodada fikrni zich yozish.",
+    "formula": "The + noun (from verb / adjective) + of + noun + verb",
+    "usage_uz": "Jarayon yoki natijani mavzu sifatida ko‘rsatish kerak bo‘lganda fe’l o‘rniga ot ishlatiladi. Bu ayniqsa esse va ilmiy matnlarda muhim.",
+    "explanation_uz": "Nominalisation — fe’l yoki sifat ma’nosini ot shaklida ifodalash. Masalan, “decide” (qaror qilmoq) fe’lidan “decision” (qaror) oti yasaladi. Bu ot harakatning o‘zini emas, uning natijasi yoki jarayonini nomlaydi.\n\nIngliz tilida bunday tuzilma ko‘p, chunki matnni rasmiy va mavhum qiladi: “The government reformed the system” o‘rniga “The reform of the system” deyish mumkin. O‘zbek tilida ham “islohot” kabi otlar bor, lekin ingliz tilida ularni yasash va of bilan bog‘lash qoidalari aniq.\n\nKeng tarqalgan suffikslar: -tion/-sion (implement → implementation), -ment (develop → development), -al/-ance/-ence (approve → approval), -ity/-ness (able → ability, happy → happiness). Ammo shakl har doim ham bashorat qilinmaydi: decide → decision, shuning uchun har bir otni yangi so‘z sifatida yod oling.\n\nC1 darajasida muhim: nominal gapda fe’l ko‘pincha of bilan keladi (the arrival of guests) va asosiy harakatni gapning yakuniy fe’li bildiradi: The reduction of costs was necessary. Bir gapda juda ko‘p ot zanjiri hosil qilmang.",
+    "forms": [
+      {
+        "label_uz": "Fe’ldan ot (-tion, -ment)",
+        "pattern": "verb → noun (-tion / -ment)",
+        "example": "The implementation of the plan has started."
+      },
+      {
+        "label_uz": "Fe’ldan ot (-al, -ance, -ence)",
+        "pattern": "verb → noun (-al / -ance / -ence)",
+        "example": "The approval of the budget took two weeks."
+      },
+      {
+        "label_uz": "Sifatdan ot (-ity, -ness, -ency)",
+        "pattern": "adjective → noun (-ity / -ness / -ency)",
+        "example": "The efficiency of the new system surprised experts."
+      },
+      {
+        "label_uz": "Nominal tuzilma",
+        "pattern": "The + noun + of + noun + verb",
+        "example": "The rapid growth of the city attracted investors."
+      }
+    ],
+    "usage_cases_uz": [
+      "Esse yoki hisobotda jarayon yoki natijani mavzu qilganda: “The reduction of emissions is a priority.”",
+      "Akademik matnda umumiy tushunchani rasmiy ifodalaganda: “The development of skills takes time.”",
+      "Mavhum fikrni ixcham yozish kerak bo‘lganda: “Their refusal to comment raised questions.”"
+    ],
+    "signal_words": [],
+    "examples": [
+      {
+        "en": "The government announced a reform of the education system.",
+        "uz": "Hukumat ta’lim tizimini isloh qilishni e’lon qildi.",
+        "note_uz": "Fe’l announced, ot reform of bilan; ta’lim tizimi haqida jarayon."
+      },
+      {
+        "en": "The implementation of the plan has already started.",
+        "uz": "Rejani amalga oshirish allaqachon boshlandi.",
+        "note_uz": "Ega ot bilan ifodalangan, shuning uchun fe’l has started birlik."
+      },
+      {
+        "en": "Their refusal to accept the offer surprised us.",
+        "uz": "Ularning taklifni qabul qilishdan bosh tortishi bizni hayratga soldi.",
+        "note_uz": "Refusal — rad etish ma’nosidagi ot; holat ega bo‘lib keladi."
+      },
+      {
+        "en": "The efficiency of the system doubled in one year.",
+        "uz": "Tizim samaradorligi bir yilda ikki barobar oshdi.",
+        "note_uz": "Efficient sifatidan ot efficiency; doubled asosiy fe’l."
+      },
+      {
+        "en": "The approval of the budget took several weeks.",
+        "uz": "Byudjetni tasdiqlash bir necha hafta oldi.",
+        "note_uz": "Approval — fe’ldan ot; ega bo‘lgani uchun took."
+      },
+      {
+        "en": "She was impressed by the development of his skills.",
+        "uz": "U uning ko‘nikmalari rivojlanishidan hayratda qoldi.",
+        "note_uz": "Development — develop fe’lidan ot; of bilan jarayon."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "The develop of the country was fast.",
+        "right": "The development of the country was fast.",
+        "why_uz": "Fe’l o‘rniga ot development ishlatiladi; of oldidan ot kerak."
+      },
+      {
+        "wrong": "The decide of the committee surprised us.",
+        "right": "The decision of the committee surprised us.",
+        "why_uz": "Decide fe’li ot o‘rnida ishlatilmaydi; uning oti decision."
+      },
+      {
+        "wrong": "The efficient of the system improved.",
+        "right": "The efficiency of the system improved.",
+        "why_uz": "Egalik qismida sifat emas, ot kerak."
+      },
+      {
+        "wrong": "The implementing of the plan has started.",
+        "right": "The implementation of the plan has started.",
+        "why_uz": "Bu tuzilmada -ing emas, -tion yasaladi: implementation."
+      }
+    ],
+    "compare": {
+      "topic": "Gerund (-ing) va nominalisation",
+      "explanation_uz": "Gerund (-ing) harakatni fe’l kabi ifodalaydi va o‘z ob’ekti bilan keladi: “Reading books improves vocabulary.” Nominalisation esa jarayonni ot sifatida ko‘rsatadi va ko‘pincha of bilan keladi: “The improvement of vocabulary.” Rasmiy matnda ikkinchisi ko‘proq uchraydi.",
+      "examples": [
+        {
+          "en": "Reading books improves your vocabulary.",
+          "uz": "Kitob o‘qish lug‘atni boyitadi."
+        },
+        {
+          "en": "The improvement of your vocabulary takes time.",
+          "uz": "Lug‘atni boyitish vaqt talab qiladi."
+        }
+      ]
+    },
+    "ielts_tip_uz": "Writing Task 2 da akademik ohang uchun nominalisation foydali: “The increase in fuel prices has affected travel costs.” Lekin har gapda ot zanjiri bo‘lmasin; aniq fe’l ham ishlating.",
+    "discovery": {
+      "context_uz": "Ikki talaba esse uchun jumla tuzmoqda: biri odatiy fe’l bilan, ikkinchisi rasmiy ot bilan yozmoqda.",
+      "examples": [
+        {
+          "en": "The company changed its policy after the complaints.",
+          "uz": "Kompaniya shikoyatlardan keyin siyosatini o‘zgartirdi."
+        },
+        {
+          "en": "The company's change of policy after the complaints was welcomed.",
+          "uz": "Shikoyatlardan keyin kompaniyaning siyosat o‘zgarishi ma’qullandi."
+        }
+      ],
+      "question": {
+        "prompt": "Ikkinchi gapda asosiy harakat qanday ifodalangan?",
+        "options": [
+          "Fe’l bilan: changed",
+          "Ot bilan: change of policy",
+          "Sifat bilan: changed"
+        ],
+        "answer": "Ot bilan: change of policy",
+        "explanation_uz": "Ikkinchi gapda o‘zgarish ot bo‘lib, gapning egasiga aylangan; asosiy fe’l esa was welcomed."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "The ___ of the new road took two years.",
+        "options": [
+          "construct",
+          "construction",
+          "constructive",
+          "constructed"
+        ],
+        "answer": "construction",
+        "explanation_uz": "Egada ot kerak: construction. Constructive — foydali ma’nosidagi sifat.",
+        "hint_uz": "Fe’ldan ot yasang; bu shakl gapning egasi bo‘ladi."
+      },
+      {
+        "prompt": "The ___ of the system improved after the update.",
+        "options": [
+          "efficient",
+          "efficiency",
+          "efficiently",
+          "efficiencies"
+        ],
+        "answer": "efficiency",
+        "explanation_uz": "Egada ot kerak; sifat efficient o‘rniga efficiency ishlatiladi.",
+        "hint_uz": "Sifatdan ot yasash kerak; gap egasi ot bo‘lishi shart."
+      }
+    ],
+    "production": {
+      "prompt_uz": "Fe’l yoki sifatdan yasalgan otni ishlatib, bitta rasmiy gap yozing.",
+      "context_uz": "Siz universitet uchun maqola yozyapsiz va yangi dastur haqida fikr bildirmoqchisiz.",
+      "starter": "The introduction of"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "The ___ of the new law took effect in March.",
+      "options": [
+        "implement",
+        "implementation",
+        "implemented",
+        "implementing"
+      ],
+      "answer": "implementation",
+      "level": "C1",
+      "explanation_uz": "Egada ot kerak: implementation. Implemented fe’l shakli."
+    },
+    {
+      "prompt": "The ___ of the report was delayed by a week.",
+      "options": [
+        "publish",
+        "publication",
+        "published",
+        "publishes"
+      ],
+      "answer": "publication",
+      "level": "C1",
+      "explanation_uz": "Hisobotning nashr etilishi — ot publication; publish fe’l."
+    },
+    {
+      "prompt": "The ___ of plastic waste is a serious problem.",
+      "options": [
+        "reduce",
+        "reduction",
+        "reduced",
+        "reducing"
+      ],
+      "answer": "reduction",
+      "level": "C1",
+      "explanation_uz": "Reduce fe’lidan ot reduction; “the reduction of” jarayonni bildiradi."
+    },
+    {
+      "prompt": "The ___ of the team's ideas made the project successful.",
+      "options": [
+        "creative",
+        "creativity",
+        "create",
+        "creatively"
+      ],
+      "answer": "creativity",
+      "level": "C1",
+      "explanation_uz": "Ega sifatdan yasalgan ot creativity bo‘lishi kerak."
+    },
+    {
+      "prompt": "We are interested in the ___ of new skills at work.",
+      "options": [
+        "develop",
+        "development",
+        "developed",
+        "developer"
+      ],
+      "answer": "development",
+      "level": "C1",
+      "explanation_uz": "Ko‘nikmalarni rivojlantirish jarayoni — ot development."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "The development of the city was fast.",
+        "The develop of the city was fast."
+      ],
+      "answer": "The development of the city was fast.",
+      "explanation_uz": "Develop fe’lidan ot development; develop shakli ega o‘rnida kelmaydi."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "The decision of the board was final.",
+        "The decide of the board was final."
+      ],
+      "answer": "The decision of the board was final.",
+      "explanation_uz": "Decide fe’lidan ot decision yasaladi."
+    },
+    {
+      "kind": "order",
+      "answer": "The reduction of costs was necessary for the company.",
+      "distractors": [
+        "reduce",
+        "reduced"
+      ],
+      "translation_uz": "Kompaniya uchun xarajatlarni kamaytirish zarur edi.",
+      "explanation_uz": "Ega ot reduction bo‘lgani uchun was keladi."
+    },
+    {
+      "kind": "order",
+      "answer": "Her refusal to accept the offer surprised us.",
+      "distractors": [
+        "refuse",
+        "refused"
+      ],
+      "translation_uz": "Uning taklifni qabul qilishdan bosh tortishi bizni hayratga soldi.",
+      "explanation_uz": "Refusal — ot; gapning egasi bo‘lib, fe’l surprised unga mos."
+    },
+    {
+      "kind": "gap",
+      "sentence": "The ___ of the new software took three months.",
+      "answer": "installation",
+      "hint": "(install)",
+      "explanation_uz": "Fe’ldan ot yasaladi: install → installation."
+    },
+    {
+      "kind": "gap",
+      "sentence": "The ___ of the instructions helped the students.",
+      "answer": "clarity",
+      "hint": "(clear)",
+      "explanation_uz": "Sifat clear dan ot clarity; gapning egasi ot bo‘lishi kerak."
+    },
+    {
+      "kind": "spot",
+      "sentence": "The efficient of the system improved quickly.",
+      "wrong": "efficient",
+      "correction": "efficiency",
+      "explanation_uz": "Egada sifat emas, ot kerak: efficiency."
+    }
+  ]
+}

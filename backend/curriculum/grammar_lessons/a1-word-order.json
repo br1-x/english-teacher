@@ -1,0 +1,284 @@
+{
+  "title": "Gapda so‘z tartibi: Subject + Verb + Object",
+  "material": "Ingliz tilida oddiy darak gap odatda Subject (ega) + Verb (fe’l) + Object (to‘ldiruvchi) tartibida tuziladi. Ega gap boshida, fe’l egadan keyin, to‘ldiruvchi esa fe’ldan keyin keladi. O‘zbek tilidagi kabi so‘zlarni erkin almashtirib bo‘lmaydi, shuning uchun bu tartibni yodda tuting.",
+  "examples": [
+    "I read books. — Men kitob o‘qiyman.",
+    "She likes coffee. — U qahva yoqtiradi.",
+    "We play football on Sunday. — Biz yakshanba kuni futbol o‘ynaymiz."
+  ],
+  "teaching": {
+    "objective_uz": "Oddiy gapni to‘g‘ri tartibda tuzish: ega, fe’l, to‘ldiruvchi.",
+    "formula": "Subject + Verb + Object: I read books.",
+    "usage_uz": "Ingliz tilida gap tartibi fe’l va so‘zlarning o‘rni bilan belgilanadi. Har bir gapda avval kim, keyin nima qilishi, oxirida nimaga yoki kimga ekanini aytish kerak.",
+    "explanation_uz": "Ingliz tilida oddiy gap uch qismdan iborat. Subject (ega) — harakat qiluvchi yoki gap haqidagi odam yoki narsa: I, you, Tom, the cat. Verb (fe’l) — eganing harakati: eat, read, like. Object (to‘ldiruvchi) — harakat nimaga yoki kimga yo‘naltirilganini bildiradi: bread, books, me.\n\nAsosiy qoida: so‘zlar tartibi o‘zgarmaydi. O‘zbek tilida ‘Men kitob o‘qiyman’ deyish mumkin, fe’l oxirida keladi. Ingliz tilida esa fe’l egadan keyin, to‘ldiruvchi undan ham keyin turishi shart: ‘I read a book.’ Ega va to‘ldiruvchi o‘rnini almashtirsangiz, ma’no o‘zgaradi.\n\nVaqt yoki joy so‘zlari (every day, on Sunday, at school) odatda gapning oxirida keladi: ‘I read books every day.’ Shuning uchun asosiy tartibni eslab qolish foydali.\n\nA1 darajasida ko‘p uchraydigan xato — so‘zlarni o‘zbekcha tartibda qo‘yish. Eslab qoling: ega — fe’l — to‘ldiruvchi. Savol va inkor gaplarda do/does yordamchi fe’li kerak bo‘ladi, bu keyingi darslarda batafsil o‘rganiladi.",
+    "forms": [
+      {
+        "label_uz": "Darak gap",
+        "pattern": "Subject + Verb + Object",
+        "example": "I drink tea."
+      },
+      {
+        "label_uz": "Inkor gap",
+        "pattern": "Subject + do not + Verb + Object",
+        "example": "I do not drink coffee."
+      },
+      {
+        "label_uz": "So‘roq gap",
+        "pattern": "Do + Subject + Verb + Object?",
+        "example": "Do you drink tea?"
+      }
+    ],
+    "usage_cases_uz": [
+      "Kundalik gap tuzish: men kitob o‘qiyman, u kofe ichadi",
+      "Savol berish va javob berish: Do you like music? — Yes, I do.",
+      "Fikrni aniq yozish va gapirish"
+    ],
+    "signal_words": [
+      "every day (gap oxirida)",
+      "on Sunday (gap oxirida)"
+    ],
+    "examples": [
+      {
+        "en": "Tom plays tennis.",
+        "uz": "Tom tennis o‘ynaydi.",
+        "note_uz": "Ega (Tom), fe’l (plays), to‘ldiruvchi (tennis)."
+      },
+      {
+        "en": "I do not eat meat.",
+        "uz": "Men go‘sht yemayman.",
+        "note_uz": "Inkorda do not fe’l oldida, tartib saqlanadi."
+      },
+      {
+        "en": "Do you speak English?",
+        "uz": "Sen ingliz tilida gapirasanmi?",
+        "note_uz": "So‘roqda do yordamchi fe’li egadan oldin keladi."
+      },
+      {
+        "en": "We watch TV every evening.",
+        "uz": "Biz har kecha televizor ko‘ramiz.",
+        "note_uz": "Vaqt so‘zi gap oxirida keladi."
+      },
+      {
+        "en": "She loves her cat.",
+        "uz": "U mushugini yaxshi ko‘radi.",
+        "note_uz": "her cat — to‘ldiruvchi, egalik olmoshi bilan."
+      },
+      {
+        "en": "They visit their grandmother on Sunday.",
+        "uz": "Ular yakshanba kuni buvisiga tashrif buyuradi.",
+        "note_uz": "Ega, fe’l, to‘ldiruvchi, keyin vaqt."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I books read.",
+        "right": "I read books.",
+        "why_uz": "Fe’l egadan keyin, to‘ldiruvchi fe’ldan keyin keladi; o‘zbekcha tartib ishlamaydi."
+      },
+      {
+        "wrong": "I like music very much. — I music like.",
+        "right": "I like music very much.",
+        "why_uz": "Fe’l to‘ldiruvchidan oldin turadi: like music."
+      },
+      {
+        "wrong": "She likes not coffee.",
+        "right": "She does not like coffee.",
+        "why_uz": "Inkor gapda do/does + not kerak; not fe’ldan oldin keladi."
+      }
+    ],
+    "compare": {
+      "topic": "Darak va so‘roq gap tartibi",
+      "explanation_uz": "Darak gapda ega fe’ldan oldin keladi (I read). So‘roq gapda esa yordamchi fe’l (do) egadan oldinga chiqadi (Do you read?). O‘zbek tilida so‘roq ko‘pincha -mi qo‘shimchasi bilan bildiriladi, ingliz tilida esa so‘z tartibi o‘zgaradi.",
+      "examples": [
+        {
+          "en": "You read books.",
+          "uz": "Sen kitob o‘qiysan."
+        },
+        {
+          "en": "Do you read books?",
+          "uz": "Sen kitob o‘qiysanmi?"
+        }
+      ]
+    },
+    "ielts_tip_uz": "",
+    "discovery": {
+      "context_uz": "Dilnoza do‘stiga ingliz tilida ikki xabar yozdi. Ikkalasini o‘qing va so‘zlar qanday tartibda kelganini solishtiring.",
+      "examples": [
+        {
+          "en": "I drink coffee.",
+          "uz": "Men qahva ichaman."
+        },
+        {
+          "en": "Do you drink coffee?",
+          "uz": "Sen qahva ichasanmi?"
+        }
+      ],
+      "question": {
+        "prompt": "Ikkinchi gapda avvalgi gapga nisbatan nima o‘zgargan?",
+        "options": [
+          "‘Do’ so‘zi egadan oldin chiqqan",
+          "‘Coffee’ so‘zi gap boshiga chiqqan",
+          "Fe’l gapning oxiriga ko‘chgan"
+        ],
+        "answer": "‘Do’ so‘zi egadan oldin chiqqan",
+        "explanation_uz": "So‘roq gapda ‘do’ yordamchi fe’li egadan oldin turadi, fe’l esa o‘z joyida qoladi."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "___ music in the car.",
+        "options": [
+          "I listen to",
+          "To listen I",
+          "Listen I to",
+          "I to listen"
+        ],
+        "answer": "I listen to",
+        "explanation_uz": "Gap boshida ega (I) keladi, keyin fe’l (listen to), keyin to‘ldiruvchi (music).",
+        "hint_uz": "Gapning boshida kim turishini va keyin qanday fe’l kelishini o‘ylang."
+      },
+      {
+        "prompt": "I ___ at school.",
+        "options": [
+          "learn English",
+          "English learn",
+          "learn",
+          "English I learn"
+        ],
+        "answer": "learn English",
+        "explanation_uz": "Fe’ldan keyin to‘ldiruvchi (English) keladi: learn English. ‘English learn’ tartibi noto‘g‘ri.",
+        "hint_uz": "Fe’l bilan to‘ldiruvchi qaysi tartibda kelishini eslang."
+      }
+    ],
+    "production": {
+      "prompt_uz": "Ingliz tilida o‘zingiz haqida bitta gap yozing: siz nima qilasiz va nimani yaxshi ko‘rasiz.",
+      "context_uz": "Do‘stingiz sizdan kundalik odatlaringiz haqida so‘radi.",
+      "starter": "I usually"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "___ English at school.",
+      "options": [
+        "We study",
+        "Study we",
+        "We English study",
+        "Study English we"
+      ],
+      "answer": "We study",
+      "level": "A1",
+      "explanation_uz": "Ega (We) boshda, fe’l (study) keyin, to‘ldiruvchi (English) oxirida."
+    },
+    {
+      "prompt": "___ every Sunday.",
+      "options": [
+        "They visit grandma",
+        "Visit they grandma",
+        "They grandma visit",
+        "Grandma visit they"
+      ],
+      "answer": "They visit grandma",
+      "level": "A1",
+      "explanation_uz": "Tartib: ega — fe’l — to‘ldiruvchi."
+    },
+    {
+      "prompt": "___ coffee in the morning?",
+      "options": [
+        "Do you drink",
+        "Drink you do",
+        "Do drink you",
+        "Drinks you do"
+      ],
+      "answer": "Do you drink",
+      "level": "A1",
+      "explanation_uz": "So‘roq gapda yordamchi fe’l (do) avval, keyin ega (you), keyin fe’l (drink)."
+    },
+    {
+      "prompt": "___ every day.",
+      "options": [
+        "Ali reads books",
+        "Ali books reads",
+        "Books reads Ali",
+        "Reads Ali books"
+      ],
+      "answer": "Ali reads books",
+      "level": "A1",
+      "explanation_uz": "Gapning boshida ega, keyin fe’l, keyin to‘ldiruvchi bo‘lishi kerak."
+    },
+    {
+      "prompt": "___ a letter to my friend.",
+      "options": [
+        "She writes",
+        "Writes she",
+        "Writes a she",
+        "A she writes"
+      ],
+      "answer": "She writes",
+      "level": "A1",
+      "explanation_uz": "Ega (She) boshda, keyin fe’l (writes), keyin to‘ldiruvchi (a letter)."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri tartibda yozilgan?",
+      "options": [
+        "I read books.",
+        "I books read."
+      ],
+      "answer": "I read books.",
+      "explanation_uz": "Fe’l egadan keyin, to‘ldiruvchi fe’ldan keyin keladi."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri tartibda yozilgan?",
+      "options": [
+        "She likes music.",
+        "She music likes."
+      ],
+      "answer": "She likes music.",
+      "explanation_uz": "To‘ldiruvchi fe’ldan keyin turadi: likes music."
+    },
+    {
+      "kind": "gap",
+      "sentence": "We ___ football on Sundays.",
+      "answer": "play",
+      "hint": "(fe’l: o‘ynamoq)",
+      "explanation_uz": "‘We’ bilan fe’l shakli play bo‘ladi."
+    },
+    {
+      "kind": "gap",
+      "sentence": "My friend ___ pizza every Friday.",
+      "answer": "eats",
+      "hint": "(My friend — uchinchi shaxs birlik)",
+      "explanation_uz": "‘My friend’ — he/she kabi uchinchi shaxs, shuning uchun fe’lga -s qo‘shiladi: eats."
+    },
+    {
+      "kind": "order",
+      "answer": "I drink tea every morning.",
+      "distractors": [
+        "cup"
+      ],
+      "explanation_uz": "Ega, fe’l, to‘ldiruvchi, keyin vaqt.",
+      "translation_uz": "Men har kuni ertalab choy ichaman."
+    },
+    {
+      "kind": "order",
+      "answer": "Tom likes music very much.",
+      "distractors": [
+        "loved"
+      ],
+      "explanation_uz": "Ega, fe’l, to‘ldiruvchi, keyin ravish.",
+      "translation_uz": "Tom musiqani juda yaxshi ko‘radi."
+    },
+    {
+      "kind": "order",
+      "answer": "They visit their grandmother on Sunday.",
+      "distractors": [
+        "visited"
+      ],
+      "explanation_uz": "Ega, fe’l, to‘ldiruvchi, oxirida vaqt.",
+      "translation_uz": "Ular yakshanba kuni buvilariga tashrif buyuradi."
+    }
+  ]
+}

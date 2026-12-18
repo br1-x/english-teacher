@@ -1,0 +1,281 @@
+{
+  "title": "Zero article and advanced article use",
+  "material": "Ingliz tilida ot oldida artikl bo‘lmasligi mumkin (zero article). Umumiy ma’noda ko‘plik va sanalmas otlar, muassasa maqsadi (go to school), fan va til nomlari artiklsiz keladi. The artikli esa aniq joy, daryo, dengiz, tog‘ tizmasi va yagona narsalar uchun ishlatiladi.",
+  "examples": [
+    "Water is essential for life. — Suv hayot uchun zarur.",
+    "She goes to university in Tashkent. — U Toshkentdagi universitetga boradi.",
+    "He plays the guitar and watches the news. — U gitara chaladi va yangiliklarni tomosha qiladi."
+  ],
+  "teaching": {
+    "objective_uz": "Artiklsiz yoki the bilan to‘g‘ri gap tuzish: umumiy va aniq ma’noni farqlash",
+    "formula": "(zero) + plural / uncountable noun  |  go to + (zero) school / hospital  |  the + river / sea / unique noun",
+    "usage_uz": "Umumiy ma’noda gapirganda artiklni tushirib qoldiring; aniq kishi, joy yoki yagona narsa haqida gapirganda the ishlating. Muassasa oldidagi artikl uning vazifasiga bog‘liq.",
+    "explanation_uz": "Ingliz tilida ot oldida artikl (a, an, the) bo‘lmasligi ham mumkin – bu zero article. Umumiy ma’noda gap yozganda (‘Water is essential for life’) ko‘plik yoki sanalmas otlar oldida artikl qo‘yilmaydi. O‘zbek tilida artikl yo‘q, shuning uchun bu farq qiyin tuyuladi.\n\nMuassasalar (school, hospital, church, prison, bed) maqsad uchun ishlatilganda artiklsiz keladi: ‘go to school’ (o‘qish uchun), ‘go to the school’ (binoning o‘zi). Fan va til nomlari ham artiklsiz: ‘I study English’; sport: ‘play football’.\n\nThe artikli aniq narsa yoki kontekstdan ma’lum bo‘lgan narsa uchun ishlatiladi: daryo, dengiz, tog‘ tizmasi (‘the Nile’, ‘the Pacific’, ‘the Alps’), yagona narsa (‘the sun’) va eng yuqori daraja (‘the best’). Ko‘l va bitta tog‘ nomida odatda artikl yo‘q: ‘Lake Baikal’, ‘Mount Everest’.\n\nIstisno: musiqa asboblari oldida the keladi (‘She plays the piano’), lekin sport oldida artikl yo‘q (‘play football’). Bu qoidalarni misollar bilan yodlash kerak.",
+    "forms": [
+      {
+        "label_uz": "Umumiy ma’no — artiklsiz",
+        "pattern": "(zero) + ko‘plik yoki sanalmas ot",
+        "example": "Children need sleep and fresh air."
+      },
+      {
+        "label_uz": "Muassasa maqsadi — artiklsiz",
+        "pattern": "go to / be in + (zero) school / hospital / bed",
+        "example": "My sister is still in bed."
+      },
+      {
+        "label_uz": "Aniq joy yoki narsa — the",
+        "pattern": "the + aniq ot",
+        "example": "She went to the hospital to visit her friend."
+      },
+      {
+        "label_uz": "Geografik yoki yagona nom — the",
+        "pattern": "the + daryo / dengiz / tog‘ tizmasi",
+        "example": "The Amazon flows through Brazil."
+      }
+    ],
+    "usage_cases_uz": [
+      "Umumiy fikr va faktlarni yozishda (IELTS Writing): ‘Pollution affects health.’",
+      "Muassasa maqsadini aytishda: ‘go to work’, ‘go to bed’",
+      "Geografik nomlar va tillar haqida gapirishda: ‘the Nile’, ‘I speak French’"
+    ],
+    "signal_words": [],
+    "examples": [
+      {
+        "en": "Students need time to rest and sleep well.",
+        "uz": "Talabalarga dam olish va yaxshi uxlash uchun vaqt kerak.",
+        "note_uz": "Umumiy ma’noli ko‘plik ot: artiklsiz."
+      },
+      {
+        "en": "He went to bed early because he was tired.",
+        "uz": "U charchagani uchun erta yotdi.",
+        "note_uz": "Go to bed: uxlash maqsadida, artiklsiz."
+      },
+      {
+        "en": "The bed in the guest room is very comfortable.",
+        "uz": "Mehmonxonadagi karavot juda qulay.",
+        "note_uz": "Aniq bitta karavot: the bilan."
+      },
+      {
+        "en": "Cairo is on the Nile, and the river is very long.",
+        "uz": "Qohira Nil daryosi bo‘yida, va bu daryo juda uzun.",
+        "note_uz": "Daryo nomi the bilan; ikkinchi marta ham aniq daryo: the."
+      },
+      {
+        "en": "She is studying economics and speaks Spanish fluently.",
+        "uz": "U iqtisodiyot o‘qiyapti va ispan tilini ravon gapiradi.",
+        "note_uz": "Fan va til nomlari artiklsiz."
+      },
+      {
+        "en": "Do you play chess or football on Saturdays?",
+        "uz": "Shanba kunlari shaxmat yoki futbol o‘ynaysizmi?",
+        "note_uz": "So‘roq; o‘yin nomlari va kunlar artiklsiz."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I go to the school every day to study.",
+        "right": "I go to school every day to study.",
+        "why_uz": "O‘qish maqsadida borilsa, ‘school’ oldida artikl yo‘q."
+      },
+      {
+        "wrong": "Sugar is bad for the health.",
+        "right": "Sugar is bad for health.",
+        "why_uz": "Umumiy ma’noda ‘health’ (sanalmas ot) oldida artikl qo‘yilmaydi."
+      },
+      {
+        "wrong": "She plays the football every weekend.",
+        "right": "She plays football every weekend.",
+        "why_uz": "Sport nomlari artiklsiz ishlatiladi."
+      }
+    ],
+    "compare": {
+      "topic": "A / an (noaniq artikl)",
+      "explanation_uz": "‘A/an’ sanaladigan birlikdagi, aniq bo‘lmagan ot oldida keladi. ‘Zero’ ko‘plik yoki sanalmas otlar uchun, ‘the’ esa aniq narsa uchun. ‘A’ birinchi marta eslatilganda, ‘the’ esa ikkinchi marta yoki aniq bo‘lganda ishlatiladi.",
+      "examples": [
+        {
+          "en": "I bought a new phone, and the phone is very fast.",
+          "uz": "Men yangi telefon sotib oldim, va bu telefon juda tez."
+        },
+        {
+          "en": "She is a teacher at a school near my house.",
+          "uz": "U uyimga yaqin maktabda o‘qituvchi."
+        }
+      ]
+    },
+    "ielts_tip_uz": "IELTS Writing da umumiy fikr yozganda (‘Education is important for society’) artiklsiz ko‘plik va sanalmas otlardan foydalaning. Speaking Part 1 da ‘I play the piano’ va ‘I play football’ kabi farqni to‘g‘ri aytish baholashda muhim.",
+    "discovery": {
+      "context_uz": "Siz do‘stingizga kasalxonada tanishingizni ko‘rgani borganingiz haqida yozyapsiz.",
+      "examples": [
+        {
+          "en": "I went to the hospital to visit my friend.",
+          "uz": "Do‘stimni ko‘rish uchun kasalxonaga bordim."
+        },
+        {
+          "en": "I went to hospital because I had a fever.",
+          "uz": "Isitmam bo‘lgani uchun shifoxonaga bordim."
+        }
+      ],
+      "question": {
+        "prompt": "‘Hospital’ oldidagi artikl farqi nimada?",
+        "options": [
+          "Birinchisida the bor: bino tashrif; ikkinchisida artiklsiz: davolanish maqsadi",
+          "Birinchisida the yo‘q, ikkinchisida the bor, ma’nosi bir xil",
+          "Ikkalasida ham the bor, faqat vaqt farq qiladi"
+        ],
+        "answer": "Birinchisida the bor: bino tashrif; ikkinchisida artiklsiz: davolanish maqsadi",
+        "explanation_uz": "‘The hospital’ – aniq bino, do‘stni ko‘rish uchun borilgan. ‘Hospital’ artiklsiz – davolanish, muassasa maqsadi."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "___ milk is good for growing children.",
+        "options": [
+          "Milk",
+          "The milk",
+          "A milk",
+          "The milks"
+        ],
+        "answer": "Milk",
+        "explanation_uz": "Umumiy ma’noda sut haqida gap ketyapti: sanalmas ot, artiklsiz.",
+        "hint_uz": "Aniq bir sut haqidami yoki sutning umumiy foydasi haqidami?"
+      },
+      {
+        "prompt": "He goes to ___ every morning to study for his exams.",
+        "options": [
+          "school",
+          "the school",
+          "a school",
+          "the schools"
+        ],
+        "answer": "school",
+        "explanation_uz": "O‘qish maqsadida borilsa, ‘school’ artiklsiz.",
+        "hint_uz": "Gapda aniq bino emas, balki o‘qish vazifasi haqida gap ketyapti."
+      }
+    ],
+    "production": {
+      "prompt_uz": "Umumiy ma’noli bir gap (artiklsiz) va aniq joy yoki narsa haqida bir gap (the bilan) yozing.",
+      "context_uz": "Siz shaharingizdagi bir joy yoki umumiy muammo haqida fikr bildirmoqchisiz.",
+      "starter": ""
+    }
+  },
+  "questions": [
+    {
+      "prompt": "___ knowledge is the key to success.",
+      "options": [
+        "Knowledge",
+        "The knowledge",
+        "A knowledge",
+        "Knowledges"
+      ],
+      "answer": "Knowledge",
+      "level": "B2",
+      "explanation_uz": "Umumiy ma’noda sanalmas ot: artiklsiz."
+    },
+    {
+      "prompt": "She is studying ___ at the university.",
+      "options": [
+        "Spanish",
+        "the Spanish",
+        "a Spanish",
+        "Spanishes"
+      ],
+      "answer": "Spanish",
+      "level": "B2",
+      "explanation_uz": "Til nomi artiklsiz ishlatiladi (studying Spanish)."
+    },
+    {
+      "prompt": "The students went to ___ by bus this morning.",
+      "options": [
+        "school",
+        "the school",
+        "a school",
+        "schools"
+      ],
+      "answer": "school",
+      "level": "B2",
+      "explanation_uz": "Maktabga borish (o‘qish maqsadida) artiklsiz."
+    },
+    {
+      "prompt": "___ Pacific is the largest ocean on Earth.",
+      "options": [
+        "The",
+        "A",
+        "An",
+        "Some"
+      ],
+      "answer": "The",
+      "level": "B2",
+      "explanation_uz": "Okean nomi oldida the keladi."
+    },
+    {
+      "prompt": "They are going to ___ on Sunday morning.",
+      "options": [
+        "church",
+        "the church",
+        "a church",
+        "churches"
+      ],
+      "answer": "church",
+      "level": "B2",
+      "explanation_uz": "‘Go to church’ – ibodat uchun, artiklsiz."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "Football is popular in many countries.",
+        "The football is popular in many countries."
+      ],
+      "answer": "Football is popular in many countries.",
+      "explanation_uz": "Umumiy ma’noda sport nomi oldida artikl yo‘q."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "The Thames flows through London.",
+        "Thames flows through London."
+      ],
+      "answer": "The Thames flows through London.",
+      "explanation_uz": "Daryo nomi oldida the keladi."
+    },
+    {
+      "kind": "gap",
+      "sentence": "___ Amazon is the largest river by volume.",
+      "answer": "The",
+      "alternatives": [],
+      "hint": "(river)",
+      "explanation_uz": "Daryo nomi oldida the."
+    },
+    {
+      "kind": "gap",
+      "sentence": "He was sent to ___ for a serious operation.",
+      "answer": "hospital",
+      "alternatives": [],
+      "hint": "(davolanish)",
+      "explanation_uz": "Davolanish maqsadida borilsa, artiklsiz."
+    },
+    {
+      "kind": "order",
+      "answer": "We went to the market to buy fresh vegetables.",
+      "distractors": [
+        "a",
+        "school"
+      ],
+      "translation_uz": "Biz yangi sabzavot sotib olish uchun bozorga bordik.",
+      "explanation_uz": "‘The market’ aniq bozor, shuning uchun the bilan."
+    },
+    {
+      "kind": "order",
+      "answer": "Doctors say regular exercise improves health.",
+      "distractors": [
+        "the",
+        "a"
+      ],
+      "translation_uz": "Shifokorlarning aytishicha, muntazam mashqlar salomatlikni yaxshilaydi.",
+      "explanation_uz": "Umumiy fakt: ko‘plik va sanalmas otlar artiklsiz."
+    }
+  ]
+}

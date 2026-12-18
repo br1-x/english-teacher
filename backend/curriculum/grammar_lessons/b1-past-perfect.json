@@ -1,0 +1,290 @@
+{
+  "title": "Past Perfect: o‘tmishdagi oldingi ish",
+  "material": "Past perfect (had + V3) o‘tmishda sodir bo‘lgan ikki ishdan oldin bo‘lgan ishni bildiradi. Ikkinchi, keyingi o‘tmish ish past simple bilan aytiladi. Shu tufayli gapda qaysi ish birinchi bo‘lganini ko‘rsatish mumkin. O‘zbek tilida bu \"-gan edi\" qo‘shimchasiga yaqin.",
+  "examples": [
+    "When I arrived, the film had already started. — Men kelganimda film allaqachon boshlangan edi.",
+    "She had finished her work before the manager called. — Menejer qo‘ng‘iroq qilishdan oldin u ishini tugatgan edi.",
+    "They had never met before the party. — Ular ziyofatdan oldin hech uchrashmagan edi."
+  ],
+  "teaching": {
+    "objective_uz": "O‘tmishdagi ikki voqeaning ketma-ketligini aniq ko‘rsatish",
+    "formula": "subject + had + V3 (oldingi ish), ... past simple (keyingi ish)",
+    "usage_uz": "Past perfect o‘tmishda birinchi bo‘lgan ishni, past simple esa keyingi o‘tmish ishni bildiradi.",
+    "explanation_uz": "Past perfect o‘tmishdagi bir voqeadan oldin tugagan ishni bildiradi. Uning tuzilishi had va V3 dan iborat. Ko‘pincha gapda ikkita o‘tmish voqea bo‘ladi: biri oldin, ikkinchisi keyin. Oldingi voqea past perfect bilan, keyingisi past simple bilan aytiladi.\n\nMasalan: When I got home, my brother had cooked dinner. Bu gapda ovqat pishirish uyga kelishdan oldin tugagan, shuning uchun had cooked. Ikkala voqea ham o‘tmishda, lekin birinchisi oldin bo‘lgan.\n\nIngliz tilida before, after, when, by the time, already, never kabi so‘zlar ketma-ketlikni ko‘rsatadi. Ammo ketma-ketlik vaqt so‘zlaridan aniq bo‘lsa, past perfect har doim ham kerak emas: after bilan past simple ko‘pincha yetarli.\n\nO‘zbek tilida bu farq ko‘pincha fe’l qo‘shimchasi bilan beriladi, ingliz tilida esa had bilan aniq ko‘rsatiladi. B1 darajada asosiy qoida: avval bo‘lgan ish had + V3, keyin bo‘lgan ish V2.",
+    "forms": [
+      {
+        "label_uz": "Darak",
+        "pattern": "subject + had + V3",
+        "example": "She had left before I arrived."
+      },
+      {
+        "label_uz": "Inkor",
+        "pattern": "subject + had not (hadn't) + V3",
+        "example": "I had not eaten when he called."
+      },
+      {
+        "label_uz": "So‘roq",
+        "pattern": "Had + subject + V3 ?",
+        "example": "Had they finished the test before the bell rang?"
+      }
+    ],
+    "usage_cases_uz": [
+      "Ikki o‘tmish voqea ketma-ketligi: men kelganimda ular ketib bo‘lgan edi",
+      "Oldin tugagan tajriba: u bu shaharga kelishdan oldin hech qachon poyezd ko‘rmagan edi",
+      "Hikoyada sabab: u kech qolgan edi, chunki avtobus allaqachon ketib qolgan edi"
+    ],
+    "signal_words": [
+      "before",
+      "after",
+      "when",
+      "by the time",
+      "already",
+      "never",
+      "just"
+    ],
+    "examples": [
+      {
+        "en": "When I arrived, the meeting had already started.",
+        "uz": "Men kelganimda yig‘ilish allaqachon boshlangan edi.",
+        "note_uz": "Had started oldingi ish, arrived keyingi o‘tmish voqea."
+      },
+      {
+        "en": "She had not seen the sea before last summer.",
+        "uz": "U o‘tgan yozgacha dengizni ko‘rmagan edi.",
+        "note_uz": "Inkor, o‘tmishdagi boshqa sanadan oldin tugagan holat."
+      },
+      {
+        "en": "Had you finished your homework before dinner?",
+        "uz": "Kechki ovqatdan oldin uy vazifangizni tugatgan edingizmi?",
+        "note_uz": "So‘roq: oldingi ish haqida savol, had boshda."
+      },
+      {
+        "en": "After they had eaten, they went for a walk.",
+        "uz": "Ular ovqatlanib bo‘lgach, sayrga chiqishdi.",
+        "note_uz": "After bilan oldingi ish past perfect, keyingi ish past simple."
+      },
+      {
+        "en": "By the time the bus came, we had waited for an hour.",
+        "uz": "Avtobus kelganda, biz bir soat kutgan edik.",
+        "note_uz": "By the time bilan avtobus kelishidan oldin tugagan kutish."
+      },
+      {
+        "en": "I had just closed the door when the phone rang.",
+        "uz": "Telefon jiringlaganda men eshikni yopgan edim.",
+        "note_uz": "Just bilan oldingi harakat, when bilan keyingi voqea."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "When I arrived, the film already started.",
+        "right": "When I arrived, the film had already started.",
+        "why_uz": "Kelishdan oldin film boshlangan, shuning uchun past perfect kerak."
+      },
+      {
+        "wrong": "She had went home before I called.",
+        "right": "She had gone home before I called.",
+        "why_uz": "Had dan keyin V3 kerak; go ning V3 shakli gone."
+      },
+      {
+        "wrong": "After he had left, I had called him.",
+        "right": "After he had left, I called him.",
+        "why_uz": "Ikkinchi qism keyingi o‘tmish voqea, shuning uchun past simple kifoya."
+      }
+    ],
+    "compare": {
+      "topic": "Past simple",
+      "explanation_uz": "Past simple bitta o‘tmish voqeani yoki ketma-ketlikni aytadi, past perfect esa boshqa o‘tmish voqeadan oldin tugagan ishni ko‘rsatadi. Agar voqealar ketma-ketligi aniq bo‘lsa, past simple ham yetarli bo‘ladi.",
+      "examples": [
+        {
+          "en": "I finished my homework and watched TV.",
+          "uz": "Men uy vazifamni tugatdim va televizor ko‘rdim."
+        },
+        {
+          "en": "When I got home, I had finished my homework.",
+          "uz": "Uyga kelganimda, men uy vazifamni tugatgan edim."
+        }
+      ]
+    },
+    "ielts_tip_uz": "IELTS Speaking Part 2da hikoya qilganda oldingi voqealarni past perfect bilan aytsangiz, nutq aniq va tartibli chiqadi: I had never travelled abroad before I got that job. Writing Task 1da esa o‘tmish ma’lumotlarni solishtirganda ham foydali.",
+    "discovery": {
+      "context_uz": "Do‘stingiz kechagi bir voqea haqida hikoya qilmoqda. U ikkita gap aytdi. Ularni o‘qing va qaysi voqea oldin bo‘lganini ko‘ring.",
+      "examples": [
+        {
+          "en": "When I got to the station, the train had left.",
+          "uz": "Vokzalga yetib borganimda, poyezd ketib bo‘lgan edi."
+        },
+        {
+          "en": "When I got to the station, the train left.",
+          "uz": "Vokzalga yetib borganimda, poyezd jo‘nab ketdi."
+        }
+      ],
+      "question": {
+        "prompt": "Birinchi gapda poyezd ketishi bilan vokzalga kelish o‘rtasida qanday munosabat bor?",
+        "options": [
+          "Poyezd kelishdan oldin ketgan",
+          "Poyezd men kelganimdan keyin ketgan",
+          "Ikkala voqea bir vaqtda bo‘lgan"
+        ],
+        "answer": "Poyezd kelishdan oldin ketgan",
+        "explanation_uz": "Birinchi gapda had left bor, bu o‘tmishda oldin tugagan ish. Demak poyezd men kelguncha ketib bo‘lgan."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "When we reached the cinema, the film ___ already ___.",
+        "options": [
+          "had / started",
+          "has / started",
+          "was / starting",
+          "did / start"
+        ],
+        "answer": "had / started",
+        "explanation_uz": "Kinoga kelishimizdan oldin film boshlangan edi: had + started. Bu oldingi o‘tmish ish.",
+        "hint_uz": "Ikkita o‘tmish voqea bor. Qaysi biri oldin bo‘lgan va uning zamoni qanday?"
+      },
+      {
+        "prompt": "She ___ never ___ a plane before she went to Italy last year.",
+        "options": [
+          "had / flown",
+          "has / flown",
+          "was / flying",
+          "flew / had"
+        ],
+        "answer": "had / flown",
+        "explanation_uz": "Italiyaga borishdan oldin hech samolyotda uchmagan edi: had + flown. Oldingi holat past perfect bilan aytiladi.",
+        "hint_uz": "Last year o‘tgan voqea, lekin undan oldingi tajriba. Qaysi zamon oldingi holatni beradi?"
+      }
+    ],
+    "production": {
+      "prompt_uz": "Bitta gap yozing: siz biror ish boshlashdan oldin tugagan bir voqea haqida past perfect bilan gapiring.",
+      "context_uz": "Kechagi kuningizni o‘ylang: biror narsani kelishingizdan oldin qilib bo‘lgan bo‘lsangiz, shuni yozing.",
+      "starter": "When I came home, I had"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "When I called Nodira, she ___ to bed.",
+      "options": [
+        "had gone",
+        "has gone",
+        "went",
+        "was going"
+      ],
+      "answer": "had gone",
+      "level": "B1",
+      "explanation_uz": "Qo‘ng‘iroqdan oldin Nodira yotib bo‘lgan: had gone, oldingi o‘tmish holat."
+    },
+    {
+      "prompt": "We ___ the report by the time the manager returned.",
+      "options": [
+        "had finished",
+        "finished",
+        "have finished",
+        "were finishing"
+      ],
+      "answer": "had finished",
+      "level": "B1",
+      "explanation_uz": "Menejer qaytishidan oldin hisobot tugagan edi: by the time bilan had finished."
+    },
+    {
+      "prompt": "He ___ English for ten years before he moved to London.",
+      "options": [
+        "had studied",
+        "studied",
+        "has studied",
+        "was studying"
+      ],
+      "answer": "had studied",
+      "level": "B1",
+      "explanation_uz": "Londonga ko‘chishdan oldin o‘n yil o‘rgangan: had studied, oldingi davom etgan ish."
+    },
+    {
+      "prompt": "After the children ___ their dinner, they went outside.",
+      "options": [
+        "had finished",
+        "finished",
+        "have finished",
+        "finish"
+      ],
+      "answer": "had finished",
+      "level": "B1",
+      "explanation_uz": "Tashqariga chiqishdan oldin ovqatni tugatgan edi: after bilan oldingi ish past perfect bo‘ladi."
+    },
+    {
+      "prompt": "I ___ my keys, so I could not open the door.",
+      "options": [
+        "had left",
+        "left",
+        "have left",
+        "was leaving"
+      ],
+      "answer": "had left",
+      "level": "B1",
+      "explanation_uz": "Eshikni ochish vaqtidan oldin kalitni qoldirgan edi: had left, sabab va oldingi holat."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap oldingi o‘tmish ishni to‘g‘ri ifodalaydi?",
+      "options": [
+        "When I arrived, the shop had closed.",
+        "When I arrived, the shop has closed.",
+        "When I arrived, the shop closes."
+      ],
+      "answer": "When I arrived, the shop had closed.",
+      "explanation_uz": "Do‘kon kelishdan oldin yopilgan: had closed."
+    },
+    {
+      "kind": "gap",
+      "sentence": "She had ___ the letter before the postman came.",
+      "answer": "sent",
+      "hint": "(send)",
+      "explanation_uz": "Pochtachi kelishidan oldin xatni jo‘natgan edi: had + V3, sent."
+    },
+    {
+      "kind": "order",
+      "answer": "The students had already left when the bell rang.",
+      "translation_uz": "Qo‘ng‘iroq chalinganda o‘quvchilar allaqachon ketib bo‘lgan edi.",
+      "distractors": [
+        "will"
+      ],
+      "explanation_uz": "Qo‘ng‘iroq chalinishidan oldin ketish: had left. will bu yerda kerak emas."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "To‘g‘ri shaklni tanlang: uyga kelganimda, u allaqachon uxlab qolgan edi.",
+      "options": [
+        "He had already fallen asleep.",
+        "He already falls asleep.",
+        "He has already fell asleep."
+      ],
+      "answer": "He had already fallen asleep.",
+      "explanation_uz": "Oldingi o‘tmish holat: had + fallen (V3)."
+    },
+    {
+      "kind": "gap",
+      "sentence": "After we ___ the museum, we had lunch in a small café.",
+      "answer": "had visited",
+      "hint": "(visit)",
+      "explanation_uz": "Ovqatlanishdan oldin muzeyga borib bo‘lgan edik: oldingi ish had visited."
+    },
+    {
+      "kind": "spot",
+      "sentence": "When I got home, my brother has cooked dinner.",
+      "wrong": "has",
+      "correction": "had",
+      "explanation_uz": "Uyga kelishdan oldin ovqat tayyor bo‘lgan: had cooked."
+    },
+    {
+      "kind": "translate",
+      "source_uz": "Biz kelganimizda, ular ketib bo‘lishgan edi.",
+      "answer": "When we arrived, they had left.",
+      "distractors": [
+        "already",
+        "will"
+      ],
+      "explanation_uz": "Kelishdan oldin ketib bo‘lgan: past perfect had left."
+    }
+  ]
+}

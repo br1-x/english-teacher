@@ -1,0 +1,286 @@
+{
+  "title": "Egalik sifatlari: my, your, his, her, its, our, their",
+  "material": "Egalik sifatlari (possessive adjectives) narsaning kimga tegishli ekanini bildiradi: my, your, his, her, its, our, their. Ular ot oldida keladi: my book (mening kitobim). Shakl egaga qarab tanlanadi: he → his, she → her, they → their.",
+  "examples": [
+    "This is my bag. — Bu mening sumkam.",
+    "Her sister is a dentist. — Uning opasi stomatolog.",
+    "Our house is near the school. — Bizning uyimiz maktabga yaqin."
+  ],
+  "teaching": {
+    "objective_uz": "Narsaning kimga tegishli ekanini aytish: my, your, his, her, our, their.",
+    "formula": "Possessive adjective + noun: my book, her car.",
+    "usage_uz": "Kimga tegishli ekanini aytganda, otdan oldin egalik sifati ishlatiladi. Shakl egaga (kim egalik qilishiga) qarab tanlanadi.",
+    "explanation_uz": "Egalik sifatlari: my (mening), your (sening yoki sizning), his (uning — erkak), her (uning — ayol), its (uning — narsa yoki hayvon), our (bizning), their (ularning). Ular har doim ot oldida turadi: my pen, your car, their house.\n\nMuhim farq: shakl egaga bog‘liq, narsaga emas. ‘Ali has a car. His car is red.’ Lekin ‘Malika has a car. Her car is red.’ Mashina bir xil bo‘lsa ham, egasi ayol bo‘lgani uchun her ishlatiladi.\n\nO‘zbek tilida egalik qo‘shimchasi otga qo‘shiladi (kitobim). Ingliz tilida esa alohida so‘z ishlatiladi va u otdan oldin keladi. My va your ni ko‘p o‘quvchilar I va you bilan adashtiradi: ‘My name is...’, ‘I name is...’ emas.\n\nIt (ega olmosh) va its (egalik sifati) farqlansin: ‘It is big’ — u katta. ‘Its color is red’ — uning rangi qizil. Its da apostrof yo‘q.",
+    "forms": [
+      {
+        "label_uz": "Darak gap",
+        "pattern": "Possessive + noun + verb",
+        "example": "My mother works here."
+      },
+      {
+        "label_uz": "Egasi ayol",
+        "pattern": "her + noun",
+        "example": "Her car is new."
+      },
+      {
+        "label_uz": "So‘roq gap",
+        "pattern": "Is this + possessive + noun?",
+        "example": "Is this your bag?"
+      }
+    ],
+    "usage_cases_uz": [
+      "Narsaning egasini aytish: This is my bag.",
+      "Oila a’zolari haqida: Her brother is a doctor.",
+      "Joy yoki narsa haqida: Our school is big."
+    ],
+    "signal_words": [],
+    "examples": [
+      {
+        "en": "My name is Ali.",
+        "uz": "Mening ismim Ali.",
+        "note_uz": "my — men (I) ning egalik shakli."
+      },
+      {
+        "en": "Your bag is on the chair.",
+        "uz": "Sizning sumkangiz stulda.",
+        "note_uz": "your — sen yoki siz."
+      },
+      {
+        "en": "His father is a driver.",
+        "uz": "Uning otasi haydovchi.",
+        "note_uz": "his — erkak egasi."
+      },
+      {
+        "en": "Her mother cooks well.",
+        "uz": "Uning onasi yaxshi pishiradi.",
+        "note_uz": "her — ayol egasi."
+      },
+      {
+        "en": "The dog eats its food.",
+        "uz": "It ovqatini yeydi.",
+        "note_uz": "its — hayvon yoki narsa egasi."
+      },
+      {
+        "en": "Our teacher and their children are here.",
+        "uz": "Bizning o‘qituvchimiz va ularning bolalari shu yerda.",
+        "note_uz": "our va their — biz va ular."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "This is I bag.",
+        "right": "This is my bag.",
+        "why_uz": "I ega olmosh; egalik uchun my."
+      },
+      {
+        "wrong": "She has a car. His car is red.",
+        "right": "She has a car. Her car is red.",
+        "why_uz": "Egalik sifati egaga (she) mos keladi: her."
+      },
+      {
+        "wrong": "The dog eats it food.",
+        "right": "The dog eats its food.",
+        "why_uz": "Egalik uchun its; it ega olmosh."
+      },
+      {
+        "wrong": "Their is big house.",
+        "right": "Their house is big.",
+        "why_uz": "Egalik sifatidan keyin ot kerak: house."
+      }
+    ],
+    "compare": {
+      "topic": "Egalik sifati va egalik olmosh (my / mine)",
+      "explanation_uz": "My otdan oldin keladi (my book). Mine esa ot o‘rnida ishlatiladi va otni takrorlamaydi: This book is mine.",
+      "examples": [
+        {
+          "en": "This is my book.",
+          "uz": "Bu mening kitobim."
+        },
+        {
+          "en": "This book is mine.",
+          "uz": "Bu kitob meniki."
+        }
+      ]
+    },
+    "ielts_tip_uz": "",
+    "discovery": {
+      "context_uz": "Sardor oila albomini ko‘rsatyapti. U do‘stiga ikki gap aytdi. Gaplarni o‘qing va his va her so‘zlari nimaga bog‘liq ekanini solishtiring.",
+      "examples": [
+        {
+          "en": "This is his car.",
+          "uz": "Bu uning mashinasi (erkakniki)."
+        },
+        {
+          "en": "This is her car.",
+          "uz": "Bu uning mashinasi (ayolniki)."
+        }
+      ],
+      "question": {
+        "prompt": "‘His’ va ‘her’ so‘zlari nimaga bog‘liq holda o‘zgargan?",
+        "options": [
+          "Egaga: birinchi gapda erkak, ikkinchisida ayol",
+          "Narsaga: ikkala gapda ham mashina bo‘lgani uchun",
+          "Gap boshidagi so‘zga"
+        ],
+        "answer": "Egaga: birinchi gapda erkak, ikkinchisida ayol",
+        "explanation_uz": "Narsa ikkala gapda ham mashina, lekin egasi har xil. Shuning uchun his yoki her egasiga qarab tanlanadi."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "Ali likes music. ___ favourite song is very long.",
+        "options": [
+          "His",
+          "He",
+          "Him",
+          "Her"
+        ],
+        "answer": "His",
+        "explanation_uz": "Ali — erkak, egalik sifati his.",
+        "hint_uz": "Ali kishi — erkak yoki ayol? Egalik shakli egaga qarab tanlanadi."
+      },
+      {
+        "prompt": "My parents are at home. ___ house is big.",
+        "options": [
+          "Its",
+          "Their",
+          "Her",
+          "They"
+        ],
+        "answer": "Their",
+        "explanation_uz": "Ota-ona — bir necha kishi, shuning uchun their.",
+        "hint_uz": "Ota-ona bir necha kishi. Egalik sifati qaysi shakl bo‘lishi kerak?"
+      }
+    ],
+    "production": {
+      "prompt_uz": "Ingliz tilida bitta gap yozing, unda do‘stingiz yoki oilangiz a’zosining narsasi haqida egalik sifati bo‘lsin.",
+      "context_uz": "Siz yangi xonangiz haqida do‘stingizga aytyapsiz.",
+      "starter": "My room is"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "Maria has a new phone. ___ phone is black.",
+      "options": [
+        "Her",
+        "His",
+        "Its",
+        "Their"
+      ],
+      "answer": "Her",
+      "level": "A1",
+      "explanation_uz": "Maria — ayol, her."
+    },
+    {
+      "prompt": "The company is big. ___ office is in Tashkent.",
+      "options": [
+        "Its",
+        "It",
+        "Their",
+        "Her"
+      ],
+      "answer": "Its",
+      "level": "A1",
+      "explanation_uz": "Company — narsa (tashkilot), its."
+    },
+    {
+      "prompt": "This is ___ book.",
+      "options": [
+        "my",
+        "mine",
+        "me",
+        "I"
+      ],
+      "answer": "my",
+      "level": "A1",
+      "explanation_uz": "Kitob mening — egalik sifati my, ot oldida."
+    },
+    {
+      "prompt": "Ali and I are friends. ___ school is far from here.",
+      "options": [
+        "Our",
+        "We",
+        "Ours",
+        "Us"
+      ],
+      "answer": "Our",
+      "level": "A1",
+      "explanation_uz": "Ali va men — biz. Egalik sifati our."
+    },
+    {
+      "prompt": "Those girls are new. Do you know ___ names?",
+      "options": [
+        "their",
+        "they",
+        "them",
+        "theirs"
+      ],
+      "answer": "their",
+      "level": "A1",
+      "explanation_uz": "Ko‘plik egasi (girls) uchun their, names ot oldida."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "Her name is Anna.",
+        "She name is Anna."
+      ],
+      "answer": "Her name is Anna.",
+      "explanation_uz": "Egalik sifati her, ot oldida: her name."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "Its color is red.",
+        "It color is red."
+      ],
+      "answer": "Its color is red.",
+      "explanation_uz": "Narsa uchun egalik: its, ot oldida."
+    },
+    {
+      "kind": "gap",
+      "sentence": "Ali has a bike. ___ bike is new.",
+      "answer": "His",
+      "hint": "(Ali — erkak)",
+      "explanation_uz": "Ali erkak, egalik sifati his."
+    },
+    {
+      "kind": "gap",
+      "sentence": "We have a big garden. ___ garden is green.",
+      "answer": "Our",
+      "hint": "(biz)",
+      "explanation_uz": "Biz — egalik sifati our."
+    },
+    {
+      "kind": "order",
+      "answer": "His bike is new.",
+      "distractors": [
+        "mine"
+      ],
+      "explanation_uz": "Egalik sifati his ot oldida.",
+      "translation_uz": "Uning velosipedi yangi."
+    },
+    {
+      "kind": "order",
+      "answer": "Their house is near the park.",
+      "distractors": [
+        "houses"
+      ],
+      "explanation_uz": "Their ot oldida, is near va the park.",
+      "translation_uz": "Ularning uyi park yaqinida."
+    },
+    {
+      "kind": "order",
+      "answer": "Her brother is a good driver.",
+      "distractors": [
+        "drives"
+      ],
+      "explanation_uz": "Her ot oldida, keyin is va a good driver.",
+      "translation_uz": "Uning akasi yaxshi haydovchi."
+    }
+  ]
+}

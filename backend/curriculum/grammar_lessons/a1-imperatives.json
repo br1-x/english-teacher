@@ -1,0 +1,290 @@
+{
+  "title": "Buyruq gaplar va let's",
+  "material": "Buyruq gap (imperative) biror kishidan ish qilishni so‘rash, buyurish yoki ko‘rsatma berish uchun ishlatiladi. Ega (you) yozilmaydi, gap fe’lning asosiy shakli bilan boshlanadi. Let's (let us) esa birgalikda biror ish qilishni taklif qilish uchun ishlatiladi.",
+  "examples": [
+    "Open your book, please. — Iltimos, kitobingizni oching.",
+    "Don't forget your keys. — Kalitlaringizni unutmang.",
+    "Let's go to the cinema on Friday. — Keling, juma kuni kinoga boraylik."
+  ],
+  "teaching": {
+    "objective_uz": "Biror kishiga buyruq, ko‘rsatma yoki taklif berish",
+    "formula": "Verb + ...!;  Don't + verb + ...!;  Let's + verb + ...",
+    "usage_uz": "Buyruq gap ko‘rsatma, buyruq yoki ruxsat berish uchun ishlatiladi. Let's esa ‘keling, birga ... qilaylik’ degan taklif ma’nosini beradi.",
+    "explanation_uz": "Buyruq gapda ega (you) yozilmaydi, chunki gap to‘g‘ridan-to‘g‘ri muloqotga qaratilgan: Sit down. (Ega ‘you’ tushib qolgan.) O‘zbek tilida ham ‘o‘tiring’ deganda ega aytilmaydi, shuning uchun bu tabiiy.\n\nInkor buyruq gapda don't (do not) fe’l oldiga qo‘yiladi: Don't be late. Bu ‘kechikmang’ degan ma’noni beradi. Be fe’li bilan ham buyruq shakli bir xil: Be quiet, please.\n\nLet's — let us qisqartmasi: Let's go to the park. Ya’ni ‘keling, parkka boraylik’. Let's dan keyin fe’l asosiy shaklda keladi, to yoki -s qo‘shilmaydi.\n\nO‘zbek tilidan farqi: ingliz tilida buyruq ko‘pincha yumshoq ohangda please bilan aytiladi: Please open the window. Please gap boshida yoki oxirida kelishi mumkin.",
+    "forms": [
+      {
+        "label_uz": "Darak buyruq",
+        "pattern": "Verb + ...!",
+        "example": "Open the window."
+      },
+      {
+        "label_uz": "Inkor buyruq",
+        "pattern": "Don't + verb + ...!",
+        "example": "Don't touch that."
+      },
+      {
+        "label_uz": "Taklif (let's)",
+        "pattern": "Let's + verb + ...",
+        "example": "Let's eat now."
+      },
+      {
+        "label_uz": "Yumshoq buyruq",
+        "pattern": "Please + verb + ...",
+        "example": "Please sit down."
+      }
+    ],
+    "usage_cases_uz": [
+      "Ko‘rsatma berish: Turn left at the bank.",
+      "Taqiqlash: Don't use your phone in class.",
+      "Birgalikda ish taklif qilish: Let's study together tonight."
+    ],
+    "signal_words": [
+      "please",
+      "now"
+    ],
+    "examples": [
+      {
+        "en": "Open your book, please.",
+        "uz": "Iltimos, kitobingizni oching.",
+        "note_uz": "Ega yo‘q, fe’l asosiy shaklda; please yumshoqlik beradi."
+      },
+      {
+        "en": "Don't forget your keys.",
+        "uz": "Kalitlaringizni unutmang.",
+        "note_uz": "Inkor buyruq don't bilan."
+      },
+      {
+        "en": "Be careful on the road!",
+        "uz": "Yo‘lda ehtiyot bo‘ling!",
+        "note_uz": "Be fe’li ham buyruqda ega yo‘q holda ishlatiladi."
+      },
+      {
+        "en": "Let's go to the cinema on Friday.",
+        "uz": "Keling, juma kuni kinoga boraylik.",
+        "note_uz": "Let's dan keyin fe’l asosiy shaklda."
+      },
+      {
+        "en": "Please wait here for a moment.",
+        "uz": "Iltimos, bir oz shu yerda kuting.",
+        "note_uz": "Please + buyruq."
+      },
+      {
+        "en": "Don't be late for the lesson.",
+        "uz": "Darsga kechikmang.",
+        "note_uz": "Inkor buyruqda be fe’li asosiy shaklda."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "You open the door!",
+        "right": "Open the door!",
+        "why_uz": "Buyruq gapda ega (you) yozilmaydi."
+      },
+      {
+        "wrong": "Not open the door.",
+        "right": "Don't open the door.",
+        "why_uz": "Buyruqning inkor shakli don't bilan yasaladi, not yolg‘iz yetarli emas."
+      },
+      {
+        "wrong": "Let's to go to the park.",
+        "right": "Let's go to the park.",
+        "why_uz": "Let's dan keyin fe’l to‘siz, asosiy shaklda keladi."
+      }
+    ],
+    "compare": {
+      "topic": "Darak gap (Present Simple)",
+      "explanation_uz": "Darak gapda ega bo‘ladi va fe’lga -s qo‘shilishi mumkin. Buyruqda ega yo‘q va fe’l asosiy shaklda turadi. Birinchi gap haqiqiy odat, ikkinchi gap buyruq.",
+      "examples": [
+        {
+          "en": "You open the door at seven.",
+          "uz": "Siz eshikni soat yettida ochasiz."
+        },
+        {
+          "en": "Open the door, please.",
+          "uz": "Iltimos, eshikni oching."
+        }
+      ]
+    },
+    "ielts_tip_uz": "",
+    "discovery": {
+      "context_uz": "Sinfda o‘qituvchi talabalarga ko‘rsatma beradi va keyin ularni birgalikda ishlashga taklif qiladi.",
+      "examples": [
+        {
+          "en": "Listen carefully to the question.",
+          "uz": "Savolni diqqat bilan tinglang."
+        },
+        {
+          "en": "Let's check the answers together.",
+          "uz": "Keling, javoblarni birga tekshiraylik."
+        }
+      ],
+      "question": {
+        "prompt": "Ikkala gapda ega yo‘q, lekin ikkinchi gapda let's bor. Bu gaplar nimani bildiradi?",
+        "options": [
+          "buyruq va taklif",
+          "savol",
+          "o‘tgan zamon"
+        ],
+        "answer": "buyruq va taklif",
+        "explanation_uz": "Birinchi gap buyruq, ikkinchi gap esa birgalikda ish qilishga taklif."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "___ the window, please. It's hot.",
+        "options": [
+          "Open",
+          "You open",
+          "Opens",
+          "To open"
+        ],
+        "answer": "Open",
+        "explanation_uz": "Buyruq gap fe’l asosiy shakli bilan boshlanadi va ega yozilmaydi.",
+        "hint_uz": "Buyruq gapda ega bormi? Fe’l qanday shaklda turadi?"
+      },
+      {
+        "prompt": "___ late for the class.",
+        "options": [
+          "Don't be",
+          "Not be",
+          "Doesn't be",
+          "Don't is"
+        ],
+        "answer": "Don't be",
+        "explanation_uz": "Inkor buyruq don't bilan yasaladi va be asosiy shaklda turadi.",
+        "hint_uz": "Inkor buyruqda qaysi yordamchi so‘z kerak?"
+      }
+    ],
+    "production": {
+      "prompt_uz": "Buyruq gap yoki let's bilan bitta taklif yozing.",
+      "context_uz": "Do‘stingizga biror joyga borish yoki birgalikda bir ish qilishni taklif qiling.",
+      "starter": "Let's"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "___ your homework before dinner.",
+      "options": [
+        "Finish",
+        "You finish",
+        "Finishes",
+        "To finish"
+      ],
+      "answer": "Finish",
+      "level": "A1",
+      "explanation_uz": "Buyruq gap ega yo‘q holda, fe’l asosiy shaklda boshlanadi."
+    },
+    {
+      "prompt": "___ at the bus stop, please.",
+      "options": [
+        "Wait",
+        "Waits",
+        "Waiting",
+        "You wait"
+      ],
+      "answer": "Wait",
+      "level": "A1",
+      "explanation_uz": "Buyruq gap uchun fe’lning asosiy shakli."
+    },
+    {
+      "prompt": "___ too much sugar in your tea.",
+      "options": [
+        "Don't put",
+        "Not put",
+        "Doesn't put",
+        "Don't puts"
+      ],
+      "answer": "Don't put",
+      "level": "A1",
+      "explanation_uz": "Inkor buyruq don't put bilan yasaladi."
+    },
+    {
+      "prompt": "___ go for a walk after lunch.",
+      "options": [
+        "Let's",
+        "Lets",
+        "Let us to",
+        "Let's to"
+      ],
+      "answer": "Let's",
+      "level": "A1",
+      "explanation_uz": "Birgalikda ish taklif qilish uchun let's ishlatiladi."
+    },
+    {
+      "prompt": "It's dark. ___ the lights, please.",
+      "options": [
+        "Turn on",
+        "Turns on",
+        "Turning on",
+        "To turn"
+      ],
+      "answer": "Turn on",
+      "level": "A1",
+      "explanation_uz": "Buyruq gap fe’lning asosiy shakli bilan boshlanadi: turn on."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap buyruq gapga to‘g‘ri keladi?",
+      "options": [
+        "You close the door.",
+        "Close the door, please."
+      ],
+      "answer": "Close the door, please.",
+      "explanation_uz": "Buyruq gapda ega yo‘q va fe’l asosiy shaklda."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Inkor buyruqning to‘g‘ri shaklini tanlang.",
+      "options": [
+        "Don't being late.",
+        "Don't be late.",
+        "Not be late."
+      ],
+      "answer": "Don't be late.",
+      "explanation_uz": "Inkor buyruq don't bilan va be asosiy shaklda."
+    },
+    {
+      "kind": "gap",
+      "sentence": "Please ___ the light.",
+      "answer": "turn off",
+      "hint": "(o‘chirish)",
+      "explanation_uz": "Turn off — o‘chirmoq, buyruq shaklida."
+    },
+    {
+      "kind": "gap",
+      "sentence": "___ go to the market now!",
+      "answer": "Let's",
+      "hint": "(keling, birga boraylik)",
+      "explanation_uz": "Birgalikda taklif uchun let's ishlatiladi."
+    },
+    {
+      "kind": "order",
+      "answer": "Let's meet at the library tomorrow.",
+      "distractors": [
+        "to",
+        "always"
+      ],
+      "translation_uz": "Keling, ertaga kutubxonada uchrashaylik.",
+      "explanation_uz": "Let's dan keyin fe’l meet asosiy shaklda."
+    },
+    {
+      "kind": "order",
+      "answer": "Please sit down and relax.",
+      "distractors": [
+        "you",
+        "are"
+      ],
+      "translation_uz": "Iltimos, o‘tiring va dam oling.",
+      "explanation_uz": "Please + buyruq, ega yo‘q."
+    },
+    {
+      "kind": "spot",
+      "sentence": "Not open the window, please.",
+      "wrong": "Not",
+      "correction": "Don't",
+      "explanation_uz": "Inkor buyruq don't bilan yasaladi."
+    }
+  ]
+}

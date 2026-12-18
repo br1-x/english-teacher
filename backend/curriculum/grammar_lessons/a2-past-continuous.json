@@ -1,0 +1,299 @@
+{
+  "title": "Past Continuous: o‘tmishda davom etayotgan ish",
+  "material": "Past Continuous o‘tmishning ma’lum bir paytida davom etayotgan harakatni bildiradi. Yasalishi: was yoki were + fe‘lning -ing shakli. O‘zbekcha ‘-ayotgan edim’ shakliga to‘g‘ri keladi. Ko‘pincha Past Simple bilan birga keladi: I was reading when the phone rang.",
+  "examples": [
+    "At 8 o’clock, I was reading. — Soat 8 da men kitob o‘qiyotgan edim.",
+    "They were playing football at noon. — Ular tushda futbol o‘ynayotgan edi.",
+    "Were you working at 9? — Soat 9 da ishlayotgan edingizmi?"
+  ],
+  "teaching": {
+    "objective_uz": "O‘tmishning biror paytida davom etgan ishni to‘g‘ri aytish.",
+    "formula": "Subject + was / were + V-ing",
+    "usage_uz": "O‘tmishdagi ma’lum vaqtda davom etayotgan ishni yoki boshqa voqea sodir bo‘lgan paytdagi davom etayotgan ishni ko‘rsatadi.",
+    "explanation_uz": "Past Continuous o‘tmishda ma’lum vaqtda davom etayotgan harakatni bildiradi: At 8 o’clock last night, I was watching TV. Yasalishi: I, he, she, it bilan was; you, we, they bilan were, va fe‘l -ing shaklida bo‘ladi.\n\nKo‘pincha Past Continuous va Past Simple birga keladi. Uzoq davom etayotgan ish Past Continuous da, to‘satdan sodir bo‘lgan qisqa voqea Past Simple da aytiladi: I was cooking when the phone rang. Bu o‘zbekcha ‘Men ovqat pishirayotgan edim, telefon jiringladi’ ga o‘xshaydi.\n\nYozilishda -ing qoidalari hozirgi zamondagidek: run → running, write → writing. Inkor: wasn’t yoki weren’t + V-ing (They weren’t sleeping at midnight). Savol: Were you sleeping at 9? kabi be fe‘li boshga chiqadi.\n\nEslatma: when va while farqli. While uzoq davom etayotgan ishni ko‘rsatadi (While I was sleeping...), when esa qisqa voqeani (When I woke up...). Holat fe‘llari (know, like, want) bu zamonda odatda ishlatilmaydi.",
+    "forms": [
+      {
+        "label_uz": "Darak gap",
+        "pattern": "Subject + was / were + V-ing",
+        "example": "I was working at six."
+      },
+      {
+        "label_uz": "Inkor gap",
+        "pattern": "Subject + wasn’t / weren’t + V-ing",
+        "example": "They weren’t listening."
+      },
+      {
+        "label_uz": "So‘roq gap",
+        "pattern": "Was / Were + subject + V-ing?",
+        "example": "Were you sleeping at midnight?"
+      }
+    ],
+    "usage_cases_uz": [
+      "O‘tmishning ma’lum bir payti: ‘At 9 o’clock, she was studying.’",
+      "Boshqa voqea sodir bo‘lganda davom etayotgan ish: ‘I was walking home when it started to rain.’",
+      "Bir vaqtda ikki davom etayotgan ish: ‘My sister was cooking while my brother was cleaning.’"
+    ],
+    "signal_words": [
+      "at 9 o’clock",
+      "at that time",
+      "while",
+      "when",
+      "all day yesterday"
+    ],
+    "examples": [
+      {
+        "en": "I was reading at 8 o’clock last night.",
+        "uz": "Kecha soat 8 da men kitob o‘qiyotgan edim.",
+        "note_uz": "Aniq o‘tmish vaqt (at 8 o’clock), davom etgan ish: was + V-ing."
+      },
+      {
+        "en": "She wasn’t working when I called her.",
+        "uz": "U men unga qo‘ng‘iroq qilganimda ishlamayotgan edi.",
+        "note_uz": "Inkor: wasn’t + V-ing, when bilan Past Simple."
+      },
+      {
+        "en": "Were they waiting for the bus at 7 am?",
+        "uz": "Ular soat 7 da avtobusni kutayotgan edilarmi?",
+        "note_uz": "So‘roq: were + they + V-ing."
+      },
+      {
+        "en": "While my mother was cooking, I was doing my homework.",
+        "uz": "Onam ovqat pishirayotganda, men uy vazifamni bajarayotgan edim.",
+        "note_uz": "Ikkala ish ham davom etgan: while bilan ikki Past Continuous."
+      },
+      {
+        "en": "We were walking in the park when it started to rain.",
+        "uz": "Biz bog‘da yurgan edik, yomg‘ir yog‘a boshladi.",
+        "note_uz": "Fon: were walking; voqea: it started (Past Simple)."
+      },
+      {
+        "en": "The children were sleeping at midnight.",
+        "uz": "Bolalar yarim tunda uxlayotgan edi.",
+        "note_uz": "Ma’lum vaqtda davom etayotgan ish."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I was read a book when he came.",
+        "right": "I was reading a book when he came.",
+        "why_uz": "was dan keyin fe‘lning -ing shakli kerak."
+      },
+      {
+        "wrong": "They was playing football.",
+        "right": "They were playing football.",
+        "why_uz": "They bilan were keladi."
+      },
+      {
+        "wrong": "She was knowing the answer.",
+        "right": "She knew the answer.",
+        "why_uz": "Know holat fe‘li, Past Continuous da ishlatilmaydi."
+      },
+      {
+        "wrong": "I was sleep when you called.",
+        "right": "I was sleeping when you called.",
+        "why_uz": "Davom etayotgan ish uchun -ing kerak."
+      }
+    ],
+    "compare": {
+      "topic": "Past Simple",
+      "explanation_uz": "Past Simple o‘tmishda tugagan, qisqa yoki ketma-ket voqeani bildiradi. Past Continuous esa o‘sha voqea sodir bo‘lgan paytda davom etgan ishni ko‘rsatadi.",
+      "examples": [
+        {
+          "en": "I watched TV last night.",
+          "uz": "Men kecha televizor ko‘rdim."
+        },
+        {
+          "en": "I was watching TV when you called.",
+          "uz": "Siz qo‘ng‘iroq qilganingizda men televizor ko‘rayotgan edim."
+        }
+      ]
+    },
+    "ielts_tip_uz": "IELTS Speaking Part 2 da o‘tmishdagi voqeani hikoya qilganda Past Continuous fon uchun ishlatiladi: ‘It was raining when we arrived.’",
+    "discovery": {
+      "context_uz": "Sardor kecha uyda nima bo‘lganini do‘stiga aytmoqda. Ikki gapdagi fe‘l shakllarini solishtiring.",
+      "examples": [
+        {
+          "en": "I was cooking dinner when the lights went out.",
+          "uz": "Chiroq o‘chganda men kechki ovqat pishirayotgan edim."
+        },
+        {
+          "en": "The lights went out at nine.",
+          "uz": "Chiroq soat to‘qqizda o‘chdi."
+        }
+      ],
+      "question": {
+        "prompt": "Birinchi gapda ‘was cooking’ nimani bildiradi?",
+        "options": [
+          "Qisqa, bir martalik voqea",
+          "Uzoq davom etayotgan ish, fon sifatida",
+          "Kelajakdagi reja"
+        ],
+        "answer": "Uzoq davom etayotgan ish, fon sifatida",
+        "explanation_uz": "Was cooking o‘sha paytda davom etayotgan ish. Chiroq o‘chishi esa qisqa, yangi voqea."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "At 10 o’clock last night, my brother ___ a video game.",
+        "options": [
+          "played",
+          "was playing",
+          "plays",
+          "is playing"
+        ],
+        "answer": "was playing",
+        "explanation_uz": "Soat 10 da davom etayotgan ish: was + V-ing.",
+        "hint_uz": "Vaqt — o‘tmishdagi aniq payt va ish o‘sha paytda davom etgan. Qaysi zamon shunday ko‘rsatadi?"
+      },
+      {
+        "prompt": "The kids ___ TV when their mother came home.",
+        "options": [
+          "were watch",
+          "were watching",
+          "watched",
+          "was watching"
+        ],
+        "answer": "were watching",
+        "explanation_uz": "Kids ko‘plik, fon bo‘lgan ish: were + watching. ‘Watched’ esa asosiy voqea uchun.",
+        "hint_uz": "Ega ko‘plik. Davom etayotgan fon uchun fe‘lning qaysi shakli kerak?"
+      }
+    ],
+    "production": {
+      "prompt_uz": "O‘tgan haftadagi biror vaqtda (masalan, soat 7 da) nima qilayotganingizni bitta gap bilan yozing.",
+      "context_uz": "Siz do‘stingizga o‘tgan hafta oqshom soat 7 da qayerda va nima qilayotganingizni eslatyapsiz.",
+      "starter": "At 7 o’clock last week, I"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "At this time yesterday, we ___ lunch in the cafe.",
+      "options": [
+        "ate",
+        "were eating",
+        "eat",
+        "are eating"
+      ],
+      "answer": "were eating",
+      "level": "A2",
+      "explanation_uz": "This time yesterday — o‘tmishdagi aniq payt; davom etayotgan ish: were + V-ing."
+    },
+    {
+      "prompt": "She ___ to the radio when the power went off.",
+      "options": [
+        "listened",
+        "was listening",
+        "listening",
+        "listens"
+      ],
+      "answer": "was listening",
+      "level": "A2",
+      "explanation_uz": "Fon: was + V-ing; power went off — qisqa voqea."
+    },
+    {
+      "prompt": "___ they ___ the same book at 6 o’clock?",
+      "options": [
+        "Were / reading",
+        "Were / read",
+        "Did / reading",
+        "Was / reading"
+      ],
+      "answer": "Were / reading",
+      "level": "A2",
+      "explanation_uz": "They bilan were, so‘roq gapda gap boshida; fe‘l -ing."
+    },
+    {
+      "prompt": "My father ___ working when I got home, so we didn’t talk.",
+      "options": [
+        "wasn’t",
+        "didn’t",
+        "weren’t",
+        "isn’t"
+      ],
+      "answer": "wasn’t",
+      "level": "A2",
+      "explanation_uz": "My father birlik, o‘tmish inkor: wasn’t + V-ing."
+    },
+    {
+      "prompt": "While the teacher ___ on the board, the students took notes.",
+      "options": [
+        "wrote",
+        "was writing",
+        "writing",
+        "were writing"
+      ],
+      "answer": "was writing",
+      "level": "A2",
+      "explanation_uz": "While bilan davom etayotgan ish: was + writing."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "To‘g‘ri gapni tanlang: men uxlayotgan edim.",
+      "options": [
+        "I was sleeping.",
+        "I was sleep."
+      ],
+      "answer": "I was sleeping.",
+      "explanation_uz": "Davom etayotgan ish: was + -ing."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap davom etayotgan ishni bildiradi?",
+      "options": [
+        "She was writing an email.",
+        "She wrote an email."
+      ],
+      "answer": "She was writing an email.",
+      "explanation_uz": "Was writing — davom etayotgan ish; wrote — tugagan voqea."
+    },
+    {
+      "kind": "gap",
+      "sentence": "They ___ dinner when the guests arrived.",
+      "answer": "were having",
+      "hint": "Ega they, davom etayotgan ish.",
+      "explanation_uz": "They bilan were + having."
+    },
+    {
+      "kind": "gap",
+      "sentence": "At 9 pm, I ___ a book.",
+      "answer": "was reading",
+      "hint": "Soat 9 da o‘tmishdagi aniq payt.",
+      "explanation_uz": "I bilan was + reading."
+    },
+    {
+      "kind": "order",
+      "answer": "We were talking when the bell rang.",
+      "distractors": [
+        "talked"
+      ],
+      "explanation_uz": "Were talking (fon) + when + Past Simple (rang).",
+      "translation_uz": "Qo‘ng‘iroq jiringlaganda biz gaplashayotgan edik."
+    },
+    {
+      "kind": "order",
+      "answer": "It was raining at noon yesterday.",
+      "distractors": [
+        "were"
+      ],
+      "explanation_uz": "It bilan was + raining.",
+      "translation_uz": "Kecha tushda yomg‘ir yog‘ayotgan edi."
+    },
+    {
+      "kind": "spot",
+      "sentence": "He was walk to school when it started to rain.",
+      "wrong": "walk",
+      "correction": "walking",
+      "explanation_uz": "Was dan keyin -ing shakli kerak."
+    },
+    {
+      "kind": "translate",
+      "source_uz": "Men telefonda gaplashayotgan edim.",
+      "answer": "I was talking on the phone.",
+      "alternatives": [
+        "I was speaking on the phone."
+      ],
+      "explanation_uz": "Was + talking, o‘tmishdagi davom etayotgan ish."
+    }
+  ]
+}

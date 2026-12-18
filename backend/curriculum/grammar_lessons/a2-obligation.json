@@ -1,0 +1,296 @@
+{
+  "title": "Obligation and Advice: must, have to, should",
+  "material": "Must gapiruvchining qat’iy qarori yoki qoidasini, have to tashqi qoida yoki vaziyatni, should esa maslahatni bildiradi. Inkor shakllarida must not taqiqni, don’t have to esa majburiy emasligini anglatadi. Has to uchinchi shaxs (he, she, it) bilan ishlatiladi.",
+  "examples": [
+    "You must stop at a red light. — Qizil chiroqda to‘xtashing shart.",
+    "I have to finish this report by Friday. — Men bu hisobotni juma kunigacha tugatishim kerak.",
+    "You should drink more water. — Ko‘proq suv ichganingiz ma’qul."
+  ],
+  "teaching": {
+    "objective_uz": "Majburiyat, taqiq, maslahat va majburiy emaslikni to‘g‘ri ifodalash.",
+    "formula": "S + must / have to / should + base verb (has to for he, she, it)",
+    "usage_uz": "Must va have to majburiyatni, should esa maslahatni bildiradi. Har biri qanday manbadan kelgan majburiyat ekanini gap ma’nosidan tushunish kerak.",
+    "explanation_uz": "Must — gapiruvchining o‘z fikri yoki qat’iy qoidasi: You must wear a seatbelt. Bu kuchli talab va ko‘pincha qonun yoki muhim qoidani bildiradi.\n\nHave to — tashqi sabab: boshliq, maktab yoki vaziyat talab qiladi: I have to wear a uniform at work. Ingliz tilida have to uchinchi shaxs (he, she, it) bilan has to bo‘ladi.\n\nShould — maslahat, qat’iy emas: You should see a doctor. Gapiruvchi “yaxshi bo‘lardi” deb o‘ylaydi, lekin buni majburiy qilmaydi.\n\nInkor shakllarda farq katta: must not — taqiq (You must not smoke here). Don’t have to esa majburiy emasligini bildiradi (You do not have to pay today).",
+    "forms": [
+      {
+        "label_uz": "Must (qat’iy majburiyat)",
+        "pattern": "subject + must + base verb",
+        "example": "You must wear a seatbelt."
+      },
+      {
+        "label_uz": "Have / has to (qoida, tashqi talab)",
+        "pattern": "subject + have/has to + base verb",
+        "example": "She has to wake up at six."
+      },
+      {
+        "label_uz": "Should (maslahat)",
+        "pattern": "subject + should + base verb",
+        "example": "You should drink more water."
+      }
+    ],
+    "usage_cases_uz": [
+      "Qonun yoki qat’iy qoidani aytganda: “You must stop at a red light.”",
+      "Ish yoki maktab talabini aytganda: “I have to finish this report.”",
+      "Biror kishiga foydali maslahat berganda: “You should see a doctor.”"
+    ],
+    "signal_words": [
+      "must",
+      "must not",
+      "have to",
+      "has to",
+      "should",
+      "do not have to"
+    ],
+    "examples": [
+      {
+        "en": "You must stop at a red light.",
+        "uz": "Qizil chiroqda to‘xtashing shart.",
+        "note_uz": "Must — qat’iy qoida yoki qonun."
+      },
+      {
+        "en": "I have to finish this report by Friday.",
+        "uz": "Men bu hisobotni juma kunigacha tugatishim kerak.",
+        "note_uz": "Have to — tashqi sabab, ish talabi."
+      },
+      {
+        "en": "You should see a doctor if the pain continues.",
+        "uz": "Og‘riq davom etsa, shifokorga ko‘ringaningiz ma’qul.",
+        "note_uz": "Should — maslahat, qat’iy emas."
+      },
+      {
+        "en": "You must not smoke in this building.",
+        "uz": "Bu binoda chekish man etiladi.",
+        "note_uz": "Must not — taqiq."
+      },
+      {
+        "en": "You do not have to pay for the ticket today.",
+        "uz": "Bugun chiptani to‘lashingiz shart emas.",
+        "note_uz": "Do not have to — majburiy emas."
+      },
+      {
+        "en": "She has to take the bus to work every day.",
+        "uz": "U har kuni ishga avtobusda borishi kerak.",
+        "note_uz": "She bilan has to."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I must to go now.",
+        "right": "I must go now.",
+        "why_uz": "Must dan keyin to kerak emas; modal fe’l to‘siz keladi."
+      },
+      {
+        "wrong": "She have to study tonight.",
+        "right": "She has to study tonight.",
+        "why_uz": "She uchinchi shaxs, shuning uchun has to."
+      },
+      {
+        "wrong": "You must not to be late.",
+        "right": "You must not be late.",
+        "why_uz": "Must not dan keyin to ishlatilmaydi."
+      },
+      {
+        "wrong": "You don't must take the umbrella.",
+        "right": "You do not have to take the umbrella.",
+        "why_uz": "Must bilan majburiy emaslik ifodalanmaydi; don’t have to ishlatiladi."
+      }
+    ],
+    "compare": {
+      "topic": "Must va have to",
+      "explanation_uz": "Must — gapiruvchining o‘z qarori yoki qat’iy qoidasi. Have to — tashqi qoida yoki vaziyat talab qiladi. Ikkalasi ham majburiyat, lekin manba boshqacha.",
+      "examples": [
+        {
+          "en": "I must call my mother tonight.",
+          "uz": "Men bugun kechqurun onamga qo‘ng‘iroq qilishim kerak. (o‘z qarorim)"
+        },
+        {
+          "en": "I have to wear a uniform at work.",
+          "uz": "Men ishda forma kiyishim kerak. (ish qoidasi)"
+        }
+      ]
+    },
+    "ielts_tip_uz": "",
+    "discovery": {
+      "context_uz": "Siz do‘stingiz bilan ertangi imtihon haqida gaplashyapsiz va u sizga nima qilish kerakligini aytadi.",
+      "examples": [
+        {
+          "en": "You should bring a pen to the exam.",
+          "uz": "Imtihonga ruchka olib kelganingiz ma’qul."
+        },
+        {
+          "en": "You must bring your ID to the exam.",
+          "uz": "Imtihonga shaxsiy guvohnomangizni olib kelishingiz shart."
+        }
+      ],
+      "question": {
+        "prompt": "Ikki gapda majburiyat qanday farq qiladi?",
+        "options": [
+          "Birinchisi maslahat, ikkinchisi qat’iy talab",
+          "Ikkalasi ham faqat maslahat",
+          "Ikkalasi ham taqiq"
+        ],
+        "answer": "Birinchisi maslahat, ikkinchisi qat’iy talab",
+        "explanation_uz": "To‘g‘ri. Should tavsiya beradi, must esa qat’iy talab qo‘yadi."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "You ___ wear a helmet when you ride a bike. It is the law.",
+        "options": [
+          "must",
+          "should",
+          "might",
+          "would"
+        ],
+        "answer": "must",
+        "explanation_uz": "Qonun qat’iy majburiyat: must.",
+        "hint_uz": "Gap qonunni aytyapti. Bu qat’iy talabmi yoki maslahatmi?"
+      },
+      {
+        "prompt": "You ___ pay now; you can pay later.",
+        "options": [
+          "do not have to",
+          "must not",
+          "should not have",
+          "have not to"
+        ],
+        "answer": "do not have to",
+        "explanation_uz": "Majburiy emas: do not have to. Must not esa taqiqni bildiradi.",
+        "hint_uz": "Gap “kerak emas” ma’nosini beradi, taqiqni emas."
+      }
+    ],
+    "production": {
+      "prompt_uz": "Must, have to yoki should bilan bitta gap yozing: uy yoki maktab qoidasi yoki o‘z maslahatingizni ayting.",
+      "context_uz": "Sog‘lom turmush, o‘qish yoki ishda nima qilishingiz kerakligi haqida o‘ylab ko‘ring.",
+      "starter": "I should"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "Tom ___ take three buses to reach school every morning, because there is no direct route.",
+      "options": [
+        "has to",
+        "have to",
+        "must to",
+        "should to"
+      ],
+      "answer": "has to",
+      "level": "A2",
+      "explanation_uz": "Tom uchinchi shaxs, shuning uchun has to."
+    },
+    {
+      "prompt": "Our teacher says we ___ finish the homework by Monday. It is a rule.",
+      "options": [
+        "must",
+        "must to",
+        "musts",
+        "is must"
+      ],
+      "answer": "must",
+      "level": "A2",
+      "explanation_uz": "Qat’iy qoida: must; must dan keyin to kerak emas."
+    },
+    {
+      "prompt": "You ___ eat so much sugar; it is not good for your teeth.",
+      "options": [
+        "should not",
+        "does not have",
+        "must to",
+        "have not to"
+      ],
+      "answer": "should not",
+      "level": "A2",
+      "explanation_uz": "Maslahat: yaxshi emasligini aytadi; should not."
+    },
+    {
+      "prompt": "You ___ worry about the test; it is only a practice exam.",
+      "options": [
+        "do not have to",
+        "must not",
+        "should to",
+        "have not"
+      ],
+      "answer": "do not have to",
+      "level": "A2",
+      "explanation_uz": "Majburiy emas: do not have to. Must not esa taqiq bo‘lardi."
+    },
+    {
+      "prompt": "___ I open the window? It is very hot here.",
+      "options": [
+        "Should",
+        "Do",
+        "Must not",
+        "Have"
+      ],
+      "answer": "Should",
+      "level": "A2",
+      "explanation_uz": "Maslahat so‘rash: Should I ...?"
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "She has to work tomorrow.",
+        "She have to work tomorrow."
+      ],
+      "answer": "She has to work tomorrow.",
+      "explanation_uz": "She bilan has to."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "You must not smoke here.",
+        "You must to not smoke here."
+      ],
+      "answer": "You must not smoke here.",
+      "explanation_uz": "Must not dan keyin to kerak emas."
+    },
+    {
+      "kind": "order",
+      "answer": "You should wear a warm coat today.",
+      "distractors": [
+        "must",
+        "have"
+      ],
+      "translation_uz": "Bugun issiq palto kiyganingiz ma’qul.",
+      "explanation_uz": "Maslahat uchun should."
+    },
+    {
+      "kind": "order",
+      "answer": "Do I have to pay for the ticket?",
+      "distractors": [
+        "should",
+        "must"
+      ],
+      "translation_uz": "Chipta uchun to‘lashim kerakmi?",
+      "explanation_uz": "Savolda do I have to."
+    },
+    {
+      "kind": "gap",
+      "sentence": "Students ___ not use phones during the exam.",
+      "answer": "must",
+      "hint": "(qat’iy qoida)",
+      "explanation_uz": "Imtihonda telefon taqiq: must not."
+    },
+    {
+      "kind": "gap",
+      "sentence": "You ___ pay for the bus today; it is free.",
+      "answer": "do not have to",
+      "alternatives": [
+        "don't have to"
+      ],
+      "hint": "(majburiy emas)",
+      "explanation_uz": "Bepul bo‘lgani uchun to‘lash majburiy emas."
+    },
+    {
+      "kind": "spot",
+      "sentence": "She have to study for the test tonight.",
+      "wrong": "have",
+      "correction": "has",
+      "explanation_uz": "She uchun has to."
+    }
+  ]
+}

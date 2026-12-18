@@ -1,0 +1,292 @@
+{
+  "title": "Adjectives and Adverbs",
+  "material": "Sifat otni tavsiflaydi (a careful driver), ravish esa fe’lni tavsiflaydi (drives carefully). Ko‘pchilik ravishlar sifat oxiriga -ly qo‘shish bilan hosil bo‘ladi. Good sifatining ravish shakli well, shuning uchun “speaks well” deyiladi.",
+  "examples": [
+    "She is a careful driver. — U ehtiyotkor haydovchi.",
+    "She drives carefully. — U ehtiyotkorlik bilan haydaydi.",
+    "He speaks English very well. — U inglizcha juda yaxshi gapiradi."
+  ],
+  "teaching": {
+    "objective_uz": "Ot va fe’lni to‘g‘ri tavsiflab, sifat yoki ravishni to‘g‘ri tanlash.",
+    "formula": "S + verb + adverb (-ly)  /  adjective + noun",
+    "usage_uz": "Ravish fe’l, sifat yoki boshqa ravishni tavsiflaydi: “drives carefully”. Sifat esa faqat ot oldida yoki be fe’lidan keyin keladi: “a careful driver”, “She is careful”.",
+    "explanation_uz": "Sifat ot haqida ma’lumot beradi: careful driver — ehtiyotkor haydovchi. Ravish esa harakat qanday bajarilishini aytadi: drives carefully — ehtiyotkorlik bilan haydaydi. O‘zbek tilida bu farq ko‘pincha so‘z yasalishida ko‘rinadi, ingliz tilida esa so‘z tartibi va -ly qo‘shimchasida.\n\nKo‘pchilik ravishlar sifatga -ly qo‘shiladi: quick → quickly, careful → carefully. Agar sifat -y bilan tugasa, y i ga aylanadi: happy → happily. Agar -le bilan tugasa, e tushib -ly qo‘shiladi: simple → simply.\n\nIstisnolar: good → well (speaks well), fast, hard va early sifat va ravishda bir xil shaklda: drives fast, works hard. Hardly esa boshqa ma’noga ega (deyarli emas).\n\nRavish fe’ldan keyin, ko‘pincha ob’ekt bo‘lsa ob’ektdan keyin keladi: She speaks English clearly.",
+    "forms": [
+      {
+        "label_uz": "Sifat (otdan oldin)",
+        "pattern": "adjective + noun",
+        "example": "She is a careful driver."
+      },
+      {
+        "label_uz": "Ravish (-ly, fe’ldan keyin)",
+        "pattern": "verb + adverb (-ly)",
+        "example": "She drives carefully."
+      },
+      {
+        "label_uz": "Istisno (well, fast, hard)",
+        "pattern": "verb + well / fast / hard",
+        "example": "He works hard every day."
+      }
+    ],
+    "usage_cases_uz": [
+      "Fe’l qanday bajarilganini aytganda: “She speaks clearly.”",
+      "Ot haqida ma’lumot berganda: “He is a quick learner.”",
+      "Harakatning tezligi yoki sifatini ko‘rsatganda: “He opened the door slowly.”"
+    ],
+    "signal_words": [
+      "quickly",
+      "carefully",
+      "well",
+      "hard",
+      "always"
+    ],
+    "examples": [
+      {
+        "en": "She speaks English clearly.",
+        "uz": "U inglizcha aniq gapiradi.",
+        "note_uz": "Fe’ldan keyin ravish keladi: clear → clearly."
+      },
+      {
+        "en": "He is a quick learner.",
+        "uz": "U tez o‘rganadigan o‘quvchi.",
+        "note_uz": "Ot oldida sifat keladi: quick learner."
+      },
+      {
+        "en": "The children are playing happily in the park.",
+        "uz": "Bolalar bog‘da xursand bo‘lib o‘ynashmoqda.",
+        "note_uz": "-y bilan tugagan sifat: happy → happily."
+      },
+      {
+        "en": "He does not drive fast.",
+        "uz": "U tez haydamaydi.",
+        "note_uz": "Fast sifat ham, ravish ham bo‘ladi; shakli o‘zgarmaydi."
+      },
+      {
+        "en": "Did she answer the question correctly?",
+        "uz": "U savolga to‘g‘ri javob berdimi?",
+        "note_uz": "So‘roq gapda ham ravish fe’ldan keyin keladi: correctly."
+      },
+      {
+        "en": "You speak English very well.",
+        "uz": "Siz inglizcha juda yaxshi gapirasiz.",
+        "note_uz": "Good sifatining ravish shakli: well."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "She sings beautiful.",
+        "right": "She sings beautifully.",
+        "why_uz": "Fe’lni tavsiflash uchun ravish kerak, sifat emas."
+      },
+      {
+        "wrong": "He speaks English very good.",
+        "right": "He speaks English very well.",
+        "why_uz": "Fe’lga ravish kerak; good sifat, ravish shakli esa well."
+      },
+      {
+        "wrong": "She is a quickly runner.",
+        "right": "She is a quick runner.",
+        "why_uz": "Ot oldida sifat keladi, ravish emas."
+      },
+      {
+        "wrong": "He works hardly every day.",
+        "right": "He works hard every day.",
+        "why_uz": "Hardly “deyarli emas” degan boshqa ma’noni beradi."
+      }
+    ],
+    "compare": {
+      "topic": "Hard va hardly",
+      "explanation_uz": "Hard — “qattiq, mehnat bilan” degan ma’noni beradi va sifat yoki ravish bo‘ladi. Hardly esa “deyarli emas” degan ma’noni bildiradi. Ikkalasi o‘xshash ko‘rinadi, lekin ma’nosi boshqa.",
+      "examples": [
+        {
+          "en": "He works hard every day.",
+          "uz": "U har kuni qattiq mehnat qiladi."
+        },
+        {
+          "en": "He hardly works these days.",
+          "uz": "U bu kunlarda deyarli ishlamaydi."
+        }
+      ]
+    },
+    "ielts_tip_uz": "",
+    "discovery": {
+      "context_uz": "Siz ustozingiz bilan ish jarayoni haqida gaplashyapsiz va u sizdan ishni qanday bajarishingizni so‘rayapti.",
+      "examples": [
+        {
+          "en": "She drives carefully.",
+          "uz": "U ehtiyotkorlik bilan haydaydi."
+        },
+        {
+          "en": "She is a careful driver.",
+          "uz": "U ehtiyotkor haydovchi."
+        }
+      ],
+      "question": {
+        "prompt": "Ikki gapda careful so‘zi qayerda ishlatilgan va nimani tavsiflagan?",
+        "options": [
+          "Birinchisida fe’lni, ikkinchisida otni tavsiflaydi",
+          "Ikkalasida ham otni tavsiflaydi",
+          "Ikkalasida ham fe’ldan oldin keladi"
+        ],
+        "answer": "Birinchisida fe’lni, ikkinchisida otni tavsiflaydi",
+        "explanation_uz": "To‘g‘ri. “Carefully” haydash fe’lini, “careful” esa haydovchi otini tavsiflaydi."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "She sings very ___.",
+        "options": [
+          "beautiful",
+          "beautifully",
+          "beauty",
+          "beautify"
+        ],
+        "answer": "beautifully",
+        "explanation_uz": "Fe’l (sings) yonida ravish keladi. Beautiful -ful bilan tugagani uchun -ly qo‘shiladi: beautifully.",
+        "hint_uz": "Gap fe’lni tavsiflayapti. Bu yerda sifat yoki ravishdan qaysi biri kerak?"
+      },
+      {
+        "prompt": "Maria speaks English ___ after one year of study.",
+        "options": [
+          "good",
+          "well",
+          "goodly",
+          "better"
+        ],
+        "answer": "well",
+        "explanation_uz": "Speaks fe’li yonida ravish kerak. Good sifat, uning ravish shakli esa well.",
+        "hint_uz": "Gap “speaks” fe’lini tavsiflayapti. Good so‘zi fe’l oldida ishlay oladimi?"
+      }
+    ],
+    "production": {
+      "prompt_uz": "Sifat va ravishdan foydalanib bitta gap yozing, unda biror kishi biror ishni qanday bajarishini ayting.",
+      "context_uz": "O‘zingiz yoki do‘stingiz qaysi ishni yaxshi yoki tez bajarishi haqida yozing.",
+      "starter": "My friend works"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "He drove very ___ in the rain.",
+      "options": [
+        "slowly",
+        "slowness",
+        "slowy",
+        "slowing"
+      ],
+      "answer": "slowly",
+      "level": "A2",
+      "explanation_uz": "Drove fe’li yonida ravish keladi: slow → slowly."
+    },
+    {
+      "prompt": "The students listened ___ during the lesson.",
+      "options": [
+        "carefully",
+        "carefulness",
+        "carefuly",
+        "careful"
+      ],
+      "answer": "carefully",
+      "level": "A2",
+      "explanation_uz": "Listened fe’li yonida -ly bilan ravish kerak: carefully."
+    },
+    {
+      "prompt": "She is a ___ dancer; everyone loves her performance.",
+      "options": [
+        "graceful",
+        "gracefully",
+        "grace",
+        "gracing"
+      ],
+      "answer": "graceful",
+      "level": "A2",
+      "explanation_uz": "Dancer oti oldida sifat keladi: graceful."
+    },
+    {
+      "prompt": "The new manager answers emails ___ every morning.",
+      "options": [
+        "quickly",
+        "quick",
+        "quickness",
+        "quickful"
+      ],
+      "answer": "quickly",
+      "level": "A2",
+      "explanation_uz": "Answers fe’li yonida ravish keladi: quick → quickly."
+    },
+    {
+      "prompt": "Please write your name ___ at the top of the page.",
+      "options": [
+        "clearly",
+        "clearness",
+        "clearful",
+        "clearing"
+      ],
+      "answer": "clearly",
+      "level": "A2",
+      "explanation_uz": "Write fe’li yonida ravish kerak: clearly."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "She sings beautifully.",
+        "She sings beautiful."
+      ],
+      "answer": "She sings beautifully.",
+      "explanation_uz": "Fe’l (sings) yonida ravish keladi."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Ot oldida to‘g‘ri shaklni tanlang:",
+      "options": [
+        "He is a careful driver.",
+        "He is a carefully driver."
+      ],
+      "answer": "He is a careful driver.",
+      "explanation_uz": "Ot (driver) oldida sifat keladi, ravish emas."
+    },
+    {
+      "kind": "order",
+      "answer": "She always speaks English very well.",
+      "distractors": [
+        "good",
+        "quickly"
+      ],
+      "translation_uz": "U har doim inglizcha juda yaxshi gapiradi.",
+      "explanation_uz": "Speaks fe’lidan keyin ravish keladi: very well."
+    },
+    {
+      "kind": "order",
+      "answer": "The children are playing happily in the park.",
+      "distractors": [
+        "happy",
+        "slow"
+      ],
+      "translation_uz": "Bolalar bog‘da xursand bo‘lib o‘ynashmoqda.",
+      "explanation_uz": "-y bilan tugagan sifat y i ga aylanadi: happily."
+    },
+    {
+      "kind": "gap",
+      "sentence": "He opened the door ___.",
+      "answer": "slowly",
+      "hint": "(fe’ldan keyin)",
+      "explanation_uz": "Opened fe’li yonida ravish keladi: slowly."
+    },
+    {
+      "kind": "gap",
+      "sentence": "She is a ___ teacher, and her students love her.",
+      "answer": "patient",
+      "hint": "(ot oldida)",
+      "explanation_uz": "Teacher oti oldida sifat keladi: patient."
+    },
+    {
+      "kind": "spot",
+      "sentence": "She dances very beautiful at parties.",
+      "wrong": "beautiful",
+      "correction": "beautifully",
+      "explanation_uz": "Dances fe’li yonida ravish kerak: beautifully."
+    }
+  ]
+}

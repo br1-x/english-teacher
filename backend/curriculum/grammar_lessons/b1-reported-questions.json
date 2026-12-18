@@ -1,0 +1,303 @@
+{
+  "title": "Reported Questions and Commands",
+  "material": "Yes/No savoldan keyin ‘if’ yoki ‘whether’ ishlatiladi, wh- savolda esa so‘roq so‘zi saqlanadi. Qayta aytilgan savolda teskari tartib yo‘qoladi, gap darak tartibida bo‘ladi. Buyruq va iltimos ‘told / asked + odam + to + fe’l’ shaklida aytiladi.",
+  "examples": [
+    "She asked me if I was coming. — U kelayotganimni so‘radi.",
+    "He asked where the station was. — U vokzal qayerda ekanini so‘radi.",
+    "The doctor told me not to drink coffee. — Shifokor menga qahva ichmaslikni aytdi."
+  ],
+  "teaching": {
+    "objective_uz": "Birovning savolini yoki buyrug‘ini to‘g‘ri tuzilmada qayta aytish.",
+    "formula": "Subject + asked / told + object + if / wh-word + subject + verb (darak tartib)",
+    "usage_uz": "Kimdir sizdan yoki boshqa odamdan so‘ragan savolni yoki bergan buyrug‘ini aytib berganda ishlatiladi. Asosiy g‘oya: savol belgisi va teskari tartib yo‘qoladi.",
+    "explanation_uz": "Qayta aytilgan savolda ega fe’ldan oldin turadi, savol belgisi qo‘yilmaydi. Yes/No savollar uchun ‘if’ yoki ‘whether’ ishlatiladi. So‘roq so‘zi bo‘lgan savollarda esa o‘sha so‘z (where, what, when) gap boshida qoladi.\n\nBuyruq va iltimoslar ‘tell’ yoki ‘ask’ fe’li bilan aytiladi. Odam obyekt sifatida keladi, keyin ‘to’ va asosiy fe’l keladi: told me to wait, asked us not to talk. Inkor shaklda ‘not’ ‘to’ dan oldin turadi.\n\nO‘zbek tilida savol va buyruqni qayta aytish oddiy, ingliz tilida esa tuzilma o‘zgaradi. ‘Where is the station?’ → ‘He asked where the station was’ bo‘ladi, ‘where is’ emas.\n\nZamonlar ham odatdagidek orqaga suriladi: is → was, can → could, have → had.",
+    "forms": [
+      {
+        "label_uz": "Ha/yo‘q savol",
+        "pattern": "asked + (object) + if / whether + subject + verb",
+        "example": "She asked me if I was ready."
+      },
+      {
+        "label_uz": "Wh- savol",
+        "pattern": "asked + wh-word + subject + verb (teskari tartib yo‘q)",
+        "example": "He asked me where I lived."
+      },
+      {
+        "label_uz": "Buyruq",
+        "pattern": "told + object + to + V",
+        "example": "The teacher told us to open our books."
+      },
+      {
+        "label_uz": "Inkor buyruq",
+        "pattern": "told / asked + object + not to + V",
+        "example": "The doctor told me not to eat late."
+      }
+    ],
+    "usage_cases_uz": [
+      "Kimdir sizdan so‘raganini boshqaga aytganda",
+      "Shifokor, o‘qituvchi yoki boshliq bergan buyruqni qayta aytganda",
+      "Suhbat yoki intervyu haqida hikoya qilganda"
+    ],
+    "signal_words": [
+      "asked",
+      "told",
+      "wanted to know",
+      "if",
+      "whether"
+    ],
+    "examples": [
+      {
+        "en": "She asked me if I was coming to the party.",
+        "uz": "U meni ziyofatga kelayotganimni so‘radi.",
+        "note_uz": "Ha/yo‘q savol: ‘if’ va darak tartib (I was coming)."
+      },
+      {
+        "en": "He asked where the station was.",
+        "uz": "U vokzal qayerda ekanini so‘radi.",
+        "note_uz": "Wh- savol: so‘roq so‘zi saqlanadi, teskari tartib yo‘q."
+      },
+      {
+        "en": "The doctor told me not to drink coffee at night.",
+        "uz": "Shifokor menga kechasi qahva ichmaslikni aytdi.",
+        "note_uz": "Inkor buyruq: told + obyekt + not to + V."
+      },
+      {
+        "en": "My mother asked if I had eaten lunch.",
+        "uz": "Onam tushlik qilganimni so‘radi.",
+        "note_uz": "‘Have you eaten?’ → ‘had eaten’: zamon orqaga o‘tadi."
+      },
+      {
+        "en": "She wanted to know where I had bought the shoes.",
+        "uz": "U poyabzalni qayerdan sotib olganimni bilmoqchi edi.",
+        "note_uz": "Wh- savol, ‘wanted to know’ dan keyin darak tartib."
+      },
+      {
+        "en": "The officer asked us to show our tickets.",
+        "uz": "Xodim bizdan chiptalarimizni ko‘rsatishni so‘radi.",
+        "note_uz": "Iltimos: asked + obyekt + to + V."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "He asked me where was the bus stop.",
+        "right": "He asked me where the bus stop was.",
+        "why_uz": "Qayta aytilgan savolda so‘roq so‘zidan keyin darak tartib (ega + fe’l) bo‘ladi."
+      },
+      {
+        "wrong": "She asked me do I like tea.",
+        "right": "She asked me if I liked tea.",
+        "why_uz": "‘Do’ yordamchi fe’li tushadi, ‘if’ bilan darak tartib ishlatiladi."
+      },
+      {
+        "wrong": "The teacher told us don't be late.",
+        "right": "The teacher told us not to be late.",
+        "why_uz": "Qayta aytilgan buyruqda ‘to’ va ‘not’ ishlatiladi, ‘don't’ emas."
+      },
+      {
+        "wrong": "He asked me to not smoking here.",
+        "right": "He asked me not to smoke here.",
+        "why_uz": "‘To’ dan keyin asosiy fe’l keladi, ‘-ing’ shakli emas."
+      }
+    ],
+    "compare": {
+      "topic": "Direct questions (to‘g‘ri savollar)",
+      "explanation_uz": "To‘g‘ri savolda yordamchi fe’l ega oldiga chiqadi va gap oxirida savol belgisi bo‘ladi. Qayta aytilgan savolda esa gap darak tartibda bo‘ladi va nuqta qo‘yiladi.",
+      "examples": [
+        {
+          "en": "‘Are you coming?’ she asked.",
+          "uz": "‘Kelyapsanmi?’ — deb so‘radi u."
+        },
+        {
+          "en": "She asked if I was coming.",
+          "uz": "U kelayotganimni so‘radi."
+        }
+      ]
+    },
+    "ielts_tip_uz": "Speaking Part 1 da ‘My teacher asked me why I wanted to learn English’ kabi gaplar hikoyani aniq qiladi. Writing Task 2da ‘Critics have asked whether schools should...’ kabi ibora mavzuga oid savolni rasmiy ko‘rsatadi.",
+    "discovery": {
+      "context_uz": "Sayohat paytida do‘stingiz bekatda kimdandir nimadir so‘radi. Keyin u shu suhbatni sizga aytib bermoqda.",
+      "examples": [
+        {
+          "en": "She asked me if I was ready.",
+          "uz": "U meni tayyor-yo‘qligimni so‘radi."
+        },
+        {
+          "en": "She asked me where I was going.",
+          "uz": "U qayerga ketayotganimni so‘radi."
+        }
+      ],
+      "question": {
+        "prompt": "Ikki gap orasidagi asosiy farq nimada?",
+        "options": [
+          "Birinchi gapda ‘if’, ikkinchisida ‘where’ ishlatilgan",
+          "Ikkala gapda ham ‘do’ yordamchi fe’li bor",
+          "Ikkinchi gapda so‘roq so‘zi yo‘q"
+        ],
+        "answer": "Birinchi gapda ‘if’, ikkinchisida ‘where’ ishlatilgan",
+        "explanation_uz": "Ha/yo‘q savol ‘if’ bilan, so‘roq so‘zi bor savol esa o‘sha so‘z bilan aytiladi."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "He asked me ___ I had finished the homework.",
+        "options": [
+          "if",
+          "that",
+          "what",
+          "to"
+        ],
+        "answer": "if",
+        "explanation_uz": "Ha yoki yo‘q javob talab qiladigan savol uchun ‘if’ (yoki ‘whether’) ishlatiladi.",
+        "hint_uz": "Bu savolga ‘ha’ yoki ‘yo‘q’ deb javob berish mumkinmi?"
+      },
+      {
+        "prompt": "She asked me where ___ the station.",
+        "options": [
+          "the station was",
+          "was the station",
+          "is the station",
+          "the station is"
+        ],
+        "answer": "the station was",
+        "explanation_uz": "Qayta aytilgan savolda teskari tartib yo‘q: where + ega + fe’l, ya’ni ‘where the station was’.",
+        "hint_uz": "So‘roq so‘zidan keyin qaysi tartib keladi: savol tartibimi yoki darak tartibmi?"
+      }
+    ],
+    "production": {
+      "prompt_uz": "Kimdir sizdan so‘ragan bitta savolni yoki bergan buyrug‘ini qayta aytib, bitta to‘liq gap yozing.",
+      "context_uz": "Yaqinda bo‘lgan suhbat, dars yoki shifokor ko‘rigida sizga berilgan savol yoki maslahatni tasvirlang.",
+      "starter": "My teacher asked me"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "The coach told the players ___ late for training.",
+      "options": [
+        "not to be",
+        "not be",
+        "to not be",
+        "don't be"
+      ],
+      "answer": "not to be",
+      "level": "B1",
+      "explanation_uz": "Inkor buyruq: told + obyekt + not to + be."
+    },
+    {
+      "prompt": "My mother asked me ___ I wanted for dinner.",
+      "options": [
+        "what",
+        "if",
+        "that",
+        "whether to"
+      ],
+      "answer": "what",
+      "level": "B1",
+      "explanation_uz": "So‘roq so‘zi bor savol: ‘What do you want for dinner?’ → what + darak tartib."
+    },
+    {
+      "prompt": "The officer asked us ___ quiet during the exam.",
+      "options": [
+        "to be",
+        "be",
+        "being",
+        "to being"
+      ],
+      "answer": "to be",
+      "level": "B1",
+      "explanation_uz": "Iltimos: asked + obyekt + to + be."
+    },
+    {
+      "prompt": "He asked us ___ the tickets were still available.",
+      "options": [
+        "whether",
+        "that",
+        "where",
+        "what"
+      ],
+      "answer": "whether",
+      "level": "B1",
+      "explanation_uz": "Ha/yo‘q savol: ‘Are the tickets still available?’ → whether + darak tartib."
+    },
+    {
+      "prompt": "She asked her friend ___ the door when he left.",
+      "options": [
+        "to close",
+        "closing",
+        "to closed",
+        "closes"
+      ],
+      "answer": "to close",
+      "level": "B1",
+      "explanation_uz": "Buyruq/iltimos: asked + odam + to + fe’l (close)."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "‘Do you like tea?’ she asked. Qaysi gap to‘g‘ri qayta aytilgan?",
+      "options": [
+        "She asked me if I liked tea.",
+        "She asked me do I like tea.",
+        "She asked me if do I like tea."
+      ],
+      "answer": "She asked me if I liked tea.",
+      "explanation_uz": "Ha/yo‘q savol: ‘if’ + darak tartib (I liked)."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "‘Close the door, please.’ gapini to‘g‘ri qayta aytish.",
+      "options": [
+        "The teacher told us to close the door.",
+        "The teacher told us close the door.",
+        "The teacher told us closing the door."
+      ],
+      "answer": "The teacher told us to close the door.",
+      "explanation_uz": "Buyruq: told + obyekt + to + fe’l."
+    },
+    {
+      "kind": "gap",
+      "sentence": "The nurse asked him ___ his arm hurt.",
+      "answer": "if",
+      "alternatives": [
+        "whether"
+      ],
+      "hint": "(ha/yo‘q savol)",
+      "explanation_uz": "Ha/yo‘q savol: ‘Does your arm hurt?’ → ‘if’ yoki ‘whether’."
+    },
+    {
+      "kind": "gap",
+      "sentence": "Anna asked me ___ the nearest bank was.",
+      "answer": "where",
+      "alternatives": [],
+      "hint": "(joy haqida so‘roq)",
+      "explanation_uz": "Joy haqidagi savol so‘roq so‘zi ‘where’ bilan qayta aytiladi."
+    },
+    {
+      "kind": "order",
+      "answer": "The doctor told him not to lift heavy boxes.",
+      "distractors": [
+        "said",
+        "would"
+      ],
+      "translation_uz": "Shifokor unga og‘ir qutilarni ko‘tarmaslikni aytdi.",
+      "explanation_uz": "Inkor buyruq: told + obyekt + not to + fe’l."
+    },
+    {
+      "kind": "order",
+      "answer": "She asked whether I could come to the party.",
+      "distractors": [
+        "did",
+        "that"
+      ],
+      "translation_uz": "U mening ziyofatga kela olishimni so‘radi.",
+      "explanation_uz": "Ha/yo‘q savol: whether + darak tartib; can → could."
+    },
+    {
+      "kind": "spot",
+      "sentence": "She asked me whether I can help her.",
+      "wrong": "can",
+      "correction": "could",
+      "explanation_uz": "Qayta aytilgan gapda ‘can’ ‘could’ ga o‘tadi."
+    }
+  ]
+}

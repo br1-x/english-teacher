@@ -1,0 +1,286 @@
+{
+  "title": "Kishilik olmoshlari: I, you, he, she, it, we, they",
+  "material": "Kishilik olmoshlari (subject pronouns) ism o‘rnida ishlatiladi: I, you, he, she, it, we, they. Ingliz tilida gapda ega har doim bo‘lishi shart. O‘zbek tilida ega ko‘pincha tushirib qoldiriladi, ingliz tilida esa bunday qilib bo‘lmaydi.",
+  "examples": [
+    "I like music. — Men musiqani yoqtiraman.",
+    "Tom is my friend. He is kind. — Tom mening do‘stim. U mehribon.",
+    "We are students. They are teachers. — Biz talabamiz. Ular o‘qituvchi."
+  ],
+  "teaching": {
+    "objective_uz": "Ism o‘rniga to‘g‘ri olmoshni ishlatib, gapni qisqa va tabiiy tuzish.",
+    "formula": "Subject pronoun + verb: He plays football.",
+    "usage_uz": "Ismni har safar takrorlamaslik uchun olmosh ishlatiladi. Ingliz tilida har bir gapda ega (olmosh yoki ism) bo‘lishi shart.",
+    "explanation_uz": "Ega olmoshlari gap boshida, fe’ldan oldin keladi. Ular ma’nosi bo‘yicha quyidagicha: I — men, you — sen, siz yoki sizlar, he — u (erkak), she — u (ayol), it — u (narsa yoki hayvon), we — biz, they — ular.\n\nYou ham birlik, ham ko‘plik bo‘lishi mumkin: ‘You are my friend’ (sen), ‘You are my friends’ (siz yoki sizlar). Shuning uchun gap ma’nosiga qarang.\n\nIngliz tilida ega doim bo‘lishi kerak. O‘zbek tilida ‘Keldi’ deyish mumkin, ingliz tilida esa ‘He came’ deyiladi — ‘He’ tushirilmaydi. ‘Is going to school’ noto‘g‘ri, ‘He is going to school’ to‘g‘ri. Bu ingliz tilining eng muhim farqlaridan biri.\n\nIt narsalar va hayvonlar uchun ishlatiladi: ‘The dog is big. It is brown.’ They esa odamlar va narsalar uchun ham kelishi mumkin.",
+    "forms": [
+      {
+        "label_uz": "Darak gap",
+        "pattern": "Subject pronoun + verb + ...",
+        "example": "We live in Tashkent."
+      },
+      {
+        "label_uz": "Inkor gap",
+        "pattern": "Subject pronoun + do not + verb",
+        "example": "They do not play here."
+      },
+      {
+        "label_uz": "Ism o‘rniga olmosh",
+        "pattern": "Ism → he / she / it / they",
+        "example": "Sara is nice. → She is nice."
+      }
+    ],
+    "usage_cases_uz": [
+      "Ism o‘rniga olmosh: Ali keldi → He came.",
+      "Ikki kishi haqida: biz va ular — We and they",
+      "Narsa yoki hayvon haqida: The cat → It"
+    ],
+    "signal_words": [],
+    "examples": [
+      {
+        "en": "I work in a school.",
+        "uz": "Men maktabda ishlayman.",
+        "note_uz": "I — birlik, men."
+      },
+      {
+        "en": "You are my best friend.",
+        "uz": "Sen mening eng yaxshi do‘stimsan.",
+        "note_uz": "You — sen yoki siz."
+      },
+      {
+        "en": "She likes tea, but he likes coffee.",
+        "uz": "U choy yoqtiradi, lekin u kofe yoqtiradi.",
+        "note_uz": "She va he — ikki xil shaxs."
+      },
+      {
+        "en": "The car is old. It is very fast.",
+        "uz": "Mashina eski. U juda tez.",
+        "note_uz": "It — narsa uchun."
+      },
+      {
+        "en": "We are from Uzbekistan. They are from Japan.",
+        "uz": "Biz O‘zbekistondanmiz. Ular Yaponiyadan.",
+        "note_uz": "We — biz, they — ular."
+      },
+      {
+        "en": "They do not live here.",
+        "uz": "Ular bu yerda yashamaydi.",
+        "note_uz": "They — ko‘plik, inkor do not."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "Ali is my friend. Is very kind.",
+        "right": "Ali is my friend. He is very kind.",
+        "why_uz": "Ega har doim bo‘lishi kerak; ism o‘rniga olmosh (he) ishlatiladi."
+      },
+      {
+        "wrong": "Is a good student.",
+        "right": "He is a good student.",
+        "why_uz": "Egani tushirib bo‘lmaydi."
+      },
+      {
+        "wrong": "The book is good. He is good.",
+        "right": "The book is good. It is good.",
+        "why_uz": "Narsa uchun he emas, it ishlatiladi."
+      },
+      {
+        "wrong": "Me and you are friends.",
+        "right": "You and I are friends.",
+        "why_uz": "Gap boshida ega shakli kerak: I (men), me emas."
+      }
+    ],
+    "compare": {
+      "topic": "Ega olmosh va to‘ldiruvchi olmosh (I / me)",
+      "explanation_uz": "‘I’ — gap boshidagi ega (I like music). ‘Me’ esa fe’ldan keyin keladigan to‘ldiruvchi (He likes me). Keyingi darsda bu shakllar batafsil o‘rganiladi.",
+      "examples": [
+        {
+          "en": "I like you.",
+          "uz": "Men seni yoqtiraman."
+        },
+        {
+          "en": "You like me.",
+          "uz": "Sen meni yoqtirasan."
+        }
+      ]
+    },
+    "ielts_tip_uz": "",
+    "discovery": {
+      "context_uz": "Olim yangi do‘stiga oilasi haqida yozdi. Ikki gapni o‘qing va ega o‘rnida qanday so‘zlar kelganini solishtiring.",
+      "examples": [
+        {
+          "en": "My father is a driver. He drives a bus.",
+          "uz": "Otam haydovchi. U avtobus haydaydi."
+        },
+        {
+          "en": "My sisters are students. They study English.",
+          "uz": "Opalarim talaba. Ular ingliz tilini o‘rganadi."
+        }
+      ],
+      "question": {
+        "prompt": "Ikkinchi gapdagi ega o‘rnidagi so‘zlar nimaga bog‘liq holda tanlangan?",
+        "options": [
+          "Egaga: bitta erkak yoki ko‘plik ega bo‘lishiga",
+          "Gap uzunligiga",
+          "Gapning vaqtiga"
+        ],
+        "answer": "Egaga: bitta erkak yoki ko‘plik ega bo‘lishiga",
+        "explanation_uz": "‘My father’ uchun he, ‘my sisters’ uchun they keladi. Olmosh ega ga qarab tanlanadi."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "Tom is my brother. ___ is ten years old.",
+        "options": [
+          "He",
+          "Him",
+          "His",
+          "Him he"
+        ],
+        "answer": "He",
+        "explanation_uz": "Tom — bitta erkak, ega olmoshi he bo‘ladi.",
+        "hint_uz": "Tom — bitta erkak odam. Gap boshida qaysi ega olmoshi kerak?"
+      },
+      {
+        "prompt": "The bus is late. ___ is always late in the morning.",
+        "options": [
+          "It",
+          "He",
+          "They",
+          "We"
+        ],
+        "answer": "It",
+        "explanation_uz": "Bus — narsa, shuning uchun it.",
+        "hint_uz": "Bus odam emas, narsa. Uni qanday olmosh bilan almashtiramiz?"
+      }
+    ],
+    "production": {
+      "prompt_uz": "Ingliz tilida ikki gap yozing: birinchisida do‘stingiz haqida, ikkinchisida u haqida olmosh bilan gapiring.",
+      "context_uz": "Yangi tanishingiz sizdan do‘stlaringiz haqida so‘radi.",
+      "starter": "I have a friend. He"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "___ am a student at this school.",
+      "options": [
+        "I",
+        "Me",
+        "My",
+        "Mine"
+      ],
+      "answer": "I",
+      "level": "A1",
+      "explanation_uz": "Gap boshida ega shakli: I."
+    },
+    {
+      "prompt": "Tom and Ann are here. ___ are my friends.",
+      "options": [
+        "They",
+        "It",
+        "He",
+        "Them"
+      ],
+      "answer": "They",
+      "level": "A1",
+      "explanation_uz": "Tom and Ann — ikki kishi, ko‘plik: they."
+    },
+    {
+      "prompt": "The phone is new. ___ is very expensive.",
+      "options": [
+        "It",
+        "She",
+        "We",
+        "You"
+      ],
+      "answer": "It",
+      "level": "A1",
+      "explanation_uz": "Phone — narsa, uni it bilan almashtiramiz."
+    },
+    {
+      "prompt": "My mother is a teacher. ___ likes playing chess every Saturday.",
+      "options": [
+        "She",
+        "They",
+        "We",
+        "Me"
+      ],
+      "answer": "She",
+      "level": "A1",
+      "explanation_uz": "My mother — bitta ayol, she."
+    },
+    {
+      "prompt": "Are ___ ready for the test?",
+      "options": [
+        "you",
+        "your",
+        "yourself",
+        "yours"
+      ],
+      "answer": "you",
+      "level": "A1",
+      "explanation_uz": "Ega o‘rnida you keladi; your egalik sifati, ot bilan keladi."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "He is my teacher.",
+        "Him is my teacher."
+      ],
+      "answer": "He is my teacher.",
+      "explanation_uz": "Gap boshida ega shakli he bo‘lishi kerak."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "They work here.",
+        "Them work here."
+      ],
+      "answer": "They work here.",
+      "explanation_uz": "Ega o‘rnida they keladi."
+    },
+    {
+      "kind": "gap",
+      "sentence": "My sister and I are tired, so ___ are going to bed.",
+      "answer": "we",
+      "hint": "(men va opam)",
+      "explanation_uz": "Ikki kishi, ikkalasi birgalikda — we."
+    },
+    {
+      "kind": "gap",
+      "sentence": "The cat is sleeping. ___ is very cute.",
+      "answer": "It",
+      "hint": "(narsa yoki hayvon)",
+      "explanation_uz": "Mushuk — hayvon, it ishlatiladi."
+    },
+    {
+      "kind": "order",
+      "answer": "We live in a small city.",
+      "distractors": [
+        "lives"
+      ],
+      "explanation_uz": "We bilan fe’l shakli live.",
+      "translation_uz": "Biz kichik shaharda yashaymiz."
+    },
+    {
+      "kind": "order",
+      "answer": "They like music very much.",
+      "distractors": [
+        "likes"
+      ],
+      "explanation_uz": "They bilan fe’l shakli like.",
+      "translation_uz": "Ularga musiqa juda yoqadi."
+    },
+    {
+      "kind": "order",
+      "answer": "She is a good cook.",
+      "distractors": [
+        "cooks"
+      ],
+      "explanation_uz": "She bilan is, so‘ng a good cook.",
+      "translation_uz": "U yaxshi oshpaz."
+    }
+  ]
+}

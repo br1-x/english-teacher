@@ -1,0 +1,299 @@
+{
+  "title": "Past Simple: inkor va savol gaplar",
+  "material": "Past Simple inkor va savol gaplarda did yoki didn’t yordamchi fe‘lidan foydalanadi. Bunda asosiy fe‘l o‘zining oddiy (V1) shaklida qoladi, ya’ni -ed yoki irregular V2 shakl olmaydi. O‘zbekcha ‘-madim’ va ‘-dingizmi’ qo‘shimchalariga mos keladi.",
+  "examples": [
+    "Did you go to the party? — Ziyofatga bordingizmi?",
+    "I didn’t understand the question. — Men savolni tushunmadim.",
+    "Did she bring her laptop? — U noutbukini olib keldimi?"
+  ],
+  "teaching": {
+    "objective_uz": "O‘tmishda bo‘lgan yoki bo‘lmagan ishni inkor va savol shaklda to‘g‘ri tuzish.",
+    "formula": "Did + subject + V1? / Subject + didn’t + V1",
+    "usage_uz": "O‘tmishda biror ish bo‘lganini yoki bo‘lmaganini aytish va so‘rash uchun ishlatiladi. Bunda fe‘l o‘z oddiy shaklida qoladi.",
+    "explanation_uz": "Past Simple da inkor va savol gaplar did yordamchi fe‘li bilan tuziladi: did savol uchun, didn’t inkor uchun. Did barcha egalar bilan bir xil: I did, she did, they did.\n\nSavol: Did + subject + V1 + ...? Masalan: Did you go to the party? Asosiy fe‘l -ed yoki V2 olmaydi. Qisqa javob: Yes, I did. yoki No, I didn’t.\n\nInkor: subject + didn’t + V1. Masalan: She didn’t call me. Bu yerda went emas, go kabi oddiy shakl ishlatiladi: didn’t go.\n\nO‘zbek tilida ‘bordingizmi’ va ‘bormadim’ kabi shakllar fe‘lning o‘zida o‘zgaradi, ingliz tilida esa yordamchi fe‘l o‘zgaradi. Eslatma: be fe‘li (was, were) savol va inkorda did bilan ishlatilmaydi: ‘Did you be...’ noto‘g‘ri.",
+    "forms": [
+      {
+        "label_uz": "Darak gap",
+        "pattern": "Subject + V2 ...",
+        "example": "She went home early."
+      },
+      {
+        "label_uz": "Inkor gap",
+        "pattern": "Subject + didn’t + V1 ...",
+        "example": "She didn’t go home early."
+      },
+      {
+        "label_uz": "So‘roq gap",
+        "pattern": "Did + subject + V1 ...?",
+        "example": "Did she go home early?"
+      }
+    ],
+    "usage_cases_uz": [
+      "Kecha biror ish qilinganini so‘rash: ‘Did you call your mother yesterday?’",
+      "O‘tmishda qilinmagan ishni aytish: ‘I didn’t see the news this morning.’",
+      "Qisqa javob berish: ‘Did he pay? — Yes, he did.’ yoki ‘No, he didn’t.’"
+    ],
+    "signal_words": [
+      "yesterday",
+      "last night",
+      "last week",
+      "ago",
+      "this morning"
+    ],
+    "examples": [
+      {
+        "en": "Did you watch the match last night?",
+        "uz": "Kecha kechqurun o‘yinni ko‘rdingizmi?",
+        "note_uz": "So‘roq gap: did + watch (V1)."
+      },
+      {
+        "en": "I didn’t understand the question.",
+        "uz": "Men savolni tushunmadim.",
+        "note_uz": "Inkor gap: didn’t + understand (V1)."
+      },
+      {
+        "en": "Did she bring her laptop to the meeting?",
+        "uz": "U yig‘ilishga noutbuk olib keldimi?",
+        "note_uz": "So‘roq gap: bring irregular bo‘lsa ham V1 shaklida."
+      },
+      {
+        "en": "They didn’t win the game.",
+        "uz": "Ular o‘yinda g‘alaba qozonmadi.",
+        "note_uz": "Inkor gap: didn’t + win."
+      },
+      {
+        "en": "Did we leave the window open?",
+        "uz": "Biz derazani ochiq qoldirdikmi?",
+        "note_uz": "So‘roq gap: did + leave."
+      },
+      {
+        "en": "No, I didn’t. I stayed at home.",
+        "uz": "Yo‘q, bormadim. Men uyda qoldim.",
+        "note_uz": "Qisqa javob: did savoli, didn’t javobi; ikkinchi gapda darak V2 (stayed)."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "Did you went to school?",
+        "right": "Did you go to school?",
+        "why_uz": "Did dan keyin fe‘l V1 shaklida bo‘ladi."
+      },
+      {
+        "wrong": "She didn’t came yesterday.",
+        "right": "She didn’t come yesterday.",
+        "why_uz": "Inkor gapda ham V1 ishlatiladi."
+      },
+      {
+        "wrong": "Did he was at home?",
+        "right": "Was he at home?",
+        "why_uz": "Be fe‘li did bilan ishlatilmaydi."
+      },
+      {
+        "wrong": "I didn’t bought a ticket.",
+        "right": "I didn’t buy a ticket.",
+        "why_uz": "didn’t dan keyin V1, bought emas."
+      }
+    ],
+    "compare": {
+      "topic": "Past Simple darak gap",
+      "explanation_uz": "Darak gapda fe‘l o‘tgan zamon shaklini oladi (V2), savol va inkorda esa did yoki didn’t va V1 ishlatiladi. Bu bir fe‘lning ikki xil ko‘rinishi.",
+      "examples": [
+        {
+          "en": "She opened the door.",
+          "uz": "U eshikni ochdi."
+        },
+        {
+          "en": "Did she open the door?",
+          "uz": "U eshikni ochdimi?"
+        }
+      ]
+    },
+    "ielts_tip_uz": "IELTS Speaking Part 1 da o‘tmishdagi tajriba haqidagi savolga javob berganda ‘Did you...?’ savoli va ‘Yes, I did’ yoki ‘No, I didn’t’ qisqa javoblari tabiiy eshitiladi.",
+    "discovery": {
+      "context_uz": "Ikki do‘st kechagi kun haqida gaplashyapti. Biri sport zaliga borgan, ikkinchisi uyda qolgan. Quyidagi gaplarni o‘qing.",
+      "examples": [
+        {
+          "en": "Did you go to the gym yesterday?",
+          "uz": "Kecha zalga bordingizmi?"
+        },
+        {
+          "en": "No, I didn’t go. I stayed home.",
+          "uz": "Yo‘q, bormadim. Uyda qoldim."
+        }
+      ],
+      "question": {
+        "prompt": "Inkor gapda didn’t dan keyin qaysi fe‘l shakli kelgan?",
+        "options": [
+          "go (V1)",
+          "went (V2)",
+          "going (V-ing)"
+        ],
+        "answer": "go (V1)",
+        "explanation_uz": "‘I didn’t go’ da go oddiy shakl. Didn’t dan keyin o‘tgan zamon shakli kelmaydi."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "Why ___ you ___ the bus this morning?",
+        "options": [
+          "did / miss",
+          "did / missed",
+          "were / miss",
+          "do / missed"
+        ],
+        "answer": "did / miss",
+        "explanation_uz": "Savol o‘tmishda: did yordamchi fe‘li, asosiy fe‘l miss shaklida.",
+        "hint_uz": "Gap ‘this morning’ — o‘tmish. Savolda yordamchi fe‘l va asosiy fe‘lning qaysi shakli kelishini eslang."
+      },
+      {
+        "prompt": "She ___ the test because she was sick.",
+        "options": [
+          "didn’t took",
+          "didn’t take",
+          "wasn’t take",
+          "not took"
+        ],
+        "answer": "didn’t take",
+        "explanation_uz": "Inkor: didn’t + V1 (take). ‘Didn’t took’ noto‘g‘ri.",
+        "hint_uz": "Gapda didn’t bor. Didn’t dan keyin fe‘l qaysi shaklda bo‘ladi?"
+      }
+    ],
+    "production": {
+      "prompt_uz": "Do‘stingizdan kecha bir ish qilganmi yoki yo‘qmi deb so‘rang, bitta savol va bitta javob yozing.",
+      "context_uz": "Siz do‘stingiz bilan kecha haqida suhbatlashyapsiz.",
+      "starter": "Did you"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "___ they ___ the bus to the airport?",
+      "options": [
+        "Did / take",
+        "Did / took",
+        "Were / take",
+        "Do / took"
+      ],
+      "answer": "Did / take",
+      "level": "A2",
+      "explanation_uz": "Savol: did + V1 (take)."
+    },
+    {
+      "prompt": "I ___ the email yesterday because I was busy.",
+      "options": [
+        "didn’t read",
+        "didn’t reading",
+        "wasn’t read",
+        "not read"
+      ],
+      "answer": "didn’t read",
+      "level": "A2",
+      "explanation_uz": "Inkor: didn’t + V1 (read)."
+    },
+    {
+      "prompt": "___ she ___ a letter to her teacher last week?",
+      "options": [
+        "Did / write",
+        "Did / wrote",
+        "Was / write",
+        "Does / wrote"
+      ],
+      "answer": "Did / write",
+      "level": "A2",
+      "explanation_uz": "Savol: did + V1 (write), wrote emas."
+    },
+    {
+      "prompt": "___ you ___ the answer to question three?",
+      "options": [
+        "Did / know",
+        "Did / knew",
+        "Do / knew",
+        "Were / know"
+      ],
+      "answer": "Did / know",
+      "level": "A2",
+      "explanation_uz": "O‘tmish savol: did + V1 (know)."
+    },
+    {
+      "prompt": "He ___ his grandmother last summer.",
+      "options": [
+        "didn’t visit",
+        "didn’t visited",
+        "didn’t visits",
+        "wasn’t visit"
+      ],
+      "answer": "didn’t visit",
+      "level": "A2",
+      "explanation_uz": "Inkor o‘tmish: didn’t + V1 (visit)."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "To‘g‘ri savolni tanlang: siz kecha darsga keldingizmi?",
+      "options": [
+        "Did you come to class yesterday?",
+        "Did you came to class yesterday?"
+      ],
+      "answer": "Did you come to class yesterday?",
+      "explanation_uz": "Did + you + come (V1)."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap inkor shaklda to‘g‘ri?",
+      "options": [
+        "We didn’t see the film.",
+        "We didn’t saw the film."
+      ],
+      "answer": "We didn’t see the film.",
+      "explanation_uz": "Didn’t dan keyin V1: see."
+    },
+    {
+      "kind": "gap",
+      "sentence": "She ___ me last night.",
+      "answer": "didn’t call",
+      "hint": "Inkor, kecha kechqurun.",
+      "explanation_uz": "Inkor o‘tmish: didn’t + call."
+    },
+    {
+      "kind": "gap",
+      "sentence": "Did they ___ the bus?",
+      "answer": "take",
+      "hint": "Savol gap: did dan keyin oddiy shakl.",
+      "explanation_uz": "Did + V1: take."
+    },
+    {
+      "kind": "order",
+      "answer": "Did you finish your homework?",
+      "distractors": [
+        "finished"
+      ],
+      "explanation_uz": "Savol: did + you + finish.",
+      "translation_uz": "Uy vazifangizni tugatdingizmi?"
+    },
+    {
+      "kind": "order",
+      "answer": "He didn’t answer the phone this morning.",
+      "distractors": [
+        "answered"
+      ],
+      "explanation_uz": "Inkor: didn’t + answer.",
+      "translation_uz": "U bugun ertalab telefonga javob bermadi."
+    },
+    {
+      "kind": "spot",
+      "sentence": "She didn’t went to work yesterday.",
+      "wrong": "went",
+      "correction": "go",
+      "explanation_uz": "Didn’t dan keyin V1: go."
+    },
+    {
+      "kind": "translate",
+      "source_uz": "Men kecha dars tayyorlamadim.",
+      "answer": "I didn’t prepare for the lesson yesterday.",
+      "alternatives": [
+        "I didn’t prepare my lesson yesterday."
+      ],
+      "explanation_uz": "Inkor o‘tmish: didn’t + V1."
+    }
+  ]
+}

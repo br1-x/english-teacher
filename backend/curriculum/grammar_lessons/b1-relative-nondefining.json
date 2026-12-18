@@ -1,0 +1,301 @@
+{
+  "title": "Non-defining Relative Clauses",
+  "material": "Non-defining relative clauses vergul bilan ajratiladi va oldingi ot haqida qo‘shimcha ma’lumot beradi. Gapni vergulsiz o‘qisa ham ma’no tushunarli bo‘ladi. Odam uchun who, narsa uchun which, egalik uchun whose, vaqt uchun when ishlatiladi, ‘that’ ishlatilmaydi.",
+  "examples": [
+    "My uncle, who lives in Tashkent, is an engineer. — Amakim, Toshkentda yashaydi, muhandis.",
+    "The museum, which is near the station, opens at nine. — Muzey, vokzal yonida, soat to‘qqizda ochiladi.",
+    "We visited Samarkand in 2020, when the festival was cancelled. — Biz 2020-yilda Samarqandga bordik, o‘sha paytda festival bekor qilindi."
+  ],
+  "teaching": {
+    "objective_uz": "Odam yoki narsa haqida qo‘shimcha ma’lumotni vergul bilan ajratib, aniq va tabiiy gap tuzish.",
+    "formula": "Noun, who / which / whose / when + clause, main clause.",
+    "usage_uz": "Oldingi ot allaqachon aniq bo‘lganda va unga qo‘shimcha ma’lumot berilganda ishlatiladi. Asosiy g‘oya: vergul ichidagi gap qo‘shimcha, uni olib tashlasa ham asosiy fikr qoladi.",
+    "explanation_uz": "Non-defining gap (vergul bilan ajratilgan nisbiy gap) oldingi otni aniqlamaydi, u faqat qo‘shimcha ma’lumot beradi. Masalan, ‘My sister, who is a nurse, lives in Samarkand’ gapida opam aniq bitta odam, ‘nurse’ esa qo‘shimcha ma’lumot.\n\nBunday gapda ‘that’ ishlatilmaydi, faqat who, which, whose, where yoki when. Narsa uchun which, odam uchun who ishlatiladi. Vergul ikki tomonda ham bo‘lishi kerak.\n\nO‘zbek tilida qo‘shimcha ma’lumot ko‘pincha qavs yoki alohida gap bilan aytiladi. Ingliz tilida esa vergul va nisbiy olmosh shu vazifani bajaradi.\n\n‘Which’ butun oldingi gapga ham tegishli bo‘lishi mumkin: He passed the exam, which surprised everyone. Bu holatda vergul majburiy.",
+    "forms": [
+      {
+        "label_uz": "Odam",
+        "pattern": "Name / Noun, who + verb, main clause",
+        "example": "My cousin, who lives in Samarkand, is a doctor."
+      },
+      {
+        "label_uz": "Narsa",
+        "pattern": "Noun, which + verb, main clause",
+        "example": "The film, which we watched last night, was long."
+      },
+      {
+        "label_uz": "Egalik",
+        "pattern": "Name, whose + noun + verb, main clause",
+        "example": "Mr. Karimov, whose wife is a teacher, works at the bank."
+      },
+      {
+        "label_uz": "Butun gap",
+        "pattern": "Main clause, which + verb",
+        "example": "He passed the exam, which surprised everyone."
+      }
+    ],
+    "usage_cases_uz": [
+      "Ismi yoki oldingi so‘zi aniq odam haqida qo‘shimcha ma’lumot berganda",
+      "Joy yoki narsa haqida qisqa izoh qo‘shganda",
+      "Oldingi gapdagi butun harakatga izoh berganda (which)"
+    ],
+    "signal_words": [
+      "who",
+      "which",
+      "whose",
+      "when",
+      ","
+    ],
+    "examples": [
+      {
+        "en": "My uncle, who lives in Tashkent, is an engineer.",
+        "uz": "Amakim, Toshkentda yashaydi, muhandis.",
+        "note_uz": "Odam uchun ‘who’, ikki tomonda vergul."
+      },
+      {
+        "en": "The museum, which is near the station, opens at nine.",
+        "uz": "Muzey, vokzal yonida, soat to‘qqizda ochiladi.",
+        "note_uz": "Narsa uchun ‘which’, vergul bilan ajratiladi."
+      },
+      {
+        "en": "Mr. Karimov, whose daughter studies at my school, is very kind.",
+        "uz": "Karimov janoblari, qizi mening maktabimda o‘qiydi, juda mehribon.",
+        "note_uz": "Egalik uchun ‘whose’."
+      },
+      {
+        "en": "We visited the village in 2020, when the festival was cancelled.",
+        "uz": "Biz qishloqqa 2020-yilda bordik, o‘sha paytda festival bekor qilingan edi.",
+        "note_uz": "Vaqt uchun ‘when’, vergul bilan."
+      },
+      {
+        "en": "She finished the marathon, which amazed her coach.",
+        "uz": "U marafonni tugatdi, bu uning murabbiyini hayratga soldi.",
+        "note_uz": "‘Which’ oldingi butun gapga tegishli."
+      },
+      {
+        "en": "The old bridge, which was built in 1900, is still open.",
+        "uz": "Eski ko‘prik, 1900-yilda qurilgan, hali ham ochiq.",
+        "note_uz": "Narsa uchun ‘which’; ‘that’ ishlatilmaydi."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "My brother that lives in Berlin is a pilot.",
+        "right": "My brother, who lives in Berlin, is a pilot.",
+        "why_uz": "Vergul bilan ajratilgan gapda ‘that’ ishlatilmaydi, odam uchun ‘who’ kerak."
+      },
+      {
+        "wrong": "The bridge, that was built in 1900, is closed.",
+        "right": "The bridge, which was built in 1900, is closed.",
+        "why_uz": "Non-defining gapda ‘that’ emas, ‘which’ ishlatiladi."
+      },
+      {
+        "wrong": "My car, which I bought it last year, broke.",
+        "right": "My car, which I bought last year, broke.",
+        "why_uz": "Nisbiy olmosh obyekt bo‘lsa, gapda ortiqcha olmosh (it) bo‘lmasligi kerak."
+      },
+      {
+        "wrong": "We visited London, who is the capital.",
+        "right": "We visited London, which is the capital.",
+        "why_uz": "Shahar narsa hisoblanadi, shuning uchun ‘who’ emas, ‘which’ kerak."
+      }
+    ],
+    "compare": {
+      "topic": "Defining relative clause",
+      "explanation_uz": "Defining gap oldingi otni aniqlaydi va vergulsiz yoziladi; ‘that’ ham ishlatilishi mumkin. Non-defining gap qo‘shimcha ma’lumot beradi, vergul bilan ajratiladi va ‘that’ ishlatilmaydi.",
+      "examples": [
+        {
+          "en": "The students who study hard pass the exam.",
+          "uz": "Qattiq o‘qiydigan talabalar imtihondan o‘tadi."
+        },
+        {
+          "en": "The students, who study hard, pass the exam.",
+          "uz": "Talabalar, qattiq o‘qiydi, imtihondan o‘tadi."
+        }
+      ]
+    },
+    "ielts_tip_uz": "Speaking Part 2da odam yoki joy haqida qo‘shimcha ma’lumot berish uchun ‘my grandmother, who is 80, still cooks every day’ kabi gaplar javobni boyitadi. Writing Task 2da ‘Cities, which are growing fast, need better transport’ kabi gaplar fikrni aniq va zich bayon qiladi.",
+    "discovery": {
+      "context_uz": "Do‘stingiz bobosi haqida gapirmoqda. U ikki xil usulda ma’lumot beradi: biri odam haqida qo‘shimcha ma’lumot, ikkinchisi odamni aniqlash uchun.",
+      "examples": [
+        {
+          "en": "My grandfather, who is 80, still swims every day.",
+          "uz": "Bobom, 80 yoshda, hali ham har kuni suzadi."
+        },
+        {
+          "en": "The grandfather who lives next door still swims every day.",
+          "uz": "Qo‘shnimizda yashaydigan bobo hali ham har kuni suzadi."
+        }
+      ],
+      "question": {
+        "prompt": "Birinchi gapda ikkinchisiga nisbatan nima farq qiladi?",
+        "options": [
+          "Vergul bilan ajratilgan, bobo haqida qo‘shimcha ma’lumot beriladi",
+          "Ikki gapda ham ‘who’ ishlatilmagan",
+          "Birinchi gapda ‘that’ bor"
+        ],
+        "answer": "Vergul bilan ajratilgan, bobo haqida qo‘shimcha ma’lumot beriladi",
+        "explanation_uz": "Birinchi gapda vergul bor va yosh haqida qo‘shimcha izoh beriladi; ikkinchisi esa odamni aniqlaydi."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "My cousin, ___ lives in Samarkand, is a doctor.",
+        "options": [
+          "who",
+          "that",
+          "whose",
+          "where"
+        ],
+        "answer": "who",
+        "explanation_uz": "Odam uchun vergul bilan ‘who’ ishlatiladi; ‘that’ vergul bilan ishlatilmaydi.",
+        "hint_uz": "Gapda vergul bor va oldingi so‘z odam. Qaysi olmosh odam uchun qo‘shimcha gapda keladi?"
+      },
+      {
+        "prompt": "The museum, ___ is near the station, opens at nine.",
+        "options": [
+          "which",
+          "that",
+          "who",
+          "when"
+        ],
+        "answer": "which",
+        "explanation_uz": "Narsa uchun ‘which’ ishlatiladi; vergul bor bo‘lsa ‘that’ ishlatilmaydi.",
+        "hint_uz": "Oldingi so‘z narsa va gapda vergul bor. Bu holatda ‘that’ ishlatilmaydi, qaysi boshqa olmosh mos keladi?"
+      }
+    ],
+    "production": {
+      "prompt_uz": "Vergul bilan ajratilgan nisbiy gap (who yoki which) ishlatilgan bitta gap yozing.",
+      "context_uz": "Oilangizdagi yoki do‘stingizdagi biror odam yoki sevimli narsangiz haqida qo‘shimcha ma’lumot bering.",
+      "starter": "My best friend,"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "My brother, ___ lives in Canada, is visiting next week.",
+      "options": [
+        "who",
+        "which",
+        "that",
+        "where"
+      ],
+      "answer": "who",
+      "level": "B1",
+      "explanation_uz": "Odam uchun vergul bilan ‘who’."
+    },
+    {
+      "prompt": "We stayed at a small hotel, ___ was near the sea.",
+      "options": [
+        "which",
+        "who",
+        "whose",
+        "when"
+      ],
+      "answer": "which",
+      "level": "B1",
+      "explanation_uz": "Narsa (hotel) uchun ‘which’, vergul bilan."
+    },
+    {
+      "prompt": "The teacher, ___ class I liked most, retired last year.",
+      "options": [
+        "whose",
+        "who",
+        "which",
+        "that"
+      ],
+      "answer": "whose",
+      "level": "B1",
+      "explanation_uz": "Egalik: class o‘qituvchiga tegishli, shuning uchun ‘whose’."
+    },
+    {
+      "prompt": "The hotel, ___ view is amazing, is always full.",
+      "options": [
+        "whose",
+        "who",
+        "where",
+        "when"
+      ],
+      "answer": "whose",
+      "level": "B1",
+      "explanation_uz": "Egalik: view mehmonxonaga tegishli."
+    },
+    {
+      "prompt": "The exam, ___ I had studied for weeks, was easy.",
+      "options": [
+        "which",
+        "who",
+        "where",
+        "when"
+      ],
+      "answer": "which",
+      "level": "B1",
+      "explanation_uz": "Narsa (exam) uchun ‘which’; vergul bilan ajratilgan."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Vergul bilan to‘g‘ri gapni tanlang: Bizning opamiz, Londonda yashaydi, shifokor.",
+      "options": [
+        "My sister, who lives in London, is a doctor.",
+        "My sister who, lives in London, is a doctor.",
+        "My sister, that lives in London, is a doctor."
+      ],
+      "answer": "My sister, who lives in London, is a doctor.",
+      "explanation_uz": "Odam uchun ‘who’, ikki tomonda vergul bo‘lishi kerak."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri? (Eski ko‘prik, 1900-yilda qurilgan, hali ham ochiq.)",
+      "options": [
+        "The bridge, which was built in 1900, is still open.",
+        "The bridge, that was built in 1900, is still open.",
+        "The bridge, who was built in 1900, is still open."
+      ],
+      "answer": "The bridge, which was built in 1900, is still open.",
+      "explanation_uz": "Vergul bilan ajratilgan narsa uchun ‘which’ ishlatiladi."
+    },
+    {
+      "kind": "gap",
+      "sentence": "My uncle, ___ lives in Tashkent, works as an engineer.",
+      "answer": "who",
+      "alternatives": [],
+      "hint": "(odam)",
+      "explanation_uz": "Odam uchun vergul bilan ‘who’ ishlatiladi."
+    },
+    {
+      "kind": "gap",
+      "sentence": "The film, ___ we watched last night, was long.",
+      "answer": "which",
+      "alternatives": [],
+      "hint": "(narsa, vergul bor)",
+      "explanation_uz": "Narsa uchun ‘which’; vergul bo‘lgani uchun ‘that’ emas."
+    },
+    {
+      "kind": "order",
+      "answer": "Our teacher, whose lessons are fun, lives nearby.",
+      "distractors": [
+        "that",
+        "which"
+      ],
+      "translation_uz": "Bizning o‘qituvchimiz, darslari qiziqarli, yaqin atrofda yashaydi.",
+      "explanation_uz": "Egalik uchun ‘whose’, vergullar bilan ajratiladi."
+    },
+    {
+      "kind": "order",
+      "answer": "The old castle, which stands on the hill, is open.",
+      "distractors": [
+        "who",
+        "whose"
+      ],
+      "translation_uz": "Eski qal’a, tepalikda turgan, ochiq.",
+      "explanation_uz": "Narsa uchun ‘which’, vergul bilan qo‘shimcha ma’lumot."
+    },
+    {
+      "kind": "spot",
+      "sentence": "My brother, that lives in Berlin, is a pilot.",
+      "wrong": "that",
+      "correction": "who",
+      "explanation_uz": "Vergul bilan ajratilgan gapda odam uchun ‘who’ ishlatiladi."
+    }
+  ]
+}

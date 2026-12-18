@@ -1,0 +1,278 @@
+{
+  "title": "Have / get something done: xizmat buyurish",
+  "material": "Causative konstruksiya (have/get + ob’ekt + V3) biror ishni o‘zingiz qilmasdan, boshqa odamga bajartirishni bildiradi. Masalan, «I had my car repaired» — mashinamni ustaga ta’mirlatdim. Bu o‘zbek tilidagi «-tirdim» yoki «-dirdim» qo‘shimchalari ma’nosiga o‘xshaydi.",
+  "examples": [
+    "I had my hair cut yesterday. — Kecha sochimni oldirdim.",
+    "She is getting her house painted next week. — U kelasi hafta uyini bo‘yatadi.",
+    "We had the documents translated by a professional. — Hujjatlarni professional tarjimonga tarjima qildirdik."
+  ],
+  "teaching": {
+    "objective_uz": "O‘zingiz bajarmagan, boshqa odamga topshirgan ishni ingliz tilida to‘g‘ri aytish",
+    "formula": "have / get + object + V3 (I had my car repaired.)",
+    "usage_uz": "Causative ishlatilganda gap ishning natijasi va uni kim bajarganini ko‘rsatadi, lekin harakatni o‘zingiz qilmaysiz. Xizmat, salon yoki ustaga murojaat qilganda juda ko‘p ishlatiladi.",
+    "explanation_uz": "Causative ma’nosi: biror kishi uchun ishni boshqa odamga bajartirish. «I repaired my car» — men mashinani o‘zim ta’mirladim. «I had my car repaired» — mashinani ustaga ta’mirlatdim.\n\nTuzilishda asosiy qoida: have yoki get dan keyin ob’ekt keladi, undan keyin esa V3 (passive shakl) ishlatiladi. Chunki ish ob’ektga bajariladi: «my hair was cut», shuning uchun «cut» V3 bo‘ladi.\n\nO‘zbek tilida bu qo‘shimchalar bilan ifodalanadi: «sochimni oldirdim», «uyimni bo‘yatdim». Ingliz tilida esa alohida fe’l va V3 kerak. Shu sababli «I had my hair cutting» noto‘g‘ri.\n\nB2 darajasida ‘get’ shakli ko‘proq og‘zaki nutqda uchraydi, ‘have’ esa rasmiy va umumiy. Ikkalasi ham to‘g‘ri, lekin shakl bir xil bo‘lishi kerak.",
+    "forms": [
+      {
+        "label_uz": "Darak gap",
+        "pattern": "subject + have/get + object + V3",
+        "example": "I had my bike repaired at the shop."
+      },
+      {
+        "label_uz": "Inkor",
+        "pattern": "subject + did not have/get + object + V3",
+        "example": "She did not get her hair cut last week."
+      },
+      {
+        "label_uz": "So‘roq",
+        "pattern": "Did + subject + have + object + V3?",
+        "example": "Did you have your windows cleaned?"
+      }
+    ],
+    "usage_cases_uz": [
+      "Ustaga, salonga yoki xizmat ko‘rsatuvchiga topshirilgan ishlar haqida gapirganda",
+      "Hujjat, uy yoki avtomobilga bog‘liq xizmatlar haqida gapirganda",
+      "Biror ish o‘zingiz emas, boshqa odam tomonidan bajarilganini ta’kidlaganda"
+    ],
+    "signal_words": [
+      "last week",
+      "yesterday",
+      "regularly",
+      "every year",
+      "next week"
+    ],
+    "examples": [
+      {
+        "en": "I had my hair cut yesterday.",
+        "uz": "Kecha sochimni oldirdim.",
+        "note_uz": "Ish salonda bajarilgan: had + object + V3."
+      },
+      {
+        "en": "She is getting her house painted next week.",
+        "uz": "U kelasi hafta uyini bo‘yatadi.",
+        "note_uz": "Kelajak reja: is getting + object + V3."
+      },
+      {
+        "en": "We had the documents translated by a professional.",
+        "uz": "Hujjatlarni professional tarjimonga tarjima qildirdik.",
+        "note_uz": "‘By’ bilan kim bajarganini aytish mumkin."
+      },
+      {
+        "en": "Did you get your passport renewed?",
+        "uz": "Pasportingizni yangilatdingizmi?",
+        "note_uz": "So‘roq gapda did you get + object + V3."
+      },
+      {
+        "en": "He did not have his phone repaired; he bought a new one.",
+        "uz": "U telefonini ta’mirlatmadi, yangisini sotib oldi.",
+        "note_uz": "Inkor shakl: did not have + object + V3."
+      },
+      {
+        "en": "I need to have my eyes checked.",
+        "uz": "Ko‘zlarimni tekshirtirishim kerak.",
+        "note_uz": "‘Need to’ dan keyin have + object + V3."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I had my car repair yesterday.",
+        "right": "I had my car repaired yesterday.",
+        "why_uz": "Ob’ekt bilan V3 kerak: repaired, repair emas."
+      },
+      {
+        "wrong": "She had her hair cutting.",
+        "right": "She had her hair cut.",
+        "why_uz": "Causativeda V-ing emas, V3 ishlatiladi."
+      },
+      {
+        "wrong": "Did you make your photo to take?",
+        "right": "Did you have your photo taken?",
+        "why_uz": "Bu holatda ‘make’ emas, ‘have’ va V3 kerak."
+      }
+    ],
+    "compare": {
+      "topic": "Oddiy o‘tmish (o‘zim qildim)",
+      "explanation_uz": "Agar ishni o‘zingiz bajargan bo‘lsangiz, oddiy o‘tmish ishlatiladi. Boshqa odam bajargan bo‘lsa, causative kerak.",
+      "examples": [
+        {
+          "en": "I repaired my bike myself last Sunday.",
+          "uz": "O‘tgan yakshanba velosipedimni o‘zim ta’mirladim."
+        },
+        {
+          "en": "I had my bike repaired at the shop last Sunday.",
+          "uz": "O‘tgan yakshanba velosipedimni do‘kondagi ustaga ta’mirlattim."
+        }
+      ]
+    },
+    "ielts_tip_uz": "IELTS Speaking Part 2da xizmat haqida hikoya qiling: «I had my kitchen renovated last year, and it changed my daily life». Bu nutqni tabiiy va batafsil qiladi.",
+    "discovery": {
+      "context_uz": "Do‘stingiz sizning yangi sochingizni maqtayapti. Siz sochingizni qanday qilganingizni aytasiz.",
+      "examples": [
+        {
+          "en": "I cut my hair myself yesterday.",
+          "uz": "Kecha sochimni o‘zim kesdim."
+        },
+        {
+          "en": "I had my hair cut at the salon yesterday.",
+          "uz": "Kecha sochimni salonda kesdirdim."
+        }
+      ],
+      "question": {
+        "prompt": "Ikki jumlada sochni kim kesgani haqida qanday farq bor?",
+        "options": [
+          "Birinchisida gapiruvchi o‘zi, ikkinchisida boshqa odam kesgan",
+          "Ikkalasida ham salon xodimi kesgan",
+          "Ikkalasida ham gapiruvchi uyda kesgan"
+        ],
+        "answer": "Birinchisida gapiruvchi o‘zi, ikkinchisida boshqa odam kesgan",
+        "explanation_uz": "‘Cut myself’ — o‘zim kesdim. ‘Had … cut’ — boshqa odamga kesdirdim. Shu farq causative ma’nosidir."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "I ___ my windows cleaned last Sunday.",
+        "options": [
+          "had",
+          "did",
+          "made",
+          "was"
+        ],
+        "answer": "had",
+        "explanation_uz": "Causativeda ‘have’ ishlatiladi: had my windows cleaned — boshqa odam tozalagan.",
+        "hint_uz": "Ish boshqa odam tomonidan bajarilgan. Shunday holatda qaysi fe’l ishlatiladi?"
+      },
+      {
+        "prompt": "She had her car ___ at the garage yesterday.",
+        "options": [
+          "repaired",
+          "repair",
+          "repairing",
+          "to repair"
+        ],
+        "answer": "repaired",
+        "explanation_uz": "Causativeda V3 kerak: had her car repaired. Ish mashinaga bajarilgan.",
+        "hint_uz": "Ob’ekt (car) dan keyin keladigan shakl passive ma’noda bo‘lishi kerak."
+      }
+    ],
+    "production": {
+      "prompt_uz": "Xizmat orqali qildirgan biror ishingiz haqida bitta gap yozing.",
+      "context_uz": "Uy, avtomobil, soch yoki hujjatlar haqida yozing.",
+      "starter": "Last month, I had"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "I need to ___ my shoes repaired before the trip.",
+      "options": [
+        "have",
+        "make",
+        "do",
+        "say"
+      ],
+      "answer": "have",
+      "level": "B2",
+      "explanation_uz": "Causative: have + object + V3. Poyabzalni boshqa usta ta’mirlaydi."
+    },
+    {
+      "prompt": "She ___ her teeth checked every six months.",
+      "options": [
+        "has",
+        "does",
+        "makes",
+        "says"
+      ],
+      "answer": "has",
+      "level": "B2",
+      "explanation_uz": "Tish tekshirish boshqa odam tomonidan bajariladi: has her teeth checked."
+    },
+    {
+      "prompt": "Did you ___ the tickets booked for Saturday?",
+      "options": [
+        "have",
+        "make",
+        "let",
+        "take"
+      ],
+      "answer": "have",
+      "level": "B2",
+      "explanation_uz": "Chipta boshqa odam tomonidan bron qilingan: have the tickets booked."
+    },
+    {
+      "prompt": "We ___ the garden redesigned last spring; it looks amazing.",
+      "options": [
+        "had",
+        "did",
+        "made",
+        "let"
+      ],
+      "answer": "had",
+      "level": "B2",
+      "explanation_uz": "Bog‘ dizaynini boshqa mutaxassis qilgan: had the garden redesigned."
+    },
+    {
+      "prompt": "The old man ___ his roof replaced by a local company last summer.",
+      "options": [
+        "had",
+        "did",
+        "made",
+        "let"
+      ],
+      "answer": "had",
+      "level": "B2",
+      "explanation_uz": "Tom almashtirish boshqa kompaniya tomonidan bajarilgan: had his roof replaced."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi jumla to‘g‘ri?",
+      "options": [
+        "I had my car washed yesterday.",
+        "I had my car wash yesterday."
+      ],
+      "answer": "I had my car washed yesterday.",
+      "explanation_uz": "Causative uchun V3: washed."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi jumla to‘g‘ri?",
+      "options": [
+        "She had her photo taken for the passport.",
+        "She had her photo take for the passport."
+      ],
+      "answer": "She had her photo taken for the passport.",
+      "explanation_uz": "Ob’ektdan keyin V3 kerak: taken."
+    },
+    {
+      "kind": "gap",
+      "sentence": "I need to ___ my hair cut before the wedding.",
+      "answer": "have",
+      "hint": "Boshqa odam sochingizni kesadi.",
+      "explanation_uz": "Causative: have my hair cut — soch boshqa odam tomonidan kesiladi."
+    },
+    {
+      "kind": "gap",
+      "sentence": "They are ___ their new kitchen installed next week.",
+      "answer": "having",
+      "hint": "Kelasi hafta bo‘ladigan reja.",
+      "explanation_uz": "Kelajakdagi reja: are having their kitchen installed."
+    },
+    {
+      "kind": "order",
+      "answer": "I had my bike repaired at the shop yesterday.",
+      "distractors": [
+        "did"
+      ],
+      "explanation_uz": "Tartib: subject + had + object + repaired + place + time.",
+      "translation_uz": "Kecha velosipedimni do‘kondagi ustaga ta’mirlattim."
+    },
+    {
+      "kind": "order",
+      "answer": "Did you have your passport renewed last year?",
+      "distractors": [
+        "made"
+      ],
+      "explanation_uz": "So‘roq causative: Did you have + object + V3 + time?",
+      "translation_uz": "O‘tgan yili pasportingizni yangilatdingizmi?"
+    }
+  ]
+}

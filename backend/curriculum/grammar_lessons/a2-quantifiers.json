@@ -1,0 +1,294 @@
+{
+  "title": "Quantifiers: much, many, a lot, few, little",
+  "material": "Many va few sanaladigan otlar bilan, much va little esa sanalmaydigan otlar bilan ishlatiladi. A lot of ikkala turdagi otlar bilan ham ishlatiladi. Few va little salbiy ma’noga ega (juda kam), a few va a little esa ijobiy ma’noda (bir nechta, bir oz).",
+  "examples": [
+    "There are many books on the table. — Stolda ko‘p kitob bor.",
+    "I do not have much money now. — Hozir menda ko‘p pul yo‘q.",
+    "She has a few close friends. — Uning bir nechta yaqin do‘sti bor."
+  ],
+  "teaching": {
+    "objective_uz": "Miqdorni ko‘rsatuvchi so‘zni ot turiga qarab to‘g‘ri tanlash.",
+    "formula": "many / few + countable noun (plural)  |  much / little + uncountable noun",
+    "usage_uz": "Miqdor so‘zi ot sanaladimi yoki sanalmaydimi, shunga qarab tanlanadi. Otning turi aniq bo‘lmasa, a lot of ishlatish xavfsiz.",
+    "explanation_uz": "Ingliz tilida otlar ikki turga bo‘linadi: sanaladigan (books, friends, cars) va sanalmaydigan (water, money, time, advice). Sanaladigan otni bir, ikki, uch deb sanash mumkin, sanalmaydiganini esa sanab bo‘lmaydi.\n\nSanaladigan otlar bilan many (ko‘p) va few (juda kam) ishlatiladi. Sanalmaydigan otlar bilan much (ko‘p) va little (juda kam) ishlatiladi. Masalan: many friends, much time.\n\nA lot of va lots of ikkala tur bilan ham ishlatiladi va ijobiy gaplarda juda qulay: a lot of water, a lot of books. Inkor va so‘roq gaplarda esa ko‘pincha much va many ishlatiladi: Do you have much time?\n\nA few (bir nechta) va a little (bir oz) ijobiy ma’noga ega. Few va little esa biroz salbiy: juda kam va yetarli emas degan ma’noni beradi.",
+    "forms": [
+      {
+        "label_uz": "Sanaladigan otlar (countable)",
+        "pattern": "many / a lot of / few / a few + plural noun",
+        "example": "There are many books on the table."
+      },
+      {
+        "label_uz": "Sanalmaydigan otlar (uncountable)",
+        "pattern": "much / a lot of / little / a little + uncountable noun",
+        "example": "I do not have much time today."
+      },
+      {
+        "label_uz": "Ikkalasi bilan (both)",
+        "pattern": "a lot of / lots of + noun",
+        "example": "She has a lot of friends."
+      }
+    ],
+    "usage_cases_uz": [
+      "Miqdorni so‘raganda: “How much money?” yoki “How many people?”",
+      "Ko‘p narsa haqida ijobiy gapirganda: “a lot of work”",
+      "Kam yoki yetarli bo‘lmagan narsani aytganda: “little time”, “few students”"
+    ],
+    "signal_words": [
+      "many",
+      "much",
+      "a lot of",
+      "few",
+      "a few",
+      "little",
+      "a little"
+    ],
+    "examples": [
+      {
+        "en": "We have many visitors every weekend.",
+        "uz": "Har dam olish kuni bizda ko‘p mehmonlar bo‘ladi.",
+        "note_uz": "Visitors sanaladigan ot, shuning uchun many."
+      },
+      {
+        "en": "I do not have much money now.",
+        "uz": "Hozir menda ko‘p pul yo‘q.",
+        "note_uz": "Money sanalmaydigan ot; inkor gapda much ishlatiladi."
+      },
+      {
+        "en": "There is a lot of water in the lake.",
+        "uz": "Ko‘lda ko‘p suv bor.",
+        "note_uz": "A lot of ikkala tur bilan ham ishlatiladi; ijobiy gapda qulay."
+      },
+      {
+        "en": "Few people came to the meeting.",
+        "uz": "Yig‘ilishga juda kam odam keldi.",
+        "note_uz": "Few salbiy ma’noga ega: juda kam."
+      },
+      {
+        "en": "She has a few close friends.",
+        "uz": "Uning bir nechta yaqin do‘sti bor.",
+        "note_uz": "A few ijobiy ma’noga ega: bir nechta."
+      },
+      {
+        "en": "Do you have much free time?",
+        "uz": "Sizda ko‘p bo‘sh vaqt bormi?",
+        "note_uz": "So‘roq gapda much; time sanalmaydigan ot."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "We have much friends.",
+        "right": "We have many friends.",
+        "why_uz": "Friends sanaladigan ot, much esa sanalmaydigan otlar bilan ishlatiladi."
+      },
+      {
+        "wrong": "There is many water in the lake.",
+        "right": "There is a lot of water in the lake.",
+        "why_uz": "Water sanalmaydigan ot, shuning uchun many ishlatilmaydi."
+      },
+      {
+        "wrong": "I have a few time.",
+        "right": "I have a little time.",
+        "why_uz": "Time sanalmaydigan ot; few emas, little kerak."
+      },
+      {
+        "wrong": "Few money is left.",
+        "right": "Little money is left.",
+        "why_uz": "Money sanalmaydigan ot; sanaladigan otlar uchun few ishlatiladi."
+      }
+    ],
+    "compare": {
+      "topic": "Few va a few",
+      "explanation_uz": "Few — deyarli yo‘q, juda kam (salbiy ma’no). A few — bir nechta (ijobiy ma’no). Ikkalasi ham sanaladigan otlar bilan ishlatiladi.",
+      "examples": [
+        {
+          "en": "Few students passed the test.",
+          "uz": "Testdan juda kam o‘quvchi o‘tdi."
+        },
+        {
+          "en": "A few students passed the test.",
+          "uz": "Testdan bir nechta o‘quvchi o‘tdi."
+        }
+      ]
+    },
+    "ielts_tip_uz": "",
+    "discovery": {
+      "context_uz": "Siz do‘stingizga yangi shahardagi hayotingiz haqida yozyapsiz va u yerdagi odamlar hamda vaqt haqida gapiryapsiz.",
+      "examples": [
+        {
+          "en": "We have many friends here.",
+          "uz": "Bu yerda bizda ko‘p do‘st bor."
+        },
+        {
+          "en": "We have little free time here.",
+          "uz": "Bu yerda bizda bo‘sh vaqt juda kam."
+        }
+      ],
+      "question": {
+        "prompt": "Ikki gapda ko‘p va kam ma’nosidagi so‘zlar qanday ot bilan ishlatilgan?",
+        "options": [
+          "Birinchisida sanaladigan ot, ikkinchisida sanalmaydigan ot bor",
+          "Ikkala gapda ham sanalmaydigan ot bor",
+          "Ikkala gapda ham sanaladigan ot bor"
+        ],
+        "answer": "Birinchisida sanaladigan ot, ikkinchisida sanalmaydigan ot bor",
+        "explanation_uz": "To‘g‘ri. “Friends” sanaladi va many bilan keladi; “free time” sanalmaydi va little bilan keladi."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "There are only ___ tickets left for the concert.",
+        "options": [
+          "few",
+          "little",
+          "much",
+          "many"
+        ],
+        "answer": "few",
+        "explanation_uz": "Tickets sanaladigan ot va “only” bilan few (juda kam) ishlatiladi.",
+        "hint_uz": "Ticket sanaladimi yoki sanalmaydimi? “Only” so‘zi qanday ma’no beradi?"
+      },
+      {
+        "prompt": "I did not buy ___ bread because we already have some.",
+        "options": [
+          "many",
+          "much",
+          "few",
+          "a few"
+        ],
+        "answer": "much",
+        "explanation_uz": "Bread sanalmaydigan ot va inkor gapda much ishlatiladi.",
+        "hint_uz": "Bread necha dona bo‘ladi? Uni sanab bo‘ladimi?"
+      }
+    ],
+    "production": {
+      "prompt_uz": "Ko‘p yoki kam miqdorni bildiruvchi so‘z bilan bitta gap yozing va unda sanaladigan yoki sanalmaydigan ot ishlating.",
+      "context_uz": "Shahringizdagi odamlar, vaqt yoki pul haqida o‘z kuzatuvingizni yozing.",
+      "starter": "In my city there are"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "How ___ sugar do you put in your tea?",
+      "options": [
+        "much",
+        "many",
+        "few",
+        "a few"
+      ],
+      "answer": "much",
+      "level": "A2",
+      "explanation_uz": "Sugar sanalmaydigan ot; so‘roq gapda much ishlatiladi."
+    },
+    {
+      "prompt": "We did not have ___ rain this summer.",
+      "options": [
+        "much",
+        "many",
+        "few",
+        "a few"
+      ],
+      "answer": "much",
+      "level": "A2",
+      "explanation_uz": "Rain sanalmaydigan ot, inkor gapda much."
+    },
+    {
+      "prompt": "___ people knew the answer, so the teacher explained it again.",
+      "options": [
+        "Few",
+        "Little",
+        "A little",
+        "Much"
+      ],
+      "answer": "Few",
+      "level": "A2",
+      "explanation_uz": "People sanaladigan ot; few juda kam, salbiy ma’noda."
+    },
+    {
+      "prompt": "Could you give me ___ advice before my exam?",
+      "options": [
+        "a little",
+        "a few",
+        "many",
+        "few"
+      ],
+      "answer": "a little",
+      "level": "A2",
+      "explanation_uz": "Advice sanalmaydigan ot; a little bir oz degan ma’noni beradi."
+    },
+    {
+      "prompt": "My grandmother has ___ friends in this village, which makes her sad.",
+      "options": [
+        "few",
+        "a few",
+        "little",
+        "a little"
+      ],
+      "answer": "few",
+      "level": "A2",
+      "explanation_uz": "Gap qayg‘uli ma’noda: juda kam. Shuning uchun few; a few ijobiy ma’noda bo‘lardi."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "There are many apples in the box.",
+        "There are much apples in the box."
+      ],
+      "answer": "There are many apples in the box.",
+      "explanation_uz": "Apples sanaladigan ot, shuning uchun many."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Sanalmaydigan ot bilan to‘g‘ri shaklni tanlang:",
+      "options": [
+        "I have little time today.",
+        "I have few time today."
+      ],
+      "answer": "I have little time today.",
+      "explanation_uz": "Time sanalmaydigan ot, shuning uchun little."
+    },
+    {
+      "kind": "order",
+      "answer": "Many students like this new school.",
+      "distractors": [
+        "much",
+        "few"
+      ],
+      "translation_uz": "Ko‘p o‘quvchilarga bu yangi maktab yoqadi.",
+      "explanation_uz": "Students sanaladigan ot, many bilan keladi."
+    },
+    {
+      "kind": "order",
+      "answer": "Do you have much free time on weekends?",
+      "distractors": [
+        "many",
+        "few"
+      ],
+      "translation_uz": "Dam olish kunlari sizda ko‘p bo‘sh vaqt bormi?",
+      "explanation_uz": "Free time sanalmaydigan ot, so‘roq gapda much."
+    },
+    {
+      "kind": "gap",
+      "sentence": "Can I have ___ milk in my tea, please?",
+      "answer": "a little",
+      "hint": "(sanalmaydigan ot, ijobiy)",
+      "explanation_uz": "Milk sanalmaydigan ot; bir oz degan ma’noda a little."
+    },
+    {
+      "kind": "gap",
+      "sentence": "There were ___ mistakes in my test, so my score was good.",
+      "answer": "a few",
+      "hint": "(sanaladigan ot, ijobiy)",
+      "explanation_uz": "Mistakes sanaladigan ot; bir nechta degan ma’noda a few."
+    },
+    {
+      "kind": "spot",
+      "sentence": "We have much visitors every weekend.",
+      "wrong": "much",
+      "correction": "many",
+      "explanation_uz": "Visitors sanaladigan ot, shuning uchun many."
+    }
+  ]
+}

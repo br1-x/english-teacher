@@ -1,0 +1,293 @@
+{
+  "title": "Reflexive Pronouns",
+  "material": "O‘zlik olmoshlari (myself, yourself, himself, herself, ourselves, themselves) harakat ayni shaxsga qaytganda ishlatiladi: I hurt myself. Ular ta’kid uchun ham ishlatiladi: I made it myself. By myself esa “yolg‘iz” degan ma’noni beradi.",
+  "examples": [
+    "I cut myself with a knife. — Men pichoq bilan o‘zimni kesib oldim.",
+    "They enjoyed themselves at the party. — Ular ziyofatda yaxshi vaqt o‘tkazishdi.",
+    "He lives by himself. — U yolg‘iz yashaydi."
+  ],
+  "teaching": {
+    "objective_uz": "Harakat o‘zimizga yoki o‘ziga qaytganini to‘g‘ri ifodalash.",
+    "formula": "S + verb + reflexive pronoun (myself / yourself / himself / herself / itself / ourselves / yourselves / themselves)",
+    "usage_uz": "Gapdagi ega va ob’ekt bir kishi bo‘lsa, ob’ekt o‘rniga o‘zlik olmoshi ishlatiladi. Shuningdek, ega o‘zi qilganini ta’kidlash uchun ham kerak.",
+    "explanation_uz": "O‘zlik olmoshi harakat qiluvchi o‘ziga qaytganda ishlatiladi. Masalan, “Men o‘zimni kesdim” gapida kesuvchi va kesilgan odam bir kishi, shuning uchun ingliz tilida “I cut myself” deyiladi.\n\nO‘zbek tilida “o‘zim”, “o‘zing” so‘zlari bu ma’noni beradi, lekin ingliz tilida bunday holatda oddiy ob’ekt olmoshi (me, him) ishlatilmaydi. Masalan, “I hurt me” noto‘g‘ri.\n\nO‘zlik olmoshi ta’kid uchun ham ishlatiladi: I made the cake myself (tortni o‘zim tayyorladim). Bu holatda gap oxirida keladi.\n\nBy myself, by himself kabi iboralar “yolg‘iz” degan ma’noni beradi. Shuningdek, help yourself (o‘zingizga oling) kabi odatiy iboralar ham bor.",
+    "forms": [
+      {
+        "label_uz": "Darak gap (ega = ob’ekt)",
+        "pattern": "subject + verb + reflexive",
+        "example": "She looked at herself in the mirror."
+      },
+      {
+        "label_uz": "Ta’kid (o‘zim, o‘zi)",
+        "pattern": "subject + verb + object + reflexive",
+        "example": "I made the cake myself."
+      },
+      {
+        "label_uz": "Yolg‘iz (by + reflexive)",
+        "pattern": "by + reflexive",
+        "example": "He lives by himself."
+      }
+    ],
+    "usage_cases_uz": [
+      "Kimdir o‘ziga zarar yetkazganda yoki o‘zini ko‘rganda: “I hurt myself.”",
+      "Ish o‘zi tomonidan qilinganini ta’kidlaganda: “We built the house ourselves.”",
+      "Yolg‘iz yashash yoki ishlash haqida gapirganda: “She works by herself.”"
+    ],
+    "signal_words": [
+      "myself",
+      "yourself",
+      "himself",
+      "herself",
+      "themselves",
+      "by myself"
+    ],
+    "examples": [
+      {
+        "en": "I cut myself with a knife.",
+        "uz": "Men pichoq bilan o‘zimni kesib oldim.",
+        "note_uz": "Kesuvchi va kesilgan odam bir kishi: myself."
+      },
+      {
+        "en": "Please help yourself to some cake.",
+        "uz": "Iltimos, o‘zingizga tort oling.",
+        "note_uz": "Help yourself — odatiy ibora: o‘zingizga oling."
+      },
+      {
+        "en": "They enjoyed themselves at the party.",
+        "uz": "Ular ziyofatda yaxshi vaqt o‘tkazishdi.",
+        "note_uz": "They ko‘plik, shuning uchun themselves."
+      },
+      {
+        "en": "She taught herself to play the guitar.",
+        "uz": "U o‘zi gitara chalishni o‘rgandi.",
+        "note_uz": "O‘zi o‘rgangan: herself."
+      },
+      {
+        "en": "We built the house ourselves.",
+        "uz": "Biz uyni o‘zimiz qurdik.",
+        "note_uz": "Ta’kid uchun reflexive gap oxirida keladi."
+      },
+      {
+        "en": "He lives by himself in a small flat.",
+        "uz": "U kichik kvartirada yolg‘iz yashaydi.",
+        "note_uz": "By himself — yolg‘iz."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I hurt me.",
+        "right": "I hurt myself.",
+        "why_uz": "Ega va ob’ekt bir kishi bo‘lsa, me emas, myself ishlatiladi."
+      },
+      {
+        "wrong": "She looked at her in the mirror.",
+        "right": "She looked at herself in the mirror.",
+        "why_uz": "Oynada o‘ziga qarash — reflexive harakat."
+      },
+      {
+        "wrong": "They enjoyed theirselves.",
+        "right": "They enjoyed themselves.",
+        "why_uz": "To‘g‘ri shakl themselves; theirselves noto‘g‘ri."
+      },
+      {
+        "wrong": "He cooked the dinner himselves.",
+        "right": "He cooked the dinner himself.",
+        "why_uz": "Bitta kishi uchun himself ishlatiladi, ko‘plik emas."
+      }
+    ],
+    "compare": {
+      "topic": "Object pronoun (me, him) va reflexive pronoun (myself, himself)",
+      "explanation_uz": "Object pronoun harakatni boshqa odamga yoki narsaga qaratadi: I see him. Reflexive esa harakat o‘ziga qaytganini bildiradi: He looked at himself.",
+      "examples": [
+        {
+          "en": "She looked at him.",
+          "uz": "U unga qaradi."
+        },
+        {
+          "en": "She looked at herself.",
+          "uz": "U o‘ziga qaradi (oynada)."
+        }
+      ]
+    },
+    "ielts_tip_uz": "",
+    "discovery": {
+      "context_uz": "Siz do‘stingiz bilan sport zalida ishlayapsiz va u sizga bir voqea haqida gapirmoqda.",
+      "examples": [
+        {
+          "en": "Ali hurt himself while playing football.",
+          "uz": "Ali futbol o‘ynayotganda o‘zini jarohatladi."
+        },
+        {
+          "en": "Ali hurt his friend by accident.",
+          "uz": "Ali tasodifan do‘stini jarohatladi."
+        }
+      ],
+      "question": {
+        "prompt": "Ikki gapda harakat qanday farq qiladi?",
+        "options": [
+          "Birinchisida harakat o‘ziga qaytadi, ikkinchisida boshqa odamga",
+          "Ikkalasida ham harakat boshqa odamga qaratilgan",
+          "Ikkalasida ham harakat ertaga bo‘ladi"
+        ],
+        "answer": "Birinchisida harakat o‘ziga qaytadi, ikkinchisida boshqa odamga",
+        "explanation_uz": "To‘g‘ri. “Hurt himself” da Ali o‘ziga zarar yetkazgan, “hurt his friend” da esa boshqa odam jarohatlangan."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "She looked at ___ in the mirror and smiled.",
+        "options": [
+          "herself",
+          "her",
+          "she",
+          "hers"
+        ],
+        "answer": "herself",
+        "explanation_uz": "Qarash harakati o‘ziga qaratilgan: herself.",
+        "hint_uz": "Qarayotgan va qaralayotgan odam bir kishimi?"
+      },
+      {
+        "prompt": "We enjoyed ___ at the beach last summer.",
+        "options": [
+          "ourselves",
+          "us",
+          "ourself",
+          "theirselves"
+        ],
+        "answer": "ourselves",
+        "explanation_uz": "We uchun ko‘plik reflexive: ourselves. Ourself noto‘g‘ri.",
+        "hint_uz": "Gapning egasi “we”. Shunga mos ko‘plik shaklini tanlang."
+      }
+    ],
+    "production": {
+      "prompt_uz": "O‘zlik olmoshi ishlatib bitta gap yozing, unda kimdir o‘zi uchun yoki o‘zi qilgan ishni ayting.",
+      "context_uz": "Yangi ko‘nikma yoki o‘zingiz bajargan uy ishi haqida o‘ylab ko‘ring.",
+      "starter": "Last week I taught"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "Be careful with that knife, or you might cut ___.",
+      "options": [
+        "yourself",
+        "you",
+        "yours",
+        "yourselves"
+      ],
+      "answer": "yourself",
+      "level": "A2",
+      "explanation_uz": "Bitta odam — siz; reflexive shakl yourself."
+    },
+    {
+      "prompt": "The children made the sandwiches ___.",
+      "options": [
+        "themselves",
+        "them",
+        "theirs",
+        "their"
+      ],
+      "answer": "themselves",
+      "level": "A2",
+      "explanation_uz": "Ta’kid: bolalar sendvichlarni o‘zlari tayyorlagan."
+    },
+    {
+      "prompt": "My grandfather lives ___ in a small village.",
+      "options": [
+        "by himself",
+        "himself",
+        "by him",
+        "for himself"
+      ],
+      "answer": "by himself",
+      "level": "A2",
+      "explanation_uz": "By + reflexive “yolg‘iz” ma’nosini beradi."
+    },
+    {
+      "prompt": "The cat washed ___ carefully after dinner.",
+      "options": [
+        "itself",
+        "it",
+        "its",
+        "its own"
+      ],
+      "answer": "itself",
+      "level": "A2",
+      "explanation_uz": "Mushuk o‘zini yuvdi: it → itself."
+    },
+    {
+      "prompt": "I did not need any help; I fixed the bike ___.",
+      "options": [
+        "myself",
+        "me",
+        "mine",
+        "my"
+      ],
+      "answer": "myself",
+      "level": "A2",
+      "explanation_uz": "Ta’kid uchun men o‘zim tuzatdim: myself."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "I hurt myself.",
+        "I hurt me."
+      ],
+      "answer": "I hurt myself.",
+      "explanation_uz": "Ega va ob’ekt bir kishi bo‘lsa, myself ishlatiladi."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "To‘g‘ri variantni tanlang:",
+      "options": [
+        "They enjoyed themselves.",
+        "They enjoyed theirselves."
+      ],
+      "answer": "They enjoyed themselves.",
+      "explanation_uz": "Themselves — to‘g‘ri reflexive shakl."
+    },
+    {
+      "kind": "order",
+      "answer": "He taught himself to swim in the lake.",
+      "distractors": [
+        "herself",
+        "them"
+      ],
+      "translation_uz": "U ko‘lda o‘zi suzishni o‘rgandi.",
+      "explanation_uz": "O‘zi o‘rgangan: himself."
+    },
+    {
+      "kind": "order",
+      "answer": "We made the dinner ourselves.",
+      "distractors": [
+        "yourselves",
+        "mine"
+      ],
+      "translation_uz": "Biz kechki ovqatni o‘zimiz tayyorladik.",
+      "explanation_uz": "Ta’kid uchun ourselves gap oxirida keladi."
+    },
+    {
+      "kind": "gap",
+      "sentence": "Be careful, or you will burn ___ on the hot pan.",
+      "answer": "yourself",
+      "hint": "(siz)",
+      "explanation_uz": "Ega siz: reflexive shakl yourself."
+    },
+    {
+      "kind": "gap",
+      "sentence": "The kids dressed ___ for the school party.",
+      "answer": "themselves",
+      "hint": "(ko‘plik)",
+      "explanation_uz": "Bolalar ko‘plik, shuning uchun themselves."
+    },
+    {
+      "kind": "spot",
+      "sentence": "She cut her with a knife while cooking.",
+      "wrong": "her",
+      "correction": "herself",
+      "explanation_uz": "Ega va ob’ekt bir kishi: herself."
+    }
+  ]
+}

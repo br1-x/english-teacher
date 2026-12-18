@@ -16,7 +16,7 @@ from crud import check_answer, save_test_result
 from database import get_session
 from deps import get_current_user
 from models import GrammarProgress, GrammarSharedLesson, LearningAttempt, User, StudyPlanDay
-from services.ai_exercises import SERVABLE_TEACHING_VERSIONS, generate_exercise, public_questions
+from services.ai_exercises import CURATED_TEACHING_VERSION, SERVABLE_TEACHING_VERSIONS, generate_exercise, public_questions
 from services.grammar_guidance import guidance_for
 from services.daily_vocabulary import user_lock
 from services.grammar_course import TOPICS, BY_ID
@@ -184,8 +184,8 @@ async def lesson(topic_id: str, req: LessonRequest, user: User = Depends(get_cur
             # Umumiy keshga saqlash
             if shared is None:
                 session.add(GrammarSharedLesson(topic_id=topic_id, payload=payload))
-            else:
-                shared.payload = payload
+            elif (shared.payload or {}).get('teaching_version', 0) < CURATED_TEACHING_VERSION:
+                shared.payload = payload  # never replace a hand-written curated lesson
         attempt = LearningAttempt(id=uuid.uuid4().hex, user_id=user.id, kind='grammar',
                                   topic_id=topic_id, level=topic['level'], payload=payload)
         session.add(attempt)

@@ -1,0 +1,291 @@
+{
+  "title": "Complex subject–verb agreement",
+  "material": "Ega va fe’l o‘rtasidagi moslik asosiy otga qarab belgilanadi, lekin murakkab gaplarda ega bilan fe’l orasida «of», «along with», «as well as» kabi qo‘shimcha iboralar kelishi mumkin. Bunday hollarda fe’l gapdagi eng yaqin otga emas, ega bo‘lgan asosiy so‘zga moslashadi. «Each», «everyone» va «the number of» doim birlik fe’l bilan keladi, «a number of» esa ko‘plik fe’l talab qiladi.",
+  "examples": [
+    "The pros and cons of the plan have been debated. — Rejaning ijobiy va salbiy tomonlari muhokama qilindi.",
+    "Each of the proposals has merit. — Har bir taklifning o‘z qiymati bor.",
+    "Economics, along with statistics, is a required course. — Iqtisodiyot statistika bilan birga majburiy fan."
+  ],
+  "teaching": {
+    "objective_uz": "Ega va fe’l o‘rtasida qo‘shimcha iboralar bo‘lganda ham to‘g‘ri birlik yoki ko‘plik shaklini tanlash va akademik gapni xatosiz yozish.",
+    "formula": "[Head noun] + of / along with / as well as + [phrase] + singular or plural verb",
+    "usage_uz": "Gapdagi asosiy ega bitta bo‘lsa-yu, uning yonida qo‘shimcha ibora kelsa, fe’l qo‘shimcha ibora emas, asosiy egaga qarab olinadi. Bu qoida akademik matnlarda juda ko‘p uchraydi.",
+    "explanation_uz": "Oddiy gapda ega va fe’l bevosita yonma-yon turadi: «The student works hard.» Murakkab gapda esa ega bilan fe’l orasiga ko‘p so‘zli ibora tushib qolishi mumkin. Shunda o‘rganuvchi ko‘pincha yaqindagi otga qarab fe’lni tanlab qo‘yadi va xato qiladi.\n\nIngliz tilida haqiqiy ega — gapning «kim yoki nima» degan asosiy qismi. «The number of students» iborasida asosiy so‘z «number» bo‘lgani uchun fe’l birlikda bo‘ladi: «The number of students is high.» Lekin «a number of students» da «a number of» «ko‘p» degan ma’noni beradi va fe’l ko‘plikda bo‘ladi: «A number of students are waiting.»\n\nO‘zbek tilida fe’l egaga ko‘pincha qo‘shimcha ibora ichida ham bir xil shaklda turadi, shuning uchun bu farq sezilmaydi. Ingliz tilida esa «neither ... nor» yoki «not only ... but also» kabi bog‘lovchilarda fe’l ikkinchi (yaqin) egaga moslashadi: «Neither the manager nor the assistants are available.»\n\nC1 darajasida bu qoidalar akademik yozuvda aniq bo‘lishi kerak. Istisnolar kam, lekin «the majority of» va «a series of» kabi iboralarni ma’no bo‘yicha tekshirish muhim: ularning asosiy so‘zi birlik yoki ko‘plikka qarab fe’l tanlanadi.",
+    "forms": [
+      {
+        "label_uz": "Darak gap (asosiy ega birlik)",
+        "pattern": "The number of + plural noun + singular verb",
+        "example": "The number of applicants has risen sharply."
+      },
+      {
+        "label_uz": "Darak gap (ega ko‘plik)",
+        "pattern": "A number of + plural noun + plural verb",
+        "example": "A number of experts have raised concerns."
+      },
+      {
+        "label_uz": "Inkor gap",
+        "pattern": "Head noun (singular) + of + plural noun + does not + base verb",
+        "example": "The purpose of these tests does not change."
+      },
+      {
+        "label_uz": "So‘roq gap",
+        "pattern": "Does / Is + head noun + of + plural noun + ...?",
+        "example": "Is the cost of the materials increasing?"
+      }
+    ],
+    "usage_cases_uz": [
+      "Ilmiy maqolada statistik ma’lumotni («the number of», «a number of») to‘g‘ri ifodalashda",
+      "Ro‘yxat yoki guruhni tavsiflovchi gaplarda («a series of», «the pros and cons of») fe’lni to‘g‘ri tanlashda",
+      "IELTS Writing Task 2 da fikrni aniq va xatosiz yozishda"
+    ],
+    "signal_words": [
+      "the number of",
+      "a number of",
+      "each of",
+      "neither ... nor"
+    ],
+    "examples": [
+      {
+        "en": "The number of students in the class has doubled.",
+        "uz": "Sinfdagi o‘quvchilar soni ikki baravar oshdi.",
+        "note_uz": "Asosiy ega «number» — birlik, shuning uchun fe’l «has»."
+      },
+      {
+        "en": "A number of students have asked for extra practice.",
+        "uz": "Ko‘p o‘quvchilar qo‘shimcha mashq so‘rashdi.",
+        "note_uz": "«A number of» ko‘plik ma’nosini beradi, fe’l «have»."
+      },
+      {
+        "en": "The quality of these reports is not consistent.",
+        "uz": "Bu hisobotlarning sifati barqaror emas.",
+        "note_uz": "Ega «quality» — birlik; «of these reports» faqat qo‘shimcha ibora."
+      },
+      {
+        "en": "Neither the manager nor the assistants were available.",
+        "uz": "Na menejer, na yordamchilar mavjud emas edi.",
+        "note_uz": "«Neither ... nor» da fe’l ikkinchi, yaqin egaga («assistants») moslashadi."
+      },
+      {
+        "en": "Are the results of the survey reliable?",
+        "uz": "So‘rovnoma natijalari ishonchlimi?",
+        "note_uz": "So‘roqda yordamchi fe’l egadan oldin keladi; ega «results» — ko‘plik, shuning uchun «are»."
+      },
+      {
+        "en": "Each of the candidates has to submit a form.",
+        "uz": "Har bir nomzod ariza topshirishi kerak.",
+        "note_uz": "«Each» doim birlik, shuning uchun «has»."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "The number of students are increasing.",
+        "right": "The number of students is increasing.",
+        "why_uz": "«The number» asosiy ega bo‘lib birlik, fe’l ham birlikda bo‘lishi kerak."
+      },
+      {
+        "wrong": "Each of the students have a book.",
+        "right": "Each of the students has a book.",
+        "why_uz": "«Each» har doim birlik bo‘ladi, «students» ko‘plik bo‘lsa ham fe’l birlikda."
+      },
+      {
+        "wrong": "The team, along with the coaches, are ready.",
+        "right": "The team, along with the coaches, is ready.",
+        "why_uz": "«Along with» qo‘shimcha ibora; asosiy ega «team» birlik."
+      },
+      {
+        "wrong": "Neither the students nor the teacher are present.",
+        "right": "Neither the students nor the teacher is present.",
+        "why_uz": "«Neither ... nor» da fe’l yaqin egaga («teacher») qarab olinadi: birlik."
+      }
+    ],
+    "compare": {
+      "topic": "The number of / A number of",
+      "explanation_uz": "«The number of» birlik ega bo‘lib, «soni» degan ma’noni beradi va birlik fe’l bilan keladi. «A number of» esa «ko‘p» degan ma’noni beradi va ko‘plik fe’l bilan keladi. Ikkala ibora ham o‘xshash ko‘rinadi, shuning uchun aniq farqni eslab qolish kerak.",
+      "examples": [
+        {
+          "en": "A number of students are waiting outside.",
+          "uz": "Ko‘p o‘quvchilar tashqarida kutishmoqda."
+        },
+        {
+          "en": "The number of students is small this year.",
+          "uz": "Bu yil o‘quvchilar soni kam."
+        }
+      ]
+    },
+    "ielts_tip_uz": "IELTS Writing Task 1 da «The number of ... has increased» va Task 2 da «A number of ... have ...» tuzilmalarini aniq ishlating. Bu grammatik xatolarni kamaytiradi va Grammatical Range and Accuracy mezonini oshiradi.",
+    "discovery": {
+      "context_uz": "Ikki talaba universitet kutubxonasi haqida qisqa hisobot yozmoqda. Ularning ikki gapi bir-biriga o‘xshaydi, lekin fe’l shakllari boshqacha. Gaplarni solishtirib, farqni kuzating.",
+      "examples": [
+        {
+          "en": "The number of applications has risen sharply.",
+          "uz": "Arizalar soni keskin oshdi."
+        },
+        {
+          "en": "A number of applications have been rejected.",
+          "uz": "Ko‘p arizalar rad etildi."
+        }
+      ],
+      "question": {
+        "prompt": "Ikki gapdagi fe’l shakli nimaga bog‘liq?",
+        "options": [
+          "Ikkala gapda ham fe’l bir xil shaklda ishlatilgan",
+          "«The number of» birlik fe’l, «A number of» ko‘plik fe’l bilan keladi",
+          "Birinchi gapda ega ko‘plik, shuning uchun fe’l ko‘plik"
+        ],
+        "answer": "«The number of» birlik fe’l, «A number of» ko‘plik fe’l bilan keladi",
+        "explanation_uz": "«The number of» ibora «soni» degan ma’noni beradi va birlik fe’l talab qiladi. «A number of» esa «ko‘p» degan ma’noni beradi va ko‘plik fe’l bilan keladi."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "The number of visitors to the museum ___ increased this year.",
+        "options": [
+          "has",
+          "have",
+          "are",
+          "were"
+        ],
+        "answer": "has",
+        "explanation_uz": "Asosiy ega «number» — birlik, shuning uchun fe’l «has».",
+        "hint_uz": "Gapning boshidagi «number» so‘zini «of»dan oldingi so‘z sifatida toping: u birlikmi yoki ko‘plikmi?"
+      },
+      {
+        "prompt": "Neither the director nor his assistants ___ available on Monday.",
+        "options": [
+          "are",
+          "is",
+          "was",
+          "be"
+        ],
+        "answer": "are",
+        "explanation_uz": "«Neither ... nor» da fe’l «nor»dan keyingi yaqin egaga («assistants», ko‘plik) moslashadi, shuning uchun «are».",
+        "hint_uz": "«Nor»dan keyingi so‘z birlikmi yoki ko‘plikmi? Fe’l shu so‘zga moslashadi."
+      }
+    ],
+    "production": {
+      "prompt_uz": "«The number of» yoki «A number of» bilan o‘zingiz ma’noli bitta gap tuzing.",
+      "context_uz": "O‘zingiz qatnashgan kurs yoki ish joyidagi bir holat haqida gapiring.",
+      "starter": "The number of"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "Everyone in the team ___ responsible for the final report.",
+      "options": [
+        "is",
+        "are",
+        "were",
+        "be"
+      ],
+      "answer": "is",
+      "level": "C1",
+      "explanation_uz": "«Everyone» doim birlik, shuning uchun fe’l «is»."
+    },
+    {
+      "prompt": "Not only the chairman but also the board members ___ against the plan.",
+      "options": [
+        "was",
+        "were",
+        "is",
+        "be"
+      ],
+      "answer": "were",
+      "level": "C1",
+      "explanation_uz": "«Not only ... but also» da fe’l yaqin ko‘plik ega («board members») bilan «were» bo‘ladi."
+    },
+    {
+      "prompt": "Economics, along with mathematics, ___ a core subject at this university.",
+      "options": [
+        "is",
+        "are",
+        "were",
+        "be"
+      ],
+      "answer": "is",
+      "level": "C1",
+      "explanation_uz": "«Along with» qo‘shimcha ibora; asosiy ega «Economics» fan nomi sifatida birlik."
+    },
+    {
+      "prompt": "The pros and cons of remote work ___ been debated for years.",
+      "options": [
+        "has",
+        "have",
+        "is",
+        "was"
+      ],
+      "answer": "have",
+      "level": "C1",
+      "explanation_uz": "«The pros and cons» ko‘plik ma’noli ega, shuning uchun fe’l «have»."
+    },
+    {
+      "prompt": "A series of workshops ___ scheduled for next month.",
+      "options": [
+        "is",
+        "are",
+        "have",
+        "were"
+      ],
+      "answer": "is",
+      "level": "C1",
+      "explanation_uz": "«A series of» da asosiy so‘z «series» birlik, shuning uchun fe’l «is»."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "To‘g‘ri gapni tanlang.",
+      "options": [
+        "Each of the rooms has a window.",
+        "Each of the rooms have a window."
+      ],
+      "answer": "Each of the rooms has a window.",
+      "explanation_uz": "«Each» birlik, fe’l «has» bo‘ladi."
+    },
+    {
+      "kind": "gap",
+      "sentence": "The number of hospital beds ___ increased since 2020.",
+      "answer": "has",
+      "hint": "«The number of» birlik.",
+      "explanation_uz": "«The number of» birlik ega bo‘lgani uchun fe’l «has»."
+    },
+    {
+      "kind": "order",
+      "answer": "A number of people have signed the petition.",
+      "distractors": [
+        "is"
+      ],
+      "explanation_uz": "«A number of» ko‘plik ma’nosini beradi, shuning uchun «have signed».",
+      "translation_uz": "Ko‘p odamlar petitsiyani imzoladi."
+    },
+    {
+      "kind": "gap",
+      "sentence": "Economics, as well as history, ___ taught in the first year.",
+      "answer": "is",
+      "explanation_uz": "Asosiy ega «Economics» birlik, «as well as» qo‘shimcha ibora.",
+      "hint": "Fe’lni egaga moslang: ega birlikmi yoki ko‘plikmi?"
+    },
+    {
+      "kind": "gap",
+      "sentence": "The pros and cons of the plan ___ been discussed in detail.",
+      "answer": "have",
+      "hint": "«Pros and cons» ko‘plik.",
+      "explanation_uz": "«Pros and cons» ko‘plik ega, shuning uchun «have»."
+    },
+    {
+      "kind": "order",
+      "answer": "Each of the reports has been checked by the editor.",
+      "distractors": [
+        "have"
+      ],
+      "explanation_uz": "«Each» birlik bo‘lgani uchun «has been checked».",
+      "translation_uz": "Hisobotlarning har biri muharrir tomonidan tekshirildi."
+    },
+    {
+      "kind": "spot",
+      "sentence": "Neither the manager nor the employees is aware of the change.",
+      "wrong": "is",
+      "correction": "are",
+      "explanation_uz": "«Nor»dan keyingi yaqin ega «employees» ko‘plik, shuning uchun «are»."
+    }
+  ]
+}

@@ -1,0 +1,278 @@
+{
+  "title": "Past Perfect Continuous",
+  "material": "Past Perfect Continuous o‘tmishdagi biror vaqtgacha davom etgan harakatni bildiradi. Odatda shu harakatning davomiyligi yoki uning natijasi ikkinchi o‘tmish voqeasi bilan bog‘lanadi. Shakli: had been + V-ing. Bu zamon ko‘pincha for, since va by the time kabi so‘zlar bilan keladi.",
+  "examples": [
+    "I had been studying English for three years when I moved to Tashkent. — Toshkentga ko‘chib kelganimda, men uch yildan beri ingliz tilini o‘rganayotgan edim.",
+    "The ground was wet because it had been raining all night. — Yer ho‘l edi, chunki tun bo‘yi yomg‘ir yog‘ayotgan edi.",
+    "She had been waiting for an hour when the bus finally came. — Avtobus nihoyat kelganda u bir soatdan beri kutayotgan edi."
+  ],
+  "teaching": {
+    "objective_uz": "O‘tmishdagi uzoq davom etgan harakatni ikkinchi o‘tmish voqeasi bilan bog‘lab aytish",
+    "formula": "subject + had been + V-ing (+ for/since + vaqt)",
+    "usage_uz": "Past Perfect Continuous o‘tmishda boshlangan va boshqa o‘tmish voqeasigacha davom etgan harakatni ko‘rsatadi. Harakatning davomiyligi yoki uning oqibati muhim bo‘lganda ishlatiladi.",
+    "explanation_uz": "Past Perfect Continuous ikki o‘tmish vaqtini bog‘laydi: avval boshlangan va davom etayotgan harakat hamda keyinroq sodir bo‘lgan voqea. Masalan, «When I arrived, he had been sleeping» — men kelganimda u uxlayotgan edi.\n\nBu zamonda harakat davomiylikka urg‘u beradi. Shu sababli ko‘pincha for (necha vaqt) va since (qachondan) bilan keladi. Harakat natijasi ko‘rinib tursa ham, asosiy e’tibor jarayonda bo‘ladi.\n\nO‘zbek tilida bunday ma’no «-ib kelayotgan edi» yoki «-ayotgan edi» qo‘shimchalari bilan ifodalanadi. Ingliz tilida esa had been + V-ing ishlatiladi va u oldingi o‘tmishni aniq ko‘rsatadi.\n\nB2 darajasida muhim istisno: state fe’llari (know, like, want, believe) odatda continuous shaklda ishlatilmaydi. «I had been knowing him» emas, «I had known him» deyiladi.",
+    "forms": [
+      {
+        "label_uz": "Darak gap",
+        "pattern": "subject + had been + V-ing",
+        "example": "I had been working there for two years."
+      },
+      {
+        "label_uz": "Inkor",
+        "pattern": "subject + had not (hadn’t) been + V-ing",
+        "example": "She hadn’t been feeling well, so she stayed home."
+      },
+      {
+        "label_uz": "So‘roq",
+        "pattern": "Had + subject + been + V-ing?",
+        "example": "Had you been waiting long before the bus came?"
+      }
+    ],
+    "usage_cases_uz": [
+      "O‘tmishda boshlangan va boshqa voqeagacha davom etgan harakatni tasvirlashda",
+      "O‘tmishdagi holatning sababini tushuntirganda (sabab-natija)",
+      "Hikoya yozganda va uzoq davom etgan jarayonni ta’kidlaganda"
+    ],
+    "signal_words": [
+      "for",
+      "since",
+      "all day",
+      "by the time",
+      "before"
+    ],
+    "examples": [
+      {
+        "en": "I had been studying English for three years when I moved to Tashkent.",
+        "uz": "Toshkentga ko‘chib kelganimda, uch yildan beri ingliz tilini o‘rganayotgan edim.",
+        "note_uz": "Ikki o‘tmish voqea bor: avval davom etgan jarayon, keyin ko‘chish."
+      },
+      {
+        "en": "She hadn’t been feeling well, so she went to the doctor.",
+        "uz": "U yaxshi his qilmayotgan edi, shuning uchun shifokorga bordi.",
+        "note_uz": "Inkor shaklda ham davomiylik saqlanadi: hadn’t been + V-ing."
+      },
+      {
+        "en": "Had you been waiting long before the bus came?",
+        "uz": "Avtobus kelguncha uzoq kutib turgan eding-mi?",
+        "note_uz": "So‘roq gapda ‘had’ gap boshiga chiqadi."
+      },
+      {
+        "en": "The ground was wet because it had been raining all night.",
+        "uz": "Yer ho‘l edi, chunki tun bo‘yi yomg‘ir yog‘ayotgan edi.",
+        "note_uz": "Sabab-natija: yomg‘ir yog‘ishi davom etgan, natijada yer ho‘l."
+      },
+      {
+        "en": "They had been arguing for an hour before the manager arrived.",
+        "uz": "Menejer kelguncha ular bir soatdan beri bahslashib turishgan edi.",
+        "note_uz": "‘for’ bilan davomiylik ta’kidlanadi, ‘before’ bilan boshqa voqea bog‘lanadi."
+      },
+      {
+        "en": "Why were his hands so dirty? He had been repairing the car.",
+        "uz": "Nega uning qo‘llari shunchalik iflos edi? U mashinani ta’mirlayotgan edi.",
+        "note_uz": "Natija ko‘rinib turibdi, lekin asosiy urg‘u jarayonda."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I had been knowing him for years.",
+        "right": "I had known him for years.",
+        "why_uz": "‘know’ state fe’li, u odatda continuous shaklda ishlatilmaydi."
+      },
+      {
+        "wrong": "I had been waited for two hours.",
+        "right": "I had been waiting for two hours.",
+        "why_uz": "Past Perfect Continuous da V-ing kerak, V3 emas."
+      },
+      {
+        "wrong": "They were been playing all day.",
+        "right": "They had been playing all day.",
+        "why_uz": "Shakl ‘had been’ bo‘lishi kerak, ‘were been’ noto‘g‘ri."
+      }
+    ],
+    "compare": {
+      "topic": "Past Perfect (simple)",
+      "explanation_uz": "Past Perfect oddiy shakli tugallangan harakat yoki aniq natijani ta’kidlaydi. Past Perfect Continuous esa jarayonning davomiyligiga urg‘u beradi.",
+      "examples": [
+        {
+          "en": "I had read three chapters when she called.",
+          "uz": "U qo‘ng‘iroq qilganda men uch bobni o‘qib bo‘lgan edim."
+        },
+        {
+          "en": "I had been reading for an hour when she called.",
+          "uz": "U qo‘ng‘iroq qilganda men bir soatdan beri o‘qiyotgan edim."
+        }
+      ]
+    },
+    "ielts_tip_uz": "IELTS Speaking Part 2da hikoya qilganda Past Perfect Continuous bilan oldingi davom etgan holatni tasvirlang: «Before the storm hit, the village had been preparing for weeks». Bu hikoyaga aniqlik va murakkablik qo‘shadi.",
+    "discovery": {
+      "context_uz": "Ali kechqurun uyga qaytganida, kiyimlari loy edi va u juda charchagan edi. Do‘sti undan nima bo‘lganini so‘raydi.",
+      "examples": [
+        {
+          "en": "When I got home, I was tired because I had been cleaning the garden all afternoon.",
+          "uz": "Uyga kelganimda charchagan edim, chunki butun tushdan keyin bog‘ni tozalab turgan edim."
+        },
+        {
+          "en": "When I got home, the garden looked beautiful because I had cleaned it all afternoon.",
+          "uz": "Uyga kelganimda bog‘ chiroyli ko‘rinardi, chunki butun tushdan keyin uni tozalab bo‘lgan edim."
+        }
+      ],
+      "question": {
+        "prompt": "Ikkala jumlada ham avval tugagan ish haqida gap ketyapti. Birinchi jumlada asosiy e’tibor nimada?",
+        "options": [
+          "Ish davom etgani va bu charchoqning sababi bo‘lgani",
+          "Ish tugagan va bog‘ natijasi ko‘rsatilgani",
+          "Ish kelajakda boshlanishi kerak bo‘lgani"
+        ],
+        "answer": "Ish davom etgani va bu charchoqning sababi bo‘lgani",
+        "explanation_uz": "Birinchi jumlada had been cleaning jarayonni, ikkinchisida had cleaned esa tugagan natijani ko‘rsatadi."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "By the time the police arrived, the thieves ___ for the car for an hour.",
+        "options": [
+          "had been waiting",
+          "had waited",
+          "were waiting",
+          "have been waiting"
+        ],
+        "answer": "had been waiting",
+        "explanation_uz": "Politsiya kelgunga qadar o‘g‘rilar bir soatdan beri kutib turgan edi. Ikkita o‘tmish voqea bor, shuning uchun had been + V-ing kerak.",
+        "hint_uz": "Gapda ikkita o‘tmish nuqta bor: politsiya kelishi va davom etgan muddat. Davomiylikni ifodalaydigan zamonni tanlang."
+      },
+      {
+        "prompt": "She ___ English for five years before she moved to London.",
+        "options": [
+          "had been learning",
+          "has been learning",
+          "had learned",
+          "was learning"
+        ],
+        "answer": "had been learning",
+        "explanation_uz": "‘For five years’ muddat ko‘rsatadi, London ko‘chishi esa o‘tmishdagi boshqa voqea. Shu sababli davomiy shakl mantiqan to‘g‘ri.",
+        "hint_uz": "Muddat va boshqa o‘tmish voqea bor. Harakat o‘sha vaqtgacha davom etgan bo‘lsa, qaysi zamon mos keladi?"
+      }
+    ],
+    "production": {
+      "prompt_uz": "Past Perfect Continuous bilan o‘zingiz uchun bitta original gap yozing.",
+      "context_uz": "Biror uzoq davom etgan ishingiz yoki o‘qishingiz haqida bir o‘tmish holatini tasvirlang.",
+      "starter": ""
+    }
+  },
+  "questions": [
+    {
+      "prompt": "He was out of breath because he ___ up the stairs for ten minutes.",
+      "options": [
+        "had been running",
+        "had run",
+        "was running",
+        "has been running"
+      ],
+      "answer": "had been running",
+      "level": "B2",
+      "explanation_uz": "Ikki o‘tmish voqea va uzoq davom etgan harakat bor. Davomiylik uchun had been + V-ing kerak."
+    },
+    {
+      "prompt": "The grass was wet. It ___ all night.",
+      "options": [
+        "had been raining",
+        "had rained",
+        "has been raining",
+        "was raining"
+      ],
+      "answer": "had been raining",
+      "level": "B2",
+      "explanation_uz": "Yer ho‘l bo‘lishining sababi — tun bo‘yi davom etgan yomg‘ir. ‘All night’ davomiylikni ko‘rsatadi."
+    },
+    {
+      "prompt": "By the time we reached the summit, we ___ for six hours.",
+      "options": [
+        "had been walking",
+        "had walked",
+        "were walking",
+        "have been walking"
+      ],
+      "answer": "had been walking",
+      "level": "B2",
+      "explanation_uz": "‘By the time’ o‘tmishdagi nuqtani bildiradi, ‘for six hours’ esa davomiylikni. Shu sababli had been walking to‘g‘ri."
+    },
+    {
+      "prompt": "I ___ for the bus for half an hour when it finally arrived.",
+      "options": [
+        "had been waiting",
+        "was waiting",
+        "have been waiting",
+        "waited"
+      ],
+      "answer": "had been waiting",
+      "level": "B2",
+      "explanation_uz": "Avtobus kelgan o‘tmish nuqtagacha kutish davom etgan. ‘Was waiting’ faqat bir paytdagi holat bo‘lardi, ‘have been’ esa hozirgi vaqtga bog‘lanadi."
+    },
+    {
+      "prompt": "She was exhausted because she ___ since early morning without a break.",
+      "options": [
+        "had been working",
+        "was working",
+        "has been working",
+        "worked"
+      ],
+      "answer": "had been working",
+      "level": "B2",
+      "explanation_uz": "Charchoq sababi o‘tmishda davom etgan ish. Shu sababli Past Perfect Continuous ishlatiladi."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi jumla to‘g‘ri?",
+      "options": [
+        "I had been waiting for an hour.",
+        "I had been wait for an hour."
+      ],
+      "answer": "I had been waiting for an hour.",
+      "explanation_uz": "‘had been’ dan keyin V-ing kerak: waiting."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi jumla to‘g‘ri?",
+      "options": [
+        "She had been sleeping since noon.",
+        "She was been sleeping since noon."
+      ],
+      "answer": "She had been sleeping since noon.",
+      "explanation_uz": "Shakl ‘had been’ bo‘lishi kerak, ‘was been’ mumkin emas."
+    },
+    {
+      "kind": "gap",
+      "sentence": "The children were tired because they ___ football all afternoon.",
+      "answer": "had been playing",
+      "hint": "Tushdan keyin davom etgan o‘yin.",
+      "explanation_uz": "‘All afternoon’ davomiylikni bildiradi, shu sababli had been playing kerak."
+    },
+    {
+      "kind": "gap",
+      "sentence": "When I finally arrived, the meeting ___ for an hour.",
+      "answer": "had been going on",
+      "hint": "Yig‘ilish men kelgunga qadar davom etayotgan edi.",
+      "explanation_uz": "Men kelgan o‘tmish nuqtagacha yig‘ilish davom etgan. ‘Going on’ shu zamonda ishlatiladi."
+    },
+    {
+      "kind": "order",
+      "answer": "We had been waiting at the station since noon.",
+      "distractors": [
+        "have"
+      ],
+      "explanation_uz": "Tartib: subject + had been + V-ing + since noon. ‘Since noon’ boshlanish vaqtini ko‘rsatadi.",
+      "translation_uz": "Biz tushdan beri bekatda kutib turgan edik."
+    },
+    {
+      "kind": "order",
+      "answer": "She had been studying English before she moved abroad.",
+      "distractors": [
+        "was"
+      ],
+      "explanation_uz": "Davomiy harakat ‘had been studying’, undan keyin ‘before’ bilan o‘tmish voqea keladi.",
+      "translation_uz": "U xorijga ko‘chib ketishdan oldin ingliz tilini o‘rganib turgan edi."
+    }
+  ]
+}

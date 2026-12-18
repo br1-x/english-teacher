@@ -1,0 +1,292 @@
+{
+  "title": "Have / has va have got",
+  "material": "Have va has ‘ega bo‘lish’ va ‘bor’ ma’nolarini bildiradi. I, you, we va they bilan have, he, she va it bilan has ishlatiladi. Have got ham xuddi shu ma’noda ishlatiladi, lekin u ko‘proq og‘zaki nutqda uchraydi.",
+  "examples": [
+    "I have a red bag. — Menda qizil sumka bor.",
+    "She has two sisters. — Uning ikkita opasi bor.",
+    "We have a small garden. — Bizda kichik bog‘ bor."
+  ],
+  "teaching": {
+    "objective_uz": "Kimdir yoki biror narsaga egaligini aytish va bu haqda savol berish",
+    "formula": "I / you / we / they + have + noun;  he / she / it + has + noun",
+    "usage_uz": "Have va has odamning nimaga ega ekanini yoki nimasi borligini aytish uchun ishlatiladi. Qaysi shaklni tanlash gapning egasiga bog‘liq.",
+    "explanation_uz": "Have fe’li ‘ega bo‘lmoq’ yoki ‘bor’ degan ma’noni beradi: I have a book — Menda kitob bor. Ingliz tilida egalik to‘g‘ridan-to‘g‘ri have bilan ifodalanadi, o‘zbek tilida esa ‘-da’ qo‘shimchasi va ‘bor’ so‘zi ishlatiladi.\n\nUchinchi shaxs birlik (he, she, it) bilan fe’lga -s qo‘shiladi: has. Bu qoida boshqa fe’llarda ham bor: works, lives, likes. Shuning uchun ega bitta odam yoki narsa bo‘lsa, has yoziladi.\n\nHave got ham ‘bor’ ma’nosini beradi: I’ve got a car. Og‘zaki nutqda bu shakl ko‘p ishlatiladi. Inkor va savolda got ishlatiladi: I haven't got a car. Have you got a pen?\n\nA1 darajasida asosiy qoida: have yoki has ni ega bilan to‘g‘ri moslash. Have got shaklini esa og‘zaki nutq uchun yodlab qo‘yish foydali.",
+    "forms": [
+      {
+        "label_uz": "Darak gap (I / you / we / they)",
+        "pattern": "Subject + have + object",
+        "example": "We have two cats."
+      },
+      {
+        "label_uz": "Darak gap (he / she / it)",
+        "pattern": "Subject + has + object",
+        "example": "She has a new bag."
+      },
+      {
+        "label_uz": "Inkor gap",
+        "pattern": "Subject + do / does not + have + object",
+        "example": "He does not have a car."
+      },
+      {
+        "label_uz": "So‘roq gap",
+        "pattern": "Do / Does + subject + have + object?",
+        "example": "Does she have a brother?"
+      }
+    ],
+    "usage_cases_uz": [
+      "Egalik: Menda uy bor — I have a house.",
+      "Oila va do‘stlar haqida gapirish: She has two sisters.",
+      "Biror narsa bor-yo‘qligini so‘rash: Do you have time today?"
+    ],
+    "signal_words": [],
+    "examples": [
+      {
+        "en": "I have a red bag.",
+        "uz": "Menda qizil sumka bor.",
+        "note_uz": "I bilan have ishlatiladi, chunki ega I."
+      },
+      {
+        "en": "She has a small car.",
+        "uz": "Uning kichik mashinasi bor.",
+        "note_uz": "She uchinchi shaxs birlik, shuning uchun has."
+      },
+      {
+        "en": "We have two children.",
+        "uz": "Bizda ikkita farzand bor.",
+        "note_uz": "We bilan have; fe’lga -s qo‘shilmaydi."
+      },
+      {
+        "en": "He does not have a pen.",
+        "uz": "Uning ruchkasi yo‘q.",
+        "note_uz": "Inkorda does not + have ishlatiladi, has emas."
+      },
+      {
+        "en": "Do they have a dog?",
+        "uz": "Ularning it bormi?",
+        "note_uz": "Savolda do yordamchi fe’l, have asosiy shaklda."
+      },
+      {
+        "en": "Has your sister got a phone?",
+        "uz": "Opangizning telefoni bormi?",
+        "note_uz": "Have got savolida has ega bilan bog‘lanadi, got esa qoladi."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "She have a car.",
+        "right": "She has a car.",
+        "why_uz": "She uchinchi shaxs birlik, shuning uchun has ishlatiladi."
+      },
+      {
+        "wrong": "I has a bike.",
+        "right": "I have a bike.",
+        "why_uz": "I bilan doim have ishlatiladi."
+      },
+      {
+        "wrong": "He not has a pen.",
+        "right": "He does not have a pen.",
+        "why_uz": "Inkorda does not kerak, has ishlatilmaydi."
+      },
+      {
+        "wrong": "Have she a book?",
+        "right": "Does she have a book?",
+        "why_uz": "Savolda does yoki do kerak, have esa egadan keyin keladi."
+      }
+    ],
+    "compare": {
+      "topic": "There is / there are",
+      "explanation_uz": "Have kimdir nimaga ega ekanini aytadi (egalik). There is / there are esa joyda nima borligini bildiradi. Birinchi gapda odam egalik qiladi, ikkinchi gapda esa joy haqida gap boradi.",
+      "examples": [
+        {
+          "en": "I have a new bike.",
+          "uz": "Menda yangi velosiped bor."
+        },
+        {
+          "en": "There is a new bike in the garage.",
+          "uz": "Garajda yangi velosiped bor."
+        }
+      ]
+    },
+    "ielts_tip_uz": "",
+    "discovery": {
+      "context_uz": "Aziza va Javohir yangi uylari haqida gaplashmoqda. Ular kimda nima borligini bir-biriga aytishadi.",
+      "examples": [
+        {
+          "en": "Aziza has a new laptop.",
+          "uz": "Azizada yangi noutbuk bor."
+        },
+        {
+          "en": "We have a small garden.",
+          "uz": "Bizda kichik bog‘ bor."
+        }
+      ],
+      "question": {
+        "prompt": "Ikki gapda ega (Aziza va we) bilan qaysi shakllar ishlatilgan?",
+        "options": [
+          "has va have",
+          "faqat has",
+          "faqat have"
+        ],
+        "answer": "has va have",
+        "explanation_uz": "Aziza (she) bilan has, we bilan have ishlatilgan. Ega qanday bo‘lsa, shu shakl tanlanadi."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "My brother ___ a blue bike.",
+        "options": [
+          "has",
+          "have",
+          "having",
+          "haves"
+        ],
+        "answer": "has",
+        "explanation_uz": "My brother bitta odam, ya’ni he kabi uchinchi shaxs birlik. Shuning uchun fe’lga -s qo‘shilgan has to‘g‘ri.",
+        "hint_uz": "Ega bitta kishi bo‘lsa, fe’lga nima qo‘shiladi?"
+      },
+      {
+        "prompt": "Tom and Lisa ___ a new car.",
+        "options": [
+          "has",
+          "have",
+          "having",
+          "is"
+        ],
+        "answer": "have",
+        "explanation_uz": "Tom and Lisa ikki kishi, ya’ni they kabi ko‘plik ega. Ko‘plik ega bilan have ishlatiladi, has emas.",
+        "hint_uz": "Ega bir kishimi yoki bir nechtami? Ikkala ismni eslang."
+      }
+    ],
+    "production": {
+      "prompt_uz": "Have yoki has bilan bitta o‘z gap yozing. Gapda o‘zingiz yoki oilangiz nimaga ega ekanini ayting.",
+      "context_uz": "O‘z uyingiz, oilangiz yoki sevimli narsangiz haqida o‘ylang.",
+      "starter": "I have"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "My sister ___ a red umbrella.",
+      "options": [
+        "has",
+        "have",
+        "having",
+        "haves"
+      ],
+      "answer": "has",
+      "level": "A1",
+      "explanation_uz": "My sister uchinchi shaxs birlik, shuning uchun has ishlatiladi."
+    },
+    {
+      "prompt": "We ___ a big kitchen in our new flat.",
+      "options": [
+        "has",
+        "have",
+        "are",
+        "having"
+      ],
+      "answer": "have",
+      "level": "A1",
+      "explanation_uz": "We bilan have ishlatiladi."
+    },
+    {
+      "prompt": "The dog ___ a long tail.",
+      "options": [
+        "have",
+        "has",
+        "having",
+        "is"
+      ],
+      "answer": "has",
+      "level": "A1",
+      "explanation_uz": "The dog bitta hayvon, ya’ni it kabi, shuning uchun has."
+    },
+    {
+      "prompt": "Do you ___ a ticket for the bus?",
+      "options": [
+        "have",
+        "has",
+        "having",
+        "do"
+      ],
+      "answer": "have",
+      "level": "A1",
+      "explanation_uz": "Savolda do bor, shuning uchun have asosiy shaklda qoladi."
+    },
+    {
+      "prompt": "They ___ got a new television.",
+      "options": [
+        "have",
+        "has",
+        "are",
+        "having"
+      ],
+      "answer": "have",
+      "level": "A1",
+      "explanation_uz": "They bilan have got shakli ishlatiladi."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "To‘g‘ri gapni tanlang.",
+      "options": [
+        "She have a bag.",
+        "She has a bag.",
+        "She are a bag."
+      ],
+      "answer": "She has a bag.",
+      "explanation_uz": "She uchinchi shaxs birlik, shuning uchun has."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "They has two cats.",
+        "They have two cats."
+      ],
+      "answer": "They have two cats.",
+      "explanation_uz": "They bilan have ishlatiladi."
+    },
+    {
+      "kind": "gap",
+      "sentence": "Mina ___ a green pen.",
+      "answer": "has",
+      "hint": "(she)",
+      "explanation_uz": "Mina — she kabi bitta odam, shuning uchun has."
+    },
+    {
+      "kind": "gap",
+      "sentence": "We ___ a nice teacher.",
+      "answer": "have",
+      "hint": "(we)",
+      "explanation_uz": "We bilan have ishlatiladi."
+    },
+    {
+      "kind": "order",
+      "answer": "Does your friend have a camera?",
+      "distractors": [
+        "is",
+        "has"
+      ],
+      "translation_uz": "Do‘stingizda kamera bormi?",
+      "explanation_uz": "Savol does bilan boshlanadi, have asosiy shaklda keladi."
+    },
+    {
+      "kind": "order",
+      "answer": "He does not have a bike.",
+      "distractors": [
+        "doesn't",
+        "is"
+      ],
+      "translation_uz": "Uning velosipedi yo‘q.",
+      "explanation_uz": "Inkorda does not dan keyin have keladi."
+    },
+    {
+      "kind": "spot",
+      "sentence": "She have a red hat.",
+      "wrong": "have",
+      "correction": "has",
+      "explanation_uz": "She bilan has ishlatiladi."
+    }
+  ]
+}

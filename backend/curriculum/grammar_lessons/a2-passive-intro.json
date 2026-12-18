@@ -1,0 +1,294 @@
+{
+  "title": "Introduction to the Passive Voice",
+  "material": "Passiv gapda ish qilinayotgan yoki qilingan narsa gap boshida turadi. Hozirgi passiv am/is/are + V3, o‘tgan zamon passivi was/were + V3 bilan tuziladi: The bread is baked. The letter was written. Harakat qiluvchi muhim bo‘lmasa, by ishlatilmaydi.",
+  "examples": [
+    "English is spoken in many countries. — Inglizcha ko‘p mamlakatlarda gapiriladi.",
+    "This letter was written in 1990. — Bu xat 1990-yilda yozilgan.",
+    "The car was not repaired last week. — Mashina o‘tgan hafta ta’mirlanmagan."
+  ],
+  "teaching": {
+    "objective_uz": "Harakat ostidagi narsani gap boshiga qo‘yib, passiv gap tuzish.",
+    "formula": "S + am / is / are + V3 (present)  |  S + was / were + V3 (past)",
+    "usage_uz": "Passiv ishlatiladi, qachon harakat qiluvchi noma’lum, muhim emas yoki gap boshida harakat qilinadigan narsa turishi kerak bo‘lsa.",
+    "explanation_uz": "Active gapda ega harakat qiladi: Ali cleans the room. Passiv gapda esa harakat ostidagi narsa ega bo‘ladi: The room is cleaned. O‘zbek tilidagi “xona tozalanadi” gapiga o‘xshaydi.\n\nPassiv tuzilishi be fe’li va V3 dan iborat. Hozirgi zamon uchun is/am/are, o‘tgan zamon uchun was/were ishlatiladi: The bread is baked every morning. The window was broken yesterday.\n\nKo‘pchilik fe’llarning V3 shakli -ed bilan yasaladi (clean → cleaned), lekin tartibsiz fe’llarda boshqa shakl bo‘ladi: write → written, make → made, build → built.\n\nHarakatni bajargan kishi muhim bo‘lsa, by bilan aytiladi: The book was written by a famous writer. Muhim bo‘lmasa, by umuman ishlatilmaydi.",
+    "forms": [
+      {
+        "label_uz": "Hozirgi passiv (Present Simple)",
+        "pattern": "am / is / are + V3",
+        "example": "English is spoken in many countries."
+      },
+      {
+        "label_uz": "O‘tgan passiv (Past Simple)",
+        "pattern": "was / were + V3",
+        "example": "The window was broken yesterday."
+      },
+      {
+        "label_uz": "Inkor va so‘roq",
+        "pattern": "is / was + not + V3  /  Is / Was + subject + V3?",
+        "example": "The door was not locked."
+      }
+    ],
+    "usage_cases_uz": [
+      "Harakat qiluvchi noma’lum bo‘lganda: “The bridge was built in 1950.”",
+      "Jarayon yoki qoidani umumiy aytganda: “English is spoken here.”",
+      "Narsaning holatini aytganda: “These phones are made in China.”"
+    ],
+    "signal_words": [
+      "is",
+      "are",
+      "was",
+      "were",
+      "by",
+      "every year",
+      "last week"
+    ],
+    "examples": [
+      {
+        "en": "The bread is baked every morning.",
+        "uz": "Non har kuni ertalab pishiriladi.",
+        "note_uz": "Is + V3: hozirgi passiv."
+      },
+      {
+        "en": "This letter was written in 1990.",
+        "uz": "Bu xat 1990-yilda yozilgan.",
+        "note_uz": "Was + V3: o‘tgan zamon passiv."
+      },
+      {
+        "en": "The new hospital was opened last spring.",
+        "uz": "Yangi kasalxona o‘tgan bahorda ochilgan.",
+        "note_uz": "Was + V3: o‘tgan zamon, aniq vaqt bilan."
+      },
+      {
+        "en": "The car was not repaired last week.",
+        "uz": "Mashina o‘tgan hafta ta’mirlanmagan.",
+        "note_uz": "Inkor: was + not + V3."
+      },
+      {
+        "en": "Is the museum opened on Sundays?",
+        "uz": "Muzey yakshanba kunlari ochiladimi?",
+        "note_uz": "So‘roq: is + subject + V3."
+      },
+      {
+        "en": "The book was written by a famous writer.",
+        "uz": "Kitob mashhur yozuvchi tomonidan yozilgan.",
+        "note_uz": "By — harakat qiluvchi (kim bajargani)."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "The cake is make every day.",
+        "right": "The cake is made every day.",
+        "why_uz": "Passiv: is + V3 (made)."
+      },
+      {
+        "wrong": "The letter was write yesterday.",
+        "right": "The letter was written yesterday.",
+        "why_uz": "Write fe’lining V3 shakli written."
+      },
+      {
+        "wrong": "The window is break.",
+        "right": "The window is broken.",
+        "why_uz": "Passivda V1 emas, V3 ishlatiladi."
+      },
+      {
+        "wrong": "Was the shop open by Ali?",
+        "right": "Was the shop opened by Ali?",
+        "why_uz": "Passiv so‘roqda ham V3 kerak; open sifat emas, fe’l shakli opened."
+      }
+    ],
+    "compare": {
+      "topic": "Active va passive",
+      "explanation_uz": "Active gapda ega harakat qiladi: Ali cleans the room. Passiv gapda harakat ostidagi narsa ega bo‘ladi: The room is cleaned. Harakat qiluvchi muhim bo‘lmasa, by ishlatilmaydi.",
+      "examples": [
+        {
+          "en": "Ali cleans the room every day.",
+          "uz": "Ali xonani har kuni tozalaydi."
+        },
+        {
+          "en": "The room is cleaned every day.",
+          "uz": "Xona har kuni tozalanadi."
+        }
+      ]
+    },
+    "ielts_tip_uz": "",
+    "discovery": {
+      "context_uz": "Siz muzeyda ekskursiyadasiz va gid sizga ko‘prik haqida hikoya qilmoqda.",
+      "examples": [
+        {
+          "en": "Workers repair the old bridge every year.",
+          "uz": "Ishchilar eski ko‘prikni har yili ta’mirlashadi."
+        },
+        {
+          "en": "The old bridge is repaired every year.",
+          "uz": "Eski ko‘prik har yili ta’mirlanadi."
+        }
+      ],
+      "question": {
+        "prompt": "Ikki gapni solishtirsangiz, ko‘prik gapning qaysi qismida turadi?",
+        "options": [
+          "Birinchisida ishchilar, ikkinchisida ko‘prik gap boshida turadi",
+          "Ikkalasida ham ko‘prik gap oxirida turadi",
+          "Ikkalasida ham ishchilar gap boshida turadi"
+        ],
+        "answer": "Birinchisida ishchilar, ikkinchisida ko‘prik gap boshida turadi",
+        "explanation_uz": "To‘g‘ri. Passivda harakat ostidagi narsa (ko‘prik) gap boshiga chiqadi."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "English ___ in many countries.",
+        "options": [
+          "is spoken",
+          "speaks",
+          "is speak",
+          "spoken is"
+        ],
+        "answer": "is spoken",
+        "explanation_uz": "Hozirgi passiv: is + V3 (spoken).",
+        "hint_uz": "Gap hozirgi zamon va harakat ostidagi narsa haqida. Ingliz tili gapirilyaptimi yoki o‘zi gapiryaptimi?"
+      },
+      {
+        "prompt": "The letter ___ yesterday by my sister.",
+        "options": [
+          "was written",
+          "wrote",
+          "was write",
+          "written"
+        ],
+        "answer": "was written",
+        "explanation_uz": "O‘tgan zamon passiv: was + V3.",
+        "hint_uz": "Gapda kecha bor. Harakat ostidagi xat qanday shaklda bo‘ladi?"
+      }
+    ],
+    "production": {
+      "prompt_uz": "Passiv gap yozing (is/was + V3) va unda biror narsa qanday qilinishi yoki qachon qilinganini ayting.",
+      "context_uz": "Mahallangiz, maktabingiz yoki uyingizdagi narsa haqida o‘ylab ko‘ring.",
+      "starter": "In my city, the streets"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "Many cars ___ in Korea every year.",
+      "options": [
+        "are made",
+        "make",
+        "are make",
+        "made"
+      ],
+      "answer": "are made",
+      "level": "A2",
+      "explanation_uz": "Hozirgi passiv, ko‘plik: are + V3."
+    },
+    {
+      "prompt": "The painting ___ in the 19th century.",
+      "options": [
+        "was painted",
+        "painted",
+        "is paint",
+        "was paint"
+      ],
+      "answer": "was painted",
+      "level": "A2",
+      "explanation_uz": "O‘tgan zamon passiv: was + V3."
+    },
+    {
+      "prompt": "The rice ___ with salt, so it tastes good.",
+      "options": [
+        "is cooked",
+        "cooks",
+        "is cook",
+        "was cooking"
+      ],
+      "answer": "is cooked",
+      "level": "A2",
+      "explanation_uz": "Hozirgi passiv: is + V3 (cooked)."
+    },
+    {
+      "prompt": "The new hospital ___ last spring.",
+      "options": [
+        "was opened",
+        "opened",
+        "was open",
+        "is opening"
+      ],
+      "answer": "was opened",
+      "level": "A2",
+      "explanation_uz": "O‘tgan passiv: was + V3 (opened)."
+    },
+    {
+      "prompt": "Is this song ___ in English?",
+      "options": [
+        "sung",
+        "sing",
+        "singing",
+        "sang"
+      ],
+      "answer": "sung",
+      "level": "A2",
+      "explanation_uz": "So‘roq passiv: is + subject + V3; sing fe’lining V3 shakli sung."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "The letter was sent yesterday.",
+        "The letter was send yesterday."
+      ],
+      "answer": "The letter was sent yesterday.",
+      "explanation_uz": "Passivda V3: sent."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "Rice is grown in this region.",
+        "Rice is grow in this region."
+      ],
+      "answer": "Rice is grown in this region.",
+      "explanation_uz": "Passiv: is + V3 (grown)."
+    },
+    {
+      "kind": "order",
+      "answer": "The cake was made by my mother.",
+      "distractors": [
+        "make",
+        "is"
+      ],
+      "translation_uz": "Tort onam tomonidan tayyorlangan.",
+      "explanation_uz": "O‘tgan passiv: was made, by bilan harakat qiluvchi."
+    },
+    {
+      "kind": "order",
+      "answer": "Our windows are cleaned every Friday.",
+      "distractors": [
+        "clean",
+        "was"
+      ],
+      "translation_uz": "Bizning derazalarimiz har juma kuni tozalanadi.",
+      "explanation_uz": "Hozirgi passiv: are cleaned."
+    },
+    {
+      "kind": "gap",
+      "sentence": "The new bridge ___ in 2020.",
+      "answer": "was built",
+      "hint": "(build)",
+      "explanation_uz": "O‘tgan passiv: was + V3 (built)."
+    },
+    {
+      "kind": "gap",
+      "sentence": "These phones are ___ in China.",
+      "answer": "made",
+      "hint": "(make)",
+      "explanation_uz": "Hozirgi passiv: are + V3 (made)."
+    },
+    {
+      "kind": "spot",
+      "sentence": "The homework is do every night.",
+      "wrong": "do",
+      "correction": "done",
+      "explanation_uz": "Passivda V3: done."
+    }
+  ]
+}

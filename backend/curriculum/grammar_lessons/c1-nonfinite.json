@@ -1,0 +1,290 @@
+{
+  "title": "Non-finite va verbless clauses: qisqa ikkinchi qismlar",
+  "material": "Non-finite qismlar (to + V, V-ing, V3) fe’l zamoni va shaxsini ko‘rsatmaydi, shuning uchun gapni ixchamlashtiradi: “Having finished her exams, she went on holiday” — imtihonlarini tugatgach, u dam olishga ketdi. Verbless clause esa fe’lsiz qisqa ibora: “Unhappy with the result, he complained.” Asosiy qoida: qisqa qismning egasi asosiy gap egasi bilan mos bo‘lishi kerak.",
+  "examples": [
+    "Having finished her exams, she went on holiday. — Imtihonlarini tugatgach, u dam olishga ketdi.",
+    "Surprised by the result, the team celebrated. — Natijadan hayratda qolgan jamoa nishonladi.",
+    "To improve your writing, read widely. — Yozuvingizni yaxshilash uchun keng o‘qing."
+  ],
+  "teaching": {
+    "objective_uz": "Gapni ixchamlashtiruvchi ikkinchi qismni to‘g‘ri tuzib, ega mosligini saqlash.",
+    "formula": "Having + V3, subject + verb / V-ing, subject + verb / V3 (Surprised), subject + verb",
+    "usage_uz": "Ikki harakat bir xil ega bilan bog‘langanda va gapni qisqa, rasmiy qilish kerak bo‘lganda non-finite ishlatiladi.",
+    "explanation_uz": "Non-finite qism — fe’l zamon va shaxs ko‘rsatmaydi. Uch asosiy shakl bor: to + V (maqsad uchun: To pass, study hard), V-ing (bir vaqtdagi yoki oldingi harakat: Walking home, I met a friend), V3 (passiv yoki natija: Written in haste, the letter...). Bu qismlar gapning boshida ham kelishi mumkin.\n\nO‘zbek tilida ham ravishdosh bilan qisqa ifodalar bor: “Uyga qaytib, ...”. Ingliz tilida asosiy farq shundaki, qisqa qismning egasi gapning asosiy egasi bilan mos bo‘lishi kerak. Shuning uchun “Walking home, I met a friend” to‘g‘ri, “Walking home, the rain started” esa xato: yomg‘ir yurmaydi.\n\nVerbless clause odatda sifat yoki V3 bilan boshlanadi va ega + to be ni tushirib qoldiradi: “Although unhappy with the decision, he accepted it.” Bu rasmiy yozuvda keng uchraydi, lekin asosiy gap bilan mantiqiy bog‘liq bo‘lishi kerak.\n\nC1 darajasida Having + V3 o‘tmishdagi birinchi harakatni bildiradi va asosiy gapdan oldin tugagan bo‘ladi. Dangling modifier xatosidan ehtiyot bo‘ling.",
+    "forms": [
+      {
+        "label_uz": "To + V (maqsad)",
+        "pattern": "To + base verb, subject + verb",
+        "example": "To improve your writing, read widely."
+      },
+      {
+        "label_uz": "V-ing (bir vaqtdagi harakat)",
+        "pattern": "V-ing, subject + verb",
+        "example": "Walking home, I saw a friend."
+      },
+      {
+        "label_uz": "Having + V3 (oldingi harakat)",
+        "pattern": "Having + V3, subject + verb",
+        "example": "Having finished her exams, she went on holiday."
+      },
+      {
+        "label_uz": "Verbless (sifat yoki V3)",
+        "pattern": "Adjective / V3, subject + verb",
+        "example": "Unhappy with the result, he complained."
+      }
+    ],
+    "usage_cases_uz": [
+      "Maqsadni qisqa aytganda: “To save money, I cook at home.”",
+      "Ikki harakat bir egada bo‘lganda: “Having lost my keys, I called the office.”",
+      "Rasmiy yozuvda sababni ixcham ifodalaganda: “Although tired, she finished the essay.”"
+    ],
+    "signal_words": [
+      "while",
+      "after",
+      "before"
+    ],
+    "examples": [
+      {
+        "en": "To pass the exam, you need to practise every day.",
+        "uz": "Imtihondan o‘tish uchun har kuni mashq qilish kerak.",
+        "note_uz": "To + V maqsadni bildiradi; asosiy gapning egasi you."
+      },
+      {
+        "en": "Walking along the river, we noticed a small café.",
+        "uz": "Daryo bo‘yida yurib, kichik kafeni payqadik.",
+        "note_uz": "V-ing bir vaqtdagi harakat; ega we ikki qismda bir xil."
+      },
+      {
+        "en": "Having read the article twice, I understood the argument.",
+        "uz": "Maqolani ikki marta o‘qib chiqqanimdan keyin, dalilni tushundim.",
+        "note_uz": "Having + V3 oldingi harakat; ega I."
+      },
+      {
+        "en": "Although unhappy with the offer, she accepted it.",
+        "uz": "Taklifdan norozi bo‘lsa-da, u uni qabul qildi.",
+        "note_uz": "Verbless: she was unhappy; to be tushirilgan."
+      },
+      {
+        "en": "When asked about the delay, the manager apologised.",
+        "uz": "Kechikish haqida so‘ralganda, menejer uzr so‘radi.",
+        "note_uz": "When asked = when (he was) asked; ega manager bilan mos."
+      },
+      {
+        "en": "Written in haste, the letter contained several errors.",
+        "uz": "Shoshilinch yozilgani uchun, xatda bir necha xato bor edi.",
+        "note_uz": "V3 passiv ma’no: the letter was written."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "Having finish the report, she left.",
+        "right": "Having finished the report, she left.",
+        "why_uz": "Having + V3 kerak: finished."
+      },
+      {
+        "wrong": "Walking home, the rain started.",
+        "right": "Walking home, I got caught in the rain.",
+        "why_uz": "Walking qismining egasi asosiy gap egasi bo‘lishi kerak; yomg‘ir yurmaydi."
+      },
+      {
+        "wrong": "To get a visa, the documents are needed.",
+        "right": "To get a visa, you need the documents.",
+        "why_uz": "Maqsad qismining egasi asosiy gap egasi bilan mos bo‘lishi kerak."
+      }
+    ],
+    "compare": {
+      "topic": "Having + V3 va After + V-ing",
+      "explanation_uz": "Having + V3 aniq oldingi harakatni bildiradi. After + V-ing ham oldingi harakatni bildiradi, lekin rasmiy yozuvda having ixcham va tabiiy. Ikkalasida ham ega bir xil bo‘lishi kerak.",
+      "examples": [
+        {
+          "en": "Having finished dinner, we went for a walk.",
+          "uz": "Kechki ovqatni tugatib, biz sayrga chiqdik."
+        },
+        {
+          "en": "After finishing dinner, we went for a walk.",
+          "uz": "Kechki ovqatni tugatgandan keyin, biz sayrga chiqdik."
+        }
+      ]
+    },
+    "ielts_tip_uz": "Writing Task 2 da gapni qisqa, ammo murakkab qilish uchun: “Having considered both sides, I believe the policy is necessary.” Speaking Part 3 da esa ravon javob uchun: “Asked about my plans, I would say...”. Eganing mosligini doim tekshiring, aks holda baho tushadi.",
+    "discovery": {
+      "context_uz": "Ikki talaba ishini tugatgach nima qilganini yozishmoqda. Ikkalasi ham qisqa qism ishlatgan.",
+      "examples": [
+        {
+          "en": "Having finished the report, Anna went home.",
+          "uz": "Hisobotni tugatgach, Anna uyga ketdi."
+        },
+        {
+          "en": "Finishing the report, Anna went home.",
+          "uz": "Hisobotni tugatib, Anna uyga ketdi."
+        }
+      ],
+      "question": {
+        "prompt": "Birinchi gapda Having + V3 nimani ko‘rsatadi?",
+        "options": [
+          "Oldingi, tugallangan harakat",
+          "Bir vaqtdagi harakat",
+          "Kelajakdagi reja"
+        ],
+        "answer": "Oldingi, tugallangan harakat",
+        "explanation_uz": "Having + V3 avval tugagan harakatni ko‘rsatadi; Anna avval hisobotni tugatgan."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "___ the exam results, the students were very relieved.",
+        "options": [
+          "Having received",
+          "To receive",
+          "Receive",
+          "Receives"
+        ],
+        "answer": "Having received",
+        "explanation_uz": "Avval tugagan harakat uchun Having + V3: received.",
+        "hint_uz": "Natija olish oldingi harakat; V-ing shaklining oldingi variantini tanlang."
+      },
+      {
+        "prompt": "___, I got caught in the rain.",
+        "options": [
+          "Walking home",
+          "Walks home",
+          "To walk home rain",
+          "The walk home"
+        ],
+        "answer": "Walking home",
+        "explanation_uz": "Walking qismining egasi I bo‘lishi kerak; qolgan variantlar grammatik xato.",
+        "hint_uz": "Qisqa qism va asosiy gapning egasi bir xil bo‘lsin."
+      }
+    ],
+    "production": {
+      "prompt_uz": "Having + V3 yoki To + V tuzilmasidan birini ishlatib, bitta gap yozing.",
+      "context_uz": "Siz ishni tugatib, dam olish uchun uyga qaytmoqdasiz.",
+      "starter": "Having finished"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "___ the instructions carefully, the students started the test.",
+      "options": [
+        "Having read",
+        "To read",
+        "Reads",
+        "Readed"
+      ],
+      "answer": "Having read",
+      "level": "C1",
+      "explanation_uz": "Ko‘rsatmalarni o‘qish test boshlashdan oldin tugagan: Having read."
+    },
+    {
+      "prompt": "___ in a hurry, she forgot her umbrella at the station.",
+      "options": [
+        "Leaving",
+        "Leaves",
+        "To leave",
+        "Leave"
+      ],
+      "answer": "Leaving",
+      "level": "C1",
+      "explanation_uz": "Bir vaqtdagi harakat (shoshilish) uchun V-ing: Leaving."
+    },
+    {
+      "prompt": "___ to finish the project on time, the team worked at weekends.",
+      "options": [
+        "To finish",
+        "Finish",
+        "Finishing",
+        "Having finish"
+      ],
+      "answer": "To finish",
+      "level": "C1",
+      "explanation_uz": "Maqsad uchun to + V: To finish."
+    },
+    {
+      "prompt": "___ at the wrong address, the guests waited outside.",
+      "options": [
+        "Having arrived",
+        "To arrive",
+        "Arrives",
+        "Arrive"
+      ],
+      "answer": "Having arrived",
+      "level": "C1",
+      "explanation_uz": "Oldingi tugallangan harakat: Having arrived."
+    },
+    {
+      "prompt": "___ by the noise, the neighbours called the police.",
+      "options": [
+        "Disturbed",
+        "To disturb",
+        "Disturbs",
+        "Disturb"
+      ],
+      "answer": "Disturbed",
+      "level": "C1",
+      "explanation_uz": "Verbless passiv qism: Disturbed by the noise (qo‘shnilar bezovta bo‘ldi)."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "Having finished the report, she went home.",
+        "Having finish the report, she went home."
+      ],
+      "answer": "Having finished the report, she went home.",
+      "explanation_uz": "Having + V3 shaklida finished ishlatiladi."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "Walking home, I got caught in the rain.",
+        "Walking home, the rain caught me."
+      ],
+      "answer": "Walking home, I got caught in the rain.",
+      "explanation_uz": "Walking qismining egasi men bo‘lishi kerak; yomg‘ir yurmaydi."
+    },
+    {
+      "kind": "order",
+      "answer": "Having finished dinner, we went for a walk.",
+      "distractors": [
+        "are",
+        "have"
+      ],
+      "translation_uz": "Kechki ovqatni tugatib, biz sayrga chiqdik.",
+      "explanation_uz": "Having + V3 oldingi harakatni bildiradi."
+    },
+    {
+      "kind": "order",
+      "answer": "To pass the test, you must study every day.",
+      "distractors": [
+        "should",
+        "learn"
+      ],
+      "translation_uz": "Testdan o‘tish uchun har kuni o‘qish kerak.",
+      "explanation_uz": "Maqsad uchun to + V; egasi you asosiy gapda ham."
+    },
+    {
+      "kind": "gap",
+      "sentence": "___ the results, the team decided to change its plan.",
+      "answer": "Having reviewed",
+      "hint": "(review)",
+      "explanation_uz": "Oldingi tugallangan harakat: Having reviewed."
+    },
+    {
+      "kind": "gap",
+      "sentence": "Unhappy with the service, ___ asked for a refund.",
+      "answer": "the customer",
+      "hint": "(asosiy gap egasi)",
+      "explanation_uz": "Verbless qismning egasi asosiy gap egasi bo‘lishi kerak: the customer."
+    },
+    {
+      "kind": "spot",
+      "sentence": "Having finish the test, she left the room.",
+      "wrong": "finish",
+      "correction": "finished",
+      "explanation_uz": "Having + V3 kerak: finished."
+    }
+  ]
+}

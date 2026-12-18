@@ -1,0 +1,300 @@
+{
+  "title": "Question Tags",
+  "material": "Question tag — gap oxiridagi qisqa so‘roq, masalan ‘..., isn’t it?’. Gap ijobiy bo‘lsa tag inkor bo‘ladi, gap inkor bo‘lsa tag ijobiy bo‘ladi. Tag yordamchi fe’l bilan tuziladi va gapdagi ega olmosh bilan almashtiriladi. Bu suhbatda rozilik yoki tasdiqlash so‘rash uchun ishlatiladi.",
+  "examples": [
+    "You live here, don't you? — Siz shu yerda yashaysiz, shunday emasmi?",
+    "She doesn't like coffee, does she? — U qahvani yoqtirmaydi, shundaymi?",
+    "Let's go, shall we? — Keling, boraylik, shundaymi?"
+  ],
+  "teaching": {
+    "objective_uz": "Suhbatda fikrni tasdiqlash yoki rozilik so‘rash uchun to‘g‘ri question tag tuzish.",
+    "formula": "Positive statement, negative tag?  /  Negative statement, positive tag?",
+    "usage_uz": "Gapingiz to‘g‘riligini tekshirish yoki suhbatdoshdan rozilik olish uchun ishlatiladi. Asosiy g‘oya: tag gapga qarama-qarshi qutbda bo‘ladi.",
+    "explanation_uz": "Question tag — gap oxiriga qo‘shiladigan qisqa savol. Gap ijobiy bo‘lsa, tag inkor bo‘ladi: You are a student, aren’t you? Gap inkor bo‘lsa, tag ijobiy bo‘ladi: He isn’t here, is he?\n\nTag gapdagi yordamchi fe’l yoki modal bilan tuziladi. Agar gapda yordamchi fe’l bo‘lmasa, do/does/did ishlatiladi. Ega esa olmosh bilan almashadi: Tom works here, doesn’t he?\n\nO‘zbek tilida ‘shundaymi?’, ‘to‘g‘rimi?’ kabi so‘zlar bir xil tuzilmada ishlatiladi. Ingliz tilida esa tag fe’lga qarab o‘zgaradi.\n\nMaxsus holatlar: I am → aren’t I; Let’s → shall we; so‘z nobody, nothing, never kabi inkor ma’noli so‘zlar bo‘lsa, gap manfiy hisoblanadi va tag ijobiy bo‘ladi: Nobody called, did they?",
+    "forms": [
+      {
+        "label_uz": "Ijobiy gap, inkor tag",
+        "pattern": "Positive + auxiliary + not + subject?",
+        "example": "You have finished, haven't you?"
+      },
+      {
+        "label_uz": "Inkor gap, ijobiy tag",
+        "pattern": "Negative + auxiliary + subject?",
+        "example": "She doesn't work here, does she?"
+      },
+      {
+        "label_uz": "I am",
+        "pattern": "I am ..., aren't I?",
+        "example": "I'm late again, aren't I?"
+      },
+      {
+        "label_uz": "Buyruq / taklif",
+        "pattern": "Let's ..., shall we? / Open the door, will you?",
+        "example": "Let's meet at six, shall we?"
+      }
+    ],
+    "usage_cases_uz": [
+      "Biror narsa to‘g‘riligini tasdiqlash uchun so‘raganda",
+      "Suhbatdoshdan rozilik yoki javob olish uchun",
+      "Muloyim buyruq yoki taklif berganda"
+    ],
+    "signal_words": [
+      "isn't it?",
+      "don't you?",
+      "shall we?",
+      "will you?"
+    ],
+    "examples": [
+      {
+        "en": "You live here, don't you?",
+        "uz": "Siz shu yerda yashaysiz, shunday emasmi?",
+        "note_uz": "Ijobiy gap (live) → inkor tag (don't you)."
+      },
+      {
+        "en": "She doesn't like coffee, does she?",
+        "uz": "U qahvani yoqtirmaydi, shundaymi?",
+        "note_uz": "Inkor gap (doesn't) → ijobiy tag (does she)."
+      },
+      {
+        "en": "He can swim, can't he?",
+        "uz": "U suza oladi, shunday emasmi?",
+        "note_uz": "Modal fe’l tagda takrorlanadi."
+      },
+      {
+        "en": "I'm late again, aren't I?",
+        "uz": "Men yana kechikdim, shunday emasmi?",
+        "note_uz": "‘I am’ uchun tag ‘aren’t I’."
+      },
+      {
+        "en": "Nobody called you, did they?",
+        "uz": "Hech kim sizga qo‘ng‘iroq qilmadi, shundaymi?",
+        "note_uz": "‘Nobody’ inkor, shuning uchun tag ijobiy."
+      },
+      {
+        "en": "Let's take a break, shall we?",
+        "uz": "Keling, tanaffus qilaylik, shundaymi?",
+        "note_uz": "‘Let’s’ uchun tag ‘shall we’."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "You are a student, isn't it?",
+        "right": "You are a student, aren't you?",
+        "why_uz": "Tag ega bilan mos keladi: ‘you’ uchun ‘aren’t you’."
+      },
+      {
+        "wrong": "He can swim, isn't he?",
+        "right": "He can swim, can't he?",
+        "why_uz": "Tagda gapdagi modal fe’l (can) takrorlanadi."
+      },
+      {
+        "wrong": "Nobody called, didn't they?",
+        "right": "Nobody called, did they?",
+        "why_uz": "‘Nobody’ inkor ma’noli, shuning uchun tag ijobiy bo‘ladi."
+      },
+      {
+        "wrong": "Let's go, will we?",
+        "right": "Let's go, shall we?",
+        "why_uz": "‘Let’s’ taklifida tag ‘shall we’ bo‘ladi."
+      }
+    ],
+    "compare": {
+      "topic": "Question tag vs. indirect question",
+      "explanation_uz": "Question tag gapga qo‘shilgan qisqa tasdiqlash so‘rovi. Indirect question esa to‘liq muloyim savol ichiga joylangan. Tag odatda suhbatda tez tasdiq olish uchun ishlatiladi.",
+      "examples": [
+        {
+          "en": "The bus is late, isn't it?",
+          "uz": "Avtobus kechikyapti, shunday emasmi?"
+        },
+        {
+          "en": "Do you know if the bus is late?",
+          "uz": "Avtobus kechikyaptimi, bilasizmi?"
+        }
+      ]
+    },
+    "ielts_tip_uz": "Speaking Part 1da suhbatdoshingizga yaqinlik ko‘rsatish uchun ‘It's a beautiful city, isn't it?’ kabi tag ishlatish tabiiy oqim beradi. Writing Task 2da tag ishlatmang, lekin Speaking Part 3da ‘Technology has improved education, hasn't it?’ kabi savol bilan fikrni tasdiqlash mumkin.",
+    "discovery": {
+      "context_uz": "Ustoz darsdan oldin talabalarga jadval haqida gapiradi va ularning fikrini tekshiradi. U ikki xil gap aytmoqda.",
+      "examples": [
+        {
+          "en": "The bus leaves at nine, doesn't it?",
+          "uz": "Avtobus soat to‘qqizda jo‘naydi, shunday emasmi?"
+        },
+        {
+          "en": "The bus doesn't leave at nine, does it?",
+          "uz": "Avtobus soat to‘qqizda jo‘namaydi, shundaymi?"
+        }
+      ],
+      "question": {
+        "prompt": "Ikkala gapda tag qanday o‘zgargan?",
+        "options": [
+          "Gap ijobiy bo‘lsa tag inkor, inkor bo‘lsa tag ijobiy bo‘lgan",
+          "Ikkala gapda ham ‘does it’ ishlatilgan",
+          "Tag doim ‘isn’t it’ bo‘lgan"
+        ],
+        "answer": "Gap ijobiy bo‘lsa tag inkor, inkor bo‘lsa tag ijobiy bo‘lgan",
+        "explanation_uz": "Birinchi gap ijobiy, tag inkor; ikkinchi gap inkor, tag ijobiy bo‘lgan."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "You have finished the report, ___?",
+        "options": [
+          "haven't you",
+          "don't you",
+          "have you",
+          "didn't you"
+        ],
+        "answer": "haven't you",
+        "explanation_uz": "Gap ijobiy (have finished), shuning uchun tag inkor: haven’t you.",
+        "hint_uz": "Gap ijobiy. Tag qaysi yordamchi fe’l bilan va inkor shaklda bo‘ladi?"
+      },
+      {
+        "prompt": "She doesn't like coffee, ___?",
+        "options": [
+          "does she",
+          "doesn't she",
+          "is she",
+          "isn't she"
+        ],
+        "answer": "does she",
+        "explanation_uz": "Gap inkor (doesn’t), shuning uchun tag ijobiy: does she.",
+        "hint_uz": "Gap inkor. Tagda qaysi yordamchi fe’l va qaysi shakl bo‘lishi kerak?"
+      }
+    ],
+    "production": {
+      "prompt_uz": "Question tag bilan bitta gap yozing: ijobiy yoki inkor gap oxiriga to‘g‘ri tag qo‘shing.",
+      "context_uz": "Do‘stingiz bilan bir joyga borish, ish yoki darsdagi qulay vaqt haqida rejani tasdiqlash vaziyatini tasvirlang.",
+      "starter": "We will meet at six,"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "Ali can speak three languages, ___?",
+      "options": [
+        "can't he",
+        "doesn't he",
+        "can he",
+        "isn't he"
+      ],
+      "answer": "can't he",
+      "level": "B1",
+      "explanation_uz": "Gap ijobiy (can speak), tag inkor: can’t he."
+    },
+    {
+      "prompt": "I'm late again, ___?",
+      "options": [
+        "aren't I",
+        "am I",
+        "isn't I",
+        "don't I"
+      ],
+      "answer": "aren't I",
+      "level": "B1",
+      "explanation_uz": "‘I am’ uchun tag ‘aren’t I’ bo‘ladi."
+    },
+    {
+      "prompt": "Nobody called you yesterday, ___?",
+      "options": [
+        "did they",
+        "didn't they",
+        "did you",
+        "didn't you"
+      ],
+      "answer": "did they",
+      "level": "B1",
+      "explanation_uz": "‘Nobody’ inkor, shuning uchun tag ijobiy; ega ‘they’."
+    },
+    {
+      "prompt": "Let's take a break, ___?",
+      "options": [
+        "shall we",
+        "will we",
+        "do we",
+        "let's"
+      ],
+      "answer": "shall we",
+      "level": "B1",
+      "explanation_uz": "‘Let’s’ taklifida tag ‘shall we’."
+    },
+    {
+      "prompt": "Open the window, ___?",
+      "options": [
+        "will you",
+        "do you",
+        "are you",
+        "shall you"
+      ],
+      "answer": "will you",
+      "level": "B1",
+      "explanation_uz": "Buyruqda tag ‘will you’ bo‘ladi."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri tuzilgan? (Siz musiqani yoqtirasiz, shunday emasmi?)",
+      "options": [
+        "You like music, don't you?",
+        "You like music, do you?",
+        "You like music, aren't you?"
+      ],
+      "answer": "You like music, don't you?",
+      "explanation_uz": "Gap ijobiy, tag inkor: don’t you."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri? (Poyezd kechikmayapti, shunday emasmi?)",
+      "options": [
+        "The train isn't late, is it?",
+        "The train isn't late, isn't it?",
+        "The train is late, is it?"
+      ],
+      "answer": "The train isn't late, is it?",
+      "explanation_uz": "Gap inkor, tag ijobiy: is it."
+    },
+    {
+      "kind": "gap",
+      "sentence": "They never come on time, ___?",
+      "answer": "do they",
+      "alternatives": [],
+      "hint": "(never inkor ma’no beradi)",
+      "explanation_uz": "‘Never’ inkor, shuning uchun tag ijobiy: do they."
+    },
+    {
+      "kind": "gap",
+      "sentence": "Let's meet at six, ___?",
+      "answer": "shall we",
+      "alternatives": [],
+      "hint": "(Let's taklifi)",
+      "explanation_uz": "‘Let’s’ taklifida tag ‘shall we’ bo‘ladi."
+    },
+    {
+      "kind": "order",
+      "answer": "You have never been to Paris, have you?",
+      "distractors": [
+        "haven't",
+        "did"
+      ],
+      "translation_uz": "Siz hech qachon Parijda bo‘lmagansiz, shunday emasmi?",
+      "explanation_uz": "Gap inkor ma’noli (never), tag ijobiy: have you."
+    },
+    {
+      "kind": "order",
+      "answer": "She speaks French very well, doesn't she?",
+      "distractors": [
+        "isn't",
+        "does"
+      ],
+      "translation_uz": "U frantsuz tilini juda yaxshi gapiradi, shunday emasmi?",
+      "explanation_uz": "Gap ijobiy, tag inkor: doesn’t she."
+    },
+    {
+      "kind": "spot",
+      "sentence": "You're tired, are you?",
+      "wrong": "are",
+      "correction": "aren't",
+      "explanation_uz": "Gap ijobiy, tag inkor bo‘lishi kerak: aren’t you."
+    }
+  ]
+}

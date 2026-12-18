@@ -1,0 +1,295 @@
+{
+  "title": "Present Perfect Continuous: davom etayotgan ish",
+  "material": "Present perfect continuous (have/has been + V-ing) o‘tmishda boshlangan va hozirgacha davom etayotgan yoki yaqinda tugagan, lekin natijasi ko‘rinib turgan ishni bildiradi. U ish qancha vaqt davom etganini yoki qanday jarayon ekanini ta’kidlaydi. O‘zbek tilidagi \"...yapman / ...yapti\" va \"...dan beri\" ma’nolariga mos keladi.",
+  "examples": [
+    "I have been studying English for two years. — Men ikki yildan beri ingliz tilini o‘rganyapman.",
+    "It has been raining all day. — Kun bo‘yi yomg‘ir yog‘yapti.",
+    "She has been working here since May. — U mayning boshidan beri shu yerda ishlayapti."
+  ],
+  "teaching": {
+    "objective_uz": "Hozirgacha davom etayotgan jarayon va uning davomiyligini ingliz tilida ayta olish",
+    "formula": "subject + have/has been + V-ing (+ for/since ...)",
+    "usage_uz": "Present perfect continuous jarayonning davomiyligini yoki hozirgacha davom etayotgan ishni ko‘rsatish uchun ishlatiladi.",
+    "explanation_uz": "Present perfect continuous tuzilishi have/has been va fe’lning -ing shaklidan iborat. U o‘tmishda boshlangan ish hozir ham davom etayotganini yoki yaqinda tugaganini bildiradi.\n\nBu zamonda eng muhim savol: ish qancha davom etdi? For bilan davr (for two hours), since bilan boshlanish nuqtasi (since 9 o‘clock) aytiladi. O‘zbek tilida \"ikki soatdan beri ishlayapman\" degan fikr shu zamonga to‘g‘ri keladi.\n\nIngliz tilida state verb deb ataladigan fe’llar (know, like, have, believe, want) odatda continuous shaklda ishlatilmaydi. Masalan, \"I have been knowing him\" noto‘g‘ri; to‘g‘risi \"I have known him for years\".\n\nPresent perfect continuous va present perfect ni farqlash uchun esa jarayon yoki natija muhimligini o‘ylang: I have been painting the wall (jarayon) va I have painted the wall (tugagan natija).",
+    "forms": [
+      {
+        "label_uz": "Darak",
+        "pattern": "subject + have/has been + V-ing",
+        "example": "They have been waiting for an hour."
+      },
+      {
+        "label_uz": "Inkor",
+        "pattern": "subject + have/has not been + V-ing",
+        "example": "I have not been sleeping well."
+      },
+      {
+        "label_uz": "So‘roq",
+        "pattern": "Have/Has + subject + been + V-ing ?",
+        "example": "How long have you been learning English?"
+      }
+    ],
+    "usage_cases_uz": [
+      "Davomiylik: men ikki soatdan beri kutyapman",
+      "Hozirgi holat va sabab: ko‘zlarim qizarib ketgan, chunki ko‘p o‘qiyapman",
+      "Yaqinda tugagan jarayon: ter yo‘l boshida ishlayapti"
+    ],
+    "signal_words": [
+      "for",
+      "since",
+      "all day",
+      "all morning",
+      "how long",
+      "lately",
+      "recently"
+    ],
+    "examples": [
+      {
+        "en": "She has been reading that book all week.",
+        "uz": "U butun hafta davomida o‘sha kitobni o‘qiyapti.",
+        "note_uz": "All week bilan davom etayotgan jarayon: have been + V-ing."
+      },
+      {
+        "en": "I have not been feeling well lately.",
+        "uz": "So‘nggi paytda o‘zimni yaxshi his qilmayapman.",
+        "note_uz": "Inkor va lately bilan davom etayotgan holat."
+      },
+      {
+        "en": "How long have you been waiting here?",
+        "uz": "Bu yerda qancha vaqtdan beri kutyapsiz?",
+        "note_uz": "How long bilan so‘roq: davomiylik so‘raladi."
+      },
+      {
+        "en": "We have been living in Tashkent since 2018.",
+        "uz": "Biz 2018-yildan beri Toshkentda yashayapmiz.",
+        "note_uz": "Since bilan boshlanish nuqtasi, ish hozir ham davom etyapti."
+      },
+      {
+        "en": "They have been playing football for three hours.",
+        "uz": "Ular uch soatdan beri futbol o‘ynashyapti.",
+        "note_uz": "For bilan davr, jarayon -ing bilan."
+      },
+      {
+        "en": "Someone has been using my laptop, because it is warm.",
+        "uz": "Kimdir noutbukimdan foydalanayotgan bo‘lsa kerak, chunki u issiq.",
+        "note_uz": "Yaqinda tugagan jarayon, natijasi (issiqlik) hozir ko‘rinib turibdi."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I am living here since 2018.",
+        "right": "I have been living here since 2018.",
+        "why_uz": "Since bilan o‘tmishdan hozirgacha davom etgan ish uchun present perfect continuous kerak."
+      },
+      {
+        "wrong": "I have been knowing him for years.",
+        "right": "I have known him for years.",
+        "why_uz": "Know fe’li holat bildiradi, odatda -ing shaklida ishlatilmaydi."
+      },
+      {
+        "wrong": "She has been work here for a month.",
+        "right": "She has been working here for a month.",
+        "why_uz": "Have been dan keyin fe’lning -ing shakli kerak."
+      }
+    ],
+    "compare": {
+      "topic": "Present perfect",
+      "explanation_uz": "Present perfect yakuniy natija yoki tugagan miqdorga e’tibor beradi. Present perfect continuous esa jarayonning o‘zi va davomiyligiga e’tibor beradi.",
+      "examples": [
+        {
+          "en": "I have written five pages.",
+          "uz": "Men besh sahifa yozganman (tugagan natija)."
+        },
+        {
+          "en": "I have been writing all morning.",
+          "uz": "Men butun ertalab yozib o‘tirdim (jarayon)."
+        }
+      ]
+    },
+    "ielts_tip_uz": "IELTS Speaking Part 1da o‘z odatlaringiz va hozirgi holatlar haqida gapirganda: I have been learning English for three years, bu javobni aniq va boy qiladi. Writing Task 2da esa uzoq davom etayotgan muammolar va o‘zgarishlarni tasvirlash uchun ham foydali.",
+    "discovery": {
+      "context_uz": "Ikki do‘st bir kun haqida gaplashmoqda. Biri ishini tugatgan, ikkinchisi hali ishlayapti. Ikki gapni o‘qing va farqni ko‘ring.",
+      "examples": [
+        {
+          "en": "I have written three letters today.",
+          "uz": "Bugun uchta xat yozdim."
+        },
+        {
+          "en": "I have been writing letters since breakfast.",
+          "uz": "Nonushtadan beri xat yozyapman."
+        }
+      ],
+      "question": {
+        "prompt": "Ikkinchi gapda asosiy e’tibor qaysi narsaga qaratilgan?",
+        "options": [
+          "Ishning tugagan natijasi",
+          "Ishning davom etayotgan jarayoni",
+          "Aniq o‘tgan kun"
+        ],
+        "answer": "Ishning davom etayotgan jarayoni",
+        "explanation_uz": "Ikkinchi gap since breakfast bilan davom etayotgan jarayonni ko‘rsatadi: have been writing."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "She ___ for the bus for twenty minutes.",
+        "options": [
+          "has been waiting",
+          "has waited",
+          "waited",
+          "is waiting since"
+        ],
+        "answer": "has been waiting",
+        "explanation_uz": "For twenty minutes bilan hozirgacha davom etayotgan kutish: has been waiting.",
+        "hint_uz": "Davomiylik (twenty minutes) va hozir ham davom etayotgan holat haqida o‘ylang. Qaysi shakl jarayonni beradi?"
+      },
+      {
+        "prompt": "I ___ to learn Spanish since last year, and I still practise every day.",
+        "options": [
+          "have been trying",
+          "tried",
+          "have tried",
+          "am trying since"
+        ],
+        "answer": "have been trying",
+        "explanation_uz": "Since last year bilan davom etayotgan jarayon, hozir ham mashq qilyapti: have been trying.",
+        "hint_uz": "Since bilan boshlangan va hozir ham davom etayotgan ish. Qaysi zamon bunday davomiylikni beradi?"
+      }
+    ],
+    "production": {
+      "prompt_uz": "Bitta gap yozing: siz hozirgacha davom etayotgan biror ishingiz haqida present perfect continuous bilan gapiring.",
+      "context_uz": "O‘qish, ish, sport yoki o‘rganayotgan tilingiz haqida o‘ylang.",
+      "starter": "I have been"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "We ___ this project since March.",
+      "options": [
+        "have been working on",
+        "have worked on",
+        "worked on",
+        "are working on since"
+      ],
+      "answer": "have been working on",
+      "level": "B1",
+      "explanation_uz": "Since March bilan davom etayotgan jarayon: have been working on."
+    },
+    {
+      "prompt": "How long ___ you ___ for the exam?",
+      "options": [
+        "have / been studying",
+        "did / study",
+        "have / studied",
+        "are / studying since"
+      ],
+      "answer": "have / been studying",
+      "level": "B1",
+      "explanation_uz": "How long davomiylik so‘raydi: have been studying."
+    },
+    {
+      "prompt": "It ___ heavily all morning, so the roads are wet.",
+      "options": [
+        "has been raining",
+        "has rained",
+        "rained",
+        "is raining since"
+      ],
+      "answer": "has been raining",
+      "level": "B1",
+      "explanation_uz": "Ertalab butun davomida yomg‘ir yog‘ayotgani va hozir yo‘llar ho‘lligi: has been raining."
+    },
+    {
+      "prompt": "I ___ very tired lately because I ___ too many hours.",
+      "options": [
+        "have been feeling / have been working",
+        "have felt / have worked",
+        "am feeling / work",
+        "felt / worked"
+      ],
+      "answer": "have been feeling / have been working",
+      "level": "B1",
+      "explanation_uz": "Lately bilan davom etayotgan jarayon va holat: ikkalasi ham present perfect continuous, chunki ish davom etmoqda."
+    },
+    {
+      "prompt": "He ___ the piano since he was five years old.",
+      "options": [
+        "has been playing",
+        "has played",
+        "played",
+        "is playing since"
+      ],
+      "answer": "has been playing",
+      "level": "B1",
+      "explanation_uz": "Since five years old bilan boshlangan va hozir ham davom etayotgan mashg‘ulot: has been playing."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap hozirgacha davom etayotgan jarayonni to‘g‘ri ifodalaydi?",
+      "options": [
+        "I have been reading since noon.",
+        "I have read since noon.",
+        "I was reading since noon."
+      ],
+      "answer": "I have been reading since noon.",
+      "explanation_uz": "Since noon bilan davom etayotgan jarayon: have been + V-ing."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap hali ham davom etayotgan ishni bildiradi?",
+      "options": [
+        "They have been building the bridge since 2020.",
+        "They built the bridge in 2020.",
+        "They were building the bridge in 2020."
+      ],
+      "answer": "They have been building the bridge since 2020.",
+      "explanation_uz": "Since 2020 bilan boshlangan va hozir ham davom etayotgan jarayon: have been building."
+    },
+    {
+      "kind": "gap",
+      "sentence": "They ___ in this city for five years.",
+      "answer": "have been living",
+      "hint": "(live)",
+      "explanation_uz": "For five years bilan davomiylik: have been living."
+    },
+    {
+      "kind": "order",
+      "answer": "She has been waiting for her friend since noon.",
+      "translation_uz": "U tushdan beri do‘stini kutyapti.",
+      "distractors": [
+        "yet"
+      ],
+      "explanation_uz": "Since noon bilan davom etayotgan kutish: has been waiting. yet bu yerda kerak emas."
+    },
+    {
+      "kind": "gap",
+      "sentence": "How long have you been ___ this laptop?",
+      "answer": "using",
+      "hint": "(use)",
+      "explanation_uz": "How long davomiylik so‘raydi va ish hozir ham davom etyapti: have been using."
+    },
+    {
+      "kind": "spot",
+      "sentence": "I have been wait for you since noon.",
+      "wrong": "wait",
+      "correction": "waiting",
+      "explanation_uz": "Have been dan keyin fe’lning -ing shakli kerak: waiting."
+    },
+    {
+      "kind": "translate",
+      "source_uz": "Men ikki soatdan beri ishlayapman.",
+      "answer": "I have been working for two hours.",
+      "distractors": [
+        "since"
+      ],
+      "explanation_uz": "Ikki soat davomiylik: for bilan present perfect continuous."
+    },
+    {
+      "kind": "say",
+      "sentence": "We have been studying English since September.",
+      "translation_uz": "Biz sentyabrdan beri ingliz tilini o‘rganyapmiz.",
+      "explanation_uz": "Since September bilan boshlangan va hozir ham davom etayotgan jarayon."
+    }
+  ]
+}

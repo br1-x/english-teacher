@@ -1,0 +1,300 @@
+{
+  "title": "Zero va First Conditional: if bilan shartlar",
+  "material": "Zero conditional doimiy faktlar, qonunlar va har doim sodir bo‘ladigan holatlarni bildiradi: if + present simple, present simple. First conditional real kelajakdagi holat va uning ehtimoliy natijasini bildiradi: if + present simple, will + fe’l. Ikkala turda ham if qismidagi fe’l hozirgi zamonda turadi; kelajak ma’nosi faqat asosiy gapdagi will bilan beriladi.",
+  "examples": [
+    "If you heat ice, it melts. — Muzni isitsangiz, u erib ketadi.",
+    "If it rains tomorrow, we will stay at home. — Ertaga yomg‘ir yog‘sa, biz uyda qolamiz.",
+    "If I see Ali, I will tell him the news. — Aliga uchrasam, unga yangilikni aytaman."
+  ],
+  "teaching": {
+    "objective_uz": "Shartli gaplar bilan faktlarni va ertangi real rejalarni to‘g‘ri ayta olish",
+    "formula": "If + present simple, present simple / If + present simple, will + base verb",
+    "usage_uz": "Zero conditional har doim to‘g‘ri bo‘ladigan natijalar uchun, first conditional esa real kelajakdagi shart va uning natijasi uchun ishlatiladi.",
+    "explanation_uz": "Shartli gap ikki qismdan iborat: if bilan boshlanadigan shart va natija. Zero conditional (nol shart) doimiy faktlar, ilmiy qonunlar va odatlar haqida gapiradi. Bu holatda ikkala qismda ham present simple turadi, chunki natija har safar bir xil bo‘ladi. Masalan: If you mix red and blue, you get purple.\n\nFirst conditional (birinchi shart) kelajakdagi real holatlar uchun ishlatiladi. If qismida present simple turadi, kelajak ma’nosini esa asosiy gapdagi will beradi. Ingliz tilida if gapi ichida will ishlatilmaydi: \"If it will rain\" xato, to‘g‘risi \"If it rains\". Bu o‘zbek tilidan farq qiladi, chunki o‘zbek tilida shart qismida kelasi zamon ko‘pincha aniq ko‘rsatiladi.\n\nGap boshida yoki oxirida bo‘lishi mumkin. Agar if gapi boshida bo‘lsa, vergul qo‘yiladi: If you study, you will pass. Agar natija oldin kelsa, vergul kerak emas: You will pass if you study. Ikkala tartib ham to‘g‘ri.\n\nA2 darajasida asosiy qoida shu: haqiqat bo‘lsa present simple, real kelajak bo‘lsa if + present simple va will + fe’l. Inkorda will not yoki do not/does not ishlatiladi.",
+    "forms": [
+      {
+        "label_uz": "Zero: darak",
+        "pattern": "If + subject + present simple, subject + present simple",
+        "example": "If you cook rice, it gets soft."
+      },
+      {
+        "label_uz": "First: darak",
+        "pattern": "If + subject + present simple, subject + will + base verb",
+        "example": "If she calls, I will answer."
+      },
+      {
+        "label_uz": "First: inkor",
+        "pattern": "If + subject + do not/does not + verb, subject + will not + base verb",
+        "example": "If you do not hurry, you will miss the bus."
+      },
+      {
+        "label_uz": "First: so‘roq",
+        "pattern": "Will + subject + base verb ...? (if-gap present simple bilan)",
+        "example": "Will you help me if I ask nicely?"
+      }
+    ],
+    "usage_cases_uz": [
+      "Fanlar va qonunlar: suv 0 darajada muzlaydi, metall issiqlikdan kengayadi",
+      "Doimiy qoidalar va odatlar: agar kech qolsangiz, o‘qituvchi xafa bo‘ladi",
+      "Ertangi yoki kelajakdagi real rejalar: do‘kon ochiq bo‘lsa, non sotib olaman"
+    ],
+    "signal_words": [
+      "always",
+      "usually",
+      "if",
+      "when",
+      "tomorrow",
+      "next week",
+      "will"
+    ],
+    "examples": [
+      {
+        "en": "If you heat ice, it melts.",
+        "uz": "Muzni isitsangiz, u erib ketadi.",
+        "note_uz": "Zero conditional: doimiy fakt, natija har doim bir xil, ikkala qismda present simple."
+      },
+      {
+        "en": "If I don't sleep well, I feel tired.",
+        "uz": "Yaxshi uxlamasam, charchagan bo‘laman.",
+        "note_uz": "Zero conditional, inkor: shart va natija odat sifatida present simple bilan."
+      },
+      {
+        "en": "If it rains tomorrow, we will cancel the picnic.",
+        "uz": "Ertaga yomg‘ir yog‘sa, piknikni bekor qilamiz.",
+        "note_uz": "First conditional: real kelajak, shart present simple, natija will bilan."
+      },
+      {
+        "en": "If you don't hurry, you will miss the bus.",
+        "uz": "Shoshilmasangiz, avtobusga kech qolasiz.",
+        "note_uz": "First conditional, inkor: shart qismida don't, asosiy gapda will."
+      },
+      {
+        "en": "Will you help me if I ask nicely?",
+        "uz": "Iltimos bilan so‘rasam, menga yordam berasizmi?",
+        "note_uz": "Savol shaklida will asosiy gap boshiga chiqadi, if-gap esa present simple bo‘ladi."
+      },
+      {
+        "en": "If the store opens at nine, I will buy the bread.",
+        "uz": "Do‘kon soat to‘qqizda ochilsa, non sotib olaman.",
+        "note_uz": "Real kelajak: if qismida present simple, natijada will."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "If it will rain, we will stay home.",
+        "right": "If it rains, we will stay home.",
+        "why_uz": "If qismida kelasi zamon (will) ishlatilmaydi; shart qismida present simple turadi."
+      },
+      {
+        "wrong": "If you heat water, it will boil.",
+        "right": "If you heat water, it boils.",
+        "why_uz": "Zero conditional doimiy faktlar uchun; bu yerda will kerak emas, present simple ishlatiladi."
+      },
+      {
+        "wrong": "If she will come, I happy.",
+        "right": "If she comes, I will be happy.",
+        "why_uz": "Shart qismi present simple bo‘ladi, asosiy gapda esa will be + sifat kerak."
+      },
+      {
+        "wrong": "I will come if I will have time.",
+        "right": "I will come if I have time.",
+        "why_uz": "If gapida will o‘rniga present simple ishlatiladi."
+      }
+    ],
+    "compare": {
+      "topic": "Second conditional",
+      "explanation_uz": "First conditional real va mumkin bo‘lgan kelajakni bildiradi: If I have time, I will call you. Second conditional esa xayoliy yoki kam ehtimolli holatlar uchun ishlatiladi: If I had time, I would call you. Birinchisida imkoniyat haqiqiy, ikkinchisida faqat tasavvur qilinadi.",
+      "examples": [
+        {
+          "en": "If I have time, I will call you.",
+          "uz": "Vaqtim bo‘lsa, sizga qo‘ng‘iroq qilaman."
+        },
+        {
+          "en": "If I had a car, I would drive to school.",
+          "uz": "Mashinam bo‘lsa, maktabga haydab borgan bo‘lardim."
+        }
+      ]
+    },
+    "ielts_tip_uz": "",
+    "discovery": {
+      "context_uz": "Do‘stingiz sizga ob-havo va rejalari haqida yozmoqda. U ikkita gap yuborgan. Ularni diqqat bilan o‘qing va farqni o‘ylab ko‘ring.",
+      "examples": [
+        {
+          "en": "If water reaches 100 degrees, it boils.",
+          "uz": "Suv 100 darajaga yetsa, u qaynaydi."
+        },
+        {
+          "en": "If it rains tomorrow, we will stay at home.",
+          "uz": "Ertaga yomg‘ir yog‘sa, biz uyda qolamiz."
+        }
+      ],
+      "question": {
+        "prompt": "Birinchi va ikkinchi gaplar o‘rtasidagi asosiy farq nimada?",
+        "options": [
+          "Birinchi gapda asosiy qismda will yo‘q",
+          "Ikkala gapda ham will bor",
+          "Ikkinchi gapda if yo‘q"
+        ],
+        "answer": "Birinchi gapda asosiy qismda will yo‘q",
+        "explanation_uz": "Birinchi gapda doimiy fakt bayon etilgan, shuning uchun natija present simple bilan beriladi. Ikkinchi gapda esa ertangi real reja bor, shuning uchun natijada will turadi."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "If you ___ ice, it melts.",
+        "options": [
+          "heat",
+          "will heat",
+          "heated",
+          "heating"
+        ],
+        "answer": "heat",
+        "explanation_uz": "Doimiy fakt uchun zero conditional ishlatiladi: if qismida present simple, ya’ni heat. Bu yerda will kerak emas.",
+        "hint_uz": "Bu doimiy fakt: har safar isitganingizda shunday bo‘ladi. Shart qismidagi fe’lning oddiy hozirgi shaklini tanlang."
+      },
+      {
+        "prompt": "If the weather ___ nice tomorrow, we will go to the park.",
+        "options": [
+          "is",
+          "will be",
+          "was",
+          "being"
+        ],
+        "answer": "is",
+        "explanation_uz": "Real kelajak shartida if qismida present simple bo‘ladi: is. Kelajak ma’nosi allaqachon asosiy gapdagi will bilan berilgan.",
+        "hint_uz": "Ertaga bo‘lsa ham, if qismida kelasi zamon yozilmaydi. Hozirgi zamonning to‘g‘ri shaklini tanlang."
+      }
+    ],
+    "production": {
+      "prompt_uz": "O‘zingiz uchun bitta to‘liq if gap yozing: ertaga nima qilishingiz biror sharoitga bog‘liq bo‘lsin.",
+      "context_uz": "Ertangi kuningiz haqida o‘ylang: ob-havo, do‘stingiz yoki ish vaqti sizning rejangizga ta’sir qilsa, shuni yozing.",
+      "starter": "If I have free time tomorrow,"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "If plants do not get water, they ___.",
+      "options": [
+        "die",
+        "will die",
+        "died",
+        "dying"
+      ],
+      "answer": "die",
+      "level": "A2",
+      "explanation_uz": "Doimiy fakt (zero conditional): natija ham present simple bilan beriladi, will kerak emas."
+    },
+    {
+      "prompt": "If the train ___ late, we will call a taxi.",
+      "options": [
+        "is",
+        "will be",
+        "was",
+        "being"
+      ],
+      "answer": "is",
+      "level": "A2",
+      "explanation_uz": "Kelajakdagi real shart: if qismida present simple (is), asosiy gapda will."
+    },
+    {
+      "prompt": "If she ___ me tonight, I will tell her the news.",
+      "options": [
+        "calls",
+        "will call",
+        "called",
+        "calling"
+      ],
+      "answer": "calls",
+      "level": "A2",
+      "explanation_uz": "Kechqurun bo‘ladigan real shart: if qismida present simple, shuning uchun calls. Will if-gapda turmaydi."
+    },
+    {
+      "prompt": "We ___ to the beach if the sun shines on Sunday.",
+      "options": [
+        "will go",
+        "go",
+        "went",
+        "are going"
+      ],
+      "answer": "will go",
+      "level": "A2",
+      "explanation_uz": "Asosiy gapda kelajak natija bor, shuning uchun will go to‘g‘ri. go yoki went kelajak ma’nosini bermaydi."
+    },
+    {
+      "prompt": "If Dilnoza ___ the exam, she will get a good job.",
+      "options": [
+        "passes",
+        "will pass",
+        "passed",
+        "is passing"
+      ],
+      "answer": "passes",
+      "level": "A2",
+      "explanation_uz": "Imtihondan o‘tish kelajakdagi real shart: if qismida present simple, ya’ni passes (3-shaxs -s bilan)."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap doimiy faktni to‘g‘ri ifodalaydi?",
+      "options": [
+        "If you cool water to zero, it freezes.",
+        "If you will cool water to zero, it freezes.",
+        "If you cool water to zero, it will freeze."
+      ],
+      "answer": "If you cool water to zero, it freezes.",
+      "explanation_uz": "Muzlash doimiy fakt, shuning uchun ikkala qismda present simple turadi."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap real kelajakdagi rejani to‘g‘ri ifodalaydi?",
+      "options": [
+        "If it rains, we will stay home.",
+        "If it will rain, we will stay home.",
+        "If it rains, we stay home."
+      ],
+      "answer": "If it rains, we will stay home.",
+      "explanation_uz": "Real kelajak: if qismida present simple (rains), asosiy gapda will kerak."
+    },
+    {
+      "kind": "gap",
+      "sentence": "If Aziz ___ early tomorrow, we will go to the museum together.",
+      "answer": "arrives",
+      "hint": "(arrive)",
+      "explanation_uz": "Ertaga bo‘ladigan real shart: if qismida present simple, Aziz uchun arrives."
+    },
+    {
+      "kind": "order",
+      "answer": "If you study hard, you will pass the test.",
+      "translation_uz": "Agar qattiq o‘qisangiz, testdan o‘tasiz.",
+      "distractors": [
+        "always"
+      ],
+      "explanation_uz": "If bilan shart boshlanadi, vergul bilan asosiy gap keladi: will pass. always bu yerda kerak emas."
+    },
+    {
+      "kind": "gap",
+      "sentence": "If you drop a glass on the floor, it ___.",
+      "answer": "breaks",
+      "hint": "(break)",
+      "explanation_uz": "Doimiy natija: zero conditional. Ikkala qismda ham present simple, shuning uchun breaks."
+    },
+    {
+      "kind": "spot",
+      "sentence": "If it will snow tomorrow, we can ski.",
+      "wrong": "will",
+      "correction": "snows",
+      "explanation_uz": "If qismida will bo‘lmaydi; shart uchun present simple, ya’ni snows."
+    },
+    {
+      "kind": "translate",
+      "source_uz": "Agar vaqtim bo‘lsa, kinoga boraman.",
+      "answer": "If I have time, I will go to the cinema.",
+      "distractors": [
+        "always",
+        "does"
+      ],
+      "explanation_uz": "Shart qismi present simple (have), natija will go bilan beriladi."
+    }
+  ]
+}

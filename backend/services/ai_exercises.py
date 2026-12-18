@@ -12,8 +12,11 @@ from services.ollama_client import ollama, OllamaError
 
 LEVELS = ('A1', 'A2', 'B1', 'B2', 'C1')
 TEACHING_VERSION = 3
+# Hand-written lessons (services/grammar_curated.py) sit one version above AI lessons, so AI
+# pregeneration and live saves treat them as current and never overwrite them.
+CURATED_TEACHING_VERSION = TEACHING_VERSION + 1
 # Lesson payloads the active-practice flow can serve; v3 adds rich theory on top of v2.
-SERVABLE_TEACHING_VERSIONS = (2, 3)
+SERVABLE_TEACHING_VERSIONS = (2, 3, CURATED_TEACHING_VERSION)
 IELTS_TIP_LEVELS = ('B1', 'B2', 'C1')
 logger = logging.getLogger(__name__)
 

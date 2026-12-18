@@ -1,0 +1,301 @@
+{
+  "title": "Modal Verbs of Deduction: must, might, can't",
+  "material": "Deduction modallari (must, might, can’t) biror narsaga qanchalik ishonch bilan xulosa chiqarayotganingizni ko‘rsatadi. Must kuchli ishonchni, might yoki may noaniq ehtimolni, can’t esa kuchli salbiy ishonchni bildiradi. O‘tgan zamon uchun modal + have + V3 ishlatiladi.",
+  "examples": [
+    "She must be at home now. — U hozir uyda bo‘lsa kerak.",
+    "He might be in a meeting. — U yig‘ilishda bo‘lishi mumkin.",
+    "It can't be true. — Bu rost bo‘lishi mumkin emas."
+  ],
+  "teaching": {
+    "objective_uz": "Vaziyatga qarab taxmin qilish va ishonch darajasini ingliz tilida to‘g‘ri ko‘rsatish.",
+    "formula": "Subject + must / might / can't + be / V (+ have + V3 for past)",
+    "usage_uz": "Biror narsa haqida dalilga asoslangan xulosa yoki taxmin qilganda ishlatiladi. Asosiy g‘oya: modal ishonch darajasini bildiradi, fe’l esa vaqtni.",
+    "explanation_uz": "Deduction modallari dalilga asoslangan taxminni bildiradi. Must — biz deyarli ishonchli bo‘lgan xulosa: The lights are on, so she must be home. Might — ehtimol, lekin aniq emas: He might be late. Can’t — ishonchli salbiy xulosa: It can’t be Anna, she is in Paris.\n\nModaldan keyin oddiy fe’l keladi: She might come. Hozirgi vaqt uchun be yoki asosiy fe’l, o‘tgan zamon uchun have + V3: She must have left.\n\nO‘zbek tilida bunday ma’no ko‘pincha ‘ehtimol’, ‘balki’ yoki ‘bo‘lsa kerak’ so‘zlari bilan aytiladi. Ingliz tilida esa modalning o‘zi shu ishonchni ko‘rsatadi.\n\nMuhim: must not ishlatiladi taqiq uchun, taxmin uchun esa can’t ishlatiladi. ‘He mustn’t be home’ taqiq ma’nosida bo‘ladi, shuning uchun ehtiyot bo‘ling.",
+    "forms": [
+      {
+        "label_uz": "Ishonchli darak",
+        "pattern": "Subject + must + be / V",
+        "example": "She must be tired after the trip."
+      },
+      {
+        "label_uz": "Ehtimol",
+        "pattern": "Subject + might / may + be / V",
+        "example": "He might be at the office."
+      },
+      {
+        "label_uz": "Ishonchli inkor",
+        "pattern": "Subject + can't + be / V",
+        "example": "It can't be true, I saw him this morning."
+      },
+      {
+        "label_uz": "O‘tgan zamon",
+        "pattern": "Subject + must / might / can't + have + V3",
+        "example": "She must have left already."
+      }
+    ],
+    "usage_cases_uz": [
+      "Ko‘rgan yoki eshitganingizga asoslanib xulosa chiqarganda",
+      "Biror kishi qayerda bo‘lishi mumkinligini taxmin qilganda",
+      "Biror narsa rost emasligiga ishonch bilan javob berganda"
+    ],
+    "signal_words": [
+      "must",
+      "might",
+      "can't",
+      "probably",
+      "I think"
+    ],
+    "examples": [
+      {
+        "en": "The lights are on, so she must be home.",
+        "uz": "Chiroqlar yoniq, demak u uyda bo‘lsa kerak.",
+        "note_uz": "Dalilga asoslangan kuchli xulosa: must."
+      },
+      {
+        "en": "He might be late because of the traffic.",
+        "uz": "U tirbandlik sababli kechikishi mumkin.",
+        "note_uz": "Noaniq ehtimol: might."
+      },
+      {
+        "en": "It can't be Anna; I saw her at school.",
+        "uz": "Bu Anna bo‘lishi mumkin emas; men uni maktabda ko‘rdim.",
+        "note_uz": "Ishonchli salbiy xulosa: can’t."
+      },
+      {
+        "en": "Your keys must be in the car.",
+        "uz": "Kalitlaringiz mashinada bo‘lsa kerak.",
+        "note_uz": "Ishonchli taxmin, ehtimol yuqori."
+      },
+      {
+        "en": "They might have missed the bus.",
+        "uz": "Ular avtobusni o‘tkazib yuborgan bo‘lishi mumkin.",
+        "note_uz": "O‘tgan zamon noaniqligi: might have + V3."
+      },
+      {
+        "en": "She can't have finished the report so quickly.",
+        "uz": "U hisobotni shunchalik tez tugatgan bo‘lishi mumkin emas.",
+        "note_uz": "O‘tgan zamon salbiy xulosa: can’t have + V3."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "She must to be at work.",
+        "right": "She must be at work.",
+        "why_uz": "Modal fe’ldan keyin ‘to’ ishlatilmaydi."
+      },
+      {
+        "wrong": "It might not to be true.",
+        "right": "It might not be true.",
+        "why_uz": "Modal inkor shakli: might not + be, ‘to’ emas."
+      },
+      {
+        "wrong": "He must has finished the work.",
+        "right": "He must have finished the work.",
+        "why_uz": "Modaldan keyin ‘has’ emas, ‘have’ keladi."
+      },
+      {
+        "wrong": "He might be at home now, but I'm sure of it.",
+        "right": "He must be at home now, I'm sure of it.",
+        "why_uz": "‘Might’ noaniqlik bildiradi; ‘sure’ bo‘lsa ‘must’ mos keladi."
+      }
+    ],
+    "compare": {
+      "topic": "Must (obligation) vs must (deduction)",
+      "explanation_uz": "‘You must wear a helmet’ majburiyatni bildiradi. ‘She must be tired’ esa dalilga asoslangan taxmin. Ikkala holatda ham must ishlatiladi, lekin ma’nosi gapga bog‘liq.",
+      "examples": [
+        {
+          "en": "You must wear a helmet on the bike.",
+          "uz": "Velosipedda shlem kiyishingiz kerak."
+        },
+        {
+          "en": "She must be tired after the long trip.",
+          "uz": "Uzoq sayohatdan keyin u charchagan bo‘lsa kerak."
+        }
+      ]
+    },
+    "ielts_tip_uz": "Speaking Part 3da ‘The government must be responsible for...’ yoki ‘People might be unaware of...’ kabi gaplar fikringizning ishonch darajasini aniq ko‘rsatadi. Writing Task 2da ‘This might be the main reason’ kabi ibora argumentni ehtiyotkorlik bilan bayon qilishga yordam beradi.",
+    "discovery": {
+      "context_uz": "Ikki do‘st xonaga kirishdi. Stolda bir chashka qahva bor edi va eshik ochiq. Ular bu holatni muhokama qilmoqda.",
+      "examples": [
+        {
+          "en": "Somebody must have been here recently.",
+          "uz": "Bu yerda yaqinda kimdir bo‘lgan bo‘lsa kerak."
+        },
+        {
+          "en": "Somebody might have been here recently.",
+          "uz": "Bu yerda yaqinda kimdir bo‘lgan bo‘lishi mumkin."
+        }
+      ],
+      "question": {
+        "prompt": "Ikki gap orasidagi asosiy farq nimada?",
+        "options": [
+          "Birinchi gapda ishonch yuqori, ikkinchisida ehtimol pastroq",
+          "Ikkala gapda ham ishonch bir xil",
+          "Ikkinchi gapda inkor bor"
+        ],
+        "answer": "Birinchi gapda ishonch yuqori, ikkinchisida ehtimol pastroq",
+        "explanation_uz": "‘Must’ kuchli ishonchni, ‘might’ esa noaniq ehtimolni bildiradi."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "The lights are off. They ___ be asleep.",
+        "options": [
+          "must",
+          "mustn't",
+          "must to",
+          "must is"
+        ],
+        "answer": "must",
+        "explanation_uz": "Chiroqlar o‘chiq, shuning uchun ishonchli xulosa: They must be asleep.",
+        "hint_uz": "Dalil bor: chiroqlar o‘chiq. Bu ishonchli xulosami yoki taqiqmi?"
+      },
+      {
+        "prompt": "He ___ be at home now, but I'm not sure.",
+        "options": [
+          "might",
+          "must",
+          "can't",
+          "mustn't"
+        ],
+        "answer": "might",
+        "explanation_uz": "‘Not sure’ noaniqlikni bildiradi, shuning uchun ‘might’ mos keladi; ‘must’ esa ishonchni bildiradi.",
+        "hint_uz": "Gapda noaniqlik bor. Qaysi modal ehtimolni bildiradi?"
+      }
+    ],
+    "production": {
+      "prompt_uz": "Dalilga asoslangan bitta taxmin yozing: must, might yoki can't ishlatib.",
+      "context_uz": "Biror kishi yoki narsa haqida ko‘rgan dalilingizga asoslanib xulosa qiling: u qayerda, nima qilmoqda.",
+      "starter": "The light is on, so"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "She ___ already; her coat is gone.",
+      "options": [
+        "must have left",
+        "must left",
+        "must have leave",
+        "must to leave"
+      ],
+      "answer": "must have left",
+      "level": "B1",
+      "explanation_uz": "O‘tgan zamon xulosa: must have + V3 (left)."
+    },
+    {
+      "prompt": "It ___ be true! I just saw him at the mall.",
+      "options": [
+        "can't",
+        "must",
+        "might",
+        "mustn't"
+      ],
+      "answer": "can't",
+      "level": "B1",
+      "explanation_uz": "Ishonchli salbiy xulosa: can’t be."
+    },
+    {
+      "prompt": "Ali is not answering his phone. He ___ be in a meeting.",
+      "options": [
+        "might",
+        "must not",
+        "is must",
+        "musts"
+      ],
+      "answer": "might",
+      "level": "B1",
+      "explanation_uz": "Noaniq ehtimol: might be."
+    },
+    {
+      "prompt": "I checked the drawer twice. Your keys ___ be in there.",
+      "options": [
+        "can't",
+        "must",
+        "mustn't",
+        "might"
+      ],
+      "answer": "can't",
+      "level": "B1",
+      "explanation_uz": "Ikki marta tekshirilgan: ishonchli salbiy xulosa, can’t be."
+    },
+    {
+      "prompt": "The lights are on in the kitchen, so someone ___ cooking.",
+      "options": [
+        "must be",
+        "must been",
+        "must to be",
+        "musted be"
+      ],
+      "answer": "must be",
+      "level": "B1",
+      "explanation_uz": "Dalilga asoslangan ishonchli xulosa: must be cooking."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap kuchli ishonchni bildiradi? (U hozir uyda bo‘lishi deyarli aniq.)",
+      "options": [
+        "She must be at home now.",
+        "She might be at home now.",
+        "She mustn't be at home now."
+      ],
+      "answer": "She must be at home now.",
+      "explanation_uz": "Kuchli ishonch uchun ‘must’; ‘mustn’t’ taqiqni bildiradi."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri? (Bu Anna bo‘lishi mumkin emas, men uni maktabda ko‘rdim.)",
+      "options": [
+        "It can't be Anna; I saw her at school.",
+        "It must be Anna; I saw her at school.",
+        "It might be Anna; I saw her at school."
+      ],
+      "answer": "It can't be Anna; I saw her at school.",
+      "explanation_uz": "Dalil salbiy xulosaga olib keladi: can’t be."
+    },
+    {
+      "kind": "gap",
+      "sentence": "The door is open. Someone ___ forgotten to lock it.",
+      "answer": "must have",
+      "alternatives": [],
+      "hint": "(must + have + V3)",
+      "explanation_uz": "O‘tgan zamon ishonchli xulosa: must have forgotten."
+    },
+    {
+      "kind": "gap",
+      "sentence": "He ___ be at the office; his car is not in the parking lot.",
+      "answer": "can't",
+      "alternatives": [],
+      "hint": "(salbiy xulosa)",
+      "explanation_uz": "Mashina yo‘q: u ofisda bo‘lishi mumkin emas, can’t be."
+    },
+    {
+      "kind": "order",
+      "answer": "She might have missed the bus this morning.",
+      "distractors": [
+        "must",
+        "to"
+      ],
+      "translation_uz": "U bugun ertalab avtobusni o‘tkazib yuborgan bo‘lishi mumkin.",
+      "explanation_uz": "Noaniq o‘tgan zamon: might have + V3."
+    },
+    {
+      "kind": "order",
+      "answer": "They must be tired after such a long trip.",
+      "distractors": [
+        "can",
+        "might"
+      ],
+      "translation_uz": "Shunchalik uzoq sayohatdan keyin ular charchagan bo‘lsa kerak.",
+      "explanation_uz": "Ishonchli taxmin: must be + sifat (tired)."
+    },
+    {
+      "kind": "spot",
+      "sentence": "He might has been at the station this morning.",
+      "wrong": "has",
+      "correction": "have",
+      "explanation_uz": "Modaldan keyin ‘have’ keladi: might have been."
+    }
+  ]
+}

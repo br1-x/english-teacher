@@ -1,0 +1,290 @@
+{
+  "title": "Formal va informal grammatika: register",
+  "material": "Register — nutq yoki yozuvning rasmiylik darajasi. Rasmiy matnda qisqa shakllar (don’t, can’t), so‘zlashuv iboralari (get, sort out) va noaniq iboralar o‘rniga aniq fe’llar, passiv tuzilma va to‘liq shakllar ishlatiladi. Bu IELTS Writing va rasmiy xatlar uchun muhim.",
+  "examples": [
+    "The committee has decided to postpone the vote. — Qo‘mita ovoz berishni kechiktirishga qaror qildi.",
+    "I am writing to request further information. — Qo‘shimcha ma’lumot so‘rash uchun yozyapman.",
+    "Hey, can you sort out the bill? — Salom, hisobni hal qila olasanmi?"
+  ],
+  "teaching": {
+    "objective_uz": "Rasmiy xat yoki esseda so‘zlashuv shakllari o‘rniga aniq, neytral grammatik tuzilmalarni tanlash.",
+    "formula": "I would be grateful if you could ... / It is widely accepted that + clause / The data were analysed ...",
+    "usage_uz": "Rasmiy hujjat, akademik esse yoki xatda shaxsiy, suhbat uslubidagi shakllar o‘rniga to‘liq va aniq grammatik tuzilmalar ishlatiladi.",
+    "explanation_uz": "Register — kim, qayerda va kimga yozayotganingizga mos uslub. Do‘stga yozilgan xabarda don’t, I’m, gonna mumkin; rasmiy xatda esa do not, I am, going to ishlatiladi. Bu grammatik xato emas, uslub tanlovi.\n\nRasmiy ingliz tilida ko‘p fikr passiv yoki ob’ektiv tuzilmada ifodalanadi: “The data were analysed”. “I think” o‘rniga “It is widely argued that” kabi iboralar keng ishlatiladi. Ko‘plab so‘zlashuv fe’llari (get, find out, put off) o‘rniga bir so‘zli muqobil fe’llar qo‘yiladi: obtain, discover, postpone.\n\nSo‘zlashuvda kundalik iboralar tabiiy, lekin akademik matnda ular noaniq yoki juda neytral emas. Shu sababli a lot of, loads of, kind of kabi so‘zlar o‘rniga many, considerable, to some extent ishlatiladi.\n\nC1 darajasida muhim: register bir gapda aralashib ketmasligi kerak. Rasmiy matnda kind of va substantial kabi zid uslublarni aralashtirmang.",
+    "forms": [
+      {
+        "label_uz": "Qisqa va to‘liq shakl",
+        "pattern": "do not / cannot / is not (rasmiy) vs don’t / can’t / isn’t (so‘zlashuv)",
+        "example": "The results do not support the theory."
+      },
+      {
+        "label_uz": "Phrasal verb → bir so‘zli fe’l",
+        "pattern": "find out → discover; put off → postpone; get → obtain",
+        "example": "We discovered the error."
+      },
+      {
+        "label_uz": "Passiv / ob’ektiv",
+        "pattern": "It is widely accepted that + clause / The data were analysed",
+        "example": "It is widely accepted that climate affects migration."
+      },
+      {
+        "label_uz": "So‘z tanlash",
+        "pattern": "a lot of → a considerable number of; kind of → to some extent",
+        "example": "This is, to some extent, true."
+      }
+    ],
+    "usage_cases_uz": [
+      "Rasmiy xat yoki arizada murojaat qilganda: “I would be grateful if you could confirm the date.”",
+      "Akademik esse yoki hisobotda shaxsiy fikrni ob’ektiv bayon qilganda: “It is widely believed that...”",
+      "So‘zlashuv iboralarini bir so‘zli muqobil bilan almashtirganda: “The meeting was postponed.”"
+    ],
+    "signal_words": [],
+    "examples": [
+      {
+        "en": "The committee has decided to postpone the vote.",
+        "uz": "Qo‘mita ovoz berishni kechiktirishga qaror qildi.",
+        "note_uz": "Postpone rasmiy muqobil; put off so‘zlashuv."
+      },
+      {
+        "en": "I would be grateful if you could confirm the schedule.",
+        "uz": "Agar jadvalni tasdiqlab bersangiz, minnatdor bo‘lardim.",
+        "note_uz": "Rasmiy so‘rov: would be grateful if; to‘g‘ridan-to‘g‘ri buyruqdan yumshoq."
+      },
+      {
+        "en": "The data were analysed using a standard method.",
+        "uz": "Ma’lumotlar standart usul bilan tahlil qilindi.",
+        "note_uz": "Passiv ovoz: rasmiy matnda muallif shaxsini yashiradi."
+      },
+      {
+        "en": "It is widely believed that sleep improves memory.",
+        "uz": "Keng tarqalgan fikrga ko‘ra, uyqu xotirani yaxshilaydi.",
+        "note_uz": "Ob’ektiv bayon; I think o‘rniga passiv."
+      },
+      {
+        "en": "The team could not obtain the necessary permission.",
+        "uz": "Jamoa zarur ruxsatni ololmadi.",
+        "note_uz": "Obtain — get ning rasmiy muqobili."
+      },
+      {
+        "en": "A considerable number of students were absent.",
+        "uz": "Talabalarning anchagina qismi yo‘q edi.",
+        "note_uz": "A considerable number of — a lot of o‘rnida akademik muqobil."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "Dear Sir, I wanna ask you something.",
+        "right": "Dear Sir, I would like to ask you a question.",
+        "why_uz": "Wanna so‘zlashuv; rasmiy xatda would like to ishlatiladi."
+      },
+      {
+        "wrong": "The government got loads of money.",
+        "right": "The government received a substantial amount of funding.",
+        "why_uz": "Got loads of kundalik ibora; received va substantial rasmiy."
+      },
+      {
+        "wrong": "We can't say for sure, but it's kind of likely.",
+        "right": "We cannot say for certain, but the outcome is fairly likely.",
+        "why_uz": "Qisqa shakl va kind of rasmiy matnga mos emas."
+      }
+    ],
+    "compare": {
+      "topic": "Get va obtain / receive",
+      "explanation_uz": "Get juda keng, so‘zlashuvda har xil ma’noda ishlatiladi: get a job, get tired. Obtain va receive esa rasmiy: obtain permission, receive a grant. Akademik matnda get o‘rniga aniqroq fe’l tanlang.",
+      "examples": [
+        {
+          "en": "I got a reply from my tutor this morning.",
+          "uz": "Bu ertalab ustozimdan javob oldim."
+        },
+        {
+          "en": "The researcher obtained a reply from the ministry.",
+          "uz": "Tadqiqotchi vazirlikdan javob oldi."
+        }
+      ]
+    },
+    "ielts_tip_uz": "Writing Task 2 da rasmiy uslub ball uchun muhim: “It is widely argued that ...” va “This may be attributed to ...”. Speaking Part 3 da esa neytral, ammo tabiiy so‘zlar: “To some extent, I agree with that.” Writing da suhbat uslubi (kind of, a lot of, stuff) ishlatmang.",
+    "discovery": {
+      "context_uz": "Ikki talaba universitetga xat yozmoqda. Biri do‘stiga yozgandek, ikkinchisi rasmiy ohangda.",
+      "examples": [
+        {
+          "en": "Hi, I'm sorry, I can't come to the interview tomorrow.",
+          "uz": "Salom, uzr, ertaga suhbatga kela olmayman."
+        },
+        {
+          "en": "Dear Professor Smith, I am writing to inform you that I cannot attend the interview tomorrow.",
+          "uz": "Hurmatli professor Smit, ertaga suhbatga qatnasha olmasligimni bildirish uchun yozyapman."
+        }
+      ],
+      "question": {
+        "prompt": "Ikkinchi xatda qisqa shakllar (can’t, I’m) o‘rniga nima ishlatilgan?",
+        "options": [
+          "To‘liq shakllar: cannot, I am",
+          "Kundalik ibora: can’t, I’m",
+          "Ikkisi ham bir xil rasmiy"
+        ],
+        "answer": "To‘liq shakllar: cannot, I am",
+        "explanation_uz": "Rasmiy xatda cannot va I am to‘liq shakllar ishlatiladi."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "The committee decided to ___ the meeting until next month.",
+        "options": [
+          "postpone",
+          "get",
+          "shut down",
+          "sort out"
+        ],
+        "answer": "postpone",
+        "explanation_uz": "Postpone — keyinga surmoq; rasmiy bir so‘zli fe’l.",
+        "hint_uz": "Yig‘ilishni keyinga surish haqida; rasmiy bir so‘zli fe’l kerak."
+      },
+      {
+        "prompt": "Dear Sir, I ___ request more details about the offer.",
+        "options": [
+          "would like to",
+          "wanna",
+          "gotta",
+          "gonna"
+        ],
+        "answer": "would like to",
+        "explanation_uz": "Rasmiy xatda wanna o‘rniga would like to ishlatiladi.",
+        "hint_uz": "Yumshoq rasmiy ibora kerak; so‘zlashuv shakli emas."
+      }
+    ],
+    "production": {
+      "prompt_uz": "Rasmiy uslubda bitta gap yozing: masalan, uchrashuvni kechiktirish yoki ma’lumot so‘rash.",
+      "context_uz": "Siz universitetga yozib, dars jadvalidagi o‘zgarish haqida ma’lumot so‘rayapsiz.",
+      "starter": "I would be grateful if"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "The results ___ not support the original hypothesis.",
+      "options": [
+        "do",
+        "does",
+        "is",
+        "did"
+      ],
+      "answer": "do",
+      "level": "C1",
+      "explanation_uz": "Results ko‘plik; do not — rasmiy to‘liq shakl."
+    },
+    {
+      "prompt": "The team was unable to ___ enough funding for the project.",
+      "options": [
+        "obtain",
+        "gotten",
+        "receiving",
+        "gets"
+      ],
+      "answer": "obtain",
+      "level": "C1",
+      "explanation_uz": "Unable to + bare infinitive; obtain — rasmiy fe’l."
+    },
+    {
+      "prompt": "A ___ of participants withdrew before the final survey.",
+      "options": [
+        "considerable number",
+        "bunch",
+        "loads",
+        "kind"
+      ],
+      "answer": "considerable number",
+      "level": "C1",
+      "explanation_uz": "Rasmiy miqdor ifodasi: considerable number."
+    },
+    {
+      "prompt": "Dear Sir or Madam, I ___ to inform you that my application has been received.",
+      "options": [
+        "am writing",
+        "wanna write",
+        "gonna write",
+        "got"
+      ],
+      "answer": "am writing",
+      "level": "C1",
+      "explanation_uz": "Rasmiy xat uchun am writing shakli."
+    },
+    {
+      "prompt": "The scientist ___ the findings in a peer-reviewed journal.",
+      "options": [
+        "published",
+        "put out",
+        "got out",
+        "put up"
+      ],
+      "answer": "published",
+      "level": "C1",
+      "explanation_uz": "Rasmiy fe’l published; put out so‘zlashuv."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi jumla rasmiy xatga mos?",
+      "options": [
+        "I would be grateful if you could reply soon.",
+        "I wanna know if you can reply soon."
+      ],
+      "answer": "I would be grateful if you could reply soon.",
+      "explanation_uz": "Wanna so‘zlashuv; rasmiy xatda would be grateful if ishlatiladi."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi jumla to‘g‘ri akademik gap?",
+      "options": [
+        "The data were analysed carefully.",
+        "The data is analysed carefully."
+      ],
+      "answer": "The data were analysed carefully.",
+      "explanation_uz": "Data ko‘plik akademik uslubda; shuning uchun were analysed to‘g‘ri."
+    },
+    {
+      "kind": "order",
+      "answer": "The committee has decided to postpone the meeting.",
+      "distractors": [
+        "gonna",
+        "sort"
+      ],
+      "translation_uz": "Qo‘mita yig‘ilishni kechiktirishga qaror qildi.",
+      "explanation_uz": "Postpone — rasmiy fe’l."
+    },
+    {
+      "kind": "order",
+      "answer": "I am writing to request further information.",
+      "distractors": [
+        "wanna",
+        "loads"
+      ],
+      "translation_uz": "Qo‘shimcha ma’lumot so‘rash uchun yozyapman.",
+      "explanation_uz": "Rasmiy xatning boshlanish iborasi."
+    },
+    {
+      "kind": "gap",
+      "sentence": "The ministry could not ___ the necessary documents on time.",
+      "answer": "obtain",
+      "hint": "(get ning rasmiy muqobili)",
+      "explanation_uz": "Get o‘rniga rasmiy fe’l obtain."
+    },
+    {
+      "kind": "gap",
+      "sentence": "A ___ of applicants were rejected because their forms were incomplete.",
+      "answer": "considerable number",
+      "alternatives": [
+        "large number",
+        "significant number"
+      ],
+      "hint": "(a lot of ning rasmiy shakli)",
+      "explanation_uz": "A lot of o‘rniga rasmiy miqdor ifodasi."
+    },
+    {
+      "kind": "spot",
+      "sentence": "Dear Sir, I wanna ask you a question.",
+      "wrong": "wanna",
+      "correction": "would like to",
+      "explanation_uz": "Rasmiy xatda wanna o‘rniga would like to."
+    }
+  ]
+}

@@ -1,0 +1,288 @@
+{
+  "title": "Third Conditional: o‘tmishdagi xayoliy holatlar",
+  "material": "Third conditional (if + past perfect, would have + V3) o‘tmishda bo‘lmagan, o‘zgartirib bo‘lmaydigan holat va uning xayoliy natijasini bildiradi. O‘zbek tilidagi \"...bo‘lganda edi, ...gan bo‘lardim\" ma’nosiga to‘g‘ri keladi. Ko‘pincha pushaymon yoki o‘tmishdagi imkoniyatni eslash uchun ishlatiladi.",
+  "examples": [
+    "If I had studied harder, I would have passed the exam. — Ko‘proq o‘qiganimda, imtihondan o‘tgan bo‘lardim.",
+    "If she had left earlier, she would not have missed the train. — U erta chiqqanida, poyezdni o‘tkazib yubormagan bo‘lardi.",
+    "If they had known, they would have helped us. — Ular bilganlarida, bizga yordam bergan bo‘lishardi."
+  ],
+  "teaching": {
+    "objective_uz": "O‘tmishdagi bajarilmagan imkoniyat va uning xayoliy natijasini ingliz tilida ayta olish",
+    "formula": "If + subject + had + V3, subject + would have + V3",
+    "usage_uz": "Third conditional o‘tmishda sodir bo‘lmagan, shu sababli o‘zgartirib bo‘lmaydigan shart va uning natijasi uchun ishlatiladi.",
+    "explanation_uz": "Third conditional o‘tmishdagi xayoliy shartni aytadi. Masalan: If I had known about the meeting, I would have come. Haqiqatda biz bilmaganmiz, shuning uchun kelmaganmiz. Gap ikki qismdan iborat: shart uchun past perfect (had + V3), natija uchun would have + V3.\n\nBu zamonda shart qismidagi had + V3 o‘tmishdagi holatni, natija qismidagi would have + V3 esa o‘tmishda bo‘lishi mumkin bo‘lgan natijani bildiradi. Ikkala qism ham o‘tmishga tegishli.\n\nKo‘pchilik talabalar would have ni shart qismida ham ishlatadi: \"If I would have known\" xato. Shart qismida past perfect bo‘lishi kerak: If I had known.\n\nO‘zbek tilida bu ma’no ko‘pincha \"...bo‘lganida edi\" bilan beriladi. Ingliz tilida esa had + V3 va would have + V3 tuzilmasi aniq ko‘rsatadi, shart va natija ikkalasi o‘tmishda bajarilmagan.",
+    "forms": [
+      {
+        "label_uz": "Darak",
+        "pattern": "If + subject + had + V3, subject + would have + V3",
+        "example": "If I had seen you, I would have said hello."
+      },
+      {
+        "label_uz": "Inkor",
+        "pattern": "If + subject + had not + V3, subject + would not (wouldn't) have + V3",
+        "example": "If we had not taken the bus, we wouldn't have been late."
+      },
+      {
+        "label_uz": "So‘roq",
+        "pattern": "If + subject + had + V3, would + subject + have + V3 ?",
+        "example": "If you had known, would you have come?"
+      }
+    ],
+    "usage_cases_uz": [
+      "O‘tmishdagi pushaymon: agar erta uxlaganimda, imtihonga kech qolmagan bo‘lardim",
+      "O‘tmishdagi bajarilmagan imkoniyat: agar o‘sha yerda bo‘lganingizda, bizga yordam bergan bo‘lardingiz",
+      "Sababni tushuntirish: agar yomg‘ir yog‘masa, biz yurib ketgan bo‘lardik"
+    ],
+    "signal_words": [
+      "if I had known",
+      "if only",
+      "last year",
+      "yesterday",
+      "at that time",
+      "that day"
+    ],
+    "examples": [
+      {
+        "en": "If I had known about the test, I would have studied.",
+        "uz": "Test haqida bilganimda, o‘qigan bo‘lardim.",
+        "note_uz": "Shart had known (past perfect), natija would have studied: o‘tmish xayoliy."
+      },
+      {
+        "en": "She would have called you if she had had your number.",
+        "uz": "Sizning raqamingiz bo‘lganida, u sizga qo‘ng‘iroq qilgan bo‘lardi.",
+        "note_uz": "Natija qismi boshda, shart keyin: vergul kerak emas."
+      },
+      {
+        "en": "If we had left earlier, we would not have missed the bus.",
+        "uz": "Erta chiqqanimizda, avtobusni o‘tkazib yubormagan bo‘lardik.",
+        "note_uz": "Inkor, o‘tmishdagi natija."
+      },
+      {
+        "en": "If the doctor had arrived sooner, the patient would have survived.",
+        "uz": "Shifokor tezroq kelganda, bemor omon qolgan bo‘lardi.",
+        "note_uz": "O‘tmishdagi bajarilmagan shart va natija."
+      },
+      {
+        "en": "Would you have accepted the job if they had offered more money?",
+        "uz": "Ular ko‘proq pul taklif qilganlarida, ishni qabul qilgan bo‘larmidingiz?",
+        "note_uz": "So‘roq: would have + V3, shart had offered."
+      },
+      {
+        "en": "If I had not forgotten my keys, I would have entered the house.",
+        "uz": "Kalitlarimni unutmaganimda, uyga kirgan bo‘lardim.",
+        "note_uz": "Inkor shart, natija would have entered."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "If I would have known, I would have helped you.",
+        "right": "If I had known, I would have helped you.",
+        "why_uz": "Shart qismida would have emas, had + V3 kerak."
+      },
+      {
+        "wrong": "If I had known, I would helped you.",
+        "right": "If I had known, I would have helped you.",
+        "why_uz": "O‘tmishdagi natija uchun would have + V3 kerak."
+      },
+      {
+        "wrong": "If she had came earlier, she would have seen him.",
+        "right": "If she had come earlier, she would have seen him.",
+        "why_uz": "Had dan keyin V3 kerak: come."
+      }
+    ],
+    "compare": {
+      "topic": "Second conditional",
+      "explanation_uz": "Second conditional hozirgi yoki kelajakdagi xayoliy holatni bildiradi: If I had money, I would travel. Third conditional o‘tmishdagi bajarilmagan holatni: If I had had money, I would have travelled. Birinchisida hozir pul yo‘q, ikkinchisida o‘tmishda pul bo‘lmagan.",
+      "examples": [
+        {
+          "en": "If I had a car, I would drive you home.",
+          "uz": "Mashinam bo‘lsa, sizni uyingizga olib borardim."
+        },
+        {
+          "en": "If I had had a car, I would have driven you home.",
+          "uz": "O‘sha kuni mashinam bo‘lganda, sizni uyingizga olib borgan bo‘lardim."
+        }
+      ]
+    },
+    "ielts_tip_uz": "IELTS Speaking Part 2da o‘tmishdagi voqea haqida pushaymon yoki imkoniyatni aytganda third conditional juda mos: If I had prepared better, I would have done well in the interview. Writing Task 2da esa o‘tmish siyosati yoki qarorlarining natijasini baholashda ishlating.",
+    "discovery": {
+      "context_uz": "Do‘stingiz o‘tgan yili bo‘lgan bir voqea haqida gapiryapti. U ikkita gap aytdi. Ularni o‘qing va farqni ko‘ring.",
+      "examples": [
+        {
+          "en": "If I had more money, I would buy a new laptop.",
+          "uz": "Ko‘proq pulim bo‘lsa, yangi noutbuk sotib olardim."
+        },
+        {
+          "en": "If I had had more money last year, I would have bought a new laptop.",
+          "uz": "O‘tgan yili ko‘proq pulim bo‘lganda, yangi noutbuk sotib olgan bo‘lardim."
+        }
+      ],
+      "question": {
+        "prompt": "Ikkinchi gapda xayoliy holat qaysi vaqtga tegishli?",
+        "options": [
+          "Hozirgi vaqtga",
+          "O‘tmishdagi vaqtga",
+          "Kelajakdagi vaqtga"
+        ],
+        "answer": "O‘tmishdagi vaqtga",
+        "explanation_uz": "Ikkinchi gapda last year bor va had had + would have bought: xayoliy holat o‘tmishga tegishli."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "If she ___ the bus, she would have arrived on time.",
+        "options": [
+          "had caught",
+          "caught",
+          "would have caught",
+          "has caught"
+        ],
+        "answer": "had caught",
+        "explanation_uz": "O‘tmishdagi shart qismida past perfect: had caught. Natija qismida would have arrived.",
+        "hint_uz": "Bu o‘tmishdagi bajarilmagan shart. Shart qismida qaysi zamon kerak?"
+      },
+      {
+        "prompt": "We ___ the match if the weather had been better.",
+        "options": [
+          "would have won",
+          "would win",
+          "won",
+          "will win"
+        ],
+        "answer": "would have won",
+        "explanation_uz": "O‘tmishdagi natija uchun would have + V3: would have won.",
+        "hint_uz": "Natija o‘tmishda bo‘lishi mumkin edi. Natija qismida qaysi shakl kerak?"
+      }
+    ],
+    "production": {
+      "prompt_uz": "Bitta gap yozing: o‘tmishda biror narsani boshqacha qilganingizda nima bo‘lardi, shu haqida third conditional bilan gapiring.",
+      "context_uz": "O‘tgan yildagi biror imkoniyat yoki qarorni o‘ylang: unda boshqacha qilganingizda natija qanday bo‘lardi?",
+      "starter": "If I had"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "If they ___ the instructions, they would have finished the project.",
+      "options": [
+        "had read",
+        "read",
+        "have read",
+        "would read"
+      ],
+      "answer": "had read",
+      "level": "B1",
+      "explanation_uz": "O‘tmishdagi shart: past perfect had read."
+    },
+    {
+      "prompt": "I would have helped you if you ___ me.",
+      "options": [
+        "had asked",
+        "asked",
+        "would ask",
+        "have asked"
+      ],
+      "answer": "had asked",
+      "level": "B1",
+      "explanation_uz": "O‘tmishda so‘ralmagan shart: had asked."
+    },
+    {
+      "prompt": "She ___ the exam if she had prepared more.",
+      "options": [
+        "would have passed",
+        "would pass",
+        "passed",
+        "will pass"
+      ],
+      "answer": "would have passed",
+      "level": "B1",
+      "explanation_uz": "Natija o‘tmishga tegishli: would have passed."
+    },
+    {
+      "prompt": "If we ___ the map, we would not have got lost.",
+      "options": [
+        "had had",
+        "had",
+        "would have",
+        "have"
+      ],
+      "answer": "had had",
+      "level": "B1",
+      "explanation_uz": "Shart qismida had had (past perfect of have): xarita o‘tmishda bo‘lmagan."
+    },
+    {
+      "prompt": "If the bridge had not been closed, we ___ there on time.",
+      "options": [
+        "would have arrived",
+        "would arrive",
+        "arrived",
+        "will arrive"
+      ],
+      "answer": "would have arrived",
+      "level": "B1",
+      "explanation_uz": "O‘tmishdagi natija: would have arrived."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap o‘tmishdagi xayoliy shartni to‘g‘ri ifodalaydi?",
+      "options": [
+        "If I had left earlier, I would have caught the train.",
+        "If I left earlier, I would have caught the train.",
+        "If I would have left earlier, I would catch the train."
+      ],
+      "answer": "If I had left earlier, I would have caught the train.",
+      "explanation_uz": "O‘tmishdagi shart: had left (past perfect), natija would have caught."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap o‘tmishda bajarilmagan natijani to‘g‘ri aytadi?",
+      "options": [
+        "If she had called, I would have answered.",
+        "If she called, I would have answered.",
+        "If she had called, I would answer."
+      ],
+      "answer": "If she had called, I would have answered.",
+      "explanation_uz": "O‘tmishdagi natija would have answered, shart had called."
+    },
+    {
+      "kind": "gap",
+      "sentence": "If he ___ the car, he would have driven us home.",
+      "answer": "had had",
+      "hint": "(have)",
+      "explanation_uz": "O‘tmishdagi shart: had had (mashina o‘sha paytda yo‘q edi)."
+    },
+    {
+      "kind": "gap",
+      "sentence": "If I had known about the party, I ___ have come.",
+      "answer": "would",
+      "hint": "(natija)",
+      "explanation_uz": "Natija qismi would have come bo‘ladi: would. have + V3 oldida keladi."
+    },
+    {
+      "kind": "order",
+      "answer": "If we had started earlier, we would have finished on time.",
+      "translation_uz": "Agar erta boshlaganimizda, vaqtida tugatgan bo‘lardik.",
+      "distractors": [
+        "will"
+      ],
+      "explanation_uz": "O‘tmishdagi shart had started, natija would have finished. will bu yerda kerak emas."
+    },
+    {
+      "kind": "spot",
+      "sentence": "If I had known about it, I would has helped you.",
+      "wrong": "has",
+      "correction": "have",
+      "explanation_uz": "Natija qismida would have + V3 kerak: has emas, have."
+    },
+    {
+      "kind": "translate",
+      "source_uz": "Agar o‘sha kuni yomg‘ir yog‘masa, biz sayrga chiqqan bo‘lardik.",
+      "answer": "If it had not rained that day, we would have gone for a walk.",
+      "distractors": [
+        "will"
+      ],
+      "explanation_uz": "O‘tmishdagi inkor shart had not rained, natija would have gone."
+    }
+  ]
+}

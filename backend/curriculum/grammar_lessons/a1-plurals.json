@@ -1,0 +1,289 @@
+{
+  "title": "Birlik va ko‘plik otlar",
+  "material": "Ingliz tilida ko‘plik otlarning ko‘pchiligi oxiriga -s yoki -es qo‘shiladi: book → books, box → boxes. Ba’zi otlar esa to‘liq o‘zgaradi: man → men, child → children. Sanaladigan otlar bir nechta bo‘lganda ko‘plik shaklda ishlatiladi, a yoki an esa ishlatilmaydi.",
+  "examples": [
+    "I have two cats. — Menda ikkita mushuk bor.",
+    "The boxes are heavy. — Qutilar og‘ir.",
+    "Children like games. — Bolalar o‘yinlarni yoqtiradi."
+  ],
+  "teaching": {
+    "objective_uz": "Birlik otdan ko‘plik otni to‘g‘ri yasash va ulardan to‘g‘ri foydalanish.",
+    "formula": "noun + -s / -es: a book → two books",
+    "usage_uz": "Bir nechta narsa yoki odam haqida gapirganda otning ko‘plik shakli ishlatiladi. Sonlar (two, three, many) bilan ot ko‘plikda bo‘ladi.",
+    "explanation_uz": "Asosiy qoida: ko‘plikka -s qo‘shiladi: cat → cats, book → books, car → cars. Ot s, x, ch, sh yoki o bilan tugasa, -es qo‘shiladi: bus → buses, box → boxes, watch → watches, tomato → tomatoes.\n\nUndosh + y bilan tugasa, y ies ga aylanadi: city → cities, baby → babies. Unli + y bo‘lsa faqat -s: boy → boys, day → days.\n\nBa’zi otlar tartibsiz: man → men, woman → women, child → children, person → people, foot → feet, tooth → teeth. Ularni yodlash kerak. O‘zbek tilida ko‘plik -lar bilan yasaladi, ingliz tilida esa ba’zi so‘zlar butunlay o‘zgaradi.\n\nMuhim: ko‘plik ot a yoki an bilan ishlatilmaydi. ‘A books’ noto‘g‘ri; ‘books’ yoki ‘two books’ to‘g‘ri.",
+    "forms": [
+      {
+        "label_uz": "Oddiy ko‘plik (-s)",
+        "pattern": "noun + -s",
+        "example": "dog → dogs"
+      },
+      {
+        "label_uz": "-es ko‘plik",
+        "pattern": "noun ending in s, x, ch, sh + -es",
+        "example": "box → boxes"
+      },
+      {
+        "label_uz": "Tartibsiz",
+        "pattern": "irregular noun",
+        "example": "child → children"
+      }
+    ],
+    "usage_cases_uz": [
+      "Bir nechta narsa haqida gapirilganda ot ko‘plikda bo‘ladi: “three pens”, “many friends” — uchta ruchka, ko‘p do‘st.",
+      "Odamlar guruhi haqida ham shunday: “two men”, “three women” — ikki erkak, uch ayol.",
+      "Sonlar bilan ot ko‘plikda turadi: “two apples”, “five days” — ikkita olma, besh kun."
+    ],
+    "signal_words": [
+      "two, three, many",
+      "some, a lot of"
+    ],
+    "examples": [
+      {
+        "en": "I have two brothers.",
+        "uz": "Menda ikkita akam bor.",
+        "note_uz": "two dan keyin ot ko‘plikda: brothers."
+      },
+      {
+        "en": "There are many cities in Uzbekistan.",
+        "uz": "O‘zbekistonda ko‘p shaharlar bor.",
+        "note_uz": "city → cities."
+      },
+      {
+        "en": "The children are in the garden.",
+        "uz": "Bolalar bog‘da.",
+        "note_uz": "child tartibsiz ko‘plik."
+      },
+      {
+        "en": "She buys three boxes of tea.",
+        "uz": "U uchta quti choy sotib oladi.",
+        "note_uz": "box → boxes."
+      },
+      {
+        "en": "Is there a bus here?",
+        "uz": "Bu yerda avtobus bormi?",
+        "note_uz": "Birlik ot a bilan keladi."
+      },
+      {
+        "en": "These men are my teachers.",
+        "uz": "Bu erkaklar mening o‘qituvchilarim.",
+        "note_uz": "man → men."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I have two book.",
+        "right": "I have two books.",
+        "why_uz": "Two dan keyin ot ko‘plikda bo‘ladi."
+      },
+      {
+        "wrong": "The childs are happy.",
+        "right": "The children are happy.",
+        "why_uz": "Child tartibsiz ko‘plik: children."
+      },
+      {
+        "wrong": "There are a lot of city here.",
+        "right": "There are a lot of cities here.",
+        "why_uz": "City → cities (y → ies)."
+      },
+      {
+        "wrong": "I have a apples.",
+        "right": "I have apples.",
+        "why_uz": "Ko‘plik ot oldida a yoki an bo‘lmaydi."
+      }
+    ],
+    "compare": {
+      "topic": "Birlik ot (a book) va ko‘plik ot (books)",
+      "explanation_uz": "Birlik sanaladigan ot oldida a yoki an keladi: a book. Ko‘plikda a yoki an tushib qoladi: books. Ko‘plikda some yoki many ishlatilishi mumkin.",
+      "examples": [
+        {
+          "en": "I read a book every week.",
+          "uz": "Men har hafta bitta kitob o‘qiyman."
+        },
+        {
+          "en": "I read books every week.",
+          "uz": "Men har hafta kitoblar o‘qiyman."
+        }
+      ]
+    },
+    "ielts_tip_uz": "",
+    "discovery": {
+      "context_uz": "Sanjar bozorda sabzavot sotib olmoqchi. U do‘kon egasiga ikki xil gap aytdi. Gaplarni solishtiring va so‘zning shaklini kuzating.",
+      "examples": [
+        {
+          "en": "I want one tomato.",
+          "uz": "Menga bitta pomidor kerak."
+        },
+        {
+          "en": "I want three tomatoes.",
+          "uz": "Menga uchta pomidor kerak."
+        }
+      ],
+      "question": {
+        "prompt": "Ikkinchi gapda ‘tomato’ nega o‘zgargan?",
+        "options": [
+          "Soni uchta, shuning uchun ko‘plik shakli: tomatoes",
+          "Gap uzun bo‘lgani uchun",
+          "Mevaning rangi o‘zgargani uchun"
+        ],
+        "answer": "Soni uchta, shuning uchun ko‘plik shakli: tomatoes",
+        "explanation_uz": "Bitta pomidor birlik, uchta pomidor ko‘plik. Son ko‘plikni belgilaydi."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "There are five ___ in the bag.",
+        "options": [
+          "knifes",
+          "knives",
+          "knife",
+          "knivs"
+        ],
+        "answer": "knives",
+        "explanation_uz": "Knife — tartibsiz ko‘plik: f harfi ves ga o‘zgaradi.",
+        "hint_uz": "Bu ot f harfi bilan tugaydi. Ko‘plikda nima bo‘ladi?"
+      },
+      {
+        "prompt": "She has three ___.",
+        "options": [
+          "baby",
+          "babys",
+          "babies",
+          "babyes"
+        ],
+        "answer": "babies",
+        "explanation_uz": "Baby — undosh + y, y → ies: babies.",
+        "hint_uz": "Oldidan undosh harf bilan tugagan y ko‘plikda qanday o‘zgaradi?"
+      }
+    ],
+    "production": {
+      "prompt_uz": "Ingliz tilida bitta gap yozing, unda biror narsadan bir nechta bo‘lsin (ko‘plik ot bilan).",
+      "context_uz": "Siz sayohatdan qaytdingiz va do‘stingizga nima sotib olganingizni aytyapsiz.",
+      "starter": "I bought three"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "I have five ___ in my bag.",
+      "options": [
+        "pen",
+        "pens",
+        "pene",
+        "a pens"
+      ],
+      "answer": "pens",
+      "level": "A1",
+      "explanation_uz": "Beshta narsa: ko‘plik ot pens, a bilan emas."
+    },
+    {
+      "prompt": "Two ___ are playing football.",
+      "options": [
+        "boy",
+        "boys",
+        "boies",
+        "boyes"
+      ],
+      "answer": "boys",
+      "level": "A1",
+      "explanation_uz": "Boy unli + y bilan tugaydi, faqat -s qo‘shiladi."
+    },
+    {
+      "prompt": "Look at those ___.",
+      "options": [
+        "women",
+        "womans",
+        "woman",
+        "womens"
+      ],
+      "answer": "women",
+      "level": "A1",
+      "explanation_uz": "Those — ko‘plik, woman tartibsiz ko‘plikda women."
+    },
+    {
+      "prompt": "The ___ are very tired after the long trip.",
+      "options": [
+        "child",
+        "childs",
+        "children",
+        "childrens"
+      ],
+      "answer": "children",
+      "level": "A1",
+      "explanation_uz": "Child tartibsiz: children."
+    },
+    {
+      "prompt": "She bought two ___ for the party.",
+      "options": [
+        "cakes",
+        "cake",
+        "a cakes",
+        "cakees"
+      ],
+      "answer": "cakes",
+      "level": "A1",
+      "explanation_uz": "Two dan keyin ot ko‘plikda: cakes."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "I have two books.",
+        "I have two book."
+      ],
+      "answer": "I have two books.",
+      "explanation_uz": "Two dan keyin ot ko‘plikda bo‘ladi."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "There are many cities here.",
+        "There are many citys here."
+      ],
+      "answer": "There are many cities here.",
+      "explanation_uz": "City → cities: y ies ga o‘zgaradi."
+    },
+    {
+      "kind": "gap",
+      "sentence": "There are three ___ on the shelf.",
+      "answer": "boxes",
+      "hint": "(x bilan tugaydi)",
+      "explanation_uz": "Box → boxes: x dan keyin -es."
+    },
+    {
+      "kind": "gap",
+      "sentence": "The ___ are playing in the yard.",
+      "answer": "children",
+      "hint": "(tartibsiz ko‘plik)",
+      "explanation_uz": "Child → children."
+    },
+    {
+      "kind": "order",
+      "answer": "She has two cats and a dog.",
+      "distractors": [
+        "cat"
+      ],
+      "explanation_uz": "Ikkita mushuk (cats) va bitta it.",
+      "translation_uz": "Uning ikkita mushugi va bitta iti bor."
+    },
+    {
+      "kind": "order",
+      "answer": "Those women are my neighbours.",
+      "distractors": [
+        "womans"
+      ],
+      "explanation_uz": "Those bilan ko‘plik ot women.",
+      "translation_uz": "Anavi ayollar mening qo‘shnilarim."
+    },
+    {
+      "kind": "order",
+      "answer": "We need three new chairs.",
+      "distractors": [
+        "a"
+      ],
+      "explanation_uz": "Uchta bilan ko‘plik ot, a ishlatilmaydi.",
+      "translation_uz": "Bizga uchta yangi stul kerak."
+    }
+  ]
+}

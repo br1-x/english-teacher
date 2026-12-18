@@ -70,6 +70,7 @@ from deps import get_current_user
 from fastapi import Depends
 from services import stt
 from services.grammar_pregenerate import pregenerate_missing
+from services.grammar_curated import seed_curated
 from services import test_pool
 from services.ollama_client import ollama
 
@@ -153,7 +154,8 @@ async def _prepare_ollama() -> None:
 
 
 async def _pregenerate_content() -> None:
-    """Grammar darslari, keyin umumiy test pooli — provayderga bitta navbat bilan."""
+    """Qo'lda yozilgan darslar, keyin grammar darslari, keyin test pooli — provayderga bitta navbat bilan."""
+    await seed_curated(SessionLocal)  # never raises; runs before AI so curated rows are never regenerated
     await pregenerate_missing(SessionLocal)
     await test_pool.pregenerate(SessionLocal)
 

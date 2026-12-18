@@ -1,0 +1,285 @@
+{
+  "title": "Cleft sentences: it is / what",
+  "material": "Ta’kidlash tuzilmalari: It is/was … that/who (gapning muhim qismini ajratish) va What … is/was (What bilan boshlangan ajratish). Ular gapning eng muhim qismini ta’kidlab ko‘rsatadi.",
+  "examples": [
+    "It was Anna who called me last night. — Kecha meni aynan Anna qo‘ng‘iroq qildi.",
+    "It was in Tashkent that we first met. — Biz birinchi marta aynan Toshkentda uchrashdik.",
+    "What I need right now is a long holiday. — Hozir menga kerak bo‘lgan narsa – uzoq dam olish."
+  ],
+  "teaching": {
+    "objective_uz": "Gapning muhim qismini ta’kidlab, aniq va kuchli gap tuzish",
+    "formula": "It + be + focus + that / who + clause  |  What + clause + be + focus",
+    "usage_uz": "Aynan kim, nima, qachon yoki qayerda qilganini ta’kidlash kerak bo‘lganda ishlatiladi. Fokus (ta’kidlangan qism) ‘It is’ va ‘What … is’ orasida keladi.",
+    "explanation_uz": "Cleft sentence (ajratilgan gap) – gapning muhim qismini ajratib, ta’kidlash uchun ishlatiladi. Asosiy ikki tuzilma: ‘It is/was … that/who’ va ‘What … is/was’.\n\n‘It was Tom who broke the window’ gapida ‘Tom’ eng muhim, u ‘it was’ dan keyin keladi, undan keyin ‘who’ yoki ‘that’. Odam uchun ‘who’, narsa yoki vaqt/joy uchun ‘that’ ishlatiladi: ‘It was on Monday that we met’.\n\n‘What’ tuzilmasida ‘what’ bilan boshlangan qism gapning boshida, ‘is/was’ dan keyin esa ta’kidlangan qism keladi: ‘What I need is time’. Bu o‘zbekcha ‘menga kerak bo‘lgan narsa – vaqt’ ga o‘xshaydi.\n\nMuhim eslatma: ‘it is/was’ ning zamoni asl gapning zamoniga mos keladi: ‘It was Tom who called yesterday’ (o‘tgan), ‘It is Tom who calls every day’ (hozirgi odat). Ajratilgan gapda qo‘shimcha ‘it’ ishlatmang: ‘What I need is time’, ‘What I need it is time’ emas.",
+    "forms": [
+      {
+        "label_uz": "Odam — it + be + who",
+        "pattern": "It + was / is + shaxs + who + V",
+        "example": "It was my brother who fixed the car."
+      },
+      {
+        "label_uz": "Narsa — it + be + that",
+        "pattern": "It + is / was + narsa + that + clause",
+        "example": "It is the price that worries me."
+      },
+      {
+        "label_uz": "Joy yoki vaqt — it + be + that",
+        "pattern": "It + was / is + joy yoki vaqt + that + clause",
+        "example": "It was on Sunday that the meeting took place."
+      },
+      {
+        "label_uz": "What tuzilmasi",
+        "pattern": "What + clause + is / was + focus",
+        "example": "What he wants is a new job."
+      }
+    ],
+    "usage_cases_uz": [
+      "Xatoni aniqlashtirish: ‘It was the manager who approved the budget.’",
+      "Muhim fikrni ta’kidlash (IELTS Writing): ‘What governments must do is invest in education.’",
+      "Suhbatda noto‘g‘ri gapni rad etish: ‘It was not me who said that.’"
+    ],
+    "signal_words": [],
+    "examples": [
+      {
+        "en": "It was Ali who broke the vase.",
+        "uz": "Vazani sindirgan aynan Ali edi.",
+        "note_uz": "Odam: it was + shaxs + who."
+      },
+      {
+        "en": "It is the noise that bothers me most.",
+        "uz": "Meni eng ko‘p bezovta qiladigan narsa – shovqin.",
+        "note_uz": "Narsa: it is + narsa + that."
+      },
+      {
+        "en": "It was not until 2020 that the law changed.",
+        "uz": "Qonun aynan 2020-yilda o‘zgargan edi.",
+        "note_uz": "Inkor: it was not until … that."
+      },
+      {
+        "en": "What surprised me was how calm she remained.",
+        "uz": "Meni hayratga solgan narsa – u qanchalik xotirjam qolgani edi.",
+        "note_uz": "What + clause + was + focus (how-gap)."
+      },
+      {
+        "en": "Is it the teacher who decides the grades?",
+        "uz": "Baholarni aynan o‘qituvchi qo‘yadimi?",
+        "note_uz": "So‘roq: is it + focus + who."
+      },
+      {
+        "en": "All I want for dinner is a simple salad.",
+        "uz": "Kechki ovqatda menga faqat oddiy salat kerak.",
+        "note_uz": "All + clause + is + focus: ‘faqat’ ma’nosida."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "It is Tom who broke the window yesterday.",
+        "right": "It was Tom who broke the window yesterday.",
+        "why_uz": "It + be zamoni asl gapning zamoniga mos bo‘lishi kerak: o‘tgan kun uchun ‘was’."
+      },
+      {
+        "wrong": "What I need it is time.",
+        "right": "What I need is time.",
+        "why_uz": "What + clause + is + focus tuzilmasida qo‘shimcha ‘it’ kerak emas."
+      },
+      {
+        "wrong": "It was in the park which we met.",
+        "right": "It was in the park that we met.",
+        "why_uz": "Joy uchun odatda ‘that’ ishlatiladi."
+      }
+    ],
+    "compare": {
+      "topic": "Oddiy gap (simple sentence)",
+      "explanation_uz": "Oddiy gapda ta’kid tuzilmasi yo‘q. Ajratilgan gapda esa muhim qism ‘it was … that’ ichiga olinadi. Ma’no bir xil, lekin ajratilgan gap ta’kidni kuchaytiradi.",
+      "examples": [
+        {
+          "en": "Tom broke the window.",
+          "uz": "Tom oynani sindirdi."
+        },
+        {
+          "en": "It was Tom who broke the window.",
+          "uz": "Oynani sindirgan aynan Tom edi."
+        }
+      ]
+    },
+    "ielts_tip_uz": "IELTS Writing Task 2 da muhim fikrni ta’kidlash uchun ‘What the government needs to do is …’ yoki ‘It is education that …’ kabi gaplar ishlating. Speaking Part 3 da ‘What I think is …’ bilan fikringizni aniq bildirasiz. Ortiqcha ishlatmang.",
+    "discovery": {
+      "context_uz": "Siz do‘stingizga yangi kafe haqida yozyapsiz va nima sizni eng ko‘p yoqqanini aytmoqchisiz.",
+      "examples": [
+        {
+          "en": "It was the coffee that impressed me.",
+          "uz": "Meni hayratga solgan narsa – qahva bo‘ldi."
+        },
+        {
+          "en": "What impressed me was the friendly staff.",
+          "uz": "Meni hayratga solgan narsa – do‘stona xodimlar bo‘ldi."
+        }
+      ],
+      "question": {
+        "prompt": "Ikkinchi gapda ta’kidlangan qism qayerda keladi?",
+        "options": [
+          "What tuzilmasida ta’kidlangan qism ‘is/was’ dan keyin keladi",
+          "Ta’kidlangan qism gapning boshida ‘What’ dan keyin keladi",
+          "Ta’kidlangan qism har doim ‘it’ dan keyin keladi"
+        ],
+        "answer": "What tuzilmasida ta’kidlangan qism ‘is/was’ dan keyin keladi",
+        "explanation_uz": "‘What impressed me was…’ da ta’kid ‘was’ dan keyin keladi. Birinchi gapda esa ta’kid ‘it was’ dan keyin keladi."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "___ Ali who broke the window yesterday.",
+        "options": [
+          "It was",
+          "What was",
+          "It is",
+          "Was it"
+        ],
+        "answer": "It was",
+        "explanation_uz": "Shaxs ta’kidlanadi: it was + shaxs + who. O‘tgan kun uchun ‘was’.",
+        "hint_uz": "Ali odam, va bu o‘tgan kun. Qanday ajratish tuzilmasi kerak?"
+      },
+      {
+        "prompt": "What I need ___ a quiet room to study.",
+        "options": [
+          "is",
+          "it is",
+          "are",
+          "that is"
+        ],
+        "answer": "is",
+        "explanation_uz": "What + clause + is + focus: ortiqcha ‘it’ kerak emas.",
+        "hint_uz": "What tuzilmasida fe’l bevosita qanday bo‘ladi?"
+      }
+    ],
+    "production": {
+      "prompt_uz": "It was … that/who yoki What … is tuzilmasi bilan bitta gap yozing: o‘zingiz yoki oilangiz haqida.",
+      "context_uz": "Siz uyingizda yoki ishda sizga eng muhim bo‘lgan narsa haqida gapirmoqchisiz.",
+      "starter": "What I value most"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "Last year, ___ my sister who taught me to drive.",
+      "options": [
+        "It was",
+        "What was",
+        "There was",
+        "Was it"
+      ],
+      "answer": "It was",
+      "level": "B2",
+      "explanation_uz": "O‘tgan yil – it was + shaxs + who."
+    },
+    {
+      "prompt": "___ I really need is some peace and quiet.",
+      "options": [
+        "What",
+        "It",
+        "That",
+        "Which"
+      ],
+      "answer": "What",
+      "level": "B2",
+      "explanation_uz": "What + clause + is + focus."
+    },
+    {
+      "prompt": "It was in Samarkand ___ the conference was held.",
+      "options": [
+        "that",
+        "who",
+        "what",
+        "whose"
+      ],
+      "answer": "that",
+      "level": "B2",
+      "explanation_uz": "Joy uchun it was … that."
+    },
+    {
+      "prompt": "What the team needs ___ more time to finish the project.",
+      "options": [
+        "is",
+        "it is",
+        "be",
+        "are"
+      ],
+      "answer": "is",
+      "level": "B2",
+      "explanation_uz": "‘More time’ sanalmas ot, fe’l ‘is’."
+    },
+    {
+      "prompt": "Books ___ often, but films I rarely watch.",
+      "options": [
+        "I read",
+        "read I",
+        "I read it",
+        "do I read"
+      ],
+      "answer": "I read",
+      "level": "B2",
+      "explanation_uz": "Books I read often: ob’yekt ta’kidlandi, ortiqcha ‘it’ kerak emas."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri ajratilgan?",
+      "options": [
+        "It was Lola who won the prize.",
+        "It was Lola which won the prize."
+      ],
+      "answer": "It was Lola who won the prize.",
+      "explanation_uz": "Odam uchun ‘who’; ‘which’ narsa uchun."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi shakl to‘g‘ri?",
+      "options": [
+        "What I want is a quiet weekend.",
+        "What I want it is a quiet weekend."
+      ],
+      "answer": "What I want is a quiet weekend.",
+      "explanation_uz": "What + clause + is + focus: ortiqcha ‘it’ kerak emas."
+    },
+    {
+      "kind": "gap",
+      "sentence": "It was my grandfather ___ taught me how to cook.",
+      "answer": "who",
+      "alternatives": [
+        "that"
+      ],
+      "hint": "(odam)",
+      "explanation_uz": "Odam uchun ‘who’; ‘that’ ham qabul qilinadi."
+    },
+    {
+      "kind": "gap",
+      "sentence": "Honest ___ he is, he always admits his mistakes.",
+      "answer": "as",
+      "alternatives": [
+        "though"
+      ],
+      "hint": "(sifat + …)",
+      "explanation_uz": "Sifat + as + S + V; though ham shu ma’noda ishlatiladi."
+    },
+    {
+      "kind": "order",
+      "answer": "Chess I play well, but football I never practise.",
+      "distractors": [
+        "do",
+        "though"
+      ],
+      "translation_uz": "Shaxmatni yaxshi o‘ynayman, lekin futbolni hech mashq qilmayman.",
+      "explanation_uz": "Ob’yekt fronting: ikki qarama-qarshi ob’yekt."
+    },
+    {
+      "kind": "order",
+      "answer": "It was the storm that damaged the roof last winter.",
+      "distractors": [
+        "what",
+        "is"
+      ],
+      "translation_uz": "Tomni o‘tgan qishda shikastlagan narsa aynan bo‘ron edi.",
+      "explanation_uz": "It was + narsa + that tuzilmasi."
+    }
+  ]
+}

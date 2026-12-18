@@ -1,0 +1,288 @@
+{
+  "title": "Takrorlanish ravishlari",
+  "material": "Always, usually, often, sometimes va never kabi so‘zlar ish qanchalik tez-tez bajarilishini bildiradi. Ular odatda ega va asosiy fe’l orasiga, be fe’lidan keyin esa be fe’lining orqasiga keladi. Bu so‘zlar Present Simple bilan juda ko‘p ishlatiladi.",
+  "examples": [
+    "I always get up at six. — Men doim soat oltida turaman.",
+    "My father is sometimes tired after work. — Dadam ba’zan ishdan keyin charchaydi.",
+    "We never eat fast food. — Biz hech qachon fast-food yemaymiz."
+  ],
+  "teaching": {
+    "objective_uz": "Ish qanchalik tez-tez bo‘lishini takrorlanish ravishi bilan aytish",
+    "formula": "Subject + frequency adverb + verb;  Subject + be + frequency adverb",
+    "usage_uz": "Takrorlanish ravishlari odatlar va ishlarning chastotasini bildiradi: har doim, odatda, ba’zan yoki hech qachon. Ularning gapdagi o‘rni fe’l turiga bog‘liq.",
+    "explanation_uz": "Takrorlanish ravishlari (adverbs of frequency) ish qanchalik tez-tez bo‘lishini aytadi. Eng ko‘p ishlatiladiganlari: always (har doim), usually (odatda), often (tez-tez), sometimes (ba’zan) va never (hech qachon). Ular eng ko‘pdan eng kamgacha tartibda turadi.\n\nAsosiy qoida: ravish asosiy fe’ldan oldin keladi: I always drink tea. She never watches TV at night. Lekin be fe’li (am, is, are) bo‘lsa, ravish be dan keyin keladi: He is always late.\n\nO‘zbek tilida bunday so‘zlar fe’ldan oldin ham kelishi mumkin, lekin ingliz tilida ularning o‘rni qat’iy. Sometimes va often gap oxirida ham uchrashi mumkin: We go to the cinema sometimes. A1 darajasida avval fe’ldan oldingi o‘rinni yodlash tavsiya etiladi.\n\nInkor gapda never o‘zi inkor ma’nosini beradi, shuning uchun not bilan birga ishlatilmaydi: I never eat meat. (I don't never eat meat. deb yozilmaydi.)",
+    "forms": [
+      {
+        "label_uz": "Darak gap (fe’ldan oldin)",
+        "pattern": "Subject + adverb + verb",
+        "example": "They usually go by bus."
+      },
+      {
+        "label_uz": "Be fe’li bilan (be dan keyin)",
+        "pattern": "Subject + be + adverb",
+        "example": "She is always happy."
+      },
+      {
+        "label_uz": "Inkor ma’noli (never)",
+        "pattern": "Subject + never + verb",
+        "example": "He never drinks coffee."
+      }
+    ],
+    "usage_cases_uz": [
+      "Odatni aytish: I always brush my teeth at night.",
+      "Ishning chastotasini ko‘rsatish: We sometimes visit our grandmother.",
+      "Hech qachon bo‘lmaydigan holat: He never arrives late."
+    ],
+    "signal_words": [
+      "always",
+      "usually",
+      "often",
+      "sometimes",
+      "never"
+    ],
+    "examples": [
+      {
+        "en": "I always get up at six.",
+        "uz": "Men doim soat oltida turaman.",
+        "note_uz": "Always fe’ldan oldin keladi."
+      },
+      {
+        "en": "She usually walks to school.",
+        "uz": "U odatda maktabga piyoda boradi.",
+        "note_uz": "Usually ham fe’ldan oldin."
+      },
+      {
+        "en": "They often play games on Sundays.",
+        "uz": "Ular yakshanba kunlari tez-tez o‘yin o‘ynashadi.",
+        "note_uz": "Often ravishi fe’ldan oldin keladi."
+      },
+      {
+        "en": "My father is sometimes tired after work.",
+        "uz": "Dadam ba’zan ishdan keyin charchaydi.",
+        "note_uz": "Be fe’lidan keyin ravish keladi."
+      },
+      {
+        "en": "We never eat fast food.",
+        "uz": "Biz hech qachon fast-food yemaymiz.",
+        "note_uz": "Never o‘zi inkor ma’nosini beradi, not kerak emas."
+      },
+      {
+        "en": "Do you often read books?",
+        "uz": "Siz tez-tez kitob o‘qiysizmi?",
+        "note_uz": "Savolda ravish do dan keyin, asosiy fe’ldan oldin."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I drink always tea.",
+        "right": "I always drink tea.",
+        "why_uz": "Ravish asosiy fe’ldan oldin keladi."
+      },
+      {
+        "wrong": "He always is late.",
+        "right": "He is always late.",
+        "why_uz": "Be fe’li bilan ravish be dan keyin turadi."
+      },
+      {
+        "wrong": "I don't never eat meat.",
+        "right": "I never eat meat.",
+        "why_uz": "Never o‘zi inkor, shuning uchun don't bilan birga ishlatilmaydi."
+      }
+    ],
+    "compare": {
+      "topic": "Every day (har kuni)",
+      "explanation_uz": "Always va every day ikkalasi ham odatni bildiradi, lekin every day aniq kunlik vaqtni ko‘rsatadi va gap oxirida ham keladi. Always esa ravish sifatida fe’ldan oldin turadi.",
+      "examples": [
+        {
+          "en": "I always study at night.",
+          "uz": "Men har doim kechasi o‘qiyman."
+        },
+        {
+          "en": "I study English every day.",
+          "uz": "Men har kuni ingliz tilini o‘qiyman."
+        }
+      ]
+    },
+    "ielts_tip_uz": "",
+    "discovery": {
+      "context_uz": "Ikki do‘st ish va dam olish odatlari haqida gaplashmoqda. Ulardan biri ko‘pincha charchagan bo‘lib yuradi.",
+      "examples": [
+        {
+          "en": "Sara always has coffee at work.",
+          "uz": "Sara ishda doim kofe ichadi."
+        },
+        {
+          "en": "Tom is never late for class.",
+          "uz": "Tom darsga hech qachon kechikmaydi."
+        }
+      ],
+      "question": {
+        "prompt": "Gaplarda ravish qayerda turibdi?",
+        "options": [
+          "fe’ldan oldin yoki be fe’lidan keyin",
+          "har doim gap oxirida",
+          "har doim gap boshida"
+        ],
+        "answer": "fe’ldan oldin yoki be fe’lidan keyin",
+        "explanation_uz": "Sara always has — ravish fe’ldan oldin. Tom is never — ravish be fe’lidan keyin."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "We ___ go to the cinema on weekends.",
+        "options": [
+          "often",
+          "oft",
+          "are often",
+          "often are"
+        ],
+        "answer": "often",
+        "explanation_uz": "Often asosiy fe’l go dan oldin keladi. Ravish o‘zi fe’ldan oldin turadi.",
+        "hint_uz": "Ravish qaysi joyda turadi: fe’ldan oldinmi, keyinmi?"
+      },
+      {
+        "prompt": "Ali ___ late for school.",
+        "options": [
+          "is never",
+          "never is",
+          "is not never",
+          "never be"
+        ],
+        "answer": "is never",
+        "explanation_uz": "Ali be fe’li bilan gapiryapti. Be fe’lidan keyin ravish turadi: is never.",
+        "hint_uz": "Bu gapda asosiy fe’l be fe’li. Ravish uning qaysi tomonida turadi?"
+      }
+    ],
+    "production": {
+      "prompt_uz": "Odat bilan bitta gap yozing va unda takrorlanish ravishi bo‘lsin.",
+      "context_uz": "Dam olish kunlaringiz yoki kundalik ovqatlanish odatlaringizni tasvirlang.",
+      "starter": "I usually"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "My brother ___ plays football after school.",
+      "options": [
+        "often",
+        "is often",
+        "often is",
+        "not often"
+      ],
+      "answer": "often",
+      "level": "A1",
+      "explanation_uz": "Often asosiy fe’l plays dan oldin keladi."
+    },
+    {
+      "prompt": "Our teacher ___ on time for the lessons.",
+      "options": [
+        "is always",
+        "always is",
+        "always",
+        "not is always"
+      ],
+      "answer": "is always",
+      "level": "A1",
+      "explanation_uz": "Teacher bilan be fe’li ishlatiladi, ravish be dan keyin."
+    },
+    {
+      "prompt": "I ___ drink coffee after dinner.",
+      "options": [
+        "never",
+        "do never",
+        "not never",
+        "no never"
+      ],
+      "answer": "never",
+      "level": "A1",
+      "explanation_uz": "Never o‘zi inkor, shuning uchun uning oldida not yoki do kerak emas."
+    },
+    {
+      "prompt": "She ___ walks to work on rainy days.",
+      "options": [
+        "sometimes",
+        "sometime",
+        "sometimes is",
+        "is sometimes"
+      ],
+      "answer": "sometimes",
+      "level": "A1",
+      "explanation_uz": "Sometimes fe’ldan oldin keladi, sometime esa boshqa ma’noda."
+    },
+    {
+      "prompt": "We ___ visit our aunt on Fridays.",
+      "options": [
+        "usually",
+        "usually are",
+        "are usually",
+        "is usually"
+      ],
+      "answer": "usually",
+      "level": "A1",
+      "explanation_uz": "Usually asosiy fe’l visit dan oldin keladi."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "To‘g‘ri gapni tanlang.",
+      "options": [
+        "He never is late.",
+        "He is never late.",
+        "He never late is."
+      ],
+      "answer": "He is never late.",
+      "explanation_uz": "Be fe’li bilan ravish be dan keyin keladi."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "We drink always milk.",
+        "We always drink milk."
+      ],
+      "answer": "We always drink milk.",
+      "explanation_uz": "Always asosiy fe’l drink dan oldin keladi."
+    },
+    {
+      "kind": "gap",
+      "sentence": "Tom ___ forgets his keys.",
+      "answer": "often",
+      "hint": "(tez-tez)",
+      "explanation_uz": "Ravish fe’ldan oldin keladi: forgets dan oldin often."
+    },
+    {
+      "kind": "gap",
+      "sentence": "I ___ drink coffee at night.",
+      "answer": "never",
+      "hint": "(hech qachon)",
+      "explanation_uz": "Never fe’ldan oldin keladi va o‘zi inkor ma’nosini beradi."
+    },
+    {
+      "kind": "order",
+      "answer": "My friends always help me with homework.",
+      "distractors": [
+        "usually",
+        "does"
+      ],
+      "translation_uz": "Do‘stlarim doim uy vazifasida menga yordam berishadi.",
+      "explanation_uz": "Always ravishi ega dan keyin, fe’l help dan oldin keladi."
+    },
+    {
+      "kind": "order",
+      "answer": "Our class is never boring.",
+      "distractors": [
+        "always",
+        "are"
+      ],
+      "translation_uz": "Bizning sinfimiz hech qachon zerikarli emas.",
+      "explanation_uz": "Be fe’lidan keyin never keladi."
+    },
+    {
+      "kind": "spot",
+      "sentence": "We sometimes eats out on Sundays.",
+      "wrong": "eats",
+      "correction": "eat",
+      "explanation_uz": "We bilan fe’lga -s qo‘shilmaydi."
+    }
+  ]
+}

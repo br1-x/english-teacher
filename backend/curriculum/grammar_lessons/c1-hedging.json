@@ -1,0 +1,301 @@
+{
+  "title": "Hedging: akademik fikrni ehtiyotkor bildirish",
+  "material": "Hedging — fikrni qat’iy tasdiqlamasdan, ehtimollik yoki ehtiyotkorlik bilan bayon qilish. Ilmiy matnda da’vo juda kuchli bo‘lsa, o‘quvchi ishonmaydi. May, might, could, suggest, appear to va probably kabi so‘zlar fikrni yumshatadi va aniq chegarasini ko‘rsatadi.",
+  "examples": [
+    "The results suggest that the method may work. — Natijalar usul ishlashi mumkinligini ko‘rsatadi.",
+    "This could partly explain the decline. — Bu pasayishni qisman tushuntirishi mumkin.",
+    "Students tend to forget facts quickly. — Talabalar faktlarni tez unutishga moyil."
+  ],
+  "teaching": {
+    "objective_uz": "Akademik matnda da’volarni ehtiyotkor bildirib, tanqidga o‘rin qoldirmaslik.",
+    "formula": "The results suggest that + clause / This may / might / could + verb",
+    "usage_uz": "Dalil to‘liq isbot qilmasa yoki faqat ehtimollik bo‘lsa, hedging ishlatiladi. Bu ilmiy ohang va ishonchlilikni oshiradi.",
+    "explanation_uz": "Hedging — ehtiyotkor ifoda. Ingliz akademik yozuvida “This proves that...” kabi qat’iy gaplar kam ishlatiladi, chunki tadqiqot natijalari odatda cheklangan bo‘ladi. Shuning uchun fikr “This suggests that...” yoki “This may indicate that...” shaklida beriladi.\n\nHedging uchun asosiy vositalar: modal fe’llar (may, might, could), ehtimollik ravishlari (probably, possibly, largely), tend to / appear to iboralari va suggest, indicate, seem kabi fe’llar. O‘zbek tilida ham “ehtimol”, “balki” kabi so‘zlar bor, lekin ingliz tilida ularni gap tuzilishiga joylash qoidasi aniq.\n\nFarqlar: may va might taxminan bir xil; might biroz ko‘proq ehtiyot. Could mumkinlikni bildiradi, lekin ko‘pincha dalil yo‘qligini ko‘rsatadi. Agar natija to‘liq isbotlangan bo‘lsa, “The data clearly show...” kabi kuchli ibora ishlatiladi.\n\nC1 darajasida muhim: juda ko‘p hedging ham fikrni zaiflashtiradi. Yaxshi matnda bir gapda bitta ehtiyot so‘zi kifoya.",
+    "forms": [
+      {
+        "label_uz": "Modal fe’l",
+        "pattern": "subject + may / might / could + base verb",
+        "example": "The change may reduce costs."
+      },
+      {
+        "label_uz": "Ehtimollik ravishi",
+        "pattern": "subject + probably / largely / partly + verb",
+        "example": "This largely depends on funding."
+      },
+      {
+        "label_uz": "Tend to / appear to",
+        "pattern": "subject + tend to / appear to + verb",
+        "example": "Students tend to forget facts quickly."
+      },
+      {
+        "label_uz": "It seems / suggests tuzilmasi",
+        "pattern": "It seems / appears that + clause; The data suggest that + clause",
+        "example": "It appears that the policy has worked."
+      }
+    ],
+    "usage_cases_uz": [
+      "Tadqiqot natijasini ehtimol deb ko‘rsatganda: “The data may reflect a short-term trend.”",
+      "Shaxsiy fikrni dalil bilan birga, ehtiyotkor aytganda: “It seems that the cause is economic.”",
+      "Xulosada da’voni kuchsizroq qilganda: “This could partly explain the problem.”"
+    ],
+    "signal_words": [
+      "may",
+      "might",
+      "could",
+      "probably",
+      "appear to"
+    ],
+    "examples": [
+      {
+        "en": "This finding suggests that sleep affects memory.",
+        "uz": "Bu natija uyqu xotiraga ta’sir qilishini ko‘rsatadi.",
+        "note_uz": "Suggest fe’li fikrni yumshatadi: dalil bor, lekin to‘liq isbot emas."
+      },
+      {
+        "en": "The new policy may reduce traffic in the city.",
+        "uz": "Yangi siyosat shaharda tirbandlikni kamaytirishi mumkin.",
+        "note_uz": "May modal fe’li: ehtimollik, kafolat emas."
+      },
+      {
+        "en": "Prices might not rise next year.",
+        "uz": "Kelgusi yil narxlar oshmasligi mumkin.",
+        "note_uz": "Might not: salbiy ehtimollik; not modal fe’lidan keyin keladi."
+      },
+      {
+        "en": "It seems that the method is more reliable.",
+        "uz": "Usul ishonchliroq ko‘rinadi.",
+        "note_uz": "It seems that: fikrni ehtiyotkor bayon qilish; It is dan yumshoqroq."
+      },
+      {
+        "en": "Such factors probably explain the difference.",
+        "uz": "Bunday omillar, ehtimol, farqni tushuntiradi.",
+        "note_uz": "Probably ravishi ishonch darajasini bildiradi; fe’l oddiy zamonda."
+      },
+      {
+        "en": "Young people tend to use mobile devices more often.",
+        "uz": "Yoshlar mobil qurilmalardan tez-tez foydalanishga moyil.",
+        "note_uz": "Tend to: umumiy tendensiya, har bir odam uchun emas."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "This proves that the policy is useless.",
+        "right": "This suggests that the policy may be ineffective.",
+        "why_uz": "Dalil to‘liq isbot bo‘lmasa, proves o‘rniga suggest va modal ishlatiladi."
+      },
+      {
+        "wrong": "The method may works well.",
+        "right": "The method may work well.",
+        "why_uz": "Modal fe’ldan keyin fe’l asosiy shaklda keladi."
+      },
+      {
+        "wrong": "It is seem that the result is good.",
+        "right": "It seems that the result is good.",
+        "why_uz": "Seem fe’li It seems shaklida keladi."
+      },
+      {
+        "wrong": "Students tends to forget facts.",
+        "right": "Students tend to forget facts.",
+        "why_uz": "Ko‘plik ega bilan tend to ishlatiladi, tends emas."
+      }
+    ],
+    "compare": {
+      "topic": "Hedging va kuchli da’vo (prove / show)",
+      "explanation_uz": "Prove va show to‘liq dalil bo‘lganda ishlatiladi: The experiment proves... yoki The data clearly show... Suggest va indicate esa dalil bo‘lsa-da, boshqa tushuntirish mumkinligini bildiradi. Akademik matnda bu farq ishonchlilik uchun muhim.",
+      "examples": [
+        {
+          "en": "The experiment proves that the drug works.",
+          "uz": "Tajriba dori ishlashini isbotlaydi."
+        },
+        {
+          "en": "The experiment suggests that the drug may work.",
+          "uz": "Tajriba dori ishlashi mumkinligini ko‘rsatadi."
+        }
+      ]
+    },
+    "ielts_tip_uz": "Writing Task 2 da fikrni ehtiyotkor bildirish ball uchun muhim: “This may reduce the pressure on public services.” Speaking Part 3 da esa: “I would say that it tends to depend on the country.” Juda ko‘p “always” va “never” ishlatmang.",
+    "discovery": {
+      "context_uz": "Ikki talaba tadqiqot xulosasini yozyapti. Biri natijani mutlaq qilib, ikkinchisi ehtiyotkor yozgan.",
+      "examples": [
+        {
+          "en": "This result proves that homework is harmful.",
+          "uz": "Bu natija uy vazifasi zararli ekanini isbotlaydi."
+        },
+        {
+          "en": "This result suggests that homework may be harmful for some students.",
+          "uz": "Bu natija uy vazifasi ba’zi talabalar uchun zararli bo‘lishi mumkinligini ko‘rsatadi."
+        }
+      ],
+      "question": {
+        "prompt": "Ikkinchi gapda da’voning kuchi qanday o‘zgargan?",
+        "options": [
+          "Kuchli: proves, qat’iy",
+          "Yumshoq: suggests va may, ehtiyotkor",
+          "Bir xil: ikkalasi ham to‘liq isbot"
+        ],
+        "answer": "Yumshoq: suggests va may, ehtiyotkor",
+        "explanation_uz": "Ikkinchi gapda suggests va may fikrni chegaralaydi va faqat ba’zi talabalar haqida deyiladi."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "Sales ___ rise next year, although this is not certain.",
+        "options": [
+          "may",
+          "must",
+          "will certainly",
+          "are certain to"
+        ],
+        "answer": "may",
+        "explanation_uz": "Noaniq kelajak uchun may ehtiyotkor modal. Must, will certainly va are certain to juda qat’iy.",
+        "hint_uz": "Gap noaniqlikni aytmoqda; ehtimollikni bildiradigan modalni tanlang."
+      },
+      {
+        "prompt": "This result ___ that the theory is wrong.",
+        "options": [
+          "proves",
+          "may suggest",
+          "is proving always",
+          "proved"
+        ],
+        "answer": "may suggest",
+        "explanation_uz": "Natija to‘liq isbot bo‘lmasa, proves da’voni kuchaytiradi; may suggest esa ehtiyotkor.",
+        "hint_uz": "Natija to‘liq tasdiqlanmagan; fe’l yumshoq bo‘lishi kerak."
+      }
+    ],
+    "production": {
+      "prompt_uz": "Tadqiqot natijasini ehtiyotkor ifodalab, bitta gap yozing.",
+      "context_uz": "Siz o‘qigan maqolada uyqu va o‘qish samaradorligi o‘rtasidagi bog‘liqlik haqida yozilgan.",
+      "starter": "The results suggest that"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "The study ___ that regular exercise improves concentration, but more evidence is needed.",
+      "options": [
+        "suggests",
+        "proves",
+        "proved",
+        "is proving"
+      ],
+      "answer": "suggests",
+      "level": "C1",
+      "explanation_uz": "Qo‘shimcha dalil kerak deyilgan; shuning uchun yumshoq suggests."
+    },
+    {
+      "prompt": "Climate change ___ affect farming in the coming decades.",
+      "options": [
+        "may",
+        "must",
+        "did",
+        "shall not"
+      ],
+      "answer": "may",
+      "level": "C1",
+      "explanation_uz": "Kelajak uchun ehtimollik: may."
+    },
+    {
+      "prompt": "Students ___ to remember visual information better than written text.",
+      "options": [
+        "tend",
+        "tends",
+        "are tend",
+        "tending"
+      ],
+      "answer": "tend",
+      "level": "C1",
+      "explanation_uz": "Ko‘plik ega bilan tend to tendensiyani bildiradi."
+    },
+    {
+      "prompt": "This pattern ___ be explained by seasonal changes.",
+      "options": [
+        "could",
+        "is could",
+        "could to",
+        "could been"
+      ],
+      "answer": "could",
+      "level": "C1",
+      "explanation_uz": "Mumkinlik uchun could; qolgan variantlar grammatik noto‘g‘ri."
+    },
+    {
+      "prompt": "The new tax ___ lead to fewer small businesses in the region.",
+      "options": [
+        "might",
+        "might to",
+        "is might",
+        "mighted"
+      ],
+      "answer": "might",
+      "level": "C1",
+      "explanation_uz": "Ehtimollik modali might to‘g‘ri shakl; qolganlari noto‘g‘ri."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap ehtiyotkor (hedging) ohangda yozilgan?",
+      "options": [
+        "This proves the theory is wrong.",
+        "This may suggest the theory is wrong."
+      ],
+      "answer": "This may suggest the theory is wrong.",
+      "explanation_uz": "May suggest fikrni yumshatadi; proves esa qat’iy da’vo."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri shakllangan?",
+      "options": [
+        "It seems that the cost is high.",
+        "It is seem that the cost is high."
+      ],
+      "answer": "It seems that the cost is high.",
+      "explanation_uz": "Seem fe’li It seems shaklida keladi."
+    },
+    {
+      "kind": "order",
+      "answer": "The results may indicate a short-term trend.",
+      "distractors": [
+        "prove",
+        "always"
+      ],
+      "translation_uz": "Natijalar qisqa muddatli tendensiyani ko‘rsatishi mumkin.",
+      "explanation_uz": "May modal fe’lidan keyin asosiy shakl indicate keladi."
+    },
+    {
+      "kind": "order",
+      "answer": "Young people tend to check their phones often.",
+      "distractors": [
+        "tends",
+        "checks"
+      ],
+      "translation_uz": "Yoshlar telefonlarini tez-tez tekshirishga moyil.",
+      "explanation_uz": "Ko‘plik ega bilan tend to ishlatiladi."
+    },
+    {
+      "kind": "gap",
+      "sentence": "This finding ___ that sleep quality affects learning.",
+      "answer": "suggests",
+      "hint": "(dalil bor, lekin yumshoq fe’l)",
+      "explanation_uz": "Suggest fe’li fikrni ehtiyotkor bayon qiladi."
+    },
+    {
+      "kind": "gap",
+      "sentence": "The change ___ reduce the number of errors.",
+      "answer": "might",
+      "alternatives": [
+        "may",
+        "could"
+      ],
+      "hint": "(modal fe’l)",
+      "explanation_uz": "Ehtimollik modallari: might, may yoki could — barchasi to‘g‘ri."
+    },
+    {
+      "kind": "spot",
+      "sentence": "Students tends to forget facts quickly.",
+      "wrong": "tends",
+      "correction": "tend",
+      "explanation_uz": "Ko‘plik ega bilan tend shakli ishlatiladi."
+    }
+  ]
+}

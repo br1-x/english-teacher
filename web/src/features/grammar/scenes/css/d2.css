@@ -1,0 +1,420 @@
+/* Shared stylesheet for designer d2 (grammar lesson scenes). */
+
+/* gs-a2-adverbs */
+.gs-a2-adverbs { width: 100%; max-width: 360px; margin: 0 auto; }
+.gs-a2-adverbs svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.gs-a2-adverbs-ly { animation: gs-a2-adverbs-ly 8s ease-in-out infinite; }
+@keyframes gs-a2-adverbs-ly { 0% { transform: translateX(-90px); opacity: 0; } 25% { transform: translateX(0); opacity: 1; } 80% { transform: translateX(0); opacity: 1; } 100% { transform: translateX(-90px); opacity: 0; } }
+.gs-a2-adverbs-res { animation: gs-a2-adverbs-res 8s ease-in-out infinite; }
+@keyframes gs-a2-adverbs-res { 0%, 25% { opacity: 0; } 35%, 80% { opacity: 1; } 90%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .gs-a2-adverbs * { animation: none !important; }
+
+}
+
+/* gs-a2-quantifiers */
+.gs-a2-quantifiers { width: 100%; max-width: 360px; margin: 0 auto; }
+.gs-a2-quantifiers svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.gs-a2-quantifiers-a1 { animation: gs-a2-quantifiers-pop 6s ease-out infinite 0s; }
+.gs-a2-quantifiers-a2 { animation: gs-a2-quantifiers-pop 6s ease-out infinite 0.4s; }
+.gs-a2-quantifiers-a3 { animation: gs-a2-quantifiers-pop 6s ease-out infinite 0.8s; }
+.gs-a2-quantifiers-a4 { animation: gs-a2-quantifiers-pop 6s ease-out infinite 1.2s; }
+.gs-a2-quantifiers-a5 { animation: gs-a2-quantifiers-pop 6s ease-out infinite 1.6s; }
+@keyframes gs-a2-quantifiers-pop { 0% { transform: scale(0); } 10% { transform: scale(1.15); } 15%, 85% { transform: scale(1); } 95%, 100% { transform: scale(0.0); } }
+.gs-a2-quantifiers-water { transform-box: fill-box; transform-origin: 50% 100%; animation: gs-a2-quantifiers-water 6s ease-in-out infinite; }
+@keyframes gs-a2-quantifiers-water { 0% { transform: scaleY(0.15); } 50%, 80% { transform: scaleY(1); } 100% { transform: scaleY(0.15); } }
+@media (prefers-reduced-motion: reduce) {
+  .gs-a2-quantifiers * { animation: none !important; }
+
+}
+
+/* gs-a2-possessive-pronouns */
+.gs-a2-possessive-pronouns { width: 100%; max-width: 360px; margin: 0 auto; }
+.gs-a2-possessive-pronouns svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.gs-a2-possessive-pronouns-w1, .gs-a2-possessive-pronouns-w2, .gs-a2-possessive-pronouns-w3, .gs-a2-possessive-pronouns-w4, .gs-a2-possessive-pronouns-w5, .gs-a2-possessive-pronouns-w6 { animation: gs-a2-possessive-pronouns-show 6s linear infinite; }
+.gs-a2-possessive-pronouns-w2 { animation-delay: -1s; }
+.gs-a2-possessive-pronouns-w3 { animation-delay: -2s; }
+.gs-a2-possessive-pronouns-w4 { animation-delay: -3s; }
+.gs-a2-possessive-pronouns-w5 { animation-delay: -4s; }
+.gs-a2-possessive-pronouns-w6 { animation-delay: -5s; }
+@keyframes gs-a2-possessive-pronouns-show { 0% { opacity: 1; } 16% { opacity: 1; } 17% { opacity: 0; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .gs-a2-possessive-pronouns * { animation: none !important; }
+  .gs-a2-possessive-pronouns-w2, .gs-a2-possessive-pronouns-w3, .gs-a2-possessive-pronouns-w4, .gs-a2-possessive-pronouns-w5, .gs-a2-possessive-pronouns-w6 { display: none; }
+}
+
+/* gs-a2-reflexive-pronouns */
+.gs-a2-reflexive-pronouns { width: 100%; max-width: 360px; margin: 0 auto; }
+.gs-a2-reflexive-pronouns svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.gs-a2-reflexive-pronouns-arc { animation: gs-a2-reflexive-pronouns-arc 6s ease-in-out infinite; }
+@keyframes gs-a2-reflexive-pronouns-arc { 0% { stroke-dashoffset: 200; } 50%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 200; } }
+@media (prefers-reduced-motion: reduce) {
+  .gs-a2-reflexive-pronouns * { animation: none !important; }
+
+}
+
+/* gs-a2-too-enough */
+.gs-a2-too-enough { width: 100%; max-width: 360px; margin: 0 auto; }
+.gs-a2-too-enough svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.gs-a2-too-enough-b1, .gs-a2-too-enough-b2 { transform-box: fill-box; transform-origin: 0% 50%; animation: gs-a2-too-enough-grow 6s ease-out infinite; }
+.gs-a2-too-enough-b2 { animation-delay: 0.6s; }
+@keyframes gs-a2-too-enough-grow { 0% { transform: scaleX(0); } 35%, 85% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .gs-a2-too-enough * { animation: none !important; }
+
+}
+
+/* gs-a2-obligation */
+.gs-a2-obligation { width: 100%; max-width: 360px; margin: 0 auto; }
+.gs-a2-obligation svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.gs-a2-obligation-beam { transform-origin: 180px 62px; animation: gs-a2-obligation-beam 7s ease-in-out infinite; }
+@keyframes gs-a2-obligation-beam { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-7deg); } 50% { transform: rotate(0deg); } 75% { transform: rotate(7deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .gs-a2-obligation * { animation: none !important; }
+
+}
+
+/* gs-a2-present-perfect */
+.gs-a2-present-perfect { width: 100%; max-width: 360px; margin: 0 auto; }
+.gs-a2-present-perfect svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.gs-a2-present-perfect-arc { animation: gs-a2-present-perfect-arc 6s ease-in-out infinite; }
+@keyframes gs-a2-present-perfect-arc { 0% { stroke-dashoffset: 260; } 50%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 260; } }
+@media (prefers-reduced-motion: reduce) {
+  .gs-a2-present-perfect * { animation: none !important; }
+
+}
+
+/* gs-a2-perfect-markers */
+.gs-a2-perfect-markers { width: 100%; max-width: 360px; margin: 0 auto; }
+.gs-a2-perfect-markers svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.gs-a2-perfect-markers-p1 { animation: gs-a2-perfect-markers-hl 7s ease-in-out infinite 0s; }
+.gs-a2-perfect-markers-p2 { animation: gs-a2-perfect-markers-hl 7s ease-in-out infinite 1s; }
+.gs-a2-perfect-markers-p3 { animation: gs-a2-perfect-markers-hl 7s ease-in-out infinite 2s; }
+.gs-a2-perfect-markers-p4 { animation: gs-a2-perfect-markers-hl 7s ease-in-out infinite 3s; }
+.gs-a2-perfect-markers-p5 { animation: gs-a2-perfect-markers-hl 7s ease-in-out infinite 4s; }
+.gs-a2-perfect-markers-p6 { animation: gs-a2-perfect-markers-hl 7s ease-in-out infinite 5s; }
+.gs-a2-perfect-markers-p7 { animation: gs-a2-perfect-markers-hl 7s ease-in-out infinite 6s; }
+@keyframes gs-a2-perfect-markers-hl { 0%, 14% { fill: #1f2c33; } 4%, 9% { fill: #2e4a1d; } 100% { fill: #1f2c33; } }
+.gs-a2-perfect-markers-bar { transform-box: fill-box; transform-origin: left center; animation: gs-a2-perfect-markers-bar 7s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .gs-a2-perfect-markers * { animation: none !important; }
+
+}
+
+/* gs-a2-gerund-infinitive */
+.gs-a2-gerund-infinitive { width: 100%; max-width: 360px; margin: 0 auto; }
+.gs-a2-gerund-infinitive svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.gs-a2-gerund-infinitive-ca { stroke: #37464f; animation: gs-a2-gerund-infinitive-ga 8s ease-in-out infinite; }
+.gs-a2-gerund-infinitive-cb { stroke: #37464f; animation: gs-a2-gerund-infinitive-gb 8s ease-in-out infinite; }
+@keyframes gs-a2-gerund-infinitive-ga { 0%, 45% { stroke: #58cc02; } 50%, 100% { stroke: #37464f; } }
+@keyframes gs-a2-gerund-infinitive-gb { 0%, 45% { stroke: #37464f; } 50%, 95% { stroke: #58cc02; } 100% { stroke: #37464f; } }
+@media (prefers-reduced-motion: reduce) {
+  .gs-a2-gerund-infinitive * { animation: none !important; }
+
+}
+
+/* gs-a2-passive-intro */
+.gs-a2-passive-intro { width: 100%; max-width: 360px; margin: 0 auto; }
+.gs-a2-passive-intro svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.gs-a2-passive-intro-cake { animation: gs-a2-passive-intro-cake 7s ease-in-out infinite; }
+@keyframes gs-a2-passive-intro-cake { 0%, 100% { transform: translateX(190px); } 40%, 70% { transform: translateX(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .gs-a2-passive-intro * { animation: none !important; }
+
+}
+
+/* gs-a2-zero-first */
+.gs-a2-zero-first { width: 100%; max-width: 360px; margin: 0 auto; }
+.gs-a2-zero-first svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.gs-a2-zero-first-dot { animation: gs-a2-zero-first-dot 3s linear infinite; }
+@keyframes gs-a2-zero-first-dot { 0% { transform: translateX(0); opacity: 1; } 90% { transform: translateX(110px); opacity: 1; } 100% { transform: translateX(110px); opacity: 0; } }
+.gs-a2-zero-first-car { animation: gs-a2-zero-first-car 7s linear infinite; }
+@keyframes gs-a2-zero-first-car { 0% { transform: translate(0px, 0px); opacity: 0; } 5% { opacity: 1; } 35% { transform: translate(80px, -28px); } 85% { transform: translate(270px, -52px); opacity: 1; } 90%, 100% { transform: translate(270px, -52px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .gs-a2-zero-first * { animation: none !important; }
+
+}
+
+/* gs-a2-connectors */
+.gs-a2-connectors { width: 100%; max-width: 360px; margin: 0 auto; }
+.gs-a2-connectors svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.gs-a2-connectors-c1, .gs-a2-connectors-c2, .gs-a2-connectors-c3, .gs-a2-connectors-c4, .gs-a2-connectors-c5 { animation: gs-a2-connectors-show 8s linear infinite; }
+.gs-a2-connectors-c2 { animation-delay: -1.6s; }
+.gs-a2-connectors-c3 { animation-delay: -3.2s; }
+.gs-a2-connectors-c4 { animation-delay: -4.8s; }
+.gs-a2-connectors-c5 { animation-delay: -6.4s; }
+@keyframes gs-a2-connectors-show { 0% { opacity: 1; } 19% { opacity: 1; } 20% { opacity: 0; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .gs-a2-connectors * { animation: none !important; }
+  .gs-a2-connectors-c2, .gs-a2-connectors-c3, .gs-a2-connectors-c4, .gs-a2-connectors-c5 { display: none; }
+}
+
+/* gs-b1-perfect-vs-past */
+.gs-b1-perfect-vs-past { width: 100%; max-width: 360px; margin: 0 auto; }
+.gs-b1-perfect-vs-past svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.gs-b1-perfect-vs-past-bar { transform-box: fill-box; transform-origin: left center; animation: gs-b1-perfect-vs-past-grow 7s ease-in-out infinite; }
+@keyframes gs-b1-perfect-vs-past-grow { 0% { transform: scaleX(0); } 40%, 88% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .gs-b1-perfect-vs-past * { animation: none !important; }
+
+}
+
+/* gs-b1-perfect-continuous */
+.gs-b1-perfect-continuous { width: 100%; max-width: 360px; margin: 0 auto; }
+.gs-b1-perfect-continuous svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.gs-b1-perfect-continuous-stripes { animation: gs-b1-perfect-continuous-stripes 1.2s linear infinite; }
+@keyframes gs-b1-perfect-continuous-stripes { 0% { transform: translateX(0); } 100% { transform: translateX(30px); } }
+@media (prefers-reduced-motion: reduce) {
+  .gs-b1-perfect-continuous * { animation: none !important; }
+
+}
+
+/* gs-b1-past-perfect */
+.gs-b1-past-perfect { width: 100%; max-width: 360px; margin: 0 auto; }
+.gs-b1-past-perfect svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.gs-b1-past-perfect-ea { animation: gs-b1-past-perfect-ea 7s linear infinite; }
+@keyframes gs-b1-past-perfect-ea { 0% { opacity: 0; } 8% { opacity: 1; } 90% { opacity: 1; } 100% { opacity: 0; } }
+.gs-b1-past-perfect-eb { animation: gs-b1-past-perfect-eb 7s linear infinite; }
+@keyframes gs-b1-past-perfect-eb { 0%, 30% { opacity: 0; } 42% { opacity: 1; } 90% { opacity: 1; } 100% { opacity: 0; } }
+.gs-b1-past-perfect-arr { animation: gs-b1-past-perfect-arr 7s linear infinite; }
+@keyframes gs-b1-past-perfect-arr { 0%, 40% { stroke-dashoffset: 120; } 65%, 90% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 120; } }
+.gs-b1-past-perfect-tip { animation: gs-b1-past-perfect-tip 7s linear infinite; }
+@keyframes gs-b1-past-perfect-tip { 0%, 60% { opacity: 0; } 70%, 90% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .gs-b1-past-perfect * { animation: none !important; }
+
+}
+
+/* gs-b1-used-to */
+.gs-b1-used-to { width: 100%; max-width: 360px; margin: 0 auto; }
+.gs-b1-used-to svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.gs-b1-used-to-d { animation: gs-b1-used-to-d 7s ease-in-out infinite; }
+.gs-b1-used-to-d[data-i="0"] { animation-delay: 0s; }
+.gs-b1-used-to-d[data-i="1"] { animation-delay: 0.3s; }
+.gs-b1-used-to-d[data-i="2"] { animation-delay: 0.6s; }
+.gs-b1-used-to-d[data-i="3"] { animation-delay: 0.9s; }
+.gs-b1-used-to-d[data-i="4"] { animation-delay: 1.2s; }
+.gs-b1-used-to-d[data-i="5"] { animation-delay: 1.5s; }
+.gs-b1-used-to-d[data-i="6"] { animation-delay: 1.8s; }
+@keyframes gs-b1-used-to-d { 0%, 100% { fill: #37464f; } 15%, 55% { fill: #58cc02; } 70% { fill: #37464f; } }
+.gs-b1-used-to-rew { transform-origin: 326px 152px; animation: gs-b1-used-to-rew 6s linear infinite; }
+@keyframes gs-b1-used-to-rew { 0% { transform: rotate(0deg); } 100% { transform: rotate(-360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .gs-b1-used-to * { animation: none !important; }
+
+}
+
+/* gs-b1-future-continuous */
+.gs-b1-future-continuous { width: 100%; max-width: 360px; margin: 0 auto; }
+.gs-b1-future-continuous svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.gs-b1-future-continuous-train { animation: gs-b1-future-continuous-train 7s linear infinite; }
+@keyframes gs-b1-future-continuous-train { 0% { transform: translateX(0px); } 100% { transform: translateX(300px); } }
+@media (prefers-reduced-motion: reduce) {
+  .gs-b1-future-continuous * { animation: none !important; }
+
+}
+
+/* gs-b1-future-perfect */
+.gs-b1-future-perfect { width: 100%; max-width: 360px; margin: 0 auto; }
+.gs-b1-future-perfect svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.gs-b1-future-perfect-fill { transform-box: fill-box; transform-origin: 50% 100%; animation: gs-b1-future-perfect-fill 7s ease-in-out infinite; }
+@keyframes gs-b1-future-perfect-fill { 0% { transform: scaleY(0.05); } 55%, 88% { transform: scaleY(1); } 100% { transform: scaleY(0.05); } }
+.gs-b1-future-perfect-check { transform-box: fill-box; transform-origin: center; animation: gs-b1-future-perfect-check 7s ease-in-out infinite; }
+@keyframes gs-b1-future-perfect-check { 0%, 55% { transform: scale(0); } 65%, 88% { transform: scale(1); } 100% { transform: scale(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .gs-b1-future-perfect * { animation: none !important; }
+
+}
+
+/* gs-b1-second-conditional */
+.gs-b1-second-conditional { width: 100%; max-width: 360px; margin: 0 auto; }
+.gs-b1-second-conditional svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.gs-b1-second-conditional-bub { transform-box: fill-box; transform-origin: center; animation: gs-b1-second-conditional-bub 7s ease-in-out infinite; }
+@keyframes gs-b1-second-conditional-bub { 0%, 100% { transform: scale(0.97); } 50% { transform: scale(1.03); } }
+@media (prefers-reduced-motion: reduce) {
+  .gs-b1-second-conditional * { animation: none !important; }
+
+}
+
+/* gs-b1-third-conditional */
+.gs-b1-third-conditional { width: 100%; max-width: 360px; margin: 0 auto; }
+.gs-b1-third-conditional svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.gs-b1-third-conditional-crack { animation: gs-b1-third-conditional-crack 8s ease-in-out infinite; }
+@keyframes gs-b1-third-conditional-crack { 0%, 15% { stroke-dashoffset: 120; opacity: 0; } 25% { opacity: 1; stroke-dashoffset: 0; } 70% { opacity: 1; stroke-dashoffset: 0; } 85%, 100% { opacity: 0; stroke-dashoffset: 0; } }
+.gs-b1-third-conditional-lbl { animation: gs-b1-third-conditional-lbl 8s ease-in-out infinite; }
+@keyframes gs-b1-third-conditional-lbl { 0%, 25% { opacity: 0; } 35%, 70% { opacity: 1; } 80%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .gs-b1-third-conditional * { animation: none !important; }
+  .gs-b1-third-conditional-lbl { display: none; }
+}
+
+/* gs-b1-passive */
+.gs-b1-passive { width: 100%; max-width: 360px; margin: 0 auto; }
+.gs-b1-passive svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.gs-b1-passive-gear { transform-origin: 180px 88px; animation: gs-b1-passive-gear 4s linear infinite; }
+@keyframes gs-b1-passive-gear { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+.gs-b1-passive-obj { animation: gs-b1-passive-obj 9s ease-in-out infinite; }
+@keyframes gs-b1-passive-obj { 0% { transform: translateX(0px); } 35% { transform: translateX(110px); } 60% { transform: translateX(110px); } 100% { transform: translateX(0px); } }
+.gs-b1-passive-t1, .gs-b1-passive-t2, .gs-b1-passive-t3 { animation: gs-b1-passive-tense 9s linear infinite; }
+.gs-b1-passive-t2 { animation-delay: -3s; }
+.gs-b1-passive-t3 { animation-delay: -6s; }
+@keyframes gs-b1-passive-tense { 0% { opacity: 1; } 32% { opacity: 1; } 34% { opacity: 0; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .gs-b1-passive * { animation: none !important; }
+  .gs-b1-passive-t2, .gs-b1-passive-t3 { display: none; }
+}
+
+/* gs-b1-passive-modals */
+.gs-b1-passive-modals { width: 100%; max-width: 360px; margin: 0 auto; }
+.gs-b1-passive-modals svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.gs-b1-passive-modals-m1, .gs-b1-passive-modals-m2, .gs-b1-passive-modals-m3 { animation: gs-b1-passive-modals-show 9s linear infinite; }
+.gs-b1-passive-modals-m2 { animation-delay: -3s; }
+.gs-b1-passive-modals-m3 { animation-delay: -6s; }
+@keyframes gs-b1-passive-modals-show { 0% { opacity: 1; } 32% { opacity: 1; } 34% { opacity: 0; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .gs-b1-passive-modals * { animation: none !important; }
+  .gs-b1-passive-modals-m1, .gs-b1-passive-modals-m3 { display: none; }
+}
+
+/* gs-b1-reported-speech */
+.gs-b1-reported-speech { width: 100%; max-width: 360px; margin: 0 auto; }
+.gs-b1-reported-speech svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.gs-b1-reported-speech-dot { animation: gs-b1-reported-speech-dot 3s ease-in-out infinite; }
+@keyframes gs-b1-reported-speech-dot { 0% { transform: translateX(0px); opacity: 0; } 15% { opacity: 1; } 80% { transform: translateX(34px); opacity: 1; } 100% { transform: translateX(34px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .gs-b1-reported-speech * { animation: none !important; }
+
+}
+
+/* gs-b1-reported-questions */
+.gs-b1-reported-questions { width: 100%; max-width: 360px; margin: 0 auto; }
+.gs-b1-reported-questions svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.gs-b1-reported-questions-qa { transform-box: fill-box; transform-origin: center; animation: gs-b1-reported-questions-qa 8s ease-in-out infinite; }
+@keyframes gs-b1-reported-questions-qa { 0%, 40% { transform: scaleY(1); } 48%, 92% { transform: scaleY(0); } 100% { transform: scaleY(1); } }
+.gs-b1-reported-questions-qb { transform-box: fill-box; transform-origin: center; animation: gs-b1-reported-questions-qb 8s ease-in-out infinite; }
+@keyframes gs-b1-reported-questions-qb { 0%, 48% { transform: scaleY(0); } 56%, 92% { transform: scaleY(1); } 100% { transform: scaleY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .gs-b1-reported-questions * { animation: none !important; }
+  .gs-b1-reported-questions-qb { display: none; }
+}
+
+/* gs-b1-indefinite-pronouns */
+.gs-b1-indefinite-pronouns { width: 100%; max-width: 360px; margin: 0 auto; }
+.gs-b1-indefinite-pronouns svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.gs-b1-indefinite-pronouns-one { animation: gs-b1-indefinite-pronouns-one 9s linear infinite; }
+@keyframes gs-b1-indefinite-pronouns-one { 0% { opacity: 0; } 4% { opacity: 1; } 30% { opacity: 1; } 34% { opacity: 0; } 100% { opacity: 0; } }
+.gs-b1-indefinite-pronouns-all { animation: gs-b1-indefinite-pronouns-all 9s linear infinite; }
+@keyframes gs-b1-indefinite-pronouns-all { 0%, 34% { opacity: 0; } 38% { opacity: 0.35; } 62% { opacity: 0.35; } 66%, 100% { opacity: 0; } }
+.gs-b1-indefinite-pronouns-c1, .gs-b1-indefinite-pronouns-c2, .gs-b1-indefinite-pronouns-c3 { animation: gs-b1-indefinite-pronouns-show 9s linear infinite; }
+.gs-b1-indefinite-pronouns-c2 { animation-delay: -3s; }
+.gs-b1-indefinite-pronouns-c3 { animation-delay: -6s; }
+@keyframes gs-b1-indefinite-pronouns-show { 0% { opacity: 1; } 32% { opacity: 1; } 34% { opacity: 0; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .gs-b1-indefinite-pronouns * { animation: none !important; }
+  .gs-b1-indefinite-pronouns-c2, .gs-b1-indefinite-pronouns-c3, .gs-b1-indefinite-pronouns-all { display: none; }
+}
+
+/* gs-b1-relative-defining */
+.gs-b1-relative-defining { width: 100%; max-width: 360px; margin: 0 auto; }
+.gs-b1-relative-defining svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.gs-b1-relative-defining-m { transform-box: fill-box; transform-origin: center; animation: gs-b1-relative-defining-m 6s ease-in-out infinite; }
+.gs-b1-relative-defining-m:nth-of-type(n) { animation-delay: 0s; }
+@keyframes gs-b1-relative-defining-m { 0%, 100% { transform: scale(1); } 20% { transform: scale(1.18); } 40% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .gs-b1-relative-defining * { animation: none !important; }
+
+}
+
+/* gs-b1-relative-nondefining */
+.gs-b1-relative-nondefining { width: 100%; max-width: 360px; margin: 0 auto; }
+.gs-b1-relative-nondefining svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.gs-b1-relative-nondefining-info { animation: gs-b1-relative-nondefining-info 7s ease-in-out infinite; }
+@keyframes gs-b1-relative-nondefining-info { 0% { opacity: 0; transform: translateX(-24px); } 22% { opacity: 1; transform: translateX(0); } 75% { opacity: 1; transform: translateX(0); } 92%, 100% { opacity: 0; transform: translateX(-24px); } }
+@media (prefers-reduced-motion: reduce) {
+  .gs-b1-relative-nondefining * { animation: none !important; }
+
+}
+
+/* gs-b1-modal-deduction */
+.gs-b1-modal-deduction { width: 100%; max-width: 360px; margin: 0 auto; }
+.gs-b1-modal-deduction svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.gs-b1-modal-deduction-needle { transform-origin: 180px 140px; animation: gs-b1-modal-deduction-needle 9s ease-in-out infinite; }
+@keyframes gs-b1-modal-deduction-needle { 0%, 100% { transform: rotate(0deg); } 16%, 28% { transform: rotate(-68deg); } 50%, 60% { transform: rotate(0deg); } 80%, 92% { transform: rotate(68deg); } }
+.gs-b1-modal-deduction-c1, .gs-b1-modal-deduction-c2, .gs-b1-modal-deduction-c3 { animation: gs-b1-modal-deduction-show 9s linear infinite; }
+.gs-b1-modal-deduction-c2 { animation-delay: -3s; }
+.gs-b1-modal-deduction-c3 { animation-delay: -6s; }
+@keyframes gs-b1-modal-deduction-show { 0% { opacity: 1; } 32% { opacity: 1; } 34% { opacity: 0; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .gs-b1-modal-deduction * { animation: none !important; }
+  .gs-b1-modal-deduction-c1, .gs-b1-modal-deduction-c3 { display: none; }
+}
+
+/* gs-b1-indirect-questions */
+.gs-b1-indirect-questions { width: 100%; max-width: 360px; margin: 0 auto; }
+.gs-b1-indirect-questions svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.gs-b1-indirect-questions-is { animation: gs-b1-indirect-questions-is 8s ease-in-out infinite; }
+@keyframes gs-b1-indirect-questions-is { 0%, 22% { transform: translateX(-130px); } 50%, 80% { transform: translateX(0px); } 92%, 100% { transform: translateX(-130px); } }
+.gs-b1-indirect-questions-st { animation: gs-b1-indirect-questions-st 8s ease-in-out infinite; }
+@keyframes gs-b1-indirect-questions-st { 0%, 22% { transform: translateX(50px); } 50%, 80% { transform: translateX(0px); } 92%, 100% { transform: translateX(50px); } }
+@media (prefers-reduced-motion: reduce) {
+  .gs-b1-indirect-questions * { animation: none !important; }
+
+}
+
+/* gs-b1-question-tags */
+.gs-b1-question-tags { width: 100%; max-width: 360px; margin: 0 auto; }
+.gs-b1-question-tags svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.gs-b1-question-tags-g1 { animation: gs-b1-question-tags-g1 8s ease-in-out infinite; }
+@keyframes gs-b1-question-tags-g1 { 0%, 45% { opacity: 1; transform: translateY(0); } 50%, 90% { opacity: 0; transform: translateY(-10px); } 100% { opacity: 1; transform: translateY(0); } }
+.gs-b1-question-tags-g2 { animation: gs-b1-question-tags-g2 8s ease-in-out infinite; }
+@keyframes gs-b1-question-tags-g2 { 0%, 45% { opacity: 0; transform: translateY(10px); } 52%, 92% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) {
+  .gs-b1-question-tags * { animation: none !important; }
+  .gs-b1-question-tags-g2 { display: none; }
+}
+
+/* gs-b1-ed-ing-adjectives */
+.gs-b1-ed-ing-adjectives { width: 100%; max-width: 360px; margin: 0 auto; }
+.gs-b1-ed-ing-adjectives svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.gs-b1-ed-ing-adjectives-w1, .gs-b1-ed-ing-adjectives-w2, .gs-b1-ed-ing-adjectives-w3 { animation: gs-b1-ed-ing-adjectives-wave 2.4s ease-out infinite; }
+.gs-b1-ed-ing-adjectives-w2 { animation-delay: 0.5s; }
+.gs-b1-ed-ing-adjectives-w3 { animation-delay: 1s; }
+@keyframes gs-b1-ed-ing-adjectives-wave { 0% { opacity: 0; } 20% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .gs-b1-ed-ing-adjectives * { animation: none !important; }
+
+}
+
+/* gs-b1-verb-patterns */
+.gs-b1-verb-patterns { width: 100%; max-width: 360px; margin: 0 auto; }
+.gs-b1-verb-patterns svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.gs-b1-verb-patterns-c1 { animation: gs-b1-verb-patterns-c1 7s ease-in infinite; }
+@keyframes gs-b1-verb-patterns-c1 { 0% { transform: translate(0px, 0px); opacity: 0; } 8% { opacity: 1; } 40% { transform: translate(-6px, 56px); opacity: 1; } 62%, 80% { transform: translate(-92px, 110px); opacity: 1; } 90%, 100% { transform: translate(-92px, 110px); opacity: 0; } }
+.gs-b1-verb-patterns-c2 { animation: gs-b1-verb-patterns-c2 7s ease-in infinite 3.5s; }
+@keyframes gs-b1-verb-patterns-c2 { 0% { transform: translate(0px, 0px); opacity: 0; } 8% { opacity: 1; } 40% { transform: translate(6px, 56px); opacity: 1; } 62%, 80% { transform: translate(92px, 110px); opacity: 1; } 90%, 100% { transform: translate(92px, 110px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .gs-b1-verb-patterns * { animation: none !important; }
+  .gs-b1-verb-patterns-c1, .gs-b1-verb-patterns-c2 { display: none; }
+}
+
+/* gs-b1-phrasal-verbs */
+.gs-b1-phrasal-verbs { width: 100%; max-width: 360px; margin: 0 auto; }
+.gs-b1-phrasal-verbs svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.gs-b1-phrasal-verbs-up { animation: gs-b1-phrasal-verbs-up 7s ease-in-out infinite; }
+@keyframes gs-b1-phrasal-verbs-up { 0%, 10% { transform: translateX(120px); opacity: 0; } 30%, 85% { transform: translateX(0px); opacity: 1; } 100% { transform: translateX(120px); opacity: 0; } }
+.gs-b1-phrasal-verbs-off { animation: gs-b1-phrasal-verbs-off 7s ease-in-out infinite; }
+@keyframes gs-b1-phrasal-verbs-off { 0%, 20% { transform: translateX(-110px); } 40%, 75% { transform: translateX(0px); } 90%, 100% { transform: translateX(-110px); } }
+@media (prefers-reduced-motion: reduce) {
+  .gs-b1-phrasal-verbs * { animation: none !important; }
+
+}
+
+/* gs-b2-past-perfect-continuous */
+.gs-b2-past-perfect-continuous { width: 100%; max-width: 360px; margin: 0 auto; }
+.gs-b2-past-perfect-continuous svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.gs-b2-past-perfect-continuous-flow { animation: gs-b2-past-perfect-continuous-flow 1.2s linear infinite; }
+@keyframes gs-b2-past-perfect-continuous-flow { 0% { transform: translateX(0px); } 100% { transform: translateX(30px); } }
+@media (prefers-reduced-motion: reduce) {
+  .gs-b2-past-perfect-continuous * { animation: none !important; }
+
+}

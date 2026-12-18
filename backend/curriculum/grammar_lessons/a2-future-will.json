@@ -1,0 +1,299 @@
+{
+  "title": "Will / won’t: lahzalik qaror va bashorat",
+  "material": "Will kelajakda bo‘ladigan ishni, ko‘pincha gapirish paytida qilingan qarorni, va’da yoki umumiy taxminni bildiradi. Yasalishi: will + V1, barcha egalar bilan bir xil. Inkor shakli won’t (will not). O‘zbekcha kelasi zamon shakllariga to‘g‘ri keladi.",
+  "examples": [
+    "I’ll help you with your homework. — Uy vazifangizda yordam beraman.",
+    "She won’t be at work tomorrow. — U ertaga ishda bo‘lmaydi.",
+    "I think it will be cold tonight. — Menimcha, bugun kechasi sovuq bo‘ladi."
+  ],
+  "teaching": {
+    "objective_uz": "Gapirish paytida qilingan qaror, va’da yoki taxminni will va won’t bilan aytish.",
+    "formula": "Subject + will / won’t + V1",
+    "usage_uz": "Gapirish vaqtida qaror qilingan ish, va’da yoki umumiy kelajak haqidagi taxmin uchun ishlatiladi.",
+    "explanation_uz": "Will kelajak zamonning eng ko‘p ishlatiladigan shakllaridan biri. U ega bilan o‘zgarmaydi: I will, she will, they will. Qisqa shakllar: I’ll, she’ll, we’ll. Fe‘l o‘z shaklida qoladi: I will help, she will help.\n\nWill ni asosan uch holatda ishlatamiz: 1) gapirayotgan paytda qilingan qaror: ‘The phone is ringing. I’ll answer it.’ 2) va’da yoki taklif: ‘I’ll call you later.’ 3) umumiy taxmin: ‘I think it will be sunny tomorrow.’\n\nInkor shakli won’t (will not): She won’t be late. Savolda will gap boshiga chiqadi: Will you come with me? Will dan keyin to kelmaydi: ‘I will to go’ noto‘g‘ri.\n\nEslatma: oldindan rejalashtirilgan ish uchun odatda be going to ishlatiladi. Bu A2 darajasida will va going to farqini bilish uchun muhim.",
+    "forms": [
+      {
+        "label_uz": "Darak gap",
+        "pattern": "Subject + will + V1",
+        "example": "I will call you tonight."
+      },
+      {
+        "label_uz": "Inkor gap",
+        "pattern": "Subject + won’t + V1",
+        "example": "She won’t come tomorrow."
+      },
+      {
+        "label_uz": "So‘roq gap",
+        "pattern": "Will + subject + V1?",
+        "example": "Will you help me?"
+      }
+    ],
+    "usage_cases_uz": [
+      "Gapirish vaqtida qilingan qaror: “I’m thirsty. I’ll get some water.” gapida suv olish qarori shu lahzada qabul qilinadi.",
+      "Va’da yoki taklif: “I won’t tell anyone.” gapida hech kimga aytmaslik va’dasi berilmoqda.",
+      "Umumiy kelajak bashorati: “People will use more smart devices in the future.” gapida kelajakda odamlar ko‘proq aqlli qurilmalardan foydalanishi taxmin qilinadi."
+    ],
+    "signal_words": [
+      "tomorrow",
+      "in the future",
+      "I think",
+      "probably",
+      "later"
+    ],
+    "examples": [
+      {
+        "en": "I’ll help you with your homework.",
+        "uz": "Uy vazifangizda yordam beraman.",
+        "note_uz": "Lahzalik taklif: I’ll (will) + V1."
+      },
+      {
+        "en": "She won’t be at work tomorrow.",
+        "uz": "U ertaga ishda bo‘lmaydi.",
+        "note_uz": "Inkor: won’t be."
+      },
+      {
+        "en": "Will you come to the party on Friday?",
+        "uz": "Juma kuni ziyofatga kelasizmi?",
+        "note_uz": "So‘roq: will gap boshida."
+      },
+      {
+        "en": "I think it will be cold tonight.",
+        "uz": "Menimcha, bugun kechasi sovuq bo‘ladi.",
+        "note_uz": "I think bilan will: taxmin."
+      },
+      {
+        "en": "Don’t worry. We’ll find a solution.",
+        "uz": "Xavotir olmang. Biz yechim topamiz.",
+        "note_uz": "Ishonch va va’da; will + V1."
+      },
+      {
+        "en": "In the future, cars will drive themselves.",
+        "uz": "Kelajakda mashinalar o‘zi haydaydi.",
+        "note_uz": "Umumiy bashorat."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I will to go there.",
+        "right": "I will go there.",
+        "why_uz": "Will dan keyin to kerak emas."
+      },
+      {
+        "wrong": "She will goes tomorrow.",
+        "right": "She will go tomorrow.",
+        "why_uz": "Will dan keyin fe‘l V1 shaklida bo‘ladi."
+      },
+      {
+        "wrong": "He not will come.",
+        "right": "He won’t come.",
+        "why_uz": "Inkor shakli won’t, not will emas."
+      },
+      {
+        "wrong": "Will you to help me?",
+        "right": "Will you help me?",
+        "why_uz": "Will so‘rog‘ida to qo‘shilmaydi."
+      }
+    ],
+    "compare": {
+      "topic": "Be going to",
+      "explanation_uz": "Will gapirish paytidagi qaror yoki umumiy taxminga, be going to esa oldin o‘ylangan reja yoki hozirgi dalilga ishlatiladi. Gap kontekstini ko‘rib tanlang.",
+      "examples": [
+        {
+          "en": "Oh, the phone is ringing. I’ll get it.",
+          "uz": "Oh, telefon jiringlayapti. Men olaman."
+        },
+        {
+          "en": "I’m going to study law next year. I decided months ago.",
+          "uz": "Kelasi yili huquqshunoslikni o‘qimoqchiman. Oylar oldin qaror qilganman."
+        }
+      ]
+    },
+    "ielts_tip_uz": "IELTS Speaking Part 3 da kelajak haqidagi fikringizni ‘I think ... will ...’ bilan bildiring, masalan: ‘I think technology will change education a lot.’ Bu javobni ishonchli qiladi.",
+    "discovery": {
+      "context_uz": "Ikki do‘st bir-biriga yordam berish haqida gaplashyapti. Gaplarni o‘qing va qaror qachon qabul qilinganiga e’tibor bering.",
+      "examples": [
+        {
+          "en": "Oh, the printer is broken. I’ll call the technician.",
+          "uz": "Oh, printer buzilib qolibdi. Texnikka qo‘ng‘iroq qilaman."
+        },
+        {
+          "en": "We are going to repair the printer next Saturday.",
+          "uz": "Biz printerni kelgusi shanba kuni tuzatmoqchimiz."
+        }
+      ],
+      "question": {
+        "prompt": "Birinchi gapdagi qaror qachon qabul qilingan?",
+        "options": [
+          "Gapirish paytida, lahzada",
+          "Oldindan, bir hafta oldin",
+          "O‘tgan yili"
+        ],
+        "answer": "Gapirish paytida, lahzada",
+        "explanation_uz": "Printer buzilgan ekanini ko‘rib, shu zahoti qaror qilingan: will."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "I’m not sure about the time. I think the train ___ late.",
+        "options": [
+          "will be",
+          "is will be",
+          "will to be",
+          "be will"
+        ],
+        "answer": "will be",
+        "explanation_uz": "Taxmin uchun will + V1: will be.",
+        "hint_uz": "Gapda ‘I think’ bor, bu taxmin. Taxmin uchun qaysi shakl ishlatiladi?"
+      },
+      {
+        "prompt": "She ___ come to the party tonight. She has an exam tomorrow.",
+        "options": [
+          "not will",
+          "won’t",
+          "will to",
+          "is won’t"
+        ],
+        "answer": "won’t",
+        "explanation_uz": "Inkor: won’t (will not). ‘Not will’ noto‘g‘ri.",
+        "hint_uz": "Ega she. Inkor kelasi zamon uchun qisqa shakl qaysi?"
+      }
+    ],
+    "production": {
+      "prompt_uz": "Kelajakda bo‘lishi mumkin bo‘lgan bitta ishni will bilan yozing.",
+      "context_uz": "Siz do‘stingizga kelajak haqidagi fikringizni yozyapsiz.",
+      "starter": "I think I will"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "Don’t worry about the bags. I ___ them for you.",
+      "options": [
+        "will carry",
+        "am carry",
+        "carry will",
+        "will to carry"
+      ],
+      "answer": "will carry",
+      "level": "A2",
+      "explanation_uz": "Lahzada qilingan taklif: will + V1."
+    },
+    {
+      "prompt": "Oh no, I forgot my keys. I ___ back home to get them.",
+      "options": [
+        "will go",
+        "go will",
+        "will to go",
+        "am go"
+      ],
+      "answer": "will go",
+      "level": "A2",
+      "explanation_uz": "Lahzalik qaror: will go."
+    },
+    {
+      "prompt": "___ you ___ me with the dishes after dinner?",
+      "options": [
+        "Will / help",
+        "Will / helping",
+        "Do / helps",
+        "Will / to help"
+      ],
+      "answer": "Will / help",
+      "level": "A2",
+      "explanation_uz": "So‘roq: will + you + help (V1)."
+    },
+    {
+      "prompt": "The meeting is at 10. I ___ be late this time.",
+      "options": [
+        "won’t",
+        "not will",
+        "will to",
+        "isn’t"
+      ],
+      "answer": "won’t",
+      "level": "A2",
+      "explanation_uz": "Kelasi zamon inkor: won’t be late."
+    },
+    {
+      "prompt": "I think people ___ more online classes in the future.",
+      "options": [
+        "will take",
+        "takes will",
+        "will to take",
+        "are will take"
+      ],
+      "answer": "will take",
+      "level": "A2",
+      "explanation_uz": "Umumiy taxmin: will + V1 (take)."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap lahzalik qarorni to‘g‘ri ifodalaydi?",
+      "options": [
+        "I’ll answer the phone.",
+        "I will to answer the phone."
+      ],
+      "answer": "I’ll answer the phone.",
+      "explanation_uz": "Will + V1, to yo‘q."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi inkor gap to‘g‘ri?",
+      "options": [
+        "He won’t be home at six.",
+        "He won’t home at six."
+      ],
+      "answer": "He won’t be home at six.",
+      "explanation_uz": "Won’t be: be fe‘li bilan."
+    },
+    {
+      "kind": "gap",
+      "sentence": "I think it ___ sunny tomorrow.",
+      "answer": "will be",
+      "hint": "Taxmin: I think bilan.",
+      "explanation_uz": "Taxmin uchun will be."
+    },
+    {
+      "kind": "gap",
+      "sentence": "Oh, the phone is ringing. I ___ it.",
+      "answer": "will answer",
+      "hint": "Gapirish paytidagi qaror.",
+      "explanation_uz": "Lahzalik qaror: will answer."
+    },
+    {
+      "kind": "order",
+      "answer": "She will call you later.",
+      "distractors": [
+        "to"
+      ],
+      "explanation_uz": "Will + call (V1).",
+      "translation_uz": "U sizga keyinroq qo‘ng‘iroq qiladi."
+    },
+    {
+      "kind": "order",
+      "answer": "We won’t forget your birthday.",
+      "distractors": [
+        "will"
+      ],
+      "explanation_uz": "Inkor: won’t + forget.",
+      "translation_uz": "Biz tug‘ilgan kuningizni unutmaymiz."
+    },
+    {
+      "kind": "spot",
+      "sentence": "He will goes to the store tomorrow.",
+      "wrong": "goes",
+      "correction": "go",
+      "explanation_uz": "Will dan keyin V1: go."
+    },
+    {
+      "kind": "translate",
+      "source_uz": "Men sizga ertaga qo‘ng‘iroq qilaman.",
+      "answer": "I will call you tomorrow.",
+      "alternatives": [
+        "I’ll call you tomorrow."
+      ],
+      "explanation_uz": "Va’da yoki reja emas, gapirish paytidagi qaror: will."
+    }
+  ]
+}

@@ -1,0 +1,288 @@
+{
+  "title": "Subjunctive and unreal past",
+  "material": "Haqiqatga zid ma’nolar: I wish / If only + o‘tmish shakl (hozirgi afsus) yoki past perfect (o‘tmish afsus); it’s time, would rather + o‘tmish shakl; as if + were; rasmiy talabda suggest/demand that + S + V1 (subjunktiv).",
+  "examples": [
+    "I wish I had more free time. — Ko‘proq bo‘sh vaqtim bo‘lsa edi.",
+    "It's time we left for the airport. — Aeroportga jo‘nash vaqti keldi.",
+    "The judge demanded that he appear in court on Monday. — Sudya uni dushanba kuni sudda hozir bo‘lishni talab qildi."
+  ],
+  "teaching": {
+    "objective_uz": "Haqiqatga zid va rasmiy talab yoki fikrni to‘g‘ri zamon bilan ifodalash",
+    "formula": "I wish + S + V2 (were / had)  |  If only + S + had + V3  |  It's time + S + V2  |  demand that + S + V1",
+    "usage_uz": "Afsus, orzu yoki haqiqatdan farqli vaziyatni ko‘rsatish uchun ‘wish’ va ‘if only’ ishlatiladi. Rasmiy talab yoki tavsiya uchun that-gapda asosiy shakl (V1) ishlatiladi.",
+    "explanation_uz": "Haqiqatga zid (unreal) ma’nolarda fe’l shakli haqiqiy zamondan bir qadam orqaga suriladi: hozirgi ma’no uchun o‘tmish zamon (past simple), o‘tmish ma’no uchun past perfect. Bu ‘I wish’, ‘If only’, ‘as if’ va ‘It’s time’ tuzilmalarida ishlaydi.\n\n‘I wish I had more time’ – hozir vaqt yo‘q, lekin ‘had’ o‘tmish shakl. ‘I wish I had studied’ – o‘tmishda o‘qimagan, ‘had studied’ past perfect. O‘zbek tilida bunday ma’no ‘-sa edi’ bilan ifodalanadi.\n\nIngliz tilida ‘were’ ni barcha shaxslar uchun ishlatish mumkin: ‘I wish I were taller’ (rasmiy). ‘As if’ dan keyin ham were keladi: ‘He talks as if he were the boss’. Ko‘p o‘quvchilar ‘was’ deydi, lekin rasmiy uslubda ‘were’ talab qilinadi.\n\nRasmiy subjunktiv: suggest, recommend, demand, insist va ‘it is essential that’ dan keyingi that-gapda fe’l asosiy shaklda (V1) bo‘ladi va shaxsga qarab o‘zgarmaydi: ‘The doctor insisted that he take a rest’.",
+    "forms": [
+      {
+        "label_uz": "Hozirgi noreal — wish / if only + past simple",
+        "pattern": "I wish + S + V2 / were",
+        "example": "I wish I lived closer to my office."
+      },
+      {
+        "label_uz": "O‘tmish noreal — wish / if only + past perfect",
+        "pattern": "If only + S + had + V3",
+        "example": "If only I had listened to you."
+      },
+      {
+        "label_uz": "Vaqt yoki afzallik — it's time / would rather",
+        "pattern": "It's time + S + V2  |  S + would rather + S + V2",
+        "example": "I'd rather you didn't tell anyone."
+      },
+      {
+        "label_uz": "Rasmiy subjunktiv — demand / insist that",
+        "pattern": "Verb + that + S + V1 (shaxsga qarab o‘zgarmaydi)",
+        "example": "The committee insisted that the report be revised."
+      }
+    ],
+    "usage_cases_uz": [
+      "Afsus bildirganda wish dan keyin o‘tmish shakl keladi: “I wish I had taken the job.”",
+      "Rasmiy talab va hujjatlarda that-gapda V1 shakli ishlatiladi: “It is essential that every applicant submit a certificate.”",
+      "Taxmin yoki o‘xshatishda as if bilan gap tuziladi: “He talks as if he knew everything.”"
+    ],
+    "signal_words": [
+      "wish",
+      "if only",
+      "as if",
+      "as though",
+      "would rather",
+      "it's time"
+    ],
+    "examples": [
+      {
+        "en": "I wish I knew the answer to this question.",
+        "uz": "Bu savolning javobini bilganimda edi.",
+        "note_uz": "Wish + past simple: hozirgi haqiqatga zid."
+      },
+      {
+        "en": "If only she had called me yesterday.",
+        "uz": "Kecha menga qo‘ng‘iroq qilganida edi.",
+        "note_uz": "If only + past perfect: o‘tmish afsus."
+      },
+      {
+        "en": "It's time you started looking for a new job.",
+        "uz": "Yangi ish qidira boshlaydigan vaqt keldi.",
+        "note_uz": "It's time + past simple."
+      },
+      {
+        "en": "He talks as if he were the owner of the company.",
+        "uz": "U kompaniya egasidek gapiradi.",
+        "note_uz": "As if + were (noreal), rasmiy uslub."
+      },
+      {
+        "en": "I'd rather you didn't tell her about it.",
+        "uz": "Unga bu haqda aytmasangiz yaxshi bo‘lardi.",
+        "note_uz": "Would rather + you + past simple (inkor didn’t)."
+      },
+      {
+        "en": "Do you wish you had studied medicine?",
+        "uz": "Tibbiyotni o‘qiganingizda edi, deb afsuslanasizmi?",
+        "note_uz": "So‘roq; wish + past perfect."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I wish I have more money now.",
+        "right": "I wish I had more money now.",
+        "why_uz": "Hozirgi haqiqatga zid bo‘lsa, wish dan keyin o‘tmish shakl (had) keladi."
+      },
+      {
+        "wrong": "If only I studied harder last year.",
+        "right": "If only I had studied harder last year.",
+        "why_uz": "O‘tmishga oid afsus uchun past perfect (had studied) kerak."
+      },
+      {
+        "wrong": "The doctor insisted that he takes a rest.",
+        "right": "The doctor insisted that he take a rest.",
+        "why_uz": "Insist / demand / suggest that dan keyin fe’l asosiy shaklda (V1) bo‘ladi: ‘takes’ emas."
+      }
+    ],
+    "compare": {
+      "topic": "Wish / hope (orzu va umid)",
+      "explanation_uz": "‘Wish’ haqiqatga zid yoki afsus uchun ishlatiladi (‘I wish it were true’). ‘Hope’ esa real kelajakdagi umid uchun: ‘I hope it will be sunny tomorrow’.",
+      "examples": [
+        {
+          "en": "I wish it would stop raining.",
+          "uz": "Yomg‘ir to‘xtasa edi (shikoyat)."
+        },
+        {
+          "en": "I hope it will stop raining soon.",
+          "uz": "Umid qilamanki, yomg‘ir tez orada to‘xtaydi."
+        }
+      ]
+    },
+    "ielts_tip_uz": "IELTS Speaking Part 2 da ‘I wish I had…’ bilan o‘tmish afsusni tabiiy aytish mumkin. Writing Task 2 da ‘It is essential that governments invest…’ kabi rasmiy subjunktiv gap argumentga kuchli ohang beradi.",
+    "discovery": {
+      "context_uz": "Siz do‘stingizga kasbingiz haqida yozyapsiz va yangi imkoniyat haqida orzu yoki afsus bildirmoqchisiz.",
+      "examples": [
+        {
+          "en": "I wish I worked in a bigger company.",
+          "uz": "Kattaroq kompaniyada ishlasam edi (hozirgi orzu)."
+        },
+        {
+          "en": "I wish I had worked in a bigger company when I was young.",
+          "uz": "Yoshligimda kattaroq kompaniyada ishlaganimda edi (o‘tmish afsus)."
+        }
+      ],
+      "question": {
+        "prompt": "Ikkinchi gapda ‘had worked’ nima uchun ishlatilgan?",
+        "options": [
+          "O‘tmishda sodir bo‘lmagan voqea uchun afsus",
+          "Hozirgi vaqtdagi oddiy odat uchun",
+          "Kelajakdagi rejani aytish uchun"
+        ],
+        "answer": "O‘tmishda sodir bo‘lmagan voqea uchun afsus",
+        "explanation_uz": "‘Had worked’ o‘tmishda sodir bo‘lmagan ish haqida afsus bildiradi; birinchi gapda ‘worked’ hozirgi orzu."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "I wish I ___ a little more time to finish this.",
+        "options": [
+          "had",
+          "have",
+          "will have",
+          "having"
+        ],
+        "answer": "had",
+        "explanation_uz": "Hozirgi noreal: wish + o‘tmish shakl (had).",
+        "hint_uz": "Vaqt yetishmayapti – bu hozirgi holat. Qaysi shakl hozirgi noreal uchun?"
+      },
+      {
+        "prompt": "If only she ___ her passport at home, she wouldn't be stuck now.",
+        "options": [
+          "had not left",
+          "did not leave",
+          "does not leave",
+          "is not leaving"
+        ],
+        "answer": "had not left",
+        "explanation_uz": "O‘tmish afsus: if only + past perfect (had not left).",
+        "hint_uz": "Passport o‘tmishda uyda qoldi. Afsus o‘tmishga oid bo‘lsa, qaysi zamon?"
+      }
+    ],
+    "production": {
+      "prompt_uz": "wish yoki if only bilan afsus gapi, va that + V1 bilan bitta rasmiy talab gapi yozing.",
+      "context_uz": "Siz ish yoki o‘qishda biror narsani qilmaganingizdan afsuslanasiz va jamoaga talab qo‘ymoqchisiz.",
+      "starter": "I wish I"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "I wish I ___ the chance to travel abroad when I was younger.",
+      "options": [
+        "had taken",
+        "took",
+        "have taken",
+        "would take"
+      ],
+      "answer": "had taken",
+      "level": "C1",
+      "explanation_uz": "O‘tmishdagi afsus: wish + past perfect."
+    },
+    {
+      "prompt": "It's high time the government ___ serious measures against pollution.",
+      "options": [
+        "took",
+        "takes",
+        "will take",
+        "to take"
+      ],
+      "answer": "took",
+      "level": "C1",
+      "explanation_uz": "It’s high time + o‘tmish shakl (took)."
+    },
+    {
+      "prompt": "The committee insisted that every member ___ the rules before voting.",
+      "options": [
+        "review",
+        "reviews",
+        "reviewed",
+        "reviewing"
+      ],
+      "answer": "review",
+      "level": "C1",
+      "explanation_uz": "Insist that + S + V1 (rasmiy subjunktiv)."
+    },
+    {
+      "prompt": "Would you rather we ___ the meeting until next week?",
+      "options": [
+        "postponed",
+        "postpone",
+        "will postpone",
+        "postponing"
+      ],
+      "answer": "postponed",
+      "level": "C1",
+      "explanation_uz": "Would rather we + o‘tmish shakl (postponed)."
+    },
+    {
+      "prompt": "If only the printer ___ working before the deadline, we could have finished on time.",
+      "options": [
+        "had been",
+        "was",
+        "were",
+        "had"
+      ],
+      "answer": "had been",
+      "level": "C1",
+      "explanation_uz": "O‘tmish noreal: if only + past perfect (had been)."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap hozirgi haqiqatga zid?",
+      "options": [
+        "I wish I had a car right now.",
+        "I wish I have a car right now."
+      ],
+      "answer": "I wish I had a car right now.",
+      "explanation_uz": "Hozirgi haqiqatga zid: wish + o‘tmish shakl (had)."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap rasmiy talabni to‘g‘ri ifodalaydi?",
+      "options": [
+        "It is important that she submit the form today.",
+        "It is important that she submits the form today."
+      ],
+      "answer": "It is important that she submit the form today.",
+      "explanation_uz": "Rasmiy subjunktiv: that-gapda fe’l asosiy shaklda (V1)."
+    },
+    {
+      "kind": "gap",
+      "sentence": "If only I ___ my friend's advice last year.",
+      "answer": "had followed",
+      "alternatives": [],
+      "hint": "(o‘tmish afsus)",
+      "explanation_uz": "O‘tmish afsus: had + V3."
+    },
+    {
+      "kind": "gap",
+      "sentence": "It's time we ___ home, it's getting late.",
+      "answer": "went",
+      "alternatives": [],
+      "hint": "(go)",
+      "explanation_uz": "It's time + o‘tmish shakl: went."
+    },
+    {
+      "kind": "order",
+      "answer": "I'd rather you didn't mention this at the meeting.",
+      "distractors": [
+        "wish",
+        "would"
+      ],
+      "translation_uz": "Bu haqda yig‘ilishda gapirmasangiz yaxshi bo‘lardi.",
+      "explanation_uz": "Would rather + you + past simple: afzallik."
+    },
+    {
+      "kind": "order",
+      "answer": "He behaves as if he were the boss of the team.",
+      "distractors": [
+        "has",
+        "been"
+      ],
+      "translation_uz": "U jamoaning boshlig‘idek o‘zini tutadi.",
+      "explanation_uz": "As if + were: haqiqatga zid o‘xshatish."
+    }
+  ]
+}

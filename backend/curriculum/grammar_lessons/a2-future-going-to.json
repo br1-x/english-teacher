@@ -1,0 +1,299 @@
+{
+  "title": "Be going to: reja va bashorat",
+  "material": "Be going to kelajakda oldindan rejalashtirilgan ish yoki hozirgi dalillarga asoslangan bashoratni bildiradi. Yasalishi: am, is yoki are + going to + V1. O‘zbekcha ‘-moqchiman’ va dalilga asoslangan kelajak ma’nosiga to‘g‘ri keladi. Lahzalik qaror uchun odatda will ishlatiladi.",
+  "examples": [
+    "I’m going to visit my cousin next month. — Kelasi oy amakivachchamnikiga bormoqchiman.",
+    "Look at the sky! It’s going to snow. — Osmonga qarang! Qor yog‘moqchi.",
+    "Are you going to take the bus tomorrow? — Ertaga avtobusda borasizmi?"
+  ],
+  "teaching": {
+    "objective_uz": "Oldindan rejalashtirgan ishni yoki dalilga asoslangan bashoratni be going to bilan aytish.",
+    "formula": "Subject + am / is / are + going to + V1",
+    "usage_uz": "Oldindan qaror qilingan niyat yoki hozirgi belgiga qarab kelajakda bo‘ladigan voqeani aytish uchun ishlatiladi.",
+    "explanation_uz": "Be going to kelajakdagi rejalar va niyatlarni bildiradi: I’m going to visit my grandmother next week. Bu yerda ish oldindan o‘ylangan va qaror qilingan. Yasalishi: am, is yoki are + going to + fe‘lning oddiy shakli (V1).\n\nIkkinchi ishlatilishi: hozirgi dalil asosida bashorat. Osmon qora bulutga to‘la bo‘lsa: It’s going to rain. Bu yerda biz hozir ko‘rgan belgiga qarab xulosa chiqaramiz.\n\nAm, is, are ega bilan moslashadi: I am going, he is going, they are going. Inkorda not qo‘shiladi: We aren’t going to buy a car. Savolda be fe‘li boshga chiqadi: Are you going to stay at home?\n\nEslatma: going to dan keyin fe‘l har doim oddiy shaklda bo‘ladi. Gapda to bilan birga keladi, shuning uchun ‘going to goes’ yoki ‘going go’ noto‘g‘ri.",
+    "forms": [
+      {
+        "label_uz": "Darak gap",
+        "pattern": "Subject + am / is / are + going to + V1",
+        "example": "She is going to study medicine."
+      },
+      {
+        "label_uz": "Inkor gap",
+        "pattern": "Subject + am / is / are + not + going to + V1",
+        "example": "We aren’t going to move."
+      },
+      {
+        "label_uz": "So‘roq gap",
+        "pattern": "Am / Is / Are + subject + going to + V1?",
+        "example": "Are you going to call him?"
+      }
+    ],
+    "usage_cases_uz": [
+      "Oldindan rejalashtirilgan ish: “I’m going to start a new course in May.” gapida mayda yangi kursni boshlash niyati oldindan qaror qilingan.",
+      "Hozirgi belgiga asoslangan bashorat: “Look at those clouds. It’s going to rain.” gapida bulutlarga qarab yomg‘ir yog‘ishi taxmin qilinadi.",
+      "Qilish niyati: “We’re going to paint the kitchen this weekend.” gapida bu dam olish kunlari oshxonani bo‘yash niyati ifodalangan."
+    ],
+    "signal_words": [
+      "next week",
+      "tomorrow",
+      "this weekend",
+      "soon",
+      "tonight"
+    ],
+    "examples": [
+      {
+        "en": "I’m going to visit my cousin next month.",
+        "uz": "Kelasi oy amakivachchamnikiga bormoqchiman.",
+        "note_uz": "Am + going to: oldindan reja."
+      },
+      {
+        "en": "She isn’t going to come to the party.",
+        "uz": "U ziyofatga kelmoqchi emas.",
+        "note_uz": "Inkor: isn’t going to."
+      },
+      {
+        "en": "Are you going to take the bus tomorrow?",
+        "uz": "Ertaga avtobusda borasizmi?",
+        "note_uz": "So‘roq: are + you + going to."
+      },
+      {
+        "en": "Look at the sky! It’s going to snow.",
+        "uz": "Osmonga qarang! Qor yog‘moqchi.",
+        "note_uz": "Hozirgi belgiga asoslangan bashorat."
+      },
+      {
+        "en": "They’re going to open a new café downtown.",
+        "uz": "Ular shahar markazida yangi kafe ochmoqchi.",
+        "note_uz": "Oldindan qilingan reja."
+      },
+      {
+        "en": "We aren’t going to be late for the train.",
+        "uz": "Biz poyezdga kechikmaymiz.",
+        "note_uz": "Inkor: aren’t going to be; be dan keyin ham V1 shakli."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I going to visit my aunt.",
+        "right": "I am going to visit my aunt.",
+        "why_uz": "Going to dan oldin am, is yoki are kerak."
+      },
+      {
+        "wrong": "She is going to goes to school.",
+        "right": "She is going to go to school.",
+        "why_uz": "Going to dan keyin fe‘l oddiy shaklda bo‘ladi."
+      },
+      {
+        "wrong": "They not going to come.",
+        "right": "They aren’t going to come.",
+        "why_uz": "Inkor be fe‘lidan keyin not bilan keladi."
+      },
+      {
+        "wrong": "Is it going rain?",
+        "right": "Is it going to rain?",
+        "why_uz": "Going to tarkibida to bo‘lishi shart."
+      }
+    ],
+    "compare": {
+      "topic": "Will",
+      "explanation_uz": "Be going to oldin o‘ylangan reja yoki hozirgi dalilga, will esa gapirish paytidagi qaror yoki umumiy taxminga ishlatiladi. Gap kontekstiga qarab tanlanadi.",
+      "examples": [
+        {
+          "en": "I’m going to study law next year. (I decided months ago.)",
+          "uz": "Kelasi yili huquqshunoslikni o‘qimoqchiman. (Oylar oldin qaror qilganman.)"
+        },
+        {
+          "en": "Oh, the phone is ringing. I’ll get it.",
+          "uz": "Oh, telefon jiringlayapti. Men olaman."
+        }
+      ]
+    },
+    "ielts_tip_uz": "IELTS Speaking Part 3 da kelajakdagi rejalar yoki sabablar haqida gapirganda ‘I’m going to...’ tabiiy javob bo‘ladi, masalan: ‘I’m going to study abroad because...’",
+    "discovery": {
+      "context_uz": "Ikki do‘st kelgusi hafta haqida gaplashyapti. Quyidagi gaplarni o‘qing va ular o‘rtasidagi farqni toping.",
+      "examples": [
+        {
+          "en": "I’m going to join a gym next month.",
+          "uz": "Kelasi oy zalga yozilmoqchiman."
+        },
+        {
+          "en": "Oh, I forgot my bag. I’ll go back and get it.",
+          "uz": "Oh, sumkamni unutibman. Orqaga qaytib olib kelaman."
+        }
+      ],
+      "question": {
+        "prompt": "Birinchi gapdagi ‘going to’ qanday rejani bildiradi?",
+        "options": [
+          "Oldindan o‘ylangan reja",
+          "Lahzada tug‘ilgan qaror",
+          "O‘tmishdagi odat"
+        ],
+        "answer": "Oldindan o‘ylangan reja",
+        "explanation_uz": "‘Next month’ bilan birga going to oldin rejalashtirilgan ishni bildiradi."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "Look at those dark clouds. It ___ rain soon.",
+        "options": [
+          "is going to",
+          "goes to",
+          "is go to",
+          "going to"
+        ],
+        "answer": "is going to",
+        "explanation_uz": "Qora bulutlar hozirgi dalil: It is going to rain.",
+        "hint_uz": "Gapda hozirgi dalil bor. Be fe‘li va going to ning to‘g‘ri tartibi qanday?"
+      },
+      {
+        "prompt": "We ___ our grandparents this Sunday.",
+        "options": [
+          "are going visit",
+          "are going to visit",
+          "going to visit",
+          "will to visit"
+        ],
+        "answer": "are going to visit",
+        "explanation_uz": "Going to dan keyin fe‘l oddiy shaklda: are going to visit. ‘Are going visit’ tarkibida to yo‘q.",
+        "hint_uz": "Oldindan reja. Going dan keyin to va fe‘lning qaysi shakli kerak?"
+      }
+    ],
+    "production": {
+      "prompt_uz": "Kelgusi hafta uchun bitta rejangizni be going to bilan yozing.",
+      "context_uz": "Siz do‘stingizga kelgusi hafta nima qilmoqchi ekanligingizni aytyapsiz.",
+      "starter": "Next week, I am going to"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "My sister ___ a new job in April.",
+      "options": [
+        "is going to start",
+        "starts to",
+        "going to starts",
+        "will to start"
+      ],
+      "answer": "is going to start",
+      "level": "A2",
+      "explanation_uz": "Oldindan reja: is going to + V1 (start)."
+    },
+    {
+      "prompt": "Be careful! That glass ___ fall.",
+      "options": [
+        "is going to",
+        "goes to",
+        "going to is",
+        "is go to"
+      ],
+      "answer": "is going to",
+      "level": "A2",
+      "explanation_uz": "Hozirgi belgi asosidagi bashorat: is going to fall."
+    },
+    {
+      "prompt": "___ you ___ to buy a new phone this year?",
+      "options": [
+        "Are / going",
+        "Do / going",
+        "Are / go",
+        "Is / going"
+      ],
+      "answer": "Are / going",
+      "level": "A2",
+      "explanation_uz": "So‘roq: are + you + going to + buy."
+    },
+    {
+      "prompt": "We ___ to the cinema tonight because we have too much homework.",
+      "options": [
+        "aren’t going",
+        "don’t go",
+        "isn’t going",
+        "not going"
+      ],
+      "answer": "aren’t going",
+      "level": "A2",
+      "explanation_uz": "We bilan aren’t going to (inkor reja)."
+    },
+    {
+      "prompt": "I ___ my grandmother on her birthday next week.",
+      "options": [
+        "am going to visit",
+        "visit to",
+        "am visit",
+        "going to visit"
+      ],
+      "answer": "am going to visit",
+      "level": "A2",
+      "explanation_uz": "I bilan am going to visit; kelgusi hafta reja."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap kelajakdagi reja haqida to‘g‘ri yozilgan?",
+      "options": [
+        "We’re going to travel to Samarkand next summer.",
+        "We’re going travel to Samarkand next summer."
+      ],
+      "answer": "We’re going to travel to Samarkand next summer.",
+      "explanation_uz": "Going to dan keyin to va fe‘lning oddiy shakli."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap inkor shaklda to‘g‘ri?",
+      "options": [
+        "He isn’t going to call you.",
+        "He not going to call you."
+      ],
+      "answer": "He isn’t going to call you.",
+      "explanation_uz": "Inkor: isn’t going to."
+    },
+    {
+      "kind": "gap",
+      "sentence": "Look! The baby ___ cry.",
+      "answer": "is going to",
+      "hint": "Ko‘rinib turgan belgi, bashorat.",
+      "explanation_uz": "Hozirgi belgiga asoslangan bashorat: is going to."
+    },
+    {
+      "kind": "gap",
+      "sentence": "They ___ to the new park on Sunday.",
+      "answer": "are going to go",
+      "hint": "Yakshanba kuni oldindan reja.",
+      "explanation_uz": "They bilan are going to go."
+    },
+    {
+      "kind": "order",
+      "answer": "I’m going to buy a new laptop.",
+      "distractors": [
+        "will"
+      ],
+      "explanation_uz": "Am going to + buy.",
+      "translation_uz": "Men yangi noutbuk sotib olmoqchiman."
+    },
+    {
+      "kind": "order",
+      "answer": "Are you going to call the doctor?",
+      "distractors": [
+        "do"
+      ],
+      "explanation_uz": "So‘roq: are + you + going to + call.",
+      "translation_uz": "Shifokorga qo‘ng‘iroq qilmoqchimisiz?"
+    },
+    {
+      "kind": "spot",
+      "sentence": "She is going to meets her friend tomorrow.",
+      "wrong": "meets",
+      "correction": "meet",
+      "explanation_uz": "Going to dan keyin fe‘l oddiy shaklda: meet."
+    },
+    {
+      "kind": "translate",
+      "source_uz": "Ertaga yomg‘ir yog‘moqchi.",
+      "answer": "It’s going to rain tomorrow.",
+      "alternatives": [
+        "It is going to rain tomorrow."
+      ],
+      "explanation_uz": "Dalilga asoslangan bashorat: it is going to rain."
+    }
+  ]
+}

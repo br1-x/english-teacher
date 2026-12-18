@@ -1,0 +1,299 @@
+{
+  "title": "Present Continuous: kelajakdagi rejalar",
+  "material": "Present Continuous kelajakda aniq vaqtga belgilangan, boshqalar bilan kelishilgan yoki bron qilingan rejalarni bildiradi. Gapda vaqt so‘zi (tomorrow, at 6, next Friday) bo‘lishi kerak. Yasalishi hozirgi davom etayotgan zamon bilan bir xil: am, is, are + V-ing.",
+  "examples": [
+    "We’re meeting the teacher at 3 o’clock tomorrow. — Ertaga soat 3 da o‘qituvchi bilan uchrashamiz.",
+    "I’m flying to Tashkent on Friday. — Men juma kuni Toshkentga uchaman.",
+    "Are you coming to the party on Saturday? — Shanba kuni ziyofatga kelasizmi?"
+  ],
+  "teaching": {
+    "objective_uz": "Kelajakda aniq vaqtda bo‘ladigan kelishilgan reja haqida gapirish.",
+    "formula": "Subject + am / is / are + V-ing + time expression",
+    "usage_uz": "Aniq vaqti va joyi belgilangan, bron qilingan yoki boshqalar bilan kelishilgan rejalar uchun ishlatiladi.",
+    "explanation_uz": "Ingliz tilida kelajakdagi reja uchun hozirgi zamon shakllaridan ham foydalaniladi. Present Continuous bu holda kelajakdagi aniq rejani bildiradi: We are meeting our teacher at 3 o’clock tomorrow. Gapda albatta vaqt so‘zi bo‘ladi.\n\nBu zamon odatda reja aniq belgilangan, bron qilingan yoki boshqalar bilan kelishilgan ishlar uchun qo‘llaniladi: uchrashuv, dars, restoranga bron. Masalan, chipta olingan bo‘lsa, ‘I’m flying to Istanbul on Monday’ deyiladi.\n\nBe going to ham reja uchun ishlatiladi, lekin Present Continuous ko‘proq aniq vaqtli va kelishilgan ishlar uchun. Ikkisi ko‘pincha almashinadi, lekin ‘I’m meeting’ ish allaqachon belgilanganini bildiradi.\n\nYasalishi va inkor: am, is, are + V-ing; inkorda not qo‘shiladi: We aren’t playing tomorrow. So‘roqda be fe‘li boshga chiqadi: Are you coming to the party on Friday? Holat fe‘llari (know, like) bu ishlatilmaydi.",
+    "forms": [
+      {
+        "label_uz": "Darak gap",
+        "pattern": "Subject + am / is / are + V-ing + time",
+        "example": "I’m meeting Ali at noon."
+      },
+      {
+        "label_uz": "Inkor gap",
+        "pattern": "Subject + am / is / are + not + V-ing + time",
+        "example": "They aren’t working on Sunday."
+      },
+      {
+        "label_uz": "So‘roq gap",
+        "pattern": "Am / Is / Are + subject + V-ing + time?",
+        "example": "Are you taking the bus tomorrow?"
+      }
+    ],
+    "usage_cases_uz": [
+      "Aniq vaqtli uchrashuv yoki dars: “We’re having a meeting at 10.” gapida vaqti belgilangan reja, ya’ni soat 10 da uchrashuv borligi aytiladi.",
+      "Bron qilingan sayohat yoki chipta: “I’m flying to Tashkent on Friday.” gapida jumada kuni uchish oldindan bron qilingan ekanligi bildiriladi.",
+      "Boshqalar bilan kelishilgan tadbir: “Are you coming to my party on Saturday?” gapida shanba kuni kelish haqida kelishuv so‘ralmoqda."
+    ],
+    "signal_words": [
+      "tomorrow",
+      "on Monday",
+      "next week",
+      "at 6 o’clock",
+      "this evening"
+    ],
+    "examples": [
+      {
+        "en": "We’re meeting the teacher at 3 o’clock tomorrow.",
+        "uz": "Ertaga soat 3 da o‘qituvchi bilan uchrashamiz.",
+        "note_uz": "Aniq vaqt, kelishilgan uchrashuv."
+      },
+      {
+        "en": "I’m not working this weekend.",
+        "uz": "Bu hafta oxirida ishlamayman.",
+        "note_uz": "Inkor: am not + V-ing."
+      },
+      {
+        "en": "Are you coming to the wedding next Saturday?",
+        "uz": "Kelasi shanba kuni to‘yga kelasizmi?",
+        "note_uz": "So‘roq: are + you + V-ing."
+      },
+      {
+        "en": "She’s flying to Istanbul on Monday.",
+        "uz": "U dushanba kuni Istanbulga uchadi.",
+        "note_uz": "Chipta olingan, aniq kun."
+      },
+      {
+        "en": "They’re having dinner with us this evening.",
+        "uz": "Ular bu kech biz bilan kechki ovqatda bo‘lishadi.",
+        "note_uz": "This evening — aniq vaqt."
+      },
+      {
+        "en": "My brother is starting his new job on Monday.",
+        "uz": "Akam dushanba kuni yangi ishini boshlaydi.",
+        "note_uz": "Aniq belgilangan kun."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I’m meet my friend at 6.",
+        "right": "I’m meeting my friend at 6.",
+        "why_uz": "Be fe‘lidan keyin fe‘l -ing shaklida bo‘ladi."
+      },
+      {
+        "wrong": "We are not play tennis tomorrow.",
+        "right": "We are not playing tennis tomorrow.",
+        "why_uz": "Present Continuous da fe‘l -ing bilan yoziladi."
+      },
+      {
+        "wrong": "Are you come tonight?",
+        "right": "Are you coming tonight?",
+        "why_uz": "So‘roqda ham fe‘l -ing shaklida bo‘ladi."
+      },
+      {
+        "wrong": "They are have a party on Friday.",
+        "right": "They are having a party on Friday.",
+        "why_uz": "Have → having, -ing shakli kerak."
+      }
+    ],
+    "compare": {
+      "topic": "Be going to",
+      "explanation_uz": "Ikkalasi ham reja uchun ishlatiladi. Present Continuous ko‘pincha kelishilgan, aniq vaqtli ishni, be going to esa oldindan o‘ylangan niyatni bildiradi. Gapda aniq vaqt bo‘lsa, Present Continuous tabiiyroq eshitiladi.",
+      "examples": [
+        {
+          "en": "We’re meeting Ali at 5 pm.",
+          "uz": "Biz Ali bilan soat 5 da uchrashamiz."
+        },
+        {
+          "en": "We’re going to clean the garden this weekend.",
+          "uz": "Biz bu hafta oxirida bog‘ni tozalamoqchimiz."
+        }
+      ]
+    },
+    "ielts_tip_uz": "IELTS Speaking Part 1 da kelajakdagi rejalar haqidagi savolga javob berganda ‘I’m meeting my friends on Saturday’ kabi aniq gaplar tabiiy va ravon ko‘rinadi.",
+    "discovery": {
+      "context_uz": "Nodira do‘stiga keyingi hafta rejalari haqida yozmoqda. Ikki gapni o‘qing va rejalar qanday vaqtga bog‘langanini kuzating.",
+      "examples": [
+        {
+          "en": "I’m seeing the dentist on Tuesday at 10.",
+          "uz": "Men seshanba kuni soat 10 da tish shifokorini ko‘raman."
+        },
+        {
+          "en": "I’m going to get a new phone soon.",
+          "uz": "Tez orada yangi telefon olmoqchiman."
+        }
+      ],
+      "question": {
+        "prompt": "Birinchi gapda reja qanday belgilangan?",
+        "options": [
+          "Aniq kun va soat bilan belgilangan",
+          "Umuman, vaqt belgilanmagan",
+          "Faqat o‘tmishda sodir bo‘lgan"
+        ],
+        "answer": "Aniq kun va soat bilan belgilangan",
+        "explanation_uz": "‘On Tuesday at 10’ aniq vaqt; shunday rejalar uchun Present Continuous ishlatiladi."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "We ___ our grandparents on Sunday.",
+        "options": [
+          "are visiting",
+          "visit",
+          "visited",
+          "visiting"
+        ],
+        "answer": "are visiting",
+        "explanation_uz": "Yakshanba kuni aniq reja: are + visiting.",
+        "hint_uz": "Gapda aniq kun bor — kelajakdagi reja. Qaysi zamon kelishilgan aniq ishni aytadi?"
+      },
+      {
+        "prompt": "I ___ dinner with my friend at 8 tonight.",
+        "options": [
+          "am have",
+          "am having",
+          "have",
+          "having"
+        ],
+        "answer": "am having",
+        "explanation_uz": "Aniq vaqtli reja: am + having. ‘Have’ yoki ‘am have’ noto‘g‘ri.",
+        "hint_uz": "Vaqt aniq (8 tonight). Be fe‘li va fe‘lning qaysi shakli kerak?"
+      }
+    ],
+    "production": {
+      "prompt_uz": "Kelgusi hafta uchun aniq vaqtli bitta rejangizni Present Continuous bilan yozing.",
+      "context_uz": "Siz do‘stingizga kelasi hafta qachon va nima qilishingizni yozyapsiz.",
+      "starter": "On Saturday, I’m"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "Our class ___ a test on Thursday morning.",
+      "options": [
+        "is having",
+        "has",
+        "having",
+        "is have"
+      ],
+      "answer": "is having",
+      "level": "A2",
+      "explanation_uz": "Payshanba ertalab aniq reja: is having."
+    },
+    {
+      "prompt": "They ___ to Samarkand next Monday. The tickets are booked.",
+      "options": [
+        "are going",
+        "go",
+        "are go",
+        "going"
+      ],
+      "answer": "are going",
+      "level": "A2",
+      "explanation_uz": "Chipta bron qilingan aniq reja: are going."
+    },
+    {
+      "prompt": "___ you ___ to the gym this evening?",
+      "options": [
+        "Are / going",
+        "Do / go",
+        "Are / go",
+        "Is / going"
+      ],
+      "answer": "Are / going",
+      "level": "A2",
+      "explanation_uz": "So‘roq: are + you + going (to the gym)."
+    },
+    {
+      "prompt": "I ___ my cousin at the airport tomorrow morning.",
+      "options": [
+        "am meeting",
+        "meet",
+        "meeting",
+        "am meet"
+      ],
+      "answer": "am meeting",
+      "level": "A2",
+      "explanation_uz": "Aniq vaqtli kelajak reja: am meeting."
+    },
+    {
+      "prompt": "We ___ our neighbors for dinner on Friday.",
+      "options": [
+        "are inviting",
+        "inviting",
+        "are invite",
+        "invited"
+      ],
+      "answer": "are inviting",
+      "level": "A2",
+      "explanation_uz": "Juma kuni aniq taklif: are inviting."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap kelishilgan kelajakdagi rejani aytadi?",
+      "options": [
+        "I’m meeting Ali on Monday.",
+        "I meeting Ali on Monday."
+      ],
+      "answer": "I’m meeting Ali on Monday.",
+      "explanation_uz": "Am + V-ing; meeting."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "To‘g‘ri inkor gapni tanlang.",
+      "options": [
+        "We aren’t having a test tomorrow.",
+        "We not having a test tomorrow."
+      ],
+      "answer": "We aren’t having a test tomorrow.",
+      "explanation_uz": "Aren’t + V-ing."
+    },
+    {
+      "kind": "gap",
+      "sentence": "She ___ her parents this weekend.",
+      "answer": "is visiting",
+      "hint": "Bu hafta oxiri — aniq reja.",
+      "explanation_uz": "She bilan is + visiting."
+    },
+    {
+      "kind": "gap",
+      "sentence": "Are you ___ to the party on Saturday?",
+      "answer": "coming",
+      "hint": "Kelishilgan tadbir.",
+      "explanation_uz": "Are + you + coming."
+    },
+    {
+      "kind": "order",
+      "answer": "We’re having lunch at noon tomorrow.",
+      "distractors": [
+        "is"
+      ],
+      "explanation_uz": "We’re (we are) + having + vaqt.",
+      "translation_uz": "Ertaga tushda biz tushlik qilamiz."
+    },
+    {
+      "kind": "order",
+      "answer": "He is leaving for Tashkent tonight.",
+      "distractors": [
+        "will"
+      ],
+      "explanation_uz": "He is + leaving + tonight.",
+      "translation_uz": "U bugun kechqurun Toshkentga jo‘nayapti."
+    },
+    {
+      "kind": "spot",
+      "sentence": "I’m meet my teacher at 9 tomorrow.",
+      "wrong": "meet",
+      "correction": "meeting",
+      "explanation_uz": "Be fe‘lidan keyin -ing shakli kerak."
+    },
+    {
+      "kind": "translate",
+      "source_uz": "Ertaga soat 5 da do‘stim bilan uchrashyapman.",
+      "answer": "I’m meeting my friend at 5 tomorrow.",
+      "alternatives": [
+        "I am meeting my friend at 5 tomorrow."
+      ],
+      "explanation_uz": "Kelishilgan aniq vaqtli reja: am meeting."
+    }
+  ]
+}

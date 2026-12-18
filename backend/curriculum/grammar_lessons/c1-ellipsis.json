@@ -1,0 +1,291 @@
+{
+  "title": "Ellipsis va substitution: takrorlashni qisqartirish",
+  "material": "Ellipsis — gapda ma’nosi kontekstdan aniq bo‘lgan so‘zni tushirib qoldirish. Substitution — takrorlanadigan so‘z o‘rniga one, do, so, not kabi qisqa so‘zlarni qo‘yish. Ikkala usul ham matnni ixcham va tabiiy qiladi, ayniqsa suhbatda va javob berishda. Lekin tushirilgan qism aniq bo‘lishi shart.",
+  "examples": [
+    "Tom likes coffee, and Anna does too. — Tom qahvani yoqtiradi, Anna ham shunday.",
+    "Will the meeting be cancelled? — I hope not. — Yig‘ilish bekor qilinadimi? — Umid qilamanki, yo‘q.",
+    "I don't want the blue bag; I'll take the green one. — Ko‘k sumkani istamayman; yashil birini olaman."
+  ],
+  "teaching": {
+    "objective_uz": "Takrorlashdan qochib, gapni qisqa va tabiiy qilib javob berish va yozish.",
+    "formula": "I want a red one, not a blue one. / Will he come? — I think so.",
+    "usage_uz": "Takrorlanadigan so‘z yoki fe’l ma’nosi aniq bo‘lsa, uni tushiriladi yoki o‘rniga qisqa so‘z qo‘yiladi. Bu ko‘pincha javobda va sanab o‘tishda ishlatiladi.",
+    "explanation_uz": "Ellipsis — gapda oldingi yoki keyingi gapdan ma’nosi aniq bo‘lgan so‘zni tushirib qoldirish. Masalan, “Tom plays tennis and (plays) golf” gapida ikkinchi “plays” tushirilgan, chunki u ikkinchi marta aytilishi shart emas.\n\nSubstitution esa takrorlanadigan ot yoki fe’l o‘rniga qisqa so‘z qo‘yish. Ot uchun one ishlatiladi: “a new one” (yangi biri). Gap javobi uchun so yoki not ishlatiladi: “I think so”, “I hope not”. Fe’l guruhi o‘rnida esa do (does, did) turadi: “He speaks English better than I do.”\n\nO‘zbek tilida ham shunday qisqartirishlar bor, lekin ingliz tilida ular qat’iy qoidaga bog‘liq: one faqat sanaladigan otlar uchun ishlaydi, do esa zamon va shaxsga mos kelishi kerak. Shuning uchun “I bought a new one” to‘g‘ri, “I bought a new” esa noto‘liq.\n\nC1 darajasida asosiy talab: qisqartirish matn ravonligini oshirishi kerak, aniqlikni yo‘qotmasligi kerak. Agar tushirilgan qism noaniq bo‘lsa, gapni to‘liq yozing.",
+    "forms": [
+      {
+        "label_uz": "Ellipsis (tushirish)",
+        "pattern": "A + verb + X and (verb) + Y",
+        "example": "Tom plays tennis and (plays) golf."
+      },
+      {
+        "label_uz": "One (ot o‘rnida)",
+        "pattern": "adjective + one",
+        "example": "I don't like this bag. I want a bigger one."
+      },
+      {
+        "label_uz": "Do (fe’l o‘rnida)",
+        "pattern": "subject + do / does / did (too / than)",
+        "example": "She works harder than I do."
+      },
+      {
+        "label_uz": "So / not (gap o‘rnida)",
+        "pattern": "think / hope / believe + so / not",
+        "example": "Is it free? I hope not."
+      }
+    ],
+    "usage_cases_uz": [
+      "Savolga qisqa javob berganda: “Will it rain? — I think so.”",
+      "Ikki gapda bir xil fe’l takrorlanganda, ikkinchisini tushirganda.",
+      "Bir xil ot takrorlanmasligi uchun one ishlatganda, masalan mahsulotlarni solishtirganda."
+    ],
+    "signal_words": [],
+    "examples": [
+      {
+        "en": "Are you coming tonight? — I think so.",
+        "uz": "Bu kecha kelasizmi? — Menimcha, shunday.",
+        "note_uz": "So gap o‘rnida: oldingi savolning ma’nosini qisqa qaytaradi."
+      },
+      {
+        "en": "Is the shop open? — I hope not.",
+        "uz": "Do‘kon ochiqmi? — Umid qilamanki, yo‘q.",
+        "note_uz": "Not salbiy javob uchun: I hope it is not open ning qisqa shakli."
+      },
+      {
+        "en": "I don't like this jacket. Do you have a darker one?",
+        "uz": "Bu kurtka menga yoqmaydi. Qoraroq biri bormi?",
+        "note_uz": "One sanaladigan ot o‘rnida: jacket o‘rniga one, gap takrorlanmaydi."
+      },
+      {
+        "en": "Lisa speaks English well, and her brother does too.",
+        "uz": "Lisa ingliz tilini yaxshi biladi, akasi ham shunday.",
+        "note_uz": "Do fe’l guruhi o‘rnida; uchinchi shaxs birlik uchun does."
+      },
+      {
+        "en": "She didn't finish the report, but he did.",
+        "uz": "U hisobotni tugatmadi, lekin u tugatdi.",
+        "note_uz": "Did o‘tgan zamon yordamchi fe’li: finish the report ellipsis bilan."
+      },
+      {
+        "en": "We can't go today, but we can next week.",
+        "uz": "Biz bugun bora olmaymiz, lekin keyingi hafta bora olamiz.",
+        "note_uz": "Modal can takrorlanadi, asosiy fe’l (go) tushiriladi."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I think yes.",
+        "right": "I think so.",
+        "why_uz": "Gap javobida so ishlatiladi; yes bunday o‘rinda ishlatilmaydi."
+      },
+      {
+        "wrong": "I bought a new car, and my friend bought a new car too.",
+        "right": "I bought a new car, and my friend did too.",
+        "why_uz": "Takrorlanadigan fe’l guruhi do bilan qisqartiriladi."
+      },
+      {
+        "wrong": "I want the big bag, not the small bag.",
+        "right": "I want the big one, not the small one.",
+        "why_uz": "Sanaladigan ot takrorlansa, one ishlatiladi."
+      },
+      {
+        "wrong": "She works harder than me does.",
+        "right": "She works harder than I do.",
+        "why_uz": "Taqqoslashdan keyin subject olmosh I va do fe’li ishlatiladi."
+      }
+    ],
+    "compare": {
+      "topic": "One va it (ot o‘rnida)",
+      "explanation_uz": "One noaniq yoki yangi, sanaladigan narsani bildiradi: a new one. It esa oldindan ma’lum, aniq narsani bildiradi: I found it. Aniq narsa haqida gapirsangiz it, yangi yoki boshqa narsa bo‘lsa one ishlating.",
+      "examples": [
+        {
+          "en": "I lost my umbrella, so I bought a new one.",
+          "uz": "Soyabonimni yo‘qotdim, shuning uchun yangisini sotib oldim."
+        },
+        {
+          "en": "I lost my umbrella, but I found it in the car.",
+          "uz": "Soyabonimni yo‘qotdim, lekin uni mashinada topdim."
+        }
+      ]
+    },
+    "ielts_tip_uz": "Speaking Part 1 da qisqa va tabiiy javob uchun: “Do you enjoy reading? — Yes, I do, especially at night.” Writing Task 2 da bir xil so‘zni takrorlamaslik uchun one, so va do ishlating, lekin ma’no aniq bo‘lsin.",
+    "discovery": {
+      "context_uz": "Ikki do‘st yangi telefon haqida gaplashmoqda. Ular bir xil so‘zni takrorlashni xohlamaydi.",
+      "examples": [
+        {
+          "en": "My phone is slow, so I bought a new one.",
+          "uz": "Telefonim sekin, shuning uchun yangisini sotib oldim."
+        },
+        {
+          "en": "My brother bought a phone last year, and I did too.",
+          "uz": "Akam o‘tgan yili telefon sotib oldi, men ham shunday qildim."
+        }
+      ],
+      "question": {
+        "prompt": "‘One’ va ‘did’ bir xil vazifa bajaradimi?",
+        "options": [
+          "Yo‘q, one ot, did fe’l guruhi o‘rnida",
+          "Ha, ikkalasi ham ot o‘rnida",
+          "Ha, ikkalasi ham gap oxirida"
+        ],
+        "answer": "Yo‘q, one ot, did fe’l guruhi o‘rnida",
+        "explanation_uz": "One ot o‘rnida, did esa fe’l guruhi (bought a phone) o‘rnida ishlaydi."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "I didn't like the first film, but I liked the second ___.",
+        "options": [
+          "one",
+          "do",
+          "so",
+          "not"
+        ],
+        "answer": "one",
+        "explanation_uz": "Film sanaladigan ot, shuning uchun one ishlatiladi. Do fe’l uchun, so va not gap javobi uchun.",
+        "hint_uz": "Almashtirilgan so‘z ot ekanini va u sanaladigan ekanini eslang."
+      },
+      {
+        "prompt": "The sky is still dark, so I don't think ___.",
+        "options": [
+          "so",
+          "not",
+          "do",
+          "one"
+        ],
+        "answer": "so",
+        "explanation_uz": "Think bilan javob so bilan beriladi. “I don't think not” grammatik jihatdan noto‘g‘ri.",
+        "hint_uz": "Think fe’lidan keyin gap o‘rnida qisqa so‘z keladi."
+      }
+    ],
+    "production": {
+      "prompt_uz": "Ellipsis yoki substitution ishlatilgan bitta gap yozing.",
+      "context_uz": "Siz do‘konda yangi kiyim yoki telefon haqida do‘stingizga fikringizni aytyapsiz.",
+      "starter": "I like this one, but"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "Some people believe the project will fail, but I don't think ___.",
+      "options": [
+        "so",
+        "not",
+        "it",
+        "do"
+      ],
+      "answer": "so",
+      "level": "C1",
+      "explanation_uz": "Think bilan javob so bilan beriladi; not bu o‘rinda noto‘g‘ri."
+    },
+    {
+      "prompt": "The new laptop is faster than the old ___.",
+      "options": [
+        "one",
+        "it",
+        "do",
+        "ones"
+      ],
+      "answer": "one",
+      "level": "C1",
+      "explanation_uz": "Laptop sanaladigan ot; eski noutbukni bildirish uchun one ishlatiladi."
+    },
+    {
+      "prompt": "Ann speaks Spanish fluently, and her husband ___ too.",
+      "options": [
+        "does",
+        "do",
+        "is",
+        "speaks"
+      ],
+      "answer": "does",
+      "level": "C1",
+      "explanation_uz": "Husband uchinchi shaxs birlik, shuning uchun does ishlatiladi."
+    },
+    {
+      "prompt": "Mark has finished his homework, and his sister has ___ too.",
+      "options": [
+        "finished",
+        "has",
+        "did",
+        "is"
+      ],
+      "answer": "has",
+      "level": "C1",
+      "explanation_uz": "Present perfect yordamchi fe’li has takrorlanadi: his sister has (finished his homework) too."
+    },
+    {
+      "prompt": "The new manager is very strict, and the old one ___ too.",
+      "options": [
+        "was",
+        "is",
+        "does",
+        "did"
+      ],
+      "answer": "was",
+      "level": "C1",
+      "explanation_uz": "Old one — oldingi manager (o‘tmish), shuning uchun was."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "I think so.",
+        "I think yes."
+      ],
+      "answer": "I think so.",
+      "explanation_uz": "Gap javobida so ishlatiladi; yes bu o‘rinda grammatik jihatdan noto‘g‘ri."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "I need a new pen, so I'll buy one.",
+        "I need a new pen, so I'll buy it one."
+      ],
+      "answer": "I need a new pen, so I'll buy one.",
+      "explanation_uz": "Pen sanaladigan ot; uni almashtirish uchun one ishlatiladi. “It one” shakli yo‘q."
+    },
+    {
+      "kind": "order",
+      "answer": "She can speak French, and her brother can too.",
+      "distractors": [
+        "does",
+        "is"
+      ],
+      "translation_uz": "U frantsuzcha gapira oladi, akasi ham shunday qila oladi.",
+      "explanation_uz": "Can modal fe’li takrorlanadi; ikkinchi qismda too bilan qisqartirish mumkin."
+    },
+    {
+      "kind": "order",
+      "answer": "I think so, but I am not sure.",
+      "distractors": [
+        "do",
+        "one"
+      ],
+      "translation_uz": "Menimcha shunday, lekin ishonchim komil emas.",
+      "explanation_uz": "Gap javobida so ishlatiladi; keyingi qism oddiy gap bilan davom etadi."
+    },
+    {
+      "kind": "gap",
+      "sentence": "Mark has finished his report, and his colleague has ___ too.",
+      "answer": "finished",
+      "hint": "(finish)",
+      "explanation_uz": "Ikkinchi gapda asosiy fe’l to‘liq shaklda kerak: has finished."
+    },
+    {
+      "kind": "gap",
+      "sentence": "Is the museum open on Sundays? I don't think ___.",
+      "answer": "so",
+      "hint": "(gap javobi)",
+      "explanation_uz": "Think bilan javob so bilan beriladi; not bu yerda ishlatilmaydi."
+    },
+    {
+      "kind": "spot",
+      "sentence": "She works harder than I does.",
+      "wrong": "does",
+      "correction": "do",
+      "explanation_uz": "Subject I bilan fe’l shakli do bo‘ladi: than I do."
+    }
+  ]
+}

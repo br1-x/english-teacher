@@ -1,0 +1,290 @@
+{
+  "title": "Advanced reporting verbs",
+  "material": "Bildirilgan gapda aniq fe’llar: suggest, admit, deny, insist, recommend (-ing yoki that bilan), warn, advise, urge (ob’yekt + to + V1), accuse … of. Har bir fe’lning o‘z tuzilishi bor va uni yodlash kerak.",
+  "examples": [
+    "She suggested going to the new café. — U yangi kafega borishni taklif qildi.",
+    "He admitted breaking the window. — U derazani sindirganini tan oldi.",
+    "The doctor advised me not to eat late at night. — Shifokor kechasi kech ovqatlanmaslikni maslahat berdi."
+  ],
+  "teaching": {
+    "objective_uz": "Bildirilgan gapda aniq fe’llar bilan to‘g‘ri tuzilma ishlatish",
+    "formula": "suggest / admit / deny + -ing  |  advise / warn + O + not to + V1  |  insist on / insist that + S + V1",
+    "usage_uz": "Odam nima deganini aniqroq aytish uchun: taklif, tan olish, rad etish, ogohlantirish yoki maslahat. Har bir fe’l o‘z tuzilishi bilan keladi, shuning uchun ‘say’ ni hamma joyda ishlatish yetarli emas.",
+    "explanation_uz": "Advanced reporting verbs – murakkab xabar berish fe’llari: said va told o‘rniga aniqroq fe’llar qanday tuzilishini o‘rganamiz. Bildirilgan gapda ‘said’ yoki ‘told’ o‘rniga aniq fe’llar ishlatilsa, nutq ma’nosi aniqroq bo‘ladi. Har bir fe’lning o‘z tuzilishi bor, shuning uchun uni yodlash kerak.\n\nBa’zi fe’llar -ing shakli bilan keladi: suggest, admit, deny, avoid. ‘Insist’ esa ‘insist on + -ing’ yoki ‘insist that + S + V1’ bilan ishlatiladi.\n\nOb’yektli fe’llar: warn, advise, urge, remind, persuade. Bunda avval kim (ob’yekt), keyin ‘to + V1’ keladi: ‘He warned me not to go there’. O‘zbek tilida bu ‘u yerga bormaslikni ogohlantirdi’ ma’nosini beradi.\n\nIstisno: ‘recommend’ va ‘suggest’ dan keyin ‘that’ bilan gap kelsa, fe’l ko‘pincha asosiy shaklda (V1) bo‘ladi: ‘recommended that she take a rest’ – bu rasmiy inglizcha.",
+    "forms": [
+      {
+        "label_uz": "-ing bilan — suggest, admit, deny",
+        "pattern": "Verb + -ing (+ object)",
+        "example": "They denied stealing the car."
+      },
+      {
+        "label_uz": "that-gap bilan — suggest, recommend, insist",
+        "pattern": "Verb + that + S + (should) + V1",
+        "example": "I suggested that he should check the schedule."
+      },
+      {
+        "label_uz": "Ob’yekt + to — warn, advise, urge",
+        "pattern": "Verb + O + (not) to + V1",
+        "example": "My teacher urged me to apply for the scholarship."
+      },
+      {
+        "label_uz": "Ob’yekt + of / for — accuse, apologise",
+        "pattern": "Verb + O + of / Apologise for + -ing",
+        "example": "They accused him of stealing the money."
+      }
+    ],
+    "usage_cases_uz": [
+      "Kim nima qilganini aytish: ‘He admitted making a mistake.’",
+      "Maslahat va tavsiya: ‘The manager recommended that we should save energy.’",
+      "Ogohlantirish va taklif: ‘She warned me not to trust him.’"
+    ],
+    "signal_words": [
+      "suggest",
+      "admit",
+      "deny",
+      "insist",
+      "recommend",
+      "warn",
+      "advise",
+      "urge"
+    ],
+    "examples": [
+      {
+        "en": "He suggested taking a shorter route.",
+        "uz": "U qisqaroq yo‘lni tanlashni taklif qildi.",
+        "note_uz": "Suggest + -ing (taklif)."
+      },
+      {
+        "en": "She denied lying about the price.",
+        "uz": "U narx haqida yolg‘on gapirganini inkor qildi.",
+        "note_uz": "Deny + -ing (inkor)."
+      },
+      {
+        "en": "The coach urged the team to keep trying.",
+        "uz": "Murabbiy jamoani urinishni davom ettirishga undadi.",
+        "note_uz": "Urge + O + to + V1."
+      },
+      {
+        "en": "They insisted on paying for dinner.",
+        "uz": "Ular kechki ovqat uchun o‘zlari to‘lashni talab qilishdi.",
+        "note_uz": "Insist on + -ing (qat’iy talab)."
+      },
+      {
+        "en": "Did you admit to breaking the rule?",
+        "uz": "Qoidani buzganingizni tan oldingizmi?",
+        "note_uz": "So‘roq; admit to + -ing."
+      },
+      {
+        "en": "The lawyer advised us not to sign anything.",
+        "uz": "Advokat bizga hech narsa imzolamaslikni maslahat berdi.",
+        "note_uz": "Advise + O + not to + V1 (inkor)."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "She suggested me to go to the park.",
+        "right": "She suggested going to the park.",
+        "why_uz": "Suggest + -ing; ‘suggest + O + to’ tuzilmasi noto‘g‘ri."
+      },
+      {
+        "wrong": "He admitted to make a mistake.",
+        "right": "He admitted making a mistake.",
+        "why_uz": "Admit + -ing; to + V1 bu fe’l bilan ishlamaydi."
+      },
+      {
+        "wrong": "The doctor warned me don't eat sugar.",
+        "right": "The doctor warned me not to eat sugar.",
+        "why_uz": "Warn + O + not to + V1 tuzilmasi; ‘don't’ ishlatilmaydi."
+      }
+    ],
+    "compare": {
+      "topic": "Say / tell (oddiy bildirish)",
+      "explanation_uz": "‘Say’ dan keyin odatda kishi nomi bevosita kelmaydi (‘say to me’), ‘tell’ dan keyin esa kishi keladi (‘tell me that’). Aniq harakat tuzilishi kerak bo‘lsa, suggest, admit, deny, warn kabi fe’llarni afzal ko‘ring.",
+      "examples": [
+        {
+          "en": "She said that the bus was late.",
+          "uz": "U avtobus kechikkanini aytdi."
+        },
+        {
+          "en": "She told me to wait outside.",
+          "uz": "U menga tashqarida kutishni aytdi."
+        }
+      ]
+    },
+    "ielts_tip_uz": "IELTS Speaking Part 3 da ‘I would suggest…’ bilan fikringizni rasmiy bildiring. Writing da ‘Experts recommend that governments should…’ tuzilmasidan foydalaning. ‘Say’ ni hamma joyda ishlatmang.",
+    "discovery": {
+      "context_uz": "Siz ustozingizga kelgusi dars haqida taklif berib, o‘quvchilar haqida yozyapsiz.",
+      "examples": [
+        {
+          "en": "Our teacher suggested reviewing the vocabulary.",
+          "uz": "Ustozimiz lug‘atni takrorlashni taklif qildi."
+        },
+        {
+          "en": "Our teacher urged us to review the vocabulary.",
+          "uz": "Ustozimiz bizni lug‘atni takrorlashga undadi."
+        }
+      ],
+      "question": {
+        "prompt": "Birinchi gapda ‘suggested’ dan keyin nima keladi, ikkinchisida ‘urged’ dan keyin-chi?",
+        "options": [
+          "Birinchisida -ing, ikkinchisida ob’yekt + to + V1",
+          "Ikkalasida ham -ing keladi",
+          "Ikkalasida ham to + V1 keladi, ob’yekt yo‘q"
+        ],
+        "answer": "Birinchisida -ing, ikkinchisida ob’yekt + to + V1",
+        "explanation_uz": "‘Suggest’ dan keyin -ing; ‘urge’ esa ob’yekt (us) va to + V1 bilan keladi."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "The manager suggested ___ the project to next week.",
+        "options": [
+          "postponing",
+          "to postpone",
+          "postpone",
+          "postponed"
+        ],
+        "answer": "postponing",
+        "explanation_uz": "Suggest + -ing.",
+        "hint_uz": "‘Suggest’ dan keyin -ing kelami yoki to + V1 kelami?"
+      },
+      {
+        "prompt": "They warned us ___ near the river at night.",
+        "options": [
+          "not to walk",
+          "not walking",
+          "to walk not",
+          "didn't walk"
+        ],
+        "answer": "not to walk",
+        "explanation_uz": "Warn + O + not to + V1: ogohlantirish.",
+        "hint_uz": "‘Warn’ dan keyin ob’yekt (us) keladi. Undan keyin qaysi shakl?"
+      }
+    ],
+    "production": {
+      "prompt_uz": "suggest yoki admit, advise yoki urge bilan ikki gap yozing: o‘zingiz yoki do‘stingiz haqida.",
+      "context_uz": "Do‘stingiz o‘qish yoki ish bo‘yicha qiyinchilikka duch keldi va siz unga maslahat bermoqchisiz.",
+      "starter": "I suggested"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "She ___ breaking the vase, even though the photos showed it.",
+      "options": [
+        "denied",
+        "admitted",
+        "warned",
+        "urged"
+      ],
+      "answer": "denied",
+      "level": "B2",
+      "explanation_uz": "‘Even though’ ma’nosi uchun inkor: deny + -ing."
+    },
+    {
+      "prompt": "The doctor ___ me not to lift heavy boxes for a month.",
+      "options": [
+        "advised",
+        "suggested",
+        "admitted",
+        "denied"
+      ],
+      "answer": "advised",
+      "level": "B2",
+      "explanation_uz": "Advise + O + not to + V1."
+    },
+    {
+      "prompt": "They ___ on finishing the report before the holiday.",
+      "options": [
+        "insisted",
+        "admitted",
+        "refused",
+        "denied"
+      ],
+      "answer": "insisted",
+      "level": "B2",
+      "explanation_uz": "Insist on + -ing."
+    },
+    {
+      "prompt": "The teacher ___ the students to read one novel every month.",
+      "options": [
+        "urged",
+        "suggested",
+        "denied",
+        "admitted"
+      ],
+      "answer": "urged",
+      "level": "B2",
+      "explanation_uz": "Urge + O + to + V1."
+    },
+    {
+      "prompt": "He ___ of stealing the money, but the police did not believe him.",
+      "options": [
+        "was accused",
+        "accused",
+        "suggested",
+        "admitted"
+      ],
+      "answer": "was accused",
+      "level": "B2",
+      "explanation_uz": "Accuse … of: passiv shaklda ‘was accused of’ + -ing."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "She suggested visiting her grandmother.",
+        "She suggested to visit her grandmother."
+      ],
+      "answer": "She suggested visiting her grandmother.",
+      "explanation_uz": "Suggest + -ing; ‘to visit’ bu fe’l bilan ishlamaydi."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "He warned us not to touch the wires.",
+        "He warned us not touching the wires."
+      ],
+      "answer": "He warned us not to touch the wires.",
+      "explanation_uz": "Warn + O + not to + V1."
+    },
+    {
+      "kind": "gap",
+      "sentence": "The company denied ___ the data without permission.",
+      "answer": "using",
+      "alternatives": [],
+      "hint": "(-ing shakli)",
+      "explanation_uz": "Deny + -ing."
+    },
+    {
+      "kind": "gap",
+      "sentence": "I ___ on seeing the doctor before the surgery.",
+      "answer": "insisted",
+      "alternatives": [],
+      "hint": "(-ing bilan)",
+      "explanation_uz": "Insist on + -ing."
+    },
+    {
+      "kind": "order",
+      "answer": "The coach urged the team to stay focused.",
+      "distractors": [
+        "denied",
+        "not"
+      ],
+      "translation_uz": "Murabbiy jamoani diqqatini jamlab turishga undadi.",
+      "explanation_uz": "Urge + O + to + V1."
+    },
+    {
+      "kind": "order",
+      "answer": "He apologised for arriving late to the meeting.",
+      "distractors": [
+        "admitted",
+        "is"
+      ],
+      "translation_uz": "U yig‘ilishga kech kelgani uchun uzr so‘radi.",
+      "explanation_uz": "Apologise for + -ing."
+    }
+  ]
+}

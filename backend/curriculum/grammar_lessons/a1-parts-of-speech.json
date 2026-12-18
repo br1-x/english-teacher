@@ -1,0 +1,292 @@
+{
+  "title": "So‘z turkumlari: noun, verb, adjective, adverb",
+  "material": "Ingliz tilida so‘zlar gapdagi vazifasiga qarab turkumlarga bo‘linadi. Noun (ot) odam, joy yoki narsa nomi; verb (fe’l) harakat yoki holatni bildiradi; adjective (sifat) otni ta’riflaydi; adverb (ravish) fe’l yoki sifat haqida qanday, qachon yoki qayerda deb ma’lumot beradi. Bu turkumlarni bilsangiz, gapni to‘g‘ri tuzasiz.",
+  "examples": [
+    "My sister is a doctor. — Opam shifokor.",
+    "She runs fast. — U tez yuguradi.",
+    "The red car is new. — Qizil mashina yangi."
+  ],
+  "teaching": {
+    "objective_uz": "Gapdagi so‘zlarni ot, fe’l, sifat va ravishga ajratish.",
+    "formula": "noun + verb + adverb: She sings well.",
+    "usage_uz": "Gap tuzishdan oldin har bir so‘zning vazifasini bilish kerak. Shunda so‘zni to‘g‘ri joyga qo‘yasiz.",
+    "explanation_uz": "Ingliz tilida asosiy to‘rt so‘z turkumi bor: noun (ot) — odam, joy, narsa yoki tushuncha nomi: teacher, city, book; verb (fe’l) — harakat yoki holat: go, eat, be, have; adjective (sifat) — ot haqida ma’lumot beradi: big, happy, cold; adverb (ravish) — fe’l, sifat yoki boshqa ravish haqida ma’lumot beradi: quickly, very, here, now.\n\nMuhim farq shundaki, ingliz tilida so‘z turkumi ko‘pincha so‘zning o‘ziga emas, gapdagi o‘rniga va vazifasiga bog‘liq. Masalan, ‘work’ so‘zi ‘My work is hard’ gapida ot, ‘We work hard’ gapida fe’l bo‘ladi. O‘zbek tilida esa ko‘pincha qo‘shimchalar turkumni bildiradi.\n\nGapda har bir turkumning o‘z o‘rni bor. Ot ko‘pincha gapning boshida yoki fe’ldan oldin turadi, sifat otdan oldin yoki be fe’lidan keyin keladi, ravish esa ko‘pincha fe’ldan keyin turadi.\n\nEng ko‘p uchraydigan xato — sifat va ravishni almashtirish: ‘She sings good’ emas, ‘She sings well’ deyiladi. Chunki fe’lni ta’riflash uchun ravish kerak.",
+    "forms": [
+      {
+        "label_uz": "Ot (noun)",
+        "pattern": "the + noun",
+        "example": "The teacher is here."
+      },
+      {
+        "label_uz": "Fe’l (verb)",
+        "pattern": "subject + verb",
+        "example": "They play football."
+      },
+      {
+        "label_uz": "Sifat (adjective)",
+        "pattern": "adjective + noun",
+        "example": "a big house"
+      },
+      {
+        "label_uz": "Ravish (adverb)",
+        "pattern": "verb + adverb",
+        "example": "He speaks slowly."
+      }
+    ],
+    "usage_cases_uz": [
+      "Gapdagi so‘zlarni turkumga ajratib, grammatik xatolarni topish",
+      "Lug‘atdan so‘zning qaysi turkum ekanini aniqlash",
+      "Gap tuzishda so‘zlarni to‘g‘ri tartibda joylashtirish"
+    ],
+    "signal_words": [
+      "the, a (ot oldida)",
+      "-ly (ravish: quickly)",
+      "very (sifat yoki ravish oldida)"
+    ],
+    "examples": [
+      {
+        "en": "The dog is big.",
+        "uz": "It katta.",
+        "note_uz": "dog — ot, big — sifat; sifat be fe’lidan keyin keladi."
+      },
+      {
+        "en": "She reads quickly.",
+        "uz": "U tez o‘qiydi.",
+        "note_uz": "reads — fe’l, quickly — ravish; ravish fe’ldan keyin keladi."
+      },
+      {
+        "en": "My brother is a doctor.",
+        "uz": "Akam shifokor.",
+        "note_uz": "brother va doctor — otlar."
+      },
+      {
+        "en": "They do not work here.",
+        "uz": "Ular bu yerda ishlamaydi.",
+        "note_uz": "work — fe’l, here — ravish (joy)."
+      },
+      {
+        "en": "We eat lunch now.",
+        "uz": "Biz hozir tushlik qilamiz.",
+        "note_uz": "lunch — ot, now — ravish (vaqt)."
+      },
+      {
+        "en": "The new book is very good.",
+        "uz": "Yangi kitob juda yaxshi.",
+        "note_uz": "very — ravish, good — sifat; ravish sifat oldida keladi."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "She sings good.",
+        "right": "She sings well.",
+        "why_uz": "Fe’lni ta’riflash uchun ravish kerak; good — sifat, well — ravish."
+      },
+      {
+        "wrong": "He is quick runner.",
+        "right": "He is a quick runner.",
+        "why_uz": "Ot oldida artikl kerak: a quick runner."
+      },
+      {
+        "wrong": "He speaks very good English.",
+        "right": "He speaks English very well.",
+        "why_uz": "‘speaks’ fe’lini ravish ta’riflaydi, shuning uchun ‘well’ kerak."
+      }
+    ],
+    "compare": {
+      "topic": "Sifat va ravish",
+      "explanation_uz": "Sifat otni ta’riflaydi (a good book), ravish esa fe’lni, sifatni yoki boshqa ravishni ta’riflaydi (reads well). Agar javob fe’lga tegishli bo‘lsa, ‘qanday?’ deb so‘rab ko‘ring — bu ravish.",
+      "examples": [
+        {
+          "en": "She is a good singer.",
+          "uz": "U yaxshi qo‘shiqchi."
+        },
+        {
+          "en": "She sings well.",
+          "uz": "U yaxshi kuylaydi."
+        }
+      ]
+    },
+    "ielts_tip_uz": "",
+    "discovery": {
+      "context_uz": "Ali inglizcha gapirishni o‘rganmoqda. U do‘stiga ikki gap yozib yubordi. Gaplarni o‘qing va ‘good’ hamda ‘well’ so‘zlari nimani ta’riflayotganini solishtiring.",
+      "examples": [
+        {
+          "en": "My friend is a good cook.",
+          "uz": "Do‘stim yaxshi oshpaz."
+        },
+        {
+          "en": "My friend cooks well.",
+          "uz": "Do‘stim yaxshi pishiradi."
+        }
+      ],
+      "question": {
+        "prompt": "Ikkala gapda ‘good’ va ‘well’ nimani ta’riflaydi?",
+        "options": [
+          "Birinchi gapda ot (cook), ikkinchisida fe’l (cooks)",
+          "Ikkala gapda ham fe’lni ta’riflaydi",
+          "Ikkinchi gapda ‘well’ otni ta’riflaydi"
+        ],
+        "answer": "Birinchi gapda ot (cook), ikkinchisida fe’l (cooks)",
+        "explanation_uz": "‘Good’ oshpaz (ot) haqida sifat bo‘lib keladi. ‘Well’ esa ‘cooks’ fe’li qanday pishirishini ko‘rsatadi, shuning uchun ravish."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "She sings ___ every morning.",
+        "options": [
+          "beautiful",
+          "beautifully",
+          "beauty",
+          "beautify"
+        ],
+        "answer": "beautifully",
+        "explanation_uz": "Fe’lni (sings) qanday ta’riflash kerak? Bu ravish: beautifully. ‘Beautiful’ sifat, u fe’lni ta’riflamaydi.",
+        "hint_uz": "Gap fe’l (sings) haqida: u qanday kuylaydi? Sifatmi yoki ravishmi?"
+      },
+      {
+        "prompt": "The ___ cat jumps onto the table.",
+        "options": [
+          "quick",
+          "quickly",
+          "quickness",
+          "quicken"
+        ],
+        "answer": "quick",
+        "explanation_uz": "Gapda ot (cat) bor, uni ta’riflash kerak. Ot oldida sifat keladi: quick cat.",
+        "hint_uz": "Gapda ‘cat’ — ot. Uni qanday ta’riflaydigan so‘z kerak?"
+      }
+    ],
+    "production": {
+      "prompt_uz": "Ingliz tilida o‘zingiz haqida bitta gap yozing, unda ot, fe’l va ravish bo‘lsin.",
+      "context_uz": "Do‘stingiz sizdan kundalik odatlaringiz haqida so‘radi.",
+      "starter": "I wake up"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "He drives very ___ on the highway.",
+      "options": [
+        "slow",
+        "slowly",
+        "slowness",
+        "slowing"
+      ],
+      "answer": "slowly",
+      "level": "A1",
+      "explanation_uz": "‘Drives’ fe’lini ta’riflaydigan so‘z ravish bo‘ladi: slowly."
+    },
+    {
+      "prompt": "The ___ girl is my cousin.",
+      "options": [
+        "happy",
+        "happily",
+        "happiness",
+        "happen"
+      ],
+      "answer": "happy",
+      "level": "A1",
+      "explanation_uz": "Qiz (girl) haqida sifat kerak: happy."
+    },
+    {
+      "prompt": "My ___ is in the kitchen.",
+      "options": [
+        "mother",
+        "run",
+        "tall",
+        "always"
+      ],
+      "answer": "mother",
+      "level": "A1",
+      "explanation_uz": "Gapda ot kerak: mother — odam nomi. ‘Run’ fe’l, ‘tall’ sifat, ‘always’ ravish."
+    },
+    {
+      "prompt": "We ___ football every Sunday.",
+      "options": [
+        "play",
+        "player",
+        "playful",
+        "plays"
+      ],
+      "answer": "play",
+      "level": "A1",
+      "explanation_uz": "‘We’ bilan fe’lning shakli play. ‘Player’ — ot (o‘yinchi), ‘playful’ — sifat."
+    },
+    {
+      "prompt": "The teacher explains the lesson ___.",
+      "options": [
+        "clear",
+        "clearly",
+        "clearness",
+        "clearing"
+      ],
+      "answer": "clearly",
+      "level": "A1",
+      "explanation_uz": "Fe’l (explains) qanday tushuntirayotgani haqida ravish kerak: clearly."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "She sings well.",
+        "She sings good."
+      ],
+      "answer": "She sings well.",
+      "explanation_uz": "‘Sings’ fe’lini ta’riflash uchun ravish kerak: well."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "The red car is very fast.",
+        "The red car is very fastly."
+      ],
+      "answer": "The red car is very fast.",
+      "explanation_uz": "‘Fastly’ so‘zi yo‘q. Sifat ‘fast’ shaklida qoladi."
+    },
+    {
+      "kind": "gap",
+      "sentence": "They walk ___ to the park.",
+      "answer": "slowly",
+      "hint": "(fe’lni qanday ta’riflash kerak?)",
+      "explanation_uz": "‘Walk’ fe’lini ravish ta’riflaydi: slowly."
+    },
+    {
+      "kind": "gap",
+      "sentence": "This pizza tastes ___.",
+      "answer": "good",
+      "hint": "(tastes dan keyin ot yoki sifat?)",
+      "explanation_uz": "‘Tastes’ dan keyin sifat keladi: good. Ravish bu yerda noto‘g‘ri."
+    },
+    {
+      "kind": "order",
+      "answer": "She reads books slowly.",
+      "distractors": [
+        "slow",
+        "the"
+      ],
+      "explanation_uz": "Ega, fe’l, ot, keyin ravish: She reads books slowly.",
+      "translation_uz": "U kitoblarni sekin o‘qiydi."
+    },
+    {
+      "kind": "order",
+      "answer": "The red car is very fast.",
+      "distractors": [
+        "fastly",
+        "running"
+      ],
+      "explanation_uz": "Ravish ‘very’, sifat ‘fast’ — ‘fastly’ emas.",
+      "translation_uz": "Qizil mashina juda tez."
+    },
+    {
+      "kind": "order",
+      "answer": "My sister is a good doctor.",
+      "distractors": [
+        "goodly"
+      ],
+      "explanation_uz": "Ot oldidan artikl va sifat: a good doctor.",
+      "translation_uz": "Opam yaxshi shifokor."
+    }
+  ]
+}

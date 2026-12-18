@@ -1,0 +1,296 @@
+{
+  "title": "Murakkab taqqoslash tuzilmalari",
+  "material": "C1 darajasida taqqoslash sifat yoki ravishning comparative va superlative shakllarini bilishdan tashqari, the more ... the more, far + comparative, as ... as, no less than kabi tuzilmalarni to‘g‘ri ishlatishni talab qiladi. Bu tuzilmalar fikrni aniq va ta’sirchan qiladi.",
+  "examples": [
+    "The more you practise, the better you become. — Qancha ko‘p mashq qilsangiz, shunchalik yaxshilanasiz.",
+    "This method is far more efficient than the old one. — Bu usul eskisidan ancha samaraliroq.",
+    "The project cost no less than two million dollars. — Loyiha kamida ikki million dollarga tushdi."
+  ],
+  "teaching": {
+    "objective_uz": "Sifat va ravishlarni murakkab taqqoslash tuzilmalarida to‘g‘ri va tabiiy ishlatish.",
+    "formula": "The + comparative + subject + verb, the + comparative + subject + verb / far + comparative + than / as + adjective + as",
+    "usage_uz": "Ikki narsa yoki harakat orasidagi bog‘liqlikni yoki katta farqni ta’kidlash kerak bo‘lganda bu tuzilmalar ishlatiladi.",
+    "explanation_uz": "Oddiy taqqoslashda sifat + -er yoki more ... than ishlatiladi: bigger than, more useful than. C1 darajasida bog‘liqlik ko‘rsatish uchun the more ..., the more ... tuzilmasi ishlatiladi: The more you read, the more you understand. Bu o‘zbekcha “qancha ... shuncha ...” tuzilmasiga o‘xshaydi, lekin ikkala qismda ham the bo‘lishi shart.\n\nFarq darajasini kuchaytirish uchun much, far, a lot, by far ishlatiladi: far better, much more expensive, by far the best. Bu yerda very ishlatilmaydi: “very better” xato. Teng darajadagi taqqoslash: as + adjective + as yoki not as ... as.\n\nMuhim nuance: no less than — miqdorni ta’kidlaydi va “kamida” ma’nosini beradi. Hardly ... when — juda tez ketma-ketlik: “Hardly had we arrived when it started to rain.” Bu inversiya rasmiy yozuvda uchraydi.\n\nC1 xatolari: sifat va ravishni aralashtirmang (better, not more well), comparative bilan more va -er bir vaqtda ishlatilmaydi (more easier xato).",
+    "forms": [
+      {
+        "label_uz": "The + comparative, the + comparative",
+        "pattern": "The more + subject + verb, the more + subject + verb",
+        "example": "The more you practise, the better you become."
+      },
+      {
+        "label_uz": "Kuchaytiruvchi ravish",
+        "pattern": "far / much / a lot + comparative + than",
+        "example": "This method is far more efficient than the old one."
+      },
+      {
+        "label_uz": "Teng daraja",
+        "pattern": "as + adjective + as / not as + adjective + as",
+        "example": "Her essay is not as long as mine."
+      },
+      {
+        "label_uz": "Miqdor va inversiya",
+        "pattern": "no less than + number / Hardly + had + subject + V3 + when",
+        "example": "The project cost no less than two million dollars."
+      }
+    ],
+    "usage_cases_uz": [
+      "Ikki narsa orasidagi bog‘liqlikni ta’kidlash uchun gap quriladi: “The more time we spend, the better the result.”",
+      "Farqni kuchli ta’kidlash uchun far, much yoki a lot ishlatiladi: “Her new job pays far more than her old one.”",
+      "Teng darajani aytish uchun as + sifat + as yoki not as … as ishlatiladi: “The results are as reliable as the earlier study.”"
+    ],
+    "signal_words": [
+      "the more ... the more",
+      "far",
+      "by far",
+      "no less than"
+    ],
+    "examples": [
+      {
+        "en": "The earlier you start, the easier the exam will be.",
+        "uz": "Qanchalik erta boshlasangiz, imtihon shunchalik oson bo‘ladi.",
+        "note_uz": "The + comparative, the + comparative; ikkala qismda the bor."
+      },
+      {
+        "en": "This course is by far the most useful one I have taken.",
+        "uz": "Bu kurs men olgan kurslar orasida, shubhasiz, eng foydalisi.",
+        "note_uz": "By far + superlative: superlativni kuchaytiradi."
+      },
+      {
+        "en": "Her second essay was much better organised than the first.",
+        "uz": "Uning ikkinchi inshosi birinchisiga qaraganda ancha yaxshi tuzilgan edi.",
+        "note_uz": "Much + comparative; better — well ning comparative shakli."
+      },
+      {
+        "en": "The new model is not as heavy as the old one.",
+        "uz": "Yangi model eskisi kabi og‘ir emas.",
+        "note_uz": "Not as + adjective + as: teng emaslik."
+      },
+      {
+        "en": "The team spent no less than three hours on the problem.",
+        "uz": "Jamoa muammoga kamida uch soat sarfladi.",
+        "note_uz": "No less than miqdorni kuchaytiradi."
+      },
+      {
+        "en": "Hardly had the lecture started when the fire alarm rang.",
+        "uz": "Ma’ruza boshlanishi bilanoq yong‘in signali chaldi.",
+        "note_uz": "Hardly ... when: inversiya bilan tez ketma-ketlik; rasmiy uslub."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "The more you practise, more better you become.",
+        "right": "The more you practise, the better you become.",
+        "why_uz": "Ikkinchi qismda the bo‘lishi kerak; better o‘zi comparative."
+      },
+      {
+        "wrong": "This plan is very more efficient.",
+        "right": "This plan is much more efficient.",
+        "why_uz": "Very comparative bilan ishlatilmaydi; much yoki far ishlating."
+      },
+      {
+        "wrong": "The old system is as good than the new one.",
+        "right": "The old system is as good as the new one.",
+        "why_uz": "Teng taqqoslashda as ... as tuzilishi kerak, than emas."
+      },
+      {
+        "wrong": "It is more easier to learn than before.",
+        "right": "It is easier to learn than before.",
+        "why_uz": "Comparative easier o‘zi more bilan birga kelmaydi."
+      }
+    ],
+    "compare": {
+      "topic": "Much / far / by far va very (superlative bilan)",
+      "explanation_uz": "Much va far comparative oldidan keladi: much better, far more useful. Very esa sifat yoki superlative oldidan keladi: very good, the very best. Shuning uchun very better xato, by far the best to‘g‘ri.",
+      "examples": [
+        {
+          "en": "The second draft is much better.",
+          "uz": "Ikkinchi qoralama ancha yaxshi."
+        },
+        {
+          "en": "This is the very best draft I have seen.",
+          "uz": "Bu men ko‘rgan eng yaxshi qoralama."
+        }
+      ]
+    },
+    "ielts_tip_uz": "Writing Task 2 da taqqoslash argumentni aniq qiladi: “Online learning is far more flexible than traditional classes, although it requires self-discipline.” Speaking Part 3 da “The more people travel, the more they understand other cultures” kabi bog‘liqlik ibora bahoni oshiradi.",
+    "discovery": {
+      "context_uz": "Ikki o‘quvchi yangi kurs haqida gapiryapti. Biri oddiy taqqoslash, ikkinchisi bog‘liqlik ko‘rsatmoqda.",
+      "examples": [
+        {
+          "en": "The course is much more interesting than I expected.",
+          "uz": "Kurs men kutganimdan ancha qiziqarli."
+        },
+        {
+          "en": "The more I study, the more interesting the course becomes.",
+          "uz": "Qancha ko‘p o‘qisam, kurs shunchalik qiziqarli bo‘lib boradi."
+        }
+      ],
+      "question": {
+        "prompt": "Ikkinchi gapdagi the more ... the more tuzilmasi nimani bildiradi?",
+        "options": [
+          "Ikki narsa orasida oddiy farq",
+          "Bir-biriga bog‘liq ikki o‘sish",
+          "Eng yuqori darajadagi miqdor"
+        ],
+        "answer": "Bir-biriga bog‘liq ikki o‘sish",
+        "explanation_uz": "The more ... the more ikki o‘zgarishning bir-biriga bog‘liqligini bildiradi."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "The ___ you practise, the more confident you become.",
+        "options": [
+          "more",
+          "most",
+          "much",
+          "many"
+        ],
+        "answer": "more",
+        "explanation_uz": "The more ... the more tuzilmasida birinchi qism The more bilan boshlanadi.",
+        "hint_uz": "Birinchi qismda ‘the’ allaqachon bor; comparative shakl kerak."
+      },
+      {
+        "prompt": "This plan is ___ more efficient than the old one.",
+        "options": [
+          "very",
+          "much",
+          "more very",
+          "most"
+        ],
+        "answer": "much",
+        "explanation_uz": "Comparative oldida very emas, much yoki far ishlatiladi.",
+        "hint_uz": "Comparative oldidagi kuchaytiruvchi so‘zni tanlang; very bu yerda ishlamaydi."
+      }
+    ],
+    "production": {
+      "prompt_uz": "The more ... the more tuzilmasidan foydalanib, bitta gap yozing.",
+      "context_uz": "Siz tilni o‘rganish yoki sport haqida fikringizni yozmoqdasiz.",
+      "starter": "The more I"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "The more carefully you check your work, ___ mistakes you will find.",
+      "options": [
+        "the fewer",
+        "the less fewer",
+        "fewer the",
+        "the few"
+      ],
+      "answer": "the fewer",
+      "level": "C1",
+      "explanation_uz": "Sanaladigan xatolar uchun fewer; the fewer tuzilmasi to‘g‘ri."
+    },
+    {
+      "prompt": "The new bridge is ___ safer than the old one.",
+      "options": [
+        "far",
+        "very",
+        "more",
+        "most"
+      ],
+      "answer": "far",
+      "level": "C1",
+      "explanation_uz": "Comparative safer oldida far (ancha) ishlatiladi; very va more bu yerda noto‘g‘ri."
+    },
+    {
+      "prompt": "The project cost ___ two million dollars, which surprised the board.",
+      "options": [
+        "no less than",
+        "as less as",
+        "less from",
+        "more less"
+      ],
+      "answer": "no less than",
+      "level": "C1",
+      "explanation_uz": "No less than — kamida ma’nosida miqdorni ta’kidlaydi."
+    },
+    {
+      "prompt": "My sister is ___ my brother in mathematics.",
+      "options": [
+        "as good as",
+        "as good than",
+        "more good than",
+        "good as"
+      ],
+      "answer": "as good as",
+      "level": "C1",
+      "explanation_uz": "Teng darajadagi taqqoslash: as good as."
+    },
+    {
+      "prompt": "Hardly ___ the exam begun when the power went out.",
+      "options": [
+        "had",
+        "have",
+        "did",
+        "was"
+      ],
+      "answer": "had",
+      "level": "C1",
+      "explanation_uz": "Hardly bilan inversiya: Hardly had ... begun when ..."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "The more you practise, the better you get.",
+        "The more you practise, more better you get."
+      ],
+      "answer": "The more you practise, the better you get.",
+      "explanation_uz": "Ikkinchi qismda the bo‘lishi kerak; better o‘zi comparative."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "This road is much safer than before.",
+        "This road is very safer than before."
+      ],
+      "answer": "This road is much safer than before.",
+      "explanation_uz": "Comparative oldida very emas, much ishlatiladi."
+    },
+    {
+      "kind": "order",
+      "answer": "The earlier we leave, the less traffic we meet.",
+      "distractors": [
+        "more",
+        "most"
+      ],
+      "translation_uz": "Qanchalik erta jo‘nasak, shunchalik kam tirbandlikka duch kelamiz.",
+      "explanation_uz": "The earlier ... the less tuzilmasi bog‘liqlikni bildiradi."
+    },
+    {
+      "kind": "order",
+      "answer": "The new laptop is far lighter than the old model.",
+      "distractors": [
+        "very",
+        "more"
+      ],
+      "translation_uz": "Yangi noutbuk eski modeldan ancha yengil.",
+      "explanation_uz": "Far + comparative: ancha yengil."
+    },
+    {
+      "kind": "gap",
+      "sentence": "This film is by ___ the most exciting one this year.",
+      "answer": "far",
+      "hint": "(kuchaytiruvchi ibora)",
+      "explanation_uz": "By far + superlative: by far the most exciting."
+    },
+    {
+      "kind": "gap",
+      "sentence": "The earlier you book, ___ you pay.",
+      "answer": "the less",
+      "hint": "(the + comparative)",
+      "explanation_uz": "Bog‘liqlik tuzilmasining ikkinchi qismi: the less."
+    },
+    {
+      "kind": "spot",
+      "sentence": "This plan is very more efficient.",
+      "wrong": "very",
+      "correction": "much",
+      "explanation_uz": "Comparative oldida very emas, much ishlatiladi."
+    }
+  ]
+}

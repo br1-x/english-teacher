@@ -1,0 +1,297 @@
+{
+  "title": "Gap chegaralari va punktuatsiya",
+  "material": "C1 darajasida punktuatsiya fikrning chegarasini belgilaydi: vergul, nuqtali vergul, ikki nuqta, tire gapning ma’nosini o‘zgartirishi mumkin. Nisbiy gapda vergulning bor-yo‘qligi (who ... va , who ...) bir yoki bir nechta shaxsni anglatadi. Asosiy vazifa: mustaqil gaplarni noto‘g‘ri bog‘lamaslik va ro‘yxatni aniq qilish.",
+  "examples": [
+    "My brother who lives in London is a doctor. — Londonda yashovchi akam shifokor (boshqa akalarim bo‘lishi mumkin).",
+    "My brother, who lives in London, is a doctor. — Akam, Londonda yashaydi, shifokor (bitta akam bor).",
+    "The results were clear; however, more research is needed. — Natijalar aniq edi; biroq, qo‘shimcha tadqiqot kerak."
+  ],
+  "teaching": {
+    "objective_uz": "Gapni to‘g‘ri chegarada yozish: vergul, nuqtali vergul, ikki nuqta va nisbiy gap punktuatsiyasi.",
+    "formula": "Clause 1; however, clause 2. / Noun, who + clause, clause. / There is one reason: X.",
+    "usage_uz": "Mustaqil gaplarni bog‘lash, qo‘shimcha ma’lumotni ajratish yoki ro‘yxat va izohlarni aniq qilish kerak bo‘lganda punktuatsiya fikr ma’nosini belgilaydi.",
+    "explanation_uz": "Vergul ko‘pincha gapning tuzilishini ko‘rsatadi, lekin ikki mustaqil gapni faqat vergul bilan bog‘lash (comma splice) xato: “It was late, I went home” noto‘g‘ri. Buni nuqta, nuqtali vergul yoki so bilan bog‘lash mumkin.\n\nNisbiy gapda vergul ma’noni o‘zgartiradi. Vergulsiz (restrictive) gap guruhni tanlaydi: “Students who work part-time...” — faqat shu guruh. Vergul bilan (non-restrictive) gap qo‘shimcha ma’lumot beradi, uni olib tashlasa ham gap ma’nosi buzilmaydi. O‘zbek tilida bu farq ko‘pincha ohang bilan beriladi, ingliz tilida esa vergul bilan.\n\nNuqtali vergul (;) ikki mustaqil, lekin bog‘liq gapni bog‘laydi; ikki nuqta (:) esa keyingi qism oldingisining izohi yoki ro‘yxati ekanini ko‘rsatadi: “There is one reason: the cost.” Tire (—) qo‘shimcha izohni ajratadi. Ro‘yxatda vergul va and: apples, bananas, and oranges.\n\nC1 darajasida yaxshi punktuatsiya o‘qishni osonlashtiradi, lekin juda ko‘p tire va qavs o‘quvchini chalg‘itadi. Bitta gapda bitta izoh belgisi kifoya.",
+    "forms": [
+      {
+        "label_uz": "Nuqtali vergul",
+        "pattern": "Clause 1; however / therefore, clause 2.",
+        "example": "The plan was clear; however, it was late."
+      },
+      {
+        "label_uz": "Ikki nuqta",
+        "pattern": "Clause: explanation / list",
+        "example": "There is one problem: the cost."
+      },
+      {
+        "label_uz": "Restrictive nisbiy gap (vergulsiz)",
+        "pattern": "noun + who / that + clause",
+        "example": "Students who study late often feel tired."
+      },
+      {
+        "label_uz": "Non-restrictive nisbiy gap (vergul bilan)",
+        "pattern": "noun, who / which + clause, clause",
+        "example": "My sister, who lives in Paris, is a painter."
+      }
+    ],
+    "usage_cases_uz": [
+      "Ikki mustaqil fikrni to‘g‘ri bog‘lashda: “The data were incomplete; therefore, we repeated the test.”",
+      "Qo‘shimcha ma’lumotni ajratishda: “The bridge, which opened in 1990, is still used.”",
+      "Ro‘yxat yoki izohni aniq ko‘rsatishda: “She needs three things: time, money, and support.”"
+    ],
+    "signal_words": [],
+    "examples": [
+      {
+        "en": "The exam was hard; nevertheless, most students passed.",
+        "uz": "Imtihon qiyin edi; shunga qaramay, aksariyat talabalar o‘tdi.",
+        "note_uz": "Nuqtali vergul: ikki mustaqil gap, nevertheless bog‘laydi."
+      },
+      {
+        "en": "We need three things: a plan, a budget, and a team.",
+        "uz": "Bizga uchta narsa kerak: reja, byudjet va jamoa.",
+        "note_uz": "Ikki nuqta ro‘yxatdan oldin; ro‘yxatda vergullar."
+      },
+      {
+        "en": "Students who sleep well usually perform better.",
+        "uz": "Yaxshi uxlaydigan talabalar odatda yaxshiroq natija ko‘rsatadi.",
+        "note_uz": "Restrictive: who gapi talabalar guruhini aniqlaydi; vergul yo‘q."
+      },
+      {
+        "en": "Our teacher, who is from Canada, speaks three languages.",
+        "uz": "Bizning o‘qituvchimiz, u Kanadadan, uchta tilda gapiradi.",
+        "note_uz": "Non-restrictive: bitta o‘qituvchi, qo‘shimcha ma’lumot vergul bilan."
+      },
+      {
+        "en": "The results — which surprised everyone — were published today.",
+        "uz": "Natijalar — hammani hayratga solgan — bugun e’lon qilindi.",
+        "note_uz": "Tirelar orasidagi izoh; gap ma’nosi davom etadi."
+      },
+      {
+        "en": "She said she would come, but she never arrived.",
+        "uz": "U kelishini aytgan edi, lekin hech qachon kelmadi.",
+        "note_uz": "Mustaqil gaplar vergul va but bilan to‘g‘ri bog‘langan."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "It was late, I went home.",
+        "right": "It was late, so I went home.",
+        "why_uz": "Ikki mustaqil gapni faqat vergul bilan bog‘lash xato; so, nuqta yoki nuqtali vergul kerak."
+      },
+      {
+        "wrong": "She bought apples bananas and oranges.",
+        "right": "She bought apples, bananas, and oranges.",
+        "why_uz": "Ro‘yxat elementlari orasida vergul kerak."
+      },
+      {
+        "wrong": "My brother, who lives in London is a doctor.",
+        "right": "My brother who lives in London is a doctor.",
+        "why_uz": "Vergul juft bo‘lishi kerak; agar vergul bilan boshlansa, oxirida ham vergul bo‘lishi shart. Vergulsiz esa gap cheklovchi bo‘ladi."
+      },
+      {
+        "wrong": "He had three goals: to win the race, to finish first, he wanted to be happy.",
+        "right": "He had three goals: to win the race, to finish first, and to be happy.",
+        "why_uz": "Ro‘yxatda parallel elementlar va oxirida and kerak."
+      }
+    ],
+    "compare": {
+      "topic": "Vergul bilan va vergulsiz nisbiy gap",
+      "explanation_uz": "Who bilan vergulsiz gap ma’lum guruhni ajratadi. Vergul bilan gap guruhning qo‘shimcha xususiyatini beradi, ko‘pincha hamma a’zolar haqida.",
+      "examples": [
+        {
+          "en": "The workers who were late were fined.",
+          "uz": "Kech qolgan ishchilarga jarima solindi (faqat kech qolganlarga)."
+        },
+        {
+          "en": "The workers, who were late, were fined.",
+          "uz": "Ishchilar, ular kech qolgan edi, jarimaga tortildi (hamma ishchilar kech qolgan)."
+        }
+      ]
+    },
+    "ielts_tip_uz": "Writing Task 2 da nuqtali vergul va ikki nuqta argumentni ravon bog‘laydi: “The cost is high; however, the benefits are long-term.” Ikki mustaqil gapni vergul bilan bog‘lash baholanganda ballni tushiradi. Speaking da punktuatsiya ko‘rinmaydi, lekin Writing Task 1 da ro‘yxat va nisbiy gap aniqligi muhim.",
+    "discovery": {
+      "context_uz": "Ikki talaba bir xil gapni yozgan, lekin vergul bilan farq qiladi. Ularning ma’nosini solishtiring.",
+      "examples": [
+        {
+          "en": "The students who failed the test must retake it.",
+          "uz": "Testdan o‘tolmagan talabalar uni qayta topshirishi kerak."
+        },
+        {
+          "en": "The students, who failed the test, must retake it.",
+          "uz": "Talabalar, ular testdan o‘tolmagan, uni qayta topshirishi kerak."
+        }
+      ],
+      "question": {
+        "prompt": "Ikkinchi gapda vergullar nimani anglatadi?",
+        "options": [
+          "Faqat ba’zi talabalar haqida, ular ajratiladi",
+          "Hamma talabalar testdan o‘tolmagan, qo‘shimcha izoh",
+          "Qaysi talabalar haqida ekanligi noaniq"
+        ],
+        "answer": "Hamma talabalar testdan o‘tolmagan, qo‘shimcha izoh",
+        "explanation_uz": "Vergullar bilan who gapi qo‘shimcha izoh beradi: hamma talabalar testdan o‘tolmagan."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "The bridge was closed for repairs; ___, we took the long route.",
+        "options": [
+          "therefore",
+          "however",
+          "while",
+          "because"
+        ],
+        "answer": "therefore",
+        "explanation_uz": "Natijani bildiradi: nuqtali vergul + therefore + vergul.",
+        "hint_uz": "Ta’mirlash sabab bo‘ldi; markerning ma’nosi natija bo‘lsin."
+      },
+      {
+        "prompt": "The bus was full ___ we walked home.",
+        "options": [
+          "; so",
+          ", so",
+          ", however",
+          "; however"
+        ],
+        "answer": ", so",
+        "explanation_uz": "Sabab-natija uchun vergul + so to‘g‘ri; nuqtali vergul bilan so ishlatilmaydi.",
+        "hint_uz": "Bu bitta natija: so bilan vergul kerak."
+      }
+    ],
+    "production": {
+      "prompt_uz": "Nuqtali vergul yoki nisbiy gap (vergul bilan yoki vergulsiz) ishlatib, bitta gap yozing.",
+      "context_uz": "Siz hisobotda natija va uning sababini yozmoqdasiz.",
+      "starter": "The results were unclear;"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "The plan had three goals ___ reduce cost, improve safety and increase speed.",
+      "options": [
+        ":",
+        ";",
+        "!",
+        "?"
+      ],
+      "answer": ":",
+      "level": "C1",
+      "explanation_uz": "Ro‘yxat oldidan ikki nuqta ishlatiladi."
+    },
+    {
+      "prompt": "Our neighbour ___ who works at the hospital, has a new car.",
+      "options": [
+        ",",
+        ";",
+        ":",
+        "!"
+      ],
+      "answer": ",",
+      "level": "C1",
+      "explanation_uz": "Non-restrictive who gapi vergul bilan ajratiladi."
+    },
+    {
+      "prompt": "The weather was terrible ___ we still enjoyed the trip.",
+      "options": [
+        ";",
+        ":",
+        "...",
+        "?"
+      ],
+      "answer": ";",
+      "level": "C1",
+      "explanation_uz": "Ikki mustaqil, bog‘liq gap: nuqtali vergul."
+    },
+    {
+      "prompt": "She said she would come early___ but she was late again.",
+      "options": [
+        ",",
+        ";",
+        ":",
+        "-"
+      ],
+      "answer": ",",
+      "level": "C1",
+      "explanation_uz": "Mustaqil gaplarni but bilan bog‘lashda vergul kerak."
+    },
+    {
+      "prompt": "The students ___ passed the exam received certificates.",
+      "options": [
+        "who",
+        ", who",
+        "which",
+        "whom"
+      ],
+      "answer": "who",
+      "level": "C1",
+      "explanation_uz": "Cheklovchi gap vergulsiz: who passed (faqat o‘tganlar)."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri punktuatsiya qilingan?",
+      "options": [
+        "It was late, so I went home.",
+        "It was late, I went home."
+      ],
+      "answer": "It was late, so I went home.",
+      "explanation_uz": "Ikki mustaqil gapni vergul bilan bog‘lash uchun so kerak."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi ro‘yxat to‘g‘ri yozilgan?",
+      "options": [
+        "We bought apples, bananas, and oranges.",
+        "We bought apples bananas and oranges."
+      ],
+      "answer": "We bought apples, bananas, and oranges.",
+      "explanation_uz": "Ro‘yxat elementlari vergul bilan ajratiladi."
+    },
+    {
+      "kind": "order",
+      "answer": "The results were clear; however, more research is needed.",
+      "distractors": [
+        "also",
+        "not"
+      ],
+      "translation_uz": "Natijalar aniq edi; biroq, qo‘shimcha tadqiqot kerak.",
+      "explanation_uz": "However nuqtali vergul bilan bog‘lanadi."
+    },
+    {
+      "kind": "order",
+      "answer": "She needs three things: time, money, and support.",
+      "distractors": [
+        "one",
+        "two"
+      ],
+      "translation_uz": "Unga uchta narsa kerak: vaqt, pul va qo‘llab-quvvatlash.",
+      "explanation_uz": "Ikki nuqta ro‘yxatdan oldin keladi."
+    },
+    {
+      "kind": "gap",
+      "sentence": "The company lost money; ___, it cut its staff.",
+      "answer": "therefore",
+      "alternatives": [
+        "consequently"
+      ],
+      "hint": "(natija markeri)",
+      "explanation_uz": "Zarar natijasida xodimlar qisqartirildi: therefore yoki consequently."
+    },
+    {
+      "kind": "gap",
+      "sentence": "My cousin ___ lives in Samarkand is a teacher.",
+      "answer": "who",
+      "alternatives": [
+        "that"
+      ],
+      "hint": "(odam uchun nisbiy olmosh)",
+      "explanation_uz": "Vergulsiz cheklovchi gap: who (yoki that)."
+    },
+    {
+      "kind": "spot",
+      "sentence": "The room was cold, I closed the window.",
+      "wrong": "I",
+      "correction": "so I",
+      "explanation_uz": "Mustaqil gaplarni bog‘lash uchun so kerak: so I closed."
+    }
+  ]
+}

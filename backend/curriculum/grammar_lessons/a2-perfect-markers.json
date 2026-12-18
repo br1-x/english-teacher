@@ -1,0 +1,294 @@
+{
+  "title": "Present Perfect Time Words",
+  "material": "Ever va never tajriba haqida, just va already yaqinda yoki allaqachon bo‘lgan ishni, yet esa hali (inkor va so‘roqda) bo‘lmagan ishni bildiradi. For davrni (for two years), since esa boshlangan vaqtni (since 2020) bildiradi.",
+  "examples": [
+    "Have you ever been to Paris? — Siz hech qachon Parijga borganmisiz?",
+    "She has just finished her exam. — U imtihonini endigina tugatdi.",
+    "We have lived here for three years. — Biz bu yerda uch yildan beri yashayapmiz."
+  ],
+  "teaching": {
+    "objective_uz": "Present Perfect gapida vaqt so‘zlarini to‘g‘ri joyga qo‘yish.",
+    "formula": "have / has + ever / never / just / already + V3  |  have / has + V3 + yet  |  have / has + V3 + for / since",
+    "usage_uz": "Har bir vaqt so‘zining o‘z o‘rni va ma’nosi bor. Ularni to‘g‘ri tanlash gapning ma’nosini aniq qiladi.",
+    "explanation_uz": "Ever — so‘roq gapda “hayotda biror marta” degan ma’noni beradi: Have you ever been there? Never — hech qachon, inkor ma’noda, odatda have/has va V3 orasiga keladi: I have never been there.\n\nJust — yaqinda, endigina: She has just finished. Already — allaqachon, odatda V3 oldida keladi: They have already left. Gap oxirida ham kelishi mumkin.\n\nYet — hali, inkor yoki so‘roq gapning oxirida keladi: I have not finished yet. Have you finished yet?\n\nFor va since davrni ko‘rsatadi. For bilan davomiylik (for two years), since bilan boshlangan vaqt (since 2020, since Monday) aytiladi.",
+    "forms": [
+      {
+        "label_uz": "Tajriba (ever / never)",
+        "pattern": "have / has + ever / never + V3",
+        "example": "She has never flown in a plane."
+      },
+      {
+        "label_uz": "Yaqinda, allaqachon (just / already)",
+        "pattern": "have / has + just / already + V3",
+        "example": "I have just finished my lunch."
+      },
+      {
+        "label_uz": "Davomiylik (for / since)",
+        "pattern": "have / has + V3 + for + period / since + point",
+        "example": "We have known each other for five years."
+      }
+    ],
+    "usage_cases_uz": [
+      "Hayotdagi tajribani so‘raganda yoki aytganda: “Have you ever ...?”",
+      "Yaqinda bo‘lgan ishni aytganda: “I have just finished.”",
+      "Davomiylik yoki boshlangan vaqtni aytganda: “for two years”, “since 2020”"
+    ],
+    "signal_words": [
+      "ever",
+      "never",
+      "just",
+      "already",
+      "yet",
+      "for",
+      "since"
+    ],
+    "examples": [
+      {
+        "en": "Have you ever been to Paris?",
+        "uz": "Siz hech qachon Parijga borganmisiz?",
+        "note_uz": "Ever — so‘roq gapda hayot davomida."
+      },
+      {
+        "en": "I have never eaten durian.",
+        "uz": "Men durianni hech qachon yemaganman.",
+        "note_uz": "Never — inkor ma’nosida, have va V3 orasida."
+      },
+      {
+        "en": "She has just finished her exam.",
+        "uz": "U imtihonini endigina tugatdi.",
+        "note_uz": "Just — yaqinda; V3 oldida."
+      },
+      {
+        "en": "They have already left the office.",
+        "uz": "Ular allaqachon ofisdan ketishgan.",
+        "note_uz": "Already — kutilganidan oldin; V3 oldida."
+      },
+      {
+        "en": "We have lived here for three years.",
+        "uz": "Biz bu yerda uch yildan beri yashayapmiz.",
+        "note_uz": "For — davomiylik: uch yil."
+      },
+      {
+        "en": "He has worked at this shop since 2020.",
+        "uz": "U 2020-yildan beri shu do‘konda ishlaydi.",
+        "note_uz": "Since — boshlanish nuqtasi: 2020."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I have been never to Italy.",
+        "right": "I have never been to Italy.",
+        "why_uz": "Never V3 oldida keladi: have never been."
+      },
+      {
+        "wrong": "I have lived here since three years.",
+        "right": "I have lived here for three years.",
+        "why_uz": "For davrni, since boshlangan nuqtani bildiradi."
+      },
+      {
+        "wrong": "I haven't finished already.",
+        "right": "I haven't finished yet.",
+        "why_uz": "Inkor gapda hali ma’nosida yet ishlatiladi; already tasdiq uchun."
+      },
+      {
+        "wrong": "She just has finished her homework.",
+        "right": "She has just finished her homework.",
+        "why_uz": "Just odatda have/has dan keyin keladi."
+      }
+    ],
+    "compare": {
+      "topic": "Since va for",
+      "explanation_uz": "For davomiylikni bildiradi (for two hours, for a long time). Since boshlanish vaqtini bildiradi (since Monday, since 2015). Ikkalasi ham Present Perfect bilan keladi, lekin ma’nosi boshqa.",
+      "examples": [
+        {
+          "en": "I have waited for two hours.",
+          "uz": "Men ikki soatdan beri kutyapman."
+        },
+        {
+          "en": "I have waited since two o'clock.",
+          "uz": "Men soat ikkidan beri kutyapman."
+        }
+      ]
+    },
+    "ielts_tip_uz": "",
+    "discovery": {
+      "context_uz": "Siz ish joyingizda hamkasbingiz bilan u qachondan beri shu ishda ekanini va nima qilganini muhokama qilyapsiz.",
+      "examples": [
+        {
+          "en": "We have worked here for five years.",
+          "uz": "Biz bu yerda besh yildan beri ishlaymiz."
+        },
+        {
+          "en": "We have worked here since 2021.",
+          "uz": "Biz bu yerda 2021-yildan beri ishlaymiz."
+        }
+      ],
+      "question": {
+        "prompt": "Ikki gapda ish davom etyapti. Qaysi farq kuzatiladi?",
+        "options": [
+          "Birinchisida davr (besh yil), ikkinchisida boshlanish vaqti (2021) aytilgan",
+          "Ikkalasida ham aniq o‘tgan kun aytilgan",
+          "Ikkalasida ham ish tugagan"
+        ],
+        "answer": "Birinchisida davr (besh yil), ikkinchisida boshlanish vaqti (2021) aytilgan",
+        "explanation_uz": "To‘g‘ri. “For five years” necha vaqt davom etganini, “since 2021” esa qachon boshlanganini aytadi."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "I have ___ finished my work, so I can relax now.",
+        "options": [
+          "just",
+          "ever",
+          "yet",
+          "since"
+        ],
+        "answer": "just",
+        "explanation_uz": "Endigina, yaqinda — just, V3 oldida.",
+        "hint_uz": "Ish yaqinda tugadi. Qaysi so‘z “endigina” ma’nosini beradi?"
+      },
+      {
+        "prompt": "She has lived in this village ___ 2015.",
+        "options": [
+          "since",
+          "for",
+          "ever",
+          "yet"
+        ],
+        "answer": "since",
+        "explanation_uz": "2015 — boshlangan aniq yil, shuning uchun since. For davr bilan keladi.",
+        "hint_uz": "Bu aniq yilmi yoki davrmi?"
+      }
+    ],
+    "production": {
+      "prompt_uz": "Present Perfect va bitta vaqt so‘zi (ever, never, just, already, yet, for yoki since) bilan gap yozing.",
+      "context_uz": "Qachondan beri o‘rganayotgan narsangiz yoki yaqinda qilgan ishingiz haqida o‘ylab ko‘ring.",
+      "starter": "I have been learning"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "Have you ___ visited the new museum?",
+      "options": [
+        "ever",
+        "since",
+        "for",
+        "during"
+      ],
+      "answer": "ever",
+      "level": "A2",
+      "explanation_uz": "Hayotda biror marta: ever."
+    },
+    {
+      "prompt": "The bus ___ left the station, so we have to wait for the next one.",
+      "options": [
+        "has just",
+        "has since",
+        "has never",
+        "is just"
+      ],
+      "answer": "has just",
+      "level": "A2",
+      "explanation_uz": "Yaqinda ketgan: has just left."
+    },
+    {
+      "prompt": "We have been friends ___ 2010.",
+      "options": [
+        "since",
+        "for",
+        "ago",
+        "during"
+      ],
+      "answer": "since",
+      "level": "A2",
+      "explanation_uz": "2010 — boshlangan nuqta: since."
+    },
+    {
+      "prompt": "She has ___ been to China, but she wants to go.",
+      "options": [
+        "never",
+        "ever",
+        "yet",
+        "for"
+      ],
+      "answer": "never",
+      "level": "A2",
+      "explanation_uz": "Tajriba yo‘q: never."
+    },
+    {
+      "prompt": "I have not finished the report ___.",
+      "options": [
+        "yet",
+        "already",
+        "ever",
+        "since"
+      ],
+      "answer": "yet",
+      "level": "A2",
+      "explanation_uz": "Inkor gapda hali ma’nosida gap oxirida yet."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "I have never been to Japan.",
+        "I have been never to Japan."
+      ],
+      "answer": "I have never been to Japan.",
+      "explanation_uz": "Never V3 oldida keladi."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "We have lived here for two years.",
+        "We have lived here since two years."
+      ],
+      "answer": "We have lived here for two years.",
+      "explanation_uz": "Davomiylik uchun for."
+    },
+    {
+      "kind": "order",
+      "answer": "She has just finished her breakfast.",
+      "distractors": [
+        "ever",
+        "yet"
+      ],
+      "translation_uz": "U nonushtasini endigina tugatdi.",
+      "explanation_uz": "Just V3 oldida keladi."
+    },
+    {
+      "kind": "order",
+      "answer": "Have you already booked the tickets?",
+      "distractors": [
+        "never",
+        "since"
+      ],
+      "translation_uz": "Siz chiptalarni allaqachon bron qilganmisiz?",
+      "explanation_uz": "Already V3 oldida keladi."
+    },
+    {
+      "kind": "gap",
+      "sentence": "I have not seen him ___ last Monday.",
+      "answer": "since",
+      "hint": "(boshlangan nuqta)",
+      "explanation_uz": "Last Monday — boshlangan nuqta: since."
+    },
+    {
+      "kind": "gap",
+      "sentence": "They have been married ___ twenty years.",
+      "answer": "for",
+      "hint": "(davr)",
+      "explanation_uz": "Twenty years — davomiylik: for."
+    },
+    {
+      "kind": "spot",
+      "sentence": "She has just finish her homework.",
+      "wrong": "finish",
+      "correction": "finished",
+      "explanation_uz": "Have just dan keyin V3: finished."
+    }
+  ]
+}

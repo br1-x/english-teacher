@@ -1,0 +1,299 @@
+{
+  "title": "Past Simple va Past Continuous: farqi",
+  "material": "Past Simple o‘tmishda tugagan voqea yoki ketma-ket harakatlarni, Past Continuous esa o‘sha voqea paytida davom etayotgan fonni bildiradi. Ikkalasi bir gapda kelganda, uzoq davom etayotgan ish Past Continuous da, yangi qisqa voqea Past Simple da bo‘ladi. Bu farq hikoyadagi voqealar tartibini ko‘rsatadi.",
+  "examples": [
+    "I was walking home when it started to rain. — Uyga yurib ketayotgan edim, yomg‘ir yog‘a boshladi.",
+    "While we were eating, the lights went out. — Biz ovqatlanayotganimizda chiroq o‘chdi.",
+    "She came in, took off her coat and sat down. — U kirdi, paltosini yechdi va o‘tirdi."
+  ],
+  "teaching": {
+    "objective_uz": "O‘tmishdagi fon (davom etayotgan ish) va asosiy voqeani ajratib, bitta hikoyada to‘g‘ri ishlatish.",
+    "formula": "Past Continuous + when + Past Simple  /  While + Past Continuous, Past Simple",
+    "usage_uz": "O‘tmishdagi hikoyada davom etayotgan vaziyatni (fon) va unga to‘satdan qo‘shilgan voqeani aytish uchun ishlatiladi.",
+    "explanation_uz": "Past Simple o‘tmishda tugagan aniq harakat yoki ketma-ket voqealarni ko‘rsatadi: I opened the door and saw a cat. Past Continuous esa o‘sha paytda davom etayotgan vaziyatni, fonni ko‘rsatadi: I was sleeping when the cat came in.\n\nIkkalasi bir gapda birga kelganda when va while so‘zlari yordam beradi. When dan keyin ko‘pincha Past Simple keladi, while dan keyin ko‘pincha Past Continuous: When the bell rang, we were eating. While we were eating, the bell rang.\n\nO‘zbek tilida bu farq fe‘l shakli bilan emas, voqealar tartibi bilan ko‘rinadi. Odatda Past Continuous uzoq ishni, Past Simple esa yangi voqeani beradi, shuning uchun hikoyada fon avval, asosiy voqea keyin keladi.\n\nEslatma: agar hamma fe‘l Past Simple bo‘lsa, voqealar ketma-ket sodir bo‘lgan: I came home, ate dinner and went to bed. Ikkala ish ham davom etayotgan bo‘lsa, ikkalasi Past Continuous bo‘ladi: We were talking and laughing.",
+    "forms": [
+      {
+        "label_uz": "Darak gap (when)",
+        "pattern": "Past Continuous + when + Past Simple",
+        "example": "I was cooking when the phone rang."
+      },
+      {
+        "label_uz": "Darak gap (while)",
+        "pattern": "While + Past Continuous, Past Simple",
+        "example": "While I was cooking, the phone rang."
+      },
+      {
+        "label_uz": "So‘roq gap",
+        "pattern": "Was / Were + subject + V-ing + when + Past Simple?",
+        "example": "Were you sleeping when the power went out?"
+      }
+    ],
+    "usage_cases_uz": [
+      "Hikoyada fon va asosiy voqea: “It was snowing when I left the house.” gapida uydan chiqqanimda qor yog‘ayotgan edi, bu fon, chiqish esa asosiy voqea.",
+      "Ketma-ket tugagan voqealar (faqat Past Simple): “She finished work, took a shower and went out.” gapida har bir ish ketma-ket tugagan.",
+      "Ikki davom etayotgan ish bir vaqtda: “While I was studying, my sister was watching TV.” gapida ikkala ish bir vaqtda davom etgan."
+    ],
+    "signal_words": [
+      "when",
+      "while",
+      "as",
+      "at that time",
+      "suddenly"
+    ],
+    "examples": [
+      {
+        "en": "I was walking home when it started to rain.",
+        "uz": "Uyga yurib ketayotgan edim, yomg‘ir yog‘a boshladi.",
+        "note_uz": "Fon: was walking; yangi voqea: started (when bilan)."
+      },
+      {
+        "en": "While we were eating, the lights went out.",
+        "uz": "Biz ovqatlanayotganimizda chiroq o‘chdi.",
+        "note_uz": "While + Past Continuous; asosiy voqea Past Simple."
+      },
+      {
+        "en": "She came in, took off her coat and sat down.",
+        "uz": "U kirdi, paltosini yechdi va o‘tirdi.",
+        "note_uz": "Ketma-ket voqealar, hammasi Past Simple."
+      },
+      {
+        "en": "Were you sleeping when the alarm rang?",
+        "uz": "Signal jiringlaganda siz uxlayotgan edingizmi?",
+        "note_uz": "Savol: fon Past Continuous, voqea Past Simple."
+      },
+      {
+        "en": "They weren’t watching TV when we arrived.",
+        "uz": "Biz kelganimizda ular televizor ko‘rayotgan emas edi.",
+        "note_uz": "Inkor fon: weren’t + V-ing."
+      },
+      {
+        "en": "When I finished my homework, I went to bed.",
+        "uz": "Uy vazifamni tugatganimda, uxlagani ketdim.",
+        "note_uz": "Ketma-ket tugagan ishlar, Past Simple."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I was walked home when it rained.",
+        "right": "I was walking home when it started to rain.",
+        "why_uz": "Fon uchun was dan keyin -ing shakli kerak."
+      },
+      {
+        "wrong": "While I cooked dinner, the phone rang.",
+        "right": "While I was cooking dinner, the phone rang.",
+        "why_uz": "While dan keyin uzoq davom etayotgan ish keladi."
+      },
+      {
+        "wrong": "I was come home and ate dinner.",
+        "right": "I came home and ate dinner.",
+        "why_uz": "Ketma-ket tugagan voqealar Past Simple bilan aytiladi."
+      },
+      {
+        "wrong": "She was finish her work when I called.",
+        "right": "She was finishing her work when I called.",
+        "why_uz": "Was dan keyin -ing shakli kerak."
+      }
+    ],
+    "compare": {
+      "topic": "Past Simple ketma-ket voqealar",
+      "explanation_uz": "Agar gapdagi barcha fe‘llar Past Simple bo‘lsa, ular ketma-ket sodir bo‘lgan voqealarni bildiradi va fon bo‘lmaydi. Davom etayotgan ish bilan voqea aralashsa, Past Continuous va Past Simple birga ishlatiladi.",
+      "examples": [
+        {
+          "en": "I came home, cooked dinner and went to bed.",
+          "uz": "Men uyga keldim, kechki ovqat pishirdim va uxlagani yotdim."
+        },
+        {
+          "en": "I was cooking dinner when my friend came.",
+          "uz": "Do‘stim kelganda men kechki ovqat pishirayotgan edim."
+        }
+      ]
+    },
+    "ielts_tip_uz": "IELTS Speaking Part 2 da hikoya qilganda avval fonni Past Continuous bilan (was raining, was sitting), keyin asosiy voqeani Past Simple bilan aytish hikoyani aniq va tabiiy qiladi.",
+    "discovery": {
+      "context_uz": "Gulnora o‘tgan haftadagi kichik baxtsiz hodisasi haqida yozmoqda. Ikki gapni solishtiring va qaysi gap nimani ta’kidlayotganini toping.",
+      "examples": [
+        {
+          "en": "I was driving to work when my phone fell.",
+          "uz": "Ishga mashinada ketayotgan edim, telefonim tushib ketdi."
+        },
+        {
+          "en": "My phone fell on the floor.",
+          "uz": "Telefonim polga tushdi."
+        }
+      ],
+      "question": {
+        "prompt": "Birinchi gapda ‘was driving’ nimani ko‘rsatadi?",
+        "options": [
+          "Tugagan bir martalik harakat",
+          "Voqea sodir bo‘lganda davom etayotgan fon",
+          "Kelajakdagi reja"
+        ],
+        "answer": "Voqea sodir bo‘lganda davom etayotgan fon",
+        "explanation_uz": "Was driving — telefon tushgan paytda davom etayotgan ish, ya’ni fon."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "I ___ my homework when the lights went out.",
+        "options": [
+          "did",
+          "was doing",
+          "do",
+          "have done"
+        ],
+        "answer": "was doing",
+        "explanation_uz": "Uy vazifasi fon sifatida davom etayotgan edi: was + doing. Lights went out — asosiy voqea.",
+        "hint_uz": "Uzoq davom etayotgan ish va yangi voqea (when) birga kelgan. Fon uchun qaysi shakl kerak?"
+      },
+      {
+        "prompt": "While the children ___ in the garden, it started to rain.",
+        "options": [
+          "played",
+          "were playing",
+          "play",
+          "are playing"
+        ],
+        "answer": "were playing",
+        "explanation_uz": "While dan keyin davom etayotgan ish: were + playing. Played — asosiy voqea uchun.",
+        "hint_uz": "While dan keyin qaysi zamon keladi? Bolalar uzoq vaqt o‘ynab turgan."
+      }
+    ],
+    "production": {
+      "prompt_uz": "O‘tgan haftadagi bir voqeani ikki gapda yozing: birinchi gapda fon (davom etayotgan ish), ikkinchi gapda asosiy voqea.",
+      "context_uz": "Siz do‘stingizga o‘tgan hafta uyga qaytayotganingizda yoki boshqa vaziyatda nima bo‘lganini aytyapsiz.",
+      "starter": "While I"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "She ___ on the phone when the doorbell rang.",
+      "options": [
+        "talked",
+        "was talking",
+        "talks",
+        "was talk"
+      ],
+      "answer": "was talking",
+      "level": "A2",
+      "explanation_uz": "Telefonda gaplashish fon; doorbell rang — asosiy voqea."
+    },
+    {
+      "prompt": "We ___ a movie when the power went out.",
+      "options": [
+        "watched",
+        "were watching",
+        "watch",
+        "are watching"
+      ],
+      "answer": "were watching",
+      "level": "A2",
+      "explanation_uz": "We ko‘plik, fon: were watching; went out — Past Simple."
+    },
+    {
+      "prompt": "While I ___ the dishes, my brother called me.",
+      "options": [
+        "washed",
+        "was washing",
+        "wash",
+        "washing"
+      ],
+      "answer": "was washing",
+      "level": "A2",
+      "explanation_uz": "While dan keyin davom etayotgan ish: was washing."
+    },
+    {
+      "prompt": "He ___ home, ___ a shower and went to bed.",
+      "options": [
+        "came / took",
+        "was coming / was taking",
+        "come / took",
+        "came / was taking"
+      ],
+      "answer": "came / took",
+      "level": "A2",
+      "explanation_uz": "Ketma-ket tugagan voqealar: hammasi Past Simple (came, took)."
+    },
+    {
+      "prompt": "___ you ___ when the teacher entered the room?",
+      "options": [
+        "Were / talking",
+        "Did / talk",
+        "Were / talked",
+        "Was / talk"
+      ],
+      "answer": "Were / talking",
+      "level": "A2",
+      "explanation_uz": "Fon savoli: were + talking; the teacher entered — asosiy voqea."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap fon va voqeani to‘g‘ri bog‘laydi?",
+      "options": [
+        "When I arrived, they were eating.",
+        "When I arrived, they was eating."
+      ],
+      "answer": "When I arrived, they were eating.",
+      "explanation_uz": "They bilan were; when bilan Past Simple (arrived)."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "To‘g‘ri gapni tanlang: u o‘qiyotgan edi, qo‘ng‘iroq jiringladi.",
+      "options": [
+        "She was reading when the bell rang.",
+        "She reading when the bell rang."
+      ],
+      "answer": "She was reading when the bell rang.",
+      "explanation_uz": "Fon: was + reading."
+    },
+    {
+      "kind": "gap",
+      "sentence": "I ___ a bath when the phone rang.",
+      "answer": "was taking",
+      "hint": "Fon — davom etayotgan ish.",
+      "explanation_uz": "I bilan was + taking."
+    },
+    {
+      "kind": "gap",
+      "sentence": "While we ___ dinner, the guests arrived.",
+      "answer": "were having",
+      "hint": "While dan keyin davom etayotgan ish.",
+      "explanation_uz": "We bilan were + having."
+    },
+    {
+      "kind": "order",
+      "answer": "It was snowing when we left the house.",
+      "distractors": [
+        "are"
+      ],
+      "explanation_uz": "Fon: was snowing; voqea: left.",
+      "translation_uz": "Uydan chiqqanimizda qor yog‘ayotgan edi."
+    },
+    {
+      "kind": "order",
+      "answer": "She finished her work and went home.",
+      "distractors": [
+        "was"
+      ],
+      "explanation_uz": "Ketma-ket voqealar: hammasi Past Simple.",
+      "translation_uz": "U ishini tugatib, uyga ketdi."
+    },
+    {
+      "kind": "spot",
+      "sentence": "While I was watch TV, my mother called.",
+      "wrong": "watch",
+      "correction": "watching",
+      "explanation_uz": "Was dan keyin -ing shakli kerak."
+    },
+    {
+      "kind": "translate",
+      "source_uz": "Biz uxlayotganimizda mehmonlar keldi.",
+      "answer": "While we were sleeping, the guests arrived.",
+      "alternatives": [
+        "When we were sleeping, the guests arrived."
+      ],
+      "explanation_uz": "Fon: were sleeping; voqea: arrived."
+    }
+  ]
+}

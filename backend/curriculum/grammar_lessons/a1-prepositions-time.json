@@ -1,0 +1,286 @@
+{
+  "title": "Vaqt predloglari: in, on, at",
+  "material": "In, on va at vaqt bilan ham ishlatiladi: in oy, yil, fasl va kunning qismi uchun (in June, in 2026, in the morning); on kun va sana uchun (on Monday, on 5 May); at aniq soat va tun kabi vaqt uchun (at 7 o'clock, at night). Predlogni vaqtning turiga qarab tanlang.",
+  "examples": [
+    "We travel in summer. — Biz yozda sayohat qilamiz.",
+    "The meeting is on Friday. — Yig‘ilish juma kuni.",
+    "Classes start at nine o'clock. — Darslar soat to‘qqizda boshlanadi."
+  ],
+  "teaching": {
+    "objective_uz": "Vaqtni aytishda in, on, at ni to‘g‘ri tanlash",
+    "formula": "in + month / year / season / part of day;  on + day / date;  at + clock time / night",
+    "usage_uz": "Vaqt predloglari ish qachon bo‘lishini ko‘rsatadi. Vaqtning turiga qarab predlog tanlanadi: oy va yil uchun in, kun uchun on, soat uchun at.",
+    "explanation_uz": "Vaqt predloglari ham joy predloglari kabi vaqtning turiga qarab tanlanadi. Katta davr (yil, oy, fasl) uchun in, aniq kun uchun on, soat yoki aniq nuqta uchun at ishlatiladi.\n\nIn bilan: in 2026, in March, in summer, in the morning, in the evening. On bilan kun va sana: on Monday, on Friday morning, on 5 June. At bilan aniq soat: at 6 o'clock, at noon, at night, at midnight.\n\nDiqqat: on Monday morning deyilganda on kun bilan ishlatiladi, in the morning esa kunning qismi uchun. Bu o‘zbekchadagi ‘dushanba kuni ertalab’ va ‘ertalab’ farqiga o‘xshaydi.\n\nO‘zbek tilidan farqi: o‘zbek tilida vaqt ko‘pincha qo‘shimcha bilan aytiladi, ingliz tilida esa har bir vaqt turi uchun alohida predlog kerak. A1 uchun in, on, at ni vaqt turi bilan birga yodlash eng foydali.",
+    "forms": [
+      {
+        "label_uz": "In — oy, yil, fasl, kunning qismi",
+        "pattern": "in + month / year / season / part of day",
+        "example": "We have a holiday in December."
+      },
+      {
+        "label_uz": "On — kun va sana",
+        "pattern": "on + day / date",
+        "example": "The bank is closed on Tuesday."
+      },
+      {
+        "label_uz": "At — soat, tun, tush",
+        "pattern": "at + clock time / night / noon",
+        "example": "The bus leaves at noon."
+      }
+    ],
+    "usage_cases_uz": [
+      "Oy yoki yil: “My birthday is in June.” — mening tug‘ilgan kunim iyunda.",
+      "Kun: “We have English on Wednesday.” — bizda ingliz tili chorshanba kuni bo‘ladi.",
+      "Soat: “The shop closes at nine.” — do‘kon soat to‘qqizda yopiladi."
+    ],
+    "signal_words": [
+      "in 2026",
+      "on Monday",
+      "at night"
+    ],
+    "examples": [
+      {
+        "en": "We travel in summer.",
+        "uz": "Biz yozda sayohat qilamiz.",
+        "note_uz": "In — fasl uchun."
+      },
+      {
+        "en": "The meeting is on Friday.",
+        "uz": "Yig‘ilish juma kuni.",
+        "note_uz": "On — hafta kuni uchun."
+      },
+      {
+        "en": "Classes start at nine o'clock.",
+        "uz": "Darslar soat to‘qqizda boshlanadi.",
+        "note_uz": "At — aniq soat uchun."
+      },
+      {
+        "en": "She goes to the gym in the evening.",
+        "uz": "U kechqurun sport zaliga boradi.",
+        "note_uz": "In — kunning qismi uchun."
+      },
+      {
+        "en": "My sister's birthday is on 10 March.",
+        "uz": "Opamning tug‘ilgan kuni 10 mart.",
+        "note_uz": "On — aniq sana uchun."
+      },
+      {
+        "en": "We usually sleep at night.",
+        "uz": "Biz odatda tunda uxlaymiz.",
+        "note_uz": "At night — tun uchun qat’iy birikma."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "The party is at Sunday.",
+        "right": "The party is on Sunday.",
+        "why_uz": "Hafta kunlari bilan on ishlatiladi."
+      },
+      {
+        "wrong": "I get up on 7 o'clock.",
+        "right": "I get up at 7 o'clock.",
+        "why_uz": "Aniq soat uchun at ishlatiladi."
+      },
+      {
+        "wrong": "We have a test in Monday.",
+        "right": "We have a test on Monday.",
+        "why_uz": "Kun nomi bilan on, in emas."
+      }
+    ],
+    "compare": {
+      "topic": "Joy predloglari (in, on, at)",
+      "explanation_uz": "Vaqt predloglari ‘qachon’ ni, joy predloglari ‘qayerda’ ni bildiradi. Birinchi gapda vaqt, ikkinchi gapda joy haqida gap boradi.",
+      "examples": [
+        {
+          "en": "The class is at nine.",
+          "uz": "Dars soat to‘qqizda."
+        },
+        {
+          "en": "The class is at school.",
+          "uz": "Dars maktabda."
+        }
+      ]
+    },
+    "ielts_tip_uz": "",
+    "discovery": {
+      "context_uz": "Ikki o‘quvchi haftalik dars jadvali haqida gaplashmoqda. Ular qachon darsi borligini aytmoqchi.",
+      "examples": [
+        {
+          "en": "We have English on Tuesday.",
+          "uz": "Bizda seshanba kuni ingliz tili bor."
+        },
+        {
+          "en": "We have English in the morning.",
+          "uz": "Bizda ertalab ingliz tili bor."
+        }
+      ],
+      "question": {
+        "prompt": "Birinchi gapda ‘on’ va ikkinchi gapda ‘in’ nimani ifodalaydi?",
+        "options": [
+          "birinchi — aniq kun, ikkinchi — kunning qismi",
+          "birinchi — joy, ikkinchi — soat",
+          "ikkalasi ham oy"
+        ],
+        "answer": "birinchi — aniq kun, ikkinchi — kunning qismi",
+        "explanation_uz": "Tuesday aniq kun, the morning esa kunning qismi."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "The shop opens ___ 8 o'clock.",
+        "options": [
+          "at",
+          "in",
+          "on",
+          "to"
+        ],
+        "answer": "at",
+        "explanation_uz": "Aniq soat ko‘rsatilgan, shuning uchun at.",
+        "hint_uz": "Gapda aniq soat bor. Soat uchun qaysi predlog ishlatiladi?"
+      },
+      {
+        "prompt": "My exam is ___ June.",
+        "options": [
+          "in",
+          "on",
+          "at",
+          "by"
+        ],
+        "answer": "in",
+        "explanation_uz": "Oy katta davr hisoblanadi, shuning uchun in. On kun uchun ishlatiladi.",
+        "hint_uz": "Oy — katta davr, aniq kun emas. Bu holatda qaysi predlog?"
+      }
+    ],
+    "production": {
+      "prompt_uz": "Vaqt predlogi bilan bitta gap yozing: in, on yoki at dan birini ishlating.",
+      "context_uz": "O‘zingizning darslaringiz, tug‘ilgan kuningiz yoki odatdagi uyqu vaqtingiz haqida yozing.",
+      "starter": "I usually"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "The store is closed ___ Sunday.",
+      "options": [
+        "on",
+        "in",
+        "at",
+        "by"
+      ],
+      "answer": "on",
+      "level": "A1",
+      "explanation_uz": "Hafta kuni bilan on ishlatiladi."
+    },
+    {
+      "prompt": "The train leaves ___ 6:30 in the morning.",
+      "options": [
+        "at",
+        "in",
+        "on",
+        "for"
+      ],
+      "answer": "at",
+      "level": "A1",
+      "explanation_uz": "Aniq soat uchun at."
+    },
+    {
+      "prompt": "We went to the seaside ___ August.",
+      "options": [
+        "in",
+        "on",
+        "at",
+        "to"
+      ],
+      "answer": "in",
+      "level": "A1",
+      "explanation_uz": "Oy uchun in ishlatiladi."
+    },
+    {
+      "prompt": "I like to read books ___ night.",
+      "options": [
+        "at",
+        "in",
+        "on",
+        "to"
+      ],
+      "answer": "at",
+      "level": "A1",
+      "explanation_uz": "At night — tun uchun qat’iy birikma."
+    },
+    {
+      "prompt": "The English test is ___ 15 May.",
+      "options": [
+        "on",
+        "in",
+        "at",
+        "under"
+      ],
+      "answer": "on",
+      "level": "A1",
+      "explanation_uz": "Aniq sana bilan on ishlatiladi."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "To‘g‘ri gapni tanlang.",
+      "options": [
+        "The meeting is in Monday.",
+        "The meeting is on Monday."
+      ],
+      "answer": "The meeting is on Monday.",
+      "explanation_uz": "Hafta kuni bilan on ishlatiladi."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "I wake up at 7 o'clock.",
+        "I wake up in 7 o'clock.",
+        "I wake up on 7 o'clock."
+      ],
+      "answer": "I wake up at 7 o'clock.",
+      "explanation_uz": "Aniq soat uchun at ishlatiladi."
+    },
+    {
+      "kind": "gap",
+      "sentence": "We have a holiday ___ December.",
+      "answer": "in",
+      "hint": "(oy)",
+      "explanation_uz": "Oy uchun in ishlatiladi."
+    },
+    {
+      "kind": "gap",
+      "sentence": "The bus leaves ___ noon.",
+      "answer": "at",
+      "hint": "(aniq vaqt)",
+      "explanation_uz": "Noon aniq vaqt nuqtasi, shuning uchun at."
+    },
+    {
+      "kind": "order",
+      "answer": "We usually visit our grandparents on Sundays.",
+      "distractors": [
+        "in",
+        "at"
+      ],
+      "translation_uz": "Biz odatda yakshanba kunlari buvi-bobolarimizni ko‘ramiz.",
+      "explanation_uz": "Hafta kuni bilan on ishlatiladi."
+    },
+    {
+      "kind": "order",
+      "answer": "The school starts at half past eight.",
+      "distractors": [
+        "on",
+        "in"
+      ],
+      "translation_uz": "Maktab sakkiz yarimda boshlanadi.",
+      "explanation_uz": "Aniq soat uchun at."
+    },
+    {
+      "kind": "spot",
+      "sentence": "She was born at 2005.",
+      "wrong": "at",
+      "correction": "in",
+      "explanation_uz": "Yil uchun in ishlatiladi."
+    }
+  ]
+}

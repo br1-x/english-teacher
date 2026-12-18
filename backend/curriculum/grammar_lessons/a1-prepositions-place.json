@@ -1,0 +1,290 @@
+{
+  "title": "Joy predloglari: in, on, at",
+  "material": "In, on va at joy predloglari narsa yoki odam qayerda ekanini ko‘rsatadi. In katta yoki o‘ralgan joy uchun (shahar, xona, quti), on sirt yoki yuza uchun (stol, devor, ko‘cha), at esa aniq nuqta yoki manzil uchun (uy, bekat, maktab) ishlatiladi.",
+  "examples": [
+    "My phone is in my bag. — Telefonim sumkamda.",
+    "The cup is on the table. — Piyola stolning ustida.",
+    "I wait for you at the bus stop. — Men sizni bekatda kutaman."
+  ],
+  "teaching": {
+    "objective_uz": "Narsa yoki odam qayerda ekanini in, on, at bilan aytish",
+    "formula": "in + enclosed place;  on + surface / street;  at + point / address",
+    "usage_uz": "Joy predloglari narsa yoki odam qayerda turganini aniq ko‘rsatadi. Joyning turiga qarab in, on yoki at tanlanadi.",
+    "explanation_uz": "Ingliz tilida predlog joyning turiga qarab tanlanadi. O‘zbek tilidagi ‘-da’, ‘-ga’, ‘ustida’ kabi qo‘shimchalarga o‘xshamaydi. Shuning uchun ko‘p o‘quvchilar predloglarni o‘zbekcha so‘z bilan tarjima qilib adashadi.\n\nIn ichki yoki o‘ralgan joy uchun ishlatiladi: in the room, in the city, in the box. On sirt yoki ustida turgan narsa uchun ishlatiladi: on the table, on the wall, on Main Street. At aniq nuqta uchun ishlatiladi: at home, at school, at the bus stop.\n\nBa’zi holatlarda ingliz tilida qat’iy qoidalar bor: at home deyiladi, in the house esa ham to‘g‘ri, lekin odatda at home ishlatiladi. Shuningdek, in a car va on a bus deyiladi: mashinaga kiriladi, avtobusga esa chiqiladi.\n\nA1 uchun asosiy tavsiya: joylarni predlogi bilan birga yodlang. Masalan, at the station va in the station farqini nutqda eshitib yodlang.",
+    "forms": [
+      {
+        "label_uz": "In (ichida)",
+        "pattern": "in + enclosed place",
+        "example": "The keys are in the bag."
+      },
+      {
+        "label_uz": "On (ustida / yuzasida)",
+        "pattern": "on + surface",
+        "example": "The book is on the desk."
+      },
+      {
+        "label_uz": "At (aniq nuqta)",
+        "pattern": "at + point / address",
+        "example": "She is at school."
+      },
+      {
+        "label_uz": "Transport",
+        "pattern": "in a car / on a bus",
+        "example": "We are in a taxi."
+      }
+    ],
+    "usage_cases_uz": [
+      "Shahar yoki xona: “They live in Tashkent.” — ular Toshkentda yashaydi.",
+      "Sirt yoki ko‘cha: “The picture is on the wall.” — rasm devorda osilgan.",
+      "Uy, maktab yoki bekat: “My bag is at the bus stop.” — mening sumkam avtobus bekatida."
+    ],
+    "signal_words": [
+      "at home",
+      "on the wall",
+      "in the box"
+    ],
+    "examples": [
+      {
+        "en": "My phone is in my bag.",
+        "uz": "Telefonim sumkamda.",
+        "note_uz": "In — sumka ichki joy."
+      },
+      {
+        "en": "The cup is on the table.",
+        "uz": "Piyola stolning ustida.",
+        "note_uz": "On — sirt ustida."
+      },
+      {
+        "en": "I wait for you at the bus stop.",
+        "uz": "Men sizni bekatda kutaman.",
+        "note_uz": "At — aniq nuqta, bekat."
+      },
+      {
+        "en": "We live in a small town.",
+        "uz": "Biz kichik shaharda yashaymiz.",
+        "note_uz": "In — shahar katta joy."
+      },
+      {
+        "en": "She is at home now.",
+        "uz": "U hozir uyda.",
+        "note_uz": "At home — qat’iy birikma."
+      },
+      {
+        "en": "The shop is on Main Street.",
+        "uz": "Do‘kon Asosiy ko‘chada.",
+        "note_uz": "On — ko‘cha bilan."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I live at Tashkent.",
+        "right": "I live in Tashkent.",
+        "why_uz": "Shahar katta joy, shuning uchun in."
+      },
+      {
+        "wrong": "She is in home.",
+        "right": "She is at home.",
+        "why_uz": "Home oldidan at ishlatiladi."
+      },
+      {
+        "wrong": "The book is in the table.",
+        "right": "The book is on the table.",
+        "why_uz": "Stol sirti, shuning uchun on."
+      }
+    ],
+    "compare": {
+      "topic": "Vaqt predloglari (in, on, at)",
+      "explanation_uz": "Joy predloglari narsaning qayerdaligini, vaqt predloglari esa qachonligini bildiradi. Birinchi gapda joy, ikkinchi gapda vaqt haqida gap boradi.",
+      "examples": [
+        {
+          "en": "The book is on the table.",
+          "uz": "Kitob stol ustida."
+        },
+        {
+          "en": "The meeting is on Monday.",
+          "uz": "Yig‘ilish dushanba kuni."
+        }
+      ]
+    },
+    "ielts_tip_uz": "",
+    "discovery": {
+      "context_uz": "Sinfdoshlar ertalab yig‘ilib, o‘qituvchi qayerda ekanini va narsalar qayerda turganini gaplashmoqda.",
+      "examples": [
+        {
+          "en": "The teacher is in the classroom.",
+          "uz": "O‘qituvchi sinfxonada."
+        },
+        {
+          "en": "Your pen is on the desk.",
+          "uz": "Ruchkang parta ustida."
+        }
+      ],
+      "question": {
+        "prompt": "Birinchi gapda ‘in’, ikkinchi gapda ‘on’ nimani bildiradi?",
+        "options": [
+          "birinchi — ichki joy, ikkinchi — sirt ustida",
+          "birinchi — vaqt, ikkinchi — sabab",
+          "ikkalasi ham aniq nuqta"
+        ],
+        "answer": "birinchi — ichki joy, ikkinchi — sirt ustida",
+        "explanation_uz": "Sinfxona ichki joy, parta esa narsa turgan sirt."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "The cat is sleeping ___ the sofa.",
+        "options": [
+          "on",
+          "in",
+          "at",
+          "to"
+        ],
+        "answer": "on",
+        "explanation_uz": "Mushuk divanning ustida yotibdi, ya’ni sirt ustida. Shuning uchun on.",
+        "hint_uz": "Mushuk qayerda: sirt ustidami yoki ichidami?"
+      },
+      {
+        "prompt": "My friends are ___ the cinema now.",
+        "options": [
+          "at",
+          "in",
+          "on",
+          "to"
+        ],
+        "answer": "at",
+        "explanation_uz": "Do‘stlar kinoteatr ichida emas, uning yonida yoki aniq joyda. At the cinema — tabiiy birikma.",
+        "hint_uz": "Kinoteatr aniq nuqta sifatida qaraladimi yoki katta joy sifatidami?"
+      }
+    ],
+    "production": {
+      "prompt_uz": "In, on yoki at bilan bitta gap yozing, narsa yoki odam qayerda ekanini ko‘rsating.",
+      "context_uz": "Uyingizdagi narsalar yoki sizning joylashuvingiz haqida gapiring.",
+      "starter": "My"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "The milk is ___ the fridge.",
+      "options": [
+        "in",
+        "on",
+        "at",
+        "to"
+      ],
+      "answer": "in",
+      "level": "A1",
+      "explanation_uz": "Fridge ichki joy, shuning uchun in."
+    },
+    {
+      "prompt": "Please wait for me ___ the school gate.",
+      "options": [
+        "at",
+        "in",
+        "on",
+        "into"
+      ],
+      "answer": "at",
+      "level": "A1",
+      "explanation_uz": "Darvoza aniq nuqta sifatida, shuning uchun at."
+    },
+    {
+      "prompt": "There is a clock ___ the wall.",
+      "options": [
+        "on",
+        "in",
+        "at",
+        "under"
+      ],
+      "answer": "on",
+      "level": "A1",
+      "explanation_uz": "Soat devor sirtida, shuning uchun on."
+    },
+    {
+      "prompt": "She lives ___ Samarkand.",
+      "options": [
+        "in",
+        "on",
+        "at",
+        "to"
+      ],
+      "answer": "in",
+      "level": "A1",
+      "explanation_uz": "Shahar katta joy, shuning uchun in."
+    },
+    {
+      "prompt": "Our class is ___ the second floor.",
+      "options": [
+        "on",
+        "in",
+        "at",
+        "under"
+      ],
+      "answer": "on",
+      "level": "A1",
+      "explanation_uz": "Qavat sirt sifatida qaraladi, shuning uchun on."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "To‘g‘ri gapni tanlang.",
+      "options": [
+        "The book is in the table.",
+        "The book is on the table."
+      ],
+      "answer": "The book is on the table.",
+      "explanation_uz": "Stol sirti, shuning uchun on."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "I live at Tashkent.",
+        "I live in Tashkent."
+      ],
+      "answer": "I live in Tashkent.",
+      "explanation_uz": "Shahar uchun in ishlatiladi."
+    },
+    {
+      "kind": "gap",
+      "sentence": "The bus stop is ___ the end of the street.",
+      "answer": "at",
+      "hint": "(aniq nuqta)",
+      "explanation_uz": "Aniq joy nuqtasi uchun at."
+    },
+    {
+      "kind": "gap",
+      "sentence": "Our flat is ___ the third floor.",
+      "answer": "on",
+      "hint": "(qavat)",
+      "explanation_uz": "On the third floor — qavat uchun birikma."
+    },
+    {
+      "kind": "order",
+      "answer": "My notebook is in my school bag.",
+      "distractors": [
+        "on",
+        "at"
+      ],
+      "translation_uz": "Daftarim maktab sumkamda.",
+      "explanation_uz": "Sumka ichki joy, shuning uchun in."
+    },
+    {
+      "kind": "order",
+      "answer": "They wait at the bus stop every day.",
+      "distractors": [
+        "in",
+        "on"
+      ],
+      "translation_uz": "Ular har kuni bekatda kutishadi.",
+      "explanation_uz": "Bekat aniq nuqta, shuning uchun at."
+    },
+    {
+      "kind": "spot",
+      "sentence": "She is in home now.",
+      "wrong": "in",
+      "correction": "at",
+      "explanation_uz": "Home bilan at ishlatiladi: at home."
+    }
+  ]
+}

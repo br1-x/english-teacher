@@ -1,0 +1,291 @@
+{
+  "title": "Can / can’t: qobiliyat va ruxsat",
+  "material": "Can qobiliyat (bu ishni qila olish) va ruxsat (ruxsat berilganligi) ma’nosini bildiradi. Can modal fe’l bo‘lib, ega he, she yoki it bo‘lsa ham o‘zgarmaydi va undan keyin fe’l asosiy shaklda keladi: She can swim. Inkor shakli can’t (cannot).",
+  "examples": [
+    "I can speak English. — Men ingliz tilida gapira olaman.",
+    "You can take a break now. — Endi tanaffus qilishingiz mumkin.",
+    "Can you help me, please? — Iltimos, menga yordam bera olasizmi?"
+  ],
+  "teaching": {
+    "objective_uz": "Biror ishni qila olishini yoki ruxsat borligini aytish va so‘rash",
+    "formula": "Subject + can / can't + verb;  Can + subject + verb?",
+    "usage_uz": "Can qobiliyat (I can swim — men suza olaman) va ruxsat (You can go now — endi borishingiz mumkin) uchun ishlatiladi. Can't esa qila olmaslik yoki ruxsat yo‘qligini bildiradi.",
+    "explanation_uz": "Can modal fe’l bo‘lib, o‘zbek tilidagi ‘-a olmoq’ yoki ‘mumkin’ so‘ziga to‘g‘ri keladi: I can speak English — Men ingliz tilida gapira olaman. Modal fe’l ega bilan o‘zgarmaydi: I can, she can, they can — hammasida can.\n\nCan dan keyin fe’l asosiy shaklda bo‘ladi, -s yoki to qo‘shilmaydi. Shuning uchun She can swims noto‘g‘ri, to‘g‘risi She can swim. Inkor uchun can not yoki can't shakli ishlatiladi. Savol uchun can gap boshiga chiqadi: Can you help me?\n\nRuxsat ma’nosida can biror ishni qilishga ruxsat borligini bildiradi: You can use my pen. Ruxsat so‘ralganda ‘Can I ...?’ shakli keng ishlatiladi: Can I open the window?\n\nO‘zbek tilida inkor qo‘shimchasi fe’lga ulanadi, ingliz tilida esa alohida can't so‘zi ishlatiladi. A1 darajasida can va can't ni asosiy fe’l bilan birga yodlash muhim.",
+    "forms": [
+      {
+        "label_uz": "Darak gap",
+        "pattern": "Subject + can + verb",
+        "example": "I can cook rice."
+      },
+      {
+        "label_uz": "Inkor gap",
+        "pattern": "Subject + can't + verb",
+        "example": "She can't drive a car."
+      },
+      {
+        "label_uz": "So‘roq gap",
+        "pattern": "Can + subject + verb?",
+        "example": "Can you swim?"
+      },
+      {
+        "label_uz": "Qisqa javob",
+        "pattern": "Yes, subject + can / No, subject + can't",
+        "example": "Yes, I can. / No, I can't."
+      }
+    ],
+    "usage_cases_uz": [
+      "Qobiliyat haqida gapirganda can ishlatiladi: “I can play the piano.” — men pianino chalishni bilaman.",
+      "Ruxsat berilganda ham can ishlatiladi: “You can take a break now.” — endi dam olishingiz mumkin.",
+      "Iltimos so‘raganda gap boshiga can qo‘yiladi: “Can you help me, please?” — iltimos, menga yordam bera olasizmi?"
+    ],
+    "signal_words": [],
+    "examples": [
+      {
+        "en": "I can swim very well.",
+        "uz": "Men juda yaxshi suza olaman.",
+        "note_uz": "Can dan keyin fe’l asosiy shaklda."
+      },
+      {
+        "en": "She can speak three languages.",
+        "uz": "U uchta tilda gapira oladi.",
+        "note_uz": "She bilan can o‘zgarmaydi."
+      },
+      {
+        "en": "We can't come to the party tonight.",
+        "uz": "Biz bugun kechki ziyofatga kela olmaymiz.",
+        "note_uz": "Can't — qila olmaslik inkori."
+      },
+      {
+        "en": "They can't use phones in the exam.",
+        "uz": "Imtihonda ular telefondan foydalana olmaydi.",
+        "note_uz": "Can't bu yerda ruxsat yo‘qligini bildiradi."
+      },
+      {
+        "en": "Can I open the window?",
+        "uz": "Derazani ochsam bo‘ladimi?",
+        "note_uz": "Ruxsat so‘rash, can gap boshida."
+      },
+      {
+        "en": "Can your brother drive a car?",
+        "uz": "Akangiz mashina haydashni biladimi?",
+        "note_uz": "Savolda can boshda, fe’l asosiy shaklda."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "She can swims.",
+        "right": "She can swim.",
+        "why_uz": "Can dan keyin fe’l asosiy shaklda bo‘ladi."
+      },
+      {
+        "wrong": "I cannot to swim.",
+        "right": "I cannot swim.",
+        "why_uz": "Can dan keyin to kelmaydi."
+      },
+      {
+        "wrong": "Can she to cook?",
+        "right": "Can she cook?",
+        "why_uz": "Savolda can boshda, fe’l asosiy shaklda; to kerak emas."
+      },
+      {
+        "wrong": "I don't can swim.",
+        "right": "I can't swim.",
+        "why_uz": "Can bilan don't ishlatilmaydi; inkor uchun can't kerak."
+      }
+    ],
+    "compare": {
+      "topic": "May (ruxsat)",
+      "explanation_uz": "Can va may ikkalasi ham ruxsat uchun ishlatiladi, lekin may rasmiyroq va muloyimroq. Can esa qobiliyat uchun ham ishlatiladi, may esa faqat ruxsat uchun.",
+      "examples": [
+        {
+          "en": "Can I come in?",
+          "uz": "Ichkariga kirsam bo‘ladimi?"
+        },
+        {
+          "en": "May I come in, please?",
+          "uz": "Iltimos, ichkariga kirsam bo‘ladimi?"
+        }
+      ]
+    },
+    "ielts_tip_uz": "",
+    "discovery": {
+      "context_uz": "Ikki bola yangi o‘yin haqida gaplashmoqda. Biri o‘zining mahoratini aytadi, ikkinchisi esa biror narsani so‘raydi.",
+      "examples": [
+        {
+          "en": "I can ride a bike.",
+          "uz": "Men velosiped haydashni bilaman."
+        },
+        {
+          "en": "Can I borrow your bike?",
+          "uz": "Velosipedingni olsam bo‘ladimi?"
+        }
+      ],
+      "question": {
+        "prompt": "Birinchi gap nimani bildiradi, ikkinchi gap nimani so‘raydi?",
+        "options": [
+          "qobiliyat va ruxsat so‘rash",
+          "o‘tgan zamon va inkor",
+          "majburiyat va buyruq"
+        ],
+        "answer": "qobiliyat va ruxsat so‘rash",
+        "explanation_uz": "I can ride — bola velosiped haydashni biladi (qobiliyat). Can I borrow — ruxsat so‘ralmoqda."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "My little sister ___ read English books.",
+        "options": [
+          "can",
+          "cans",
+          "is can",
+          "can to"
+        ],
+        "answer": "can",
+        "explanation_uz": "Can modal fe’l bo‘lib, ega she bo‘lsa ham o‘zgarmaydi.",
+        "hint_uz": "Modal fe’lga -s yoki to qo‘shiladimi? Ega bilan o‘zgaradimi?"
+      },
+      {
+        "prompt": "Tom ___ come to the meeting tomorrow.",
+        "options": [
+          "can't",
+          "doesn't",
+          "isn't",
+          "don't"
+        ],
+        "answer": "can't",
+        "explanation_uz": "Qila olmaslik inkori can't bilan beriladi. Doesn't bu gapda to‘g‘ri emas, chunki can bor.",
+        "hint_uz": "Gapda can yo‘qmi yoki bor? Inkor uchun bu fe’lning inkor shakli kerak."
+      }
+    ],
+    "production": {
+      "prompt_uz": "Qobiliyat yoki ruxsat haqida bitta darak yoki savol gap yozing, can dan foydalaning.",
+      "context_uz": "O‘zingiz yoki do‘stingiz nimani qila olishi yoki qila olmasligini tasvirlang.",
+      "starter": "I can"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "My grandmother ___ cook very tasty soup.",
+      "options": [
+        "can",
+        "cans",
+        "can to",
+        "is can"
+      ],
+      "answer": "can",
+      "level": "A1",
+      "explanation_uz": "Can modal fe’l, ega o‘zgarganda ham shakli o‘zgarmaydi."
+    },
+    {
+      "prompt": "You ___ leave early today if you finish your work.",
+      "options": [
+        "can",
+        "can to",
+        "cans",
+        "is can"
+      ],
+      "answer": "can",
+      "level": "A1",
+      "explanation_uz": "Ruxsat ma’nosida can ishlatiladi."
+    },
+    {
+      "prompt": "___ you help me with my homework?",
+      "options": [
+        "Can",
+        "Do",
+        "Are",
+        "Does"
+      ],
+      "answer": "Can",
+      "level": "A1",
+      "explanation_uz": "Yordam so‘rash savoli can bilan boshlanadi."
+    },
+    {
+      "prompt": "We ___ go to the park because it is raining.",
+      "options": [
+        "can't",
+        "don't",
+        "aren't",
+        "doesn't"
+      ],
+      "answer": "can't",
+      "level": "A1",
+      "explanation_uz": "Yomg‘ir sababli borish imkoni yo‘q, shuning uchun can't."
+    },
+    {
+      "prompt": "Can you speak Uzbek? — Yes, I ___.",
+      "options": [
+        "can",
+        "do",
+        "am",
+        "is"
+      ],
+      "answer": "can",
+      "level": "A1",
+      "explanation_uz": "Qisqa javobda can takrorlanadi."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "To‘g‘ri gapni tanlang.",
+      "options": [
+        "She can swims fast.",
+        "She can swim fast."
+      ],
+      "answer": "She can swim fast.",
+      "explanation_uz": "Can dan keyin fe’l asosiy shaklda."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi savol to‘g‘ri?",
+      "options": [
+        "Can you to help me?",
+        "Can you help me?"
+      ],
+      "answer": "Can you help me?",
+      "explanation_uz": "Can dan keyin to kelmaydi."
+    },
+    {
+      "kind": "gap",
+      "sentence": "I ___ swim yet, but I can learn.",
+      "answer": "can't",
+      "hint": "(qobiliyat yo‘q)",
+      "explanation_uz": "Hozircha suza olmaslik inkori can't bilan."
+    },
+    {
+      "kind": "gap",
+      "sentence": "My cat ___ open the door.",
+      "answer": "can",
+      "hint": "(qobiliyat)",
+      "explanation_uz": "Mushuk eshikni ocha oladi, shuning uchun can."
+    },
+    {
+      "kind": "order",
+      "answer": "Can you speak English at work?",
+      "distractors": [
+        "do",
+        "speaks"
+      ],
+      "translation_uz": "Ishda ingliz tilida gapira olasizmi?",
+      "explanation_uz": "Savolda can boshda, speak asosiy shaklda."
+    },
+    {
+      "kind": "order",
+      "answer": "They can't play football today.",
+      "distractors": [
+        "cook",
+        "with"
+      ],
+      "translation_uz": "Ular bugun futbol o‘ynay olishmaydi.",
+      "explanation_uz": "Can't dan keyin fe’l asosiy shaklda."
+    },
+    {
+      "kind": "spot",
+      "sentence": "She can drives a car.",
+      "wrong": "drives",
+      "correction": "drive",
+      "explanation_uz": "Can dan keyin fe’l asosiy shaklda: drive."
+    }
+  ]
+}

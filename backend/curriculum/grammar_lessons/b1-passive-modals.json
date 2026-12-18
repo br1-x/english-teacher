@@ -1,0 +1,295 @@
+{
+  "title": "Modal Passive: can / must / should be done",
+  "material": "Modal fe’llar (can, must, should) bilan passive tuzilma ish bajarilishini, lekin kim bajarishi muhim bo‘lmaganda ishlatiladi. Tuzilma modal + be + V3 ko‘rinishida bo‘ladi: must be finished, can be repaired. Bu qoida imkoniyat, majburiyat va maslahatni rasmiy va aniq ifodalashga yordam beradi.",
+  "examples": [
+    "The bill must be paid today. — Hisob-kitob bugun to‘lanishi kerak.",
+    "Your bag can be left at the desk. — Sumkangizni stolda qoldirish mumkin.",
+    "The old files should be deleted. — Eski fayllar o‘chirilishi kerak."
+  ],
+  "teaching": {
+    "objective_uz": "Qoidalar, imkoniyatlar va majburiyatlarni kim bajarishidan qat’i nazar aniq ifodalash.",
+    "formula": "Subject + modal (can / must / should) + be + V3",
+    "usage_uz": "Ish bajarilishi muhim, lekin kim bajarishi noma’lum yoki ahamiyatsiz bo‘lganda ishlatiladi. Asosiy g‘oya: modal fe’l ma’noni beradi, be + V3 esa passive ma’noni.",
+    "explanation_uz": "Modal fe’llar (can, must, should) gapda ish qanday bajarilishini emas, balki imkoniyat, majburiyat yoki maslahatni bildiradi. Passive’da ular bilan birga ‘be’ va asosiy fe’lning uchinchi shakli (V3) keladi: can be done, must be finished, should be sent.\n\nTuzilma doim bir xil ketma-ketlikda bo‘ladi: modal + be + V3. Ega odam emas, balki ish ustida bo‘ladigan narsa bo‘ladi. Masalan, ‘The report must be finished’ gapida hisobot tugatilishi kerakligi aytiladi, kim tugatishi esa aytilmaydi.\n\nO‘zbek tilida bu fikr ko‘pincha ‘hisobot tugatilishi kerak’ shaklida aytiladi. Ingliz tilida esa ‘be + V3’ majburiy. ‘Must finished’ yoki ‘must to be’ kabi shakllar noto‘g‘ri.\n\nInkor shaklda ‘not’ modal fe’ldan keyin keladi: can’t be seen, shouldn’t be left. So‘roq gapda modal ega oldiga chiqadi: Can the form be sent today? Kim bajarishini ‘by’ bilan aytish mumkin, masalan: The bill must be paid by the manager.",
+    "forms": [
+      {
+        "label_uz": "Darak gap",
+        "pattern": "Subject + modal + be + V3",
+        "example": "The form must be signed today."
+      },
+      {
+        "label_uz": "Inkor gap",
+        "pattern": "Subject + modal + not + be + V3",
+        "example": "The door should not be left open."
+      },
+      {
+        "label_uz": "So‘roq gap",
+        "pattern": "Modal + subject + be + V3?",
+        "example": "Can the bill be paid by card?"
+      }
+    ],
+    "usage_cases_uz": [
+      "Qoidalar va talablarni aytganda (must be, should be)",
+      "Imkoniyat yoki mumkinligi haqida gapirganda (can be)",
+      "Ish kim tomonidan bajarilishi muhim bo‘lmagan rasmiy xabarlarda"
+    ],
+    "signal_words": [
+      "must be",
+      "should be",
+      "can be",
+      "by Friday"
+    ],
+    "examples": [
+      {
+        "en": "The report must be finished by Friday.",
+        "uz": "Hisobot juma kuniga qadar tugatilishi kerak.",
+        "note_uz": "Majburiyat: must + be + V3 (finished)."
+      },
+      {
+        "en": "This medicine should be kept in a cool place.",
+        "uz": "Bu dori salqin joyda saqlanishi kerak.",
+        "note_uz": "Maslahat: should + be + V3 (kept)."
+      },
+      {
+        "en": "Your bag can be left at the reception desk.",
+        "uz": "Sumkangizni qabulxona stolida qoldirish mumkin.",
+        "note_uz": "Imkoniyat: can + be + V3 (left)."
+      },
+      {
+        "en": "The windows must not be opened during the test.",
+        "uz": "Test paytida derazalar ochilmasligi kerak.",
+        "note_uz": "Inkor: must not + be + V3 — taqiq."
+      },
+      {
+        "en": "Can the printer be repaired by tomorrow?",
+        "uz": "Printerni ertagacha tuzatish mumkinmi?",
+        "note_uz": "So‘roq: modal ega oldiga chiqadi."
+      },
+      {
+        "en": "The old files should be deleted before the update.",
+        "uz": "Yangilanishdan oldin eski fayllar o‘chirilishi kerak.",
+        "note_uz": "Maslahat passive: should + be + V3 (deleted)."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "The report must finished by Friday.",
+        "right": "The report must be finished by Friday.",
+        "why_uz": "Modal fe’ldan keyin ‘be’ kerak; ‘must finished’ noto‘g‘ri."
+      },
+      {
+        "wrong": "The bill must to be paid today.",
+        "right": "The bill must be paid today.",
+        "why_uz": "Modal fe’ldan keyin ‘to’ ishlatilmaydi."
+      },
+      {
+        "wrong": "The door should be closes at night.",
+        "right": "The door should be closed at night.",
+        "why_uz": "Passive’da asosiy fe’l V3 shaklida bo‘ladi, ‘closes’ emas."
+      },
+      {
+        "wrong": "Can the email sent today?",
+        "right": "Can the email be sent today?",
+        "why_uz": "So‘roqda ham ‘be’ tushib qolmasligi kerak."
+      }
+    ],
+    "compare": {
+      "topic": "Present passive (is done)",
+      "explanation_uz": "Present passive oddiy, odatdagi ishni bildiradi: ‘is done’ har kuni yoki odatda bajarilishini ko‘rsatadi. Modal passive esa gapga imkoniyat, majburiyat yoki maslahat qo‘shadi.",
+      "examples": [
+        {
+          "en": "The room is cleaned every day.",
+          "uz": "Xona har kuni tozalanadi."
+        },
+        {
+          "en": "The room must be cleaned before the guests arrive.",
+          "uz": "Mehmonlar kelishidan oldin xona tozalanishi kerak."
+        }
+      ]
+    },
+    "ielts_tip_uz": "Writing Task 2da ‘Strict rules should be introduced’ yoki ‘Better facilities can be provided’ kabi passive modal gaplar taklifni rasmiy va aniq qiladi. Speaking Part 3da ‘Something that must be changed is...’ kabi javoblar fikrni tartibli bayon qilishga yordam beradi.",
+    "discovery": {
+      "context_uz": "Ofisda kompyuter ishlamay qoldi. Menejer xodimlarga nima qilish kerakligini aytmoqda va bu ishni kim bajarishi haqida gapirmoqda.",
+      "examples": [
+        {
+          "en": "The computer must be fixed today.",
+          "uz": "Kompyuter bugun tuzatilishi kerak."
+        },
+        {
+          "en": "A technician must fix the computer today.",
+          "uz": "Texnik bugun kompyuterni tuzatishi kerak."
+        }
+      ],
+      "question": {
+        "prompt": "Ikki gap orasidagi asosiy farq nimada?",
+        "options": [
+          "Birinchi gapda ega ish qabul qiladi, ikkinchisida ega ishni bajaradi",
+          "Ikkala gapda ham ega ishni bajaradi",
+          "Ikkinchi gapda ‘must’ ishlatilmagan"
+        ],
+        "answer": "Birinchi gapda ega ish qabul qiladi, ikkinchisida ega ishni bajaradi",
+        "explanation_uz": "Birinchi gapda ‘kompyuter’ ish ustida bo‘lmoqda (be + V3), ikkinchisida ‘texnik’ ishni o‘zi bajaradi."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "The homework ___ submitted by Friday.",
+        "options": [
+          "must be",
+          "must",
+          "be must",
+          "must is"
+        ],
+        "answer": "must be",
+        "explanation_uz": "Modal fe’ldan keyin ‘be’ va V3 keladi: must be submitted.",
+        "hint_uz": "Gapda ish ustida bo‘lgan narsa bor. Modal fe’l bilan qaysi shakl kelishini eslang."
+      },
+      {
+        "prompt": "The keys should ___ returned before you leave.",
+        "options": [
+          "be",
+          "been",
+          "being",
+          "is"
+        ],
+        "answer": "be",
+        "explanation_uz": "‘should’ dan keyin ‘be’ keladi; ‘been’ va ‘being’ bu o‘rinda ishlamaydi.",
+        "hint_uz": "Modal fe’ldan keyin qaysi shakl turadi? Passive tuzilmani esga oling."
+      }
+    ],
+    "production": {
+      "prompt_uz": "Modal passive bilan bitta to‘liq gap yozing: qoida, maslahat yoki imkoniyat haqida.",
+      "context_uz": "O‘zingiz ishlaydigan yoki o‘qiydigan joydagi bir qoida yoki talab haqida yozing.",
+      "starter": "The project should be"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "Your passport ___ checked at the airport before boarding.",
+      "options": [
+        "must be",
+        "must",
+        "must been",
+        "is must be"
+      ],
+      "answer": "must be",
+      "level": "B1",
+      "explanation_uz": "Majburiyat passive: must + be + V3 (checked)."
+    },
+    {
+      "prompt": "Dangerous chemicals ___ stored in a locked cabinet.",
+      "options": [
+        "should be",
+        "should",
+        "should been",
+        "should to be"
+      ],
+      "answer": "should be",
+      "level": "B1",
+      "explanation_uz": "Maslahat passive: should + be + V3 (stored)."
+    },
+    {
+      "prompt": "Could the meeting ___ moved to Thursday?",
+      "options": [
+        "be",
+        "been",
+        "being",
+        "to be"
+      ],
+      "answer": "be",
+      "level": "B1",
+      "explanation_uz": "So‘roq passive: Could + ega + be + V3 (moved)."
+    },
+    {
+      "prompt": "The bridge ___ repaired next year, according to the plan.",
+      "options": [
+        "can be",
+        "can",
+        "can been",
+        "is can be"
+      ],
+      "answer": "can be",
+      "level": "B1",
+      "explanation_uz": "Imkoniyat passive: can + be + V3 (repaired)."
+    },
+    {
+      "prompt": "Smoking ___ allowed in this building, so please go outside.",
+      "options": [
+        "mustn't be",
+        "mustn't",
+        "mustn't been",
+        "must not is"
+      ],
+      "answer": "mustn't be",
+      "level": "B1",
+      "explanation_uz": "Taqiq passive: mustn’t + be + V3 (allowed)."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri? (Bu hujjat imzolanishi kerak.)",
+      "options": [
+        "This document must be signed.",
+        "This document must signed.",
+        "This document be must signed."
+      ],
+      "answer": "This document must be signed.",
+      "explanation_uz": "Modal fe’ldan keyin ‘be’ va V3 keladi: must be signed."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri? (Bu xonada chekish taqiqlangan.)",
+      "options": [
+        "Smoking can't be allowed here.",
+        "Smoking can't allowed here.",
+        "Smoking can be allowing here."
+      ],
+      "answer": "Smoking can't be allowed here.",
+      "explanation_uz": "Taqiq passive: can’t + be + V3 (allowed)."
+    },
+    {
+      "kind": "gap",
+      "sentence": "The door ___ locked at night for safety.",
+      "answer": "should be",
+      "alternatives": [],
+      "hint": "(should + be)",
+      "explanation_uz": "Eshik qulflanadi, shuning uchun passive kerak: should be locked."
+    },
+    {
+      "kind": "gap",
+      "sentence": "Your form ___ completed online in five minutes.",
+      "answer": "can be",
+      "alternatives": [],
+      "hint": "(can + be)",
+      "explanation_uz": "Forma to‘ldiriladi, imkoniyat passive: can be completed."
+    },
+    {
+      "kind": "order",
+      "answer": "The bill must be paid before the end of the week.",
+      "distractors": [
+        "been",
+        "is"
+      ],
+      "translation_uz": "Hisob-kitob hafta oxiriga qadar to‘lanishi kerak.",
+      "explanation_uz": "Ega ‘bill’, modal ‘must’, keyin ‘be paid’ keladi."
+    },
+    {
+      "kind": "order",
+      "answer": "Can this package be delivered to my office?",
+      "distractors": [
+        "been",
+        "must"
+      ],
+      "translation_uz": "Bu posilkani ofisimga yetkazib berish mumkinmi?",
+      "explanation_uz": "So‘roqda modal ega oldida, ‘be’ va V3 undan keyin keladi."
+    },
+    {
+      "kind": "spot",
+      "sentence": "The window should be close before we leave.",
+      "wrong": "close",
+      "correction": "closed",
+      "explanation_uz": "Passive’da asosiy fe’l V3 shaklida bo‘ladi: closed."
+    }
+  ]
+}

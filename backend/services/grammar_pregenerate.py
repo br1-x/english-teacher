@@ -76,7 +76,7 @@ async def _save(session_factory, topic_id: str, payload: dict) -> bool:
         if row is None:
             session.add(GrammarSharedLesson(topic_id=topic_id, payload=payload))
         elif lesson_version(row.payload) >= TEACHING_VERSION:
-            return False  # A live request already saved a current lesson.
+            return False  # Current AI lesson, live save, or curated lesson (curated is TEACHING_VERSION + 1).
         else:
             row.payload = payload
             row.generated_at = dt.datetime.now(dt.timezone.utc)

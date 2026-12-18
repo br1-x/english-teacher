@@ -1,0 +1,299 @@
+{
+  "title": "Comparative sifatlar: -er va more",
+  "material": "Comparative sifat ikki narsani solishtirish uchun ishlatiladi: biri ikkinchisidan ko‘proq yoki kamroq ekanini bildiradi. Qisqa sifatlarda -er qo‘shiladi (taller, cheaper), uzun sifatlarda more ishlatiladi (more expensive). Solishtirilgan ikkinchi narsa than bilan keladi. O‘zbekcha ‘-roq’ qo‘shimchasi va ‘ko‘proq’ so‘ziga to‘g‘ri keladi.",
+  "examples": [
+    "My brother is taller than me. — Akam mendan bo‘yroq.",
+    "This test is more difficult than the last one. — Bu test oldingisidan qiyinroq.",
+    "Tea is cheaper than coffee here. — Bu yerda choy qahvadan arzonroq."
+  ],
+  "teaching": {
+    "objective_uz": "Ikki narsani solishtirib, qaysi biri ko‘proq yoki kamroq ekanini aytish.",
+    "formula": "Subject + be + adjective-er / more + adjective + than + object",
+    "usage_uz": "Ikki kishi, joy yoki narsani solishtirganda ishlatiladi. Solishtirilgan ikkinchi narsa odatda than bilan keladi.",
+    "explanation_uz": "Comparative (qiyosiy daraja) ikki narsani solishtiradi. Ikkinchi narsa than bilan keladi: My house is bigger than your house. Than o‘zbek tilidagi ‘-dan’ yoki ‘-dan ko‘ra’ ga to‘g‘ri keladi.\n\nQisqa sifatlar (bir bo‘g‘inli va ko‘pincha ikki bo‘g‘inli) -er oladi: small → smaller, cheap → cheaper. Undosh ikkilanadi: big → bigger. Y bilan tugagan sifat y ni i ga aylantiradi: easy → easier.\n\nUzun sifatlar (uch va undan ko‘p bo‘g‘inli) more bilan yasaladi: interesting → more interesting, expensive → more expensive. Good va bad istisno: good → better, bad → worse.\n\nEslatma: than dan keyin ko‘pincha ob’ekt olmoshi keladi: He is taller than me. Farqni kuchaytirish uchun much yoki a bit qo‘shiladi: much better, a bit cheaper.",
+    "forms": [
+      {
+        "label_uz": "Qisqa sifat",
+        "pattern": "Subject + be + adjective-er + than + ...",
+        "example": "My bag is heavier than yours."
+      },
+      {
+        "label_uz": "Uzun sifat",
+        "pattern": "Subject + be + more + adjective + than + ...",
+        "example": "This book is more interesting than that one."
+      },
+      {
+        "label_uz": "Kamroq",
+        "pattern": "Subject + be + less + adjective + than + ...",
+        "example": "The bus is less expensive than the taxi."
+      }
+    ],
+    "usage_cases_uz": [
+      "Ikki kishini solishtirish: qisqa sifatlarga -er qo‘shiladi va than bilan taqqoslanadi, masalan “Anvar is taller than Bobur.” Anvar Boburdan baland degani.",
+      "Narxlarni solishtirish: “This phone is cheaper than the old one.” gapida -er va than ishlatilgan, ya’ni bu telefon eskisidan arzonroq.",
+      "Ikki narsa haqida fikr: “Summer is hotter than winter.” gapida yoz qishdan issiqroq ekanligi aytilgan, bu ham -er va than bilan ifodalanadi."
+    ],
+    "signal_words": [
+      "than",
+      "more",
+      "-er",
+      "less",
+      "much"
+    ],
+    "examples": [
+      {
+        "en": "My brother is taller than me.",
+        "uz": "Akam mendan bo‘yroq.",
+        "note_uz": "Qisqa sifat: tall → taller, than bilan."
+      },
+      {
+        "en": "This test is more difficult than the last one.",
+        "uz": "Bu test oldingisidan qiyinroq.",
+        "note_uz": "Uzun sifat (difficult): more + sifat."
+      },
+      {
+        "en": "Tea is cheaper than coffee in this café.",
+        "uz": "Bu kafeda choy qahvadan arzonroq.",
+        "note_uz": "Cheap → cheaper."
+      },
+      {
+        "en": "Is your room bigger than mine?",
+        "uz": "Sizning xonangiz mening xonamdan kattami?",
+        "note_uz": "So‘roq; mine ‘mening xonam’ ma’nosida."
+      },
+      {
+        "en": "My new job is less stressful than my old job.",
+        "uz": "Mening yangi ishim eski ishimdan kamroq stressli.",
+        "note_uz": "Less + uzun sifat: kamroq."
+      },
+      {
+        "en": "Her English is much better than it was last year.",
+        "uz": "Uning ingliz tili o‘tgan yildagidan ancha yaxshi.",
+        "note_uz": "Good → better; much kuchaytiradi."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "This book is more good than that one.",
+        "right": "This book is better than that one.",
+        "why_uz": "Good sifatining qiyosiy shakli better."
+      },
+      {
+        "wrong": "My car is more fast than yours.",
+        "right": "My car is faster than yours.",
+        "why_uz": "Fast qisqa sifat, -er oladi."
+      },
+      {
+        "wrong": "She is taller as me.",
+        "right": "She is taller than me.",
+        "why_uz": "Qiyoslashda than ishlatiladi, as emas."
+      },
+      {
+        "wrong": "This is more easy than that.",
+        "right": "This is easier than that.",
+        "why_uz": "Easy qisqa sifat, y → i + er."
+      }
+    ],
+    "compare": {
+      "topic": "Superlative (-est / the most)",
+      "explanation_uz": "Comparative ikki narsa o‘rtasidagi farqni bildiradi (taller than), superlative esa guruhda eng yuqori darajani: the tallest, the most expensive. Superlativda the ishlatiladi va than kerak emas.",
+      "examples": [
+        {
+          "en": "My brother is taller than me.",
+          "uz": "Akam mendan bo‘yroq."
+        },
+        {
+          "en": "He is the tallest student in our class.",
+          "uz": "U bizning sinfimizdagi eng bo‘yli talaba."
+        }
+      ]
+    },
+    "ielts_tip_uz": "IELTS Writing Task 1 da grafiklarni tasvirlaganda comparative juda foydali: ‘Sales in 2020 were higher than in 2019.’ Raqamlarni solishtirish uchun asosiy vosita.",
+    "discovery": {
+      "context_uz": "Javohir ikki do‘kondagi narxlarni taqqoslamoqda. Quyidagi ikki gapni o‘qing va sifatlar qanday o‘zgarganiga e’tibor bering.",
+      "examples": [
+        {
+          "en": "This shirt is cheaper than that one.",
+          "uz": "Bu ko‘ylak u biridan arzonroq."
+        },
+        {
+          "en": "This jacket is more expensive than the shirt.",
+          "uz": "Bu kurtka ko‘ylakdan qimmatroq."
+        }
+      ],
+      "question": {
+        "prompt": "Ikki gapda sifatlar qanday shaklga o‘zgargan?",
+        "options": [
+          "Birida -er, ikkinchisida more",
+          "Ikkalasi ham o‘zgarmagan",
+          "Ikkalasida ham most"
+        ],
+        "answer": "Birida -er, ikkinchisida more",
+        "explanation_uz": "Cheap (bir bo‘g‘in) → cheaper; expensive (uzun) → more expensive."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "My new phone is ___ than my old one.",
+        "options": [
+          "faster",
+          "more fast",
+          "fastest",
+          "fastly"
+        ],
+        "answer": "faster",
+        "explanation_uz": "Fast qisqa sifat: faster.",
+        "hint_uz": "Fast bir bo‘g‘inli sifat. Qisqa sifatning qiyosiy shakli qanday yasaladi?"
+      },
+      {
+        "prompt": "This question is ___ than the first one.",
+        "options": [
+          "more difficult",
+          "difficulter",
+          "more difficulter",
+          "difficult than"
+        ],
+        "answer": "more difficult",
+        "explanation_uz": "Difficult uzun sifat: more difficult. ‘Difficulter’ noto‘g‘ri.",
+        "hint_uz": "Bu sifat uch bo‘g‘inli. Uzun sifatlar qanday qiyosiy shakl oladi?"
+      }
+    ],
+    "production": {
+      "prompt_uz": "Ikki narsani (masalan, ikki shahar yoki ikki telefon) solishtirib, bitta comparative gap yozing.",
+      "context_uz": "Siz do‘stingizga ikki shahar yoki telefon haqidagi fikringizni yozyapsiz.",
+      "starter": "Tashkent is"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "This bag is ___ than my old backpack.",
+      "options": [
+        "lighter",
+        "more light",
+        "lightest",
+        "light than"
+      ],
+      "answer": "lighter",
+      "level": "A2",
+      "explanation_uz": "Light qisqa sifat: lighter."
+    },
+    {
+      "prompt": "The exam was ___ than I expected.",
+      "options": [
+        "easier",
+        "more easy",
+        "easiest",
+        "easily"
+      ],
+      "answer": "easier",
+      "level": "A2",
+      "explanation_uz": "Easy y bilan tugaydi: easier."
+    },
+    {
+      "prompt": "My sister is ___ than me, so she can reach the shelf.",
+      "options": [
+        "taller",
+        "more tall",
+        "tallest",
+        "the tall"
+      ],
+      "answer": "taller",
+      "level": "A2",
+      "explanation_uz": "Tall qisqa sifat: taller."
+    },
+    {
+      "prompt": "Her new car is ___ than her old one, and it uses less fuel.",
+      "options": [
+        "more comfortable",
+        "comfortabler",
+        "comfortable",
+        "most comfortable"
+      ],
+      "answer": "more comfortable",
+      "level": "A2",
+      "explanation_uz": "Comfortable uzun sifat: more comfortable."
+    },
+    {
+      "prompt": "Our hotel room was ___ than the picture online.",
+      "options": [
+        "smaller",
+        "more small",
+        "smallest",
+        "small than"
+      ],
+      "answer": "smaller",
+      "level": "A2",
+      "explanation_uz": "Small qisqa sifat: smaller."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "To‘g‘ri gapni tanlang: bu telefon eskisidan kattaroq.",
+      "options": [
+        "This phone is bigger than the old one.",
+        "This phone is more big than the old one."
+      ],
+      "answer": "This phone is bigger than the old one.",
+      "explanation_uz": "Big qisqa sifat: bigger."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "This dress is more beautiful than that one.",
+        "This dress is beautifuler than that one."
+      ],
+      "answer": "This dress is more beautiful than that one.",
+      "explanation_uz": "Beautiful uzun sifat: more beautiful."
+    },
+    {
+      "kind": "gap",
+      "sentence": "Winter is colder ___ summer.",
+      "answer": "than",
+      "hint": "Solishtirilgan ikkinchi narsadan oldin keladi.",
+      "explanation_uz": "Qiyoslashda than ishlatiladi."
+    },
+    {
+      "kind": "gap",
+      "sentence": "My brother is ___ than me.",
+      "answer": "older",
+      "hint": "Old qisqa sifat.",
+      "explanation_uz": "Old → older."
+    },
+    {
+      "kind": "order",
+      "answer": "This road is longer than that one.",
+      "distractors": [
+        "more"
+      ],
+      "explanation_uz": "Long qisqa sifat: longer than.",
+      "translation_uz": "Bu yo‘l u yo‘ldan uzunroq."
+    },
+    {
+      "kind": "order",
+      "answer": "Tea is better than coffee for me.",
+      "distractors": [
+        "more"
+      ],
+      "explanation_uz": "Good → better.",
+      "translation_uz": "Men uchun choy qahvadan yaxshiroq."
+    },
+    {
+      "kind": "spot",
+      "sentence": "My phone is gooder than yours.",
+      "wrong": "gooder",
+      "correction": "better",
+      "explanation_uz": "Good ning qiyosiy shakli better."
+    },
+    {
+      "kind": "translate",
+      "source_uz": "Bu kitob u kitobdan qiziqroq.",
+      "answer": "This book is more interesting than that one.",
+      "alternatives": [
+        "This book is more interesting than that book."
+      ],
+      "explanation_uz": "Uzun sifat: more interesting than."
+    }
+  ]
+}

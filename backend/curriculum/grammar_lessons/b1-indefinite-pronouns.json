@@ -1,0 +1,304 @@
+{
+  "title": "Indefinite Pronouns: someone, anything, nobody, everywhere",
+  "material": "Some-, any-, no- va every- birikmalari odam, narsa yoki joy haqida aniq nomlamasdan gapirishga yordam beradi. Darak gapda some-, so‘roq va inkor gapda any- ishlatiladi. No- birikmalari o‘zi inkor ma’noli bo‘lgani uchun gapda ‘not’ bilan birga kelmaydi. Ular birlik fe’l bilan keladi.",
+  "examples": [
+    "Someone is knocking at the door. — Kimdir eshikni taqillatyapti.",
+    "I didn't tell anyone about it. — Bu haqda hech kimga aytmadim.",
+    "Nobody came to the meeting on time. — Yig‘ilishga hech kim vaqtida kelmadi."
+  ],
+  "teaching": {
+    "objective_uz": "Odam, narsa va joy haqida umumiy gaplarni to‘g‘ri olmoshlar bilan tuzish.",
+    "formula": "Some-/any-/no-/every- + body / thing / where (+ birlik fe’l)",
+    "usage_uz": "Aniq kishi yoki narsa nomi noma’lum yoki ahamiyatsiz bo‘lganda ishlatiladi. Asosiy g‘oya: darak, so‘roq va inkor gaplarda to‘g‘ri prefiks tanlanadi.",
+    "explanation_uz": "Some-, any-, no- va every- birikmalari (someone, anything, nowhere) odam, narsa yoki joy haqida umumiy gap tuzishga yordam beradi. Ular aniq nomning o‘rnini bosadi, shuning uchun gapda ko‘pincha kontekst orqali tushuniladi.\n\nAsosiy qoida: darak gapda some-, so‘roq va inkor gapda any- ishlatiladi. No- birikmasi o‘zida inkor ma’noga ega, shuning uchun ‘not’ bilan birga kelmaydi: I saw nobody yoki I didn't see anybody, lekin I didn't see nobody emas.\n\nIngliz tilida someone, everyone, nobody va nothing odatda birlik deb qaraladi va fe’l birlikda keladi: Everyone is ready. Nothing was lost.\n\nO‘zbek tilida inkor bitta so‘z bilan ham aytiladi, ingliz tilida esa ikki marta inkor xato hisoblanadi. ‘I don't know nothing’ noto‘g‘ri, to‘g‘risi ‘I don't know anything’ yoki ‘I know nothing’.",
+    "forms": [
+      {
+        "label_uz": "Darak gap",
+        "pattern": "some- + ega / fe’l (birlik)",
+        "example": "Someone is waiting outside."
+      },
+      {
+        "label_uz": "Inkor gap",
+        "pattern": "not + any- yoki no- (ikkalasi birga emas)",
+        "example": "I didn't see anybody. / I saw nobody."
+      },
+      {
+        "label_uz": "So‘roq gap",
+        "pattern": "Did / Is ... any- ?",
+        "example": "Did anyone call while I was out?"
+      },
+      {
+        "label_uz": "Joy",
+        "pattern": "everywhere / somewhere / nowhere / anywhere",
+        "example": "I can't find my keys anywhere."
+      }
+    ],
+    "usage_cases_uz": [
+      "Aniq ismi noma’lum odam haqida gapirganda",
+      "Hamma joyni yoki hech narsani umumlashtirganda",
+      "Biror narsa yo‘qligini yoki topilganini aytganda"
+    ],
+    "signal_words": [
+      "someone",
+      "anyone",
+      "nobody",
+      "everything",
+      "somewhere",
+      "nowhere"
+    ],
+    "examples": [
+      {
+        "en": "Somebody is knocking at the door.",
+        "uz": "Kimdir eshikni taqillatyapti.",
+        "note_uz": "Darak gapda some-; fe’l birlikda (is)."
+      },
+      {
+        "en": "I didn't tell anyone about the surprise.",
+        "uz": "Surpriz haqida hech kimga aytmadim.",
+        "note_uz": "Inkor gapda any- ishlatiladi."
+      },
+      {
+        "en": "Nobody came to the meeting on time.",
+        "uz": "Yig‘ilishga hech kim vaqtida kelmadi.",
+        "note_uz": "No- birikmasi bilan ‘not’ ishlatilmaydi."
+      },
+      {
+        "en": "Did anyone call while I was out?",
+        "uz": "Men yo‘qligimda kimdir qo‘ng‘iroq qildimi?",
+        "note_uz": "So‘roq gapda any-."
+      },
+      {
+        "en": "There is nothing in the fridge but milk.",
+        "uz": "Muzlatgichda sutdan boshqa hech narsa yo‘q.",
+        "note_uz": "Nothing o‘zi inkor ma’noli, shuning uchun ‘not’ kerak emas."
+      },
+      {
+        "en": "I looked everywhere for my glasses.",
+        "uz": "Ko‘zoynagimni hamma joydan qidirdim.",
+        "note_uz": "Everywhere darak gapda hamma joyni bildiradi."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I didn't see nobody at the party.",
+        "right": "I didn't see anybody at the party.",
+        "why_uz": "Inkor gapda ikki marta inkor bo‘lmasligi kerak."
+      },
+      {
+        "wrong": "Someone are waiting outside.",
+        "right": "Someone is waiting outside.",
+        "why_uz": "Someone birlik, shuning uchun fe’l ham birlikda bo‘ladi."
+      },
+      {
+        "wrong": "I don't know nothing about it.",
+        "right": "I don't know anything about it.",
+        "why_uz": "Ikki marta inkor (double negative) ingliz tilida xato."
+      },
+      {
+        "wrong": "Everywhere are empty.",
+        "right": "Everywhere is empty.",
+        "why_uz": "Everywhere joy haqida, fe’l birlikda bo‘ladi."
+      }
+    ],
+    "compare": {
+      "topic": "Everyone vs every one",
+      "explanation_uz": "‘Everyone’ odamlar haqida umumiy gap, fe’l birlikda keladi. ‘Every one’ esa aniq guruhdagi har bir kishi yoki narsani bildiradi va ‘of’ bilan keladi.",
+      "examples": [
+        {
+          "en": "Everyone enjoyed the party.",
+          "uz": "Hamma ziyofatdan zavqlandi."
+        },
+        {
+          "en": "Every one of the students passed the test.",
+          "uz": "Talabalarning har biri testdan o‘tdi."
+        }
+      ]
+    },
+    "ielts_tip_uz": "Speaking Part 3da ‘Nobody really knows the answer’ yoki ‘Everyone has access to the internet’ kabi ifodalar fikrni umumlashtiradi. Writing Task 2da ‘Something must be done’ yoki ‘Nowhere is it more visible’ kabi gaplar argumentni kuchli qiladi.",
+    "discovery": {
+      "context_uz": "Siz uyga qaytdingiz va oilangiz sizning yo‘qligingizda nima bo‘lganini aytib bermoqda. Gaplarni diqqat bilan o‘qing.",
+      "examples": [
+        {
+          "en": "Did anyone call while I was out?",
+          "uz": "Men yo‘qligimda kimdir qo‘ng‘iroq qildimi?"
+        },
+        {
+          "en": "Someone called while I was out.",
+          "uz": "Men yo‘qligimda kimdir qo‘ng‘iroq qildi."
+        }
+      ],
+      "question": {
+        "prompt": "Ikki gap orasidagi asosiy farq nimada?",
+        "options": [
+          "So‘roq gapda any-, darak gapda some- ishlatilgan",
+          "Ikkala gapda ham some- ishlatilgan",
+          "Darak gapda any-, so‘roq gapda some- ishlatilgan"
+        ],
+        "answer": "So‘roq gapda any-, darak gapda some- ishlatilgan",
+        "explanation_uz": "Savol gapida ‘anyone’, darak gapda ‘someone’ ishlatilgan: bu asosiy farq."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "I don't know ___ about the test.",
+        "options": [
+          "anything",
+          "something",
+          "nothing",
+          "everything"
+        ],
+        "answer": "anything",
+        "explanation_uz": "Inkor gapda any- ishlatiladi: don’t know anything.",
+        "hint_uz": "Gapda ‘don’t’ bor. Inkor gapda qaysi olmosh keladi?"
+      },
+      {
+        "prompt": "I didn't see ___ at the party.",
+        "options": [
+          "anybody",
+          "nobody",
+          "somebody",
+          "everybody"
+        ],
+        "answer": "anybody",
+        "explanation_uz": "‘Didn’t’ bilan ‘nobody’ ishlatilsa ikki marta inkor bo‘ladi; to‘g‘ri shakl ‘anybody’.",
+        "hint_uz": "Gapda ‘didn’t’ bor. Bu inkor gap uchun qaysi olmosh mos keladi?"
+      }
+    ],
+    "production": {
+      "prompt_uz": "Some-, any- yoki no- birikmasi ishlatilgan bitta gap yozing: kimdir yoki hech kim haqida.",
+      "context_uz": "Bugun uyda, ishda yoki maktabda sodir bo‘lgan bir voqeani tasvirlang.",
+      "starter": "Somebody"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "___ left the window open last night, so the room is cold.",
+      "options": [
+        "Somebody",
+        "Anybody",
+        "Nobody",
+        "Anything"
+      ],
+      "answer": "Somebody",
+      "level": "B1",
+      "explanation_uz": "Darak gapda kimdir (some-) derazani ochiq qoldirgan: Somebody."
+    },
+    {
+      "prompt": "I haven't seen ___ from the team since Monday.",
+      "options": [
+        "anyone",
+        "someone",
+        "no one",
+        "everyone"
+      ],
+      "answer": "anyone",
+      "level": "B1",
+      "explanation_uz": "‘Haven’t’ inkor gapda any- birikmasi keladi."
+    },
+    {
+      "prompt": "We searched the whole house, but we found ___ of the lost puppy.",
+      "options": [
+        "nothing",
+        "anything",
+        "something",
+        "everything"
+      ],
+      "answer": "nothing",
+      "level": "B1",
+      "explanation_uz": "‘But’ bilan inkor ma’no beriladi: nothing o‘zi inkor ma’noli."
+    },
+    {
+      "prompt": "___ in my class speaks three languages.",
+      "options": [
+        "Nobody",
+        "Anybody",
+        "Everybody",
+        "Anything"
+      ],
+      "answer": "Nobody",
+      "level": "B1",
+      "explanation_uz": "Hech kim ma’nosi uchun nobody, fe’l birlikda (speaks)."
+    },
+    {
+      "prompt": "The old story about the bridge is known to ___ in the village.",
+      "options": [
+        "everyone",
+        "something",
+        "nowhere",
+        "anything"
+      ],
+      "answer": "everyone",
+      "level": "B1",
+      "explanation_uz": "Hamma odam ma’nosi uchun everyone, odamlar haqida gap."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri? (Men partiyada hech kimni ko‘rmadim.)",
+      "options": [
+        "I didn't see anybody at the party.",
+        "I didn't see nobody at the party.",
+        "I didn't see somebody at the party."
+      ],
+      "answer": "I didn't see anybody at the party.",
+      "explanation_uz": "Inkor gapda any- ishlatiladi; ‘nobody’ bilan ‘not’ birga kelmaydi."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri? (Hamma narsa ziyofat uchun tayyor.)",
+      "options": [
+        "Everything is ready for the party.",
+        "Everything are ready for the party.",
+        "Everything be ready for the party."
+      ],
+      "answer": "Everything is ready for the party.",
+      "explanation_uz": "‘Everything’ birlik, shuning uchun fe’l ‘is’ bo‘ladi."
+    },
+    {
+      "kind": "gap",
+      "sentence": "I haven't told ___ about our plan yet.",
+      "answer": "anyone",
+      "alternatives": [
+        "anybody"
+      ],
+      "hint": "(inkor gap, odam haqida)",
+      "explanation_uz": "Inkor gapda odam uchun any- birikmasi ishlatiladi: anyone yoki anybody."
+    },
+    {
+      "kind": "gap",
+      "sentence": "The shop was closed, so we went ___ else for lunch.",
+      "answer": "somewhere",
+      "alternatives": [],
+      "hint": "(joy, darak gap)",
+      "explanation_uz": "Darak gapda noma’lum joy uchun somewhere ishlatiladi."
+    },
+    {
+      "kind": "order",
+      "answer": "Somebody has left a message for you.",
+      "distractors": [
+        "anything",
+        "nobody"
+      ],
+      "translation_uz": "Kimdir sizga xabar qoldirdi.",
+      "explanation_uz": "Darak gapda some-: somebody + has left."
+    },
+    {
+      "kind": "order",
+      "answer": "Nobody in the office knows the new password.",
+      "distractors": [
+        "anyone",
+        "is"
+      ],
+      "translation_uz": "Ofisda yangi parolni hech kim bilmaydi.",
+      "explanation_uz": "Nobody bilan fe’l birlikda (knows) keladi; qo‘shimcha ‘not’ kerak emas."
+    },
+    {
+      "kind": "spot",
+      "sentence": "Everyone are waiting outside the hall.",
+      "wrong": "are",
+      "correction": "is",
+      "explanation_uz": "‘Everyone’ birlik, shuning uchun fe’l ‘is’ bo‘ladi."
+    }
+  ]
+}

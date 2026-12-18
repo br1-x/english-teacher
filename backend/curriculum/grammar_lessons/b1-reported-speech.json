@@ -1,0 +1,301 @@
+{
+  "title": "Reported Speech: Statements",
+  "material": "Birovning gapini o‘z so‘zlaringiz bilan aytganda, odatda fe’l zamoni bir pog‘ona orqaga o‘tadi: hozirgi zamon o‘tgan zamonga, o‘tgan zamon esa o‘tgan tugallangan zamonga o‘tadi. Bu said yoki told dan keyin uchraydi. Vaqt va joy so‘zlari ham o‘zgaradi, masalan today → that day.",
+  "examples": [
+    "She said she was tired. — U charchaganini aytdi.",
+    "Tom said he had finished the report. — Tom hisobotni tugatganini aytdi.",
+    "They said they would visit us. — Ular bizni ko‘rishini aytishdi."
+  ],
+  "teaching": {
+    "objective_uz": "Birovning gapini boshqa odamga to‘g‘ri zamon va vaqt so‘zlari bilan qayta aytish.",
+    "formula": "Subject + said (that) + subject + past tense (zamon orqaga o‘tgan)",
+    "usage_uz": "Birovdan eshitgan gapni yoki o‘tgan suhbatni boshqa odamga aytib berganda ishlatiladi. Asosiy g‘oya: said dan keyin zamon bir pog‘ona orqaga o‘tadi.",
+    "explanation_uz": "Reported speech — birovning so‘zini sizning so‘zingiz bilan aytishdir. Bunda qo‘shtirnoq va vergul ishlatilmaydi. ‘Said’ yoki ‘told’ dan keyin ‘that’ ixtiyoriy bo‘ladi, gapning zamoni esa odatda bir pog‘ona orqaga suriladi.\n\nZamon o‘zgarishi quyidagicha: present simple → past simple (I work → she worked), present continuous → past continuous, present perfect → past perfect (I have finished → he had finished), past simple → past perfect (I saw → he had seen). Will ‘would’ ga, can ‘could’ ga o‘tadi.\n\nO‘zbek tilida fe’l shakli odatda o‘zgarmaydi, ingliz tilida esa zamon almashishi shart. Vaqt va joy ham o‘zgaradi: today → that day, tomorrow → the next day, yesterday → the day before, here → there.\n\nIstisno: umumiy haqiqat va hozir ham rost bo‘lgan gaplarda zamon o‘zgarmasligi mumkin, masalan: He said the Earth is round. B1 darajasida asosiy qoidani yaxshi bilish yetarli.",
+    "forms": [
+      {
+        "label_uz": "Darak gap",
+        "pattern": "Subject + said (that) + subject + past tense",
+        "example": "She said she was ready."
+      },
+      {
+        "label_uz": "Inkor gap",
+        "pattern": "Subject + said + (that) + subject + didn't / hadn't + V",
+        "example": "He said he hadn't seen the film."
+      },
+      {
+        "label_uz": "Modal fe’l",
+        "pattern": "will → would, can → could, must → had to",
+        "example": "She said she would call later."
+      },
+      {
+        "label_uz": "Vaqt va joy",
+        "pattern": "today → that day, here → there",
+        "example": "He said he would arrive that day."
+      }
+    ],
+    "usage_cases_uz": [
+      "Do‘stingiz yoki hamkasbingiz aytgan gapni boshqa odamga yetkazganda",
+      "Dars yoki yig‘ilishda birovning fikrini qisqacha aytganda",
+      "Yozma xabar yoki hisobotda birovning so‘zini ifodalaganda"
+    ],
+    "signal_words": [
+      "said",
+      "told",
+      "that day",
+      "the day before",
+      "the next day"
+    ],
+    "examples": [
+      {
+        "en": "She said she was tired after work.",
+        "uz": "U ishdan keyin charchaganini aytdi.",
+        "note_uz": "‘am’ o‘tgan zamonga (was) o‘zgardi."
+      },
+      {
+        "en": "Tom said he had finished the report.",
+        "uz": "Tom hisobotni tugatganini aytdi.",
+        "note_uz": "‘has finished’ (hozirgi tugallangan) → ‘had finished’."
+      },
+      {
+        "en": "They said they would visit us on Sunday.",
+        "uz": "Ular yakshanba kuni bizni ko‘rishini aytishdi.",
+        "note_uz": "‘will’ → ‘would’."
+      },
+      {
+        "en": "Anna said she didn't know the answer.",
+        "uz": "Anna javobni bilmasligini aytdi.",
+        "note_uz": "‘don’t know’ → ‘didn’t know’: inkor shakl ham o‘tgan zamonga o‘tadi."
+      },
+      {
+        "en": "He said he could help us the next day.",
+        "uz": "U ertasi kuni bizga yordam bera olishini aytdi.",
+        "note_uz": "‘can’ → ‘could’; ‘tomorrow’ → ‘the next day’."
+      },
+      {
+        "en": "The guide said the museum was closed that day.",
+        "uz": "Gid o‘sha kuni muzey yopiq ekanini aytdi.",
+        "note_uz": "‘is’ → ‘was’; ‘today’ → ‘that day’."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "She said she is tired.",
+        "right": "She said she was tired.",
+        "why_uz": "Said dan keyin fe’l zamoni o‘tgan zamonga o‘tadi."
+      },
+      {
+        "wrong": "He said he will come tomorrow.",
+        "right": "He said he would come the next day.",
+        "why_uz": "‘will’ → ‘would’, ‘tomorrow’ → ‘the next day’ bo‘lishi kerak."
+      },
+      {
+        "wrong": "She told that she was ready.",
+        "right": "She told me that she was ready.",
+        "why_uz": "‘Told’ dan keyin odam (me, us) kerak; ‘said’ esa odam talab qilmaydi."
+      },
+      {
+        "wrong": "He said he has seen the film yesterday.",
+        "right": "He said he had seen the film the day before.",
+        "why_uz": "‘Yesterday’ → ‘the day before’, o‘tgan vaqtdagi tugallangan harakat uchun past perfect."
+      }
+    ],
+    "compare": {
+      "topic": "Direct speech (to‘g‘ri nutq)",
+      "explanation_uz": "To‘g‘ri nutqda aynan so‘zlar qo‘shtirnoqda yoziladi va zamon o‘zgarmaydi. Reported speech’da esa so‘zlar qayta aytiladi, qo‘shtirnoq olib tashlanadi va zamon orqaga suriladi.",
+      "examples": [
+        {
+          "en": "She said, ‘I am tired.’",
+          "uz": "U: ‘Men charchadim’, dedi."
+        },
+        {
+          "en": "She said (that) she was tired.",
+          "uz": "U charchaganini aytdi."
+        }
+      ]
+    },
+    "ielts_tip_uz": "Speaking Part 3da ‘Experts have said that online learning is effective’ kabi gaplar birovning fikriga ishora qiladi va javobingizni ishonchli qiladi. Writing Task 2da ‘Many researchers argued that...’ kabi fe’llar said o‘rnida uslubni boyitadi.",
+    "discovery": {
+      "context_uz": "Do‘stingiz kafeda Tom bilan gaplashgan suhbatini sizga aytib beradi. U Tomning so‘zlarini o‘z so‘zlari bilan qayta aytmoqda.",
+      "examples": [
+        {
+          "en": "Tom says he is busy today.",
+          "uz": "Tom bugun bandligini aytadi."
+        },
+        {
+          "en": "Tom said he was busy that day.",
+          "uz": "Tom o‘sha kuni bandligini aytdi."
+        }
+      ],
+      "question": {
+        "prompt": "Ikkinchi gapda birinchi gapga nisbatan nima o‘zgardi?",
+        "options": [
+          "Fe’l zamoni (is → was) va vaqt so‘zi (today → that day) o‘zgardi",
+          "Faqat ega o‘zgardi",
+          "Ikkala gapda ham hech narsa o‘zgarmadi"
+        ],
+        "answer": "Fe’l zamoni (is → was) va vaqt so‘zi (today → that day) o‘zgardi",
+        "explanation_uz": "‘Says’ → ‘said’, ‘is’ → ‘was’, ‘today’ → ‘that day’: bular reported speech’ning asosiy belgilari."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "He said he ___ finished the report.",
+        "options": [
+          "had",
+          "has",
+          "have",
+          "was"
+        ],
+        "answer": "had",
+        "explanation_uz": "‘Has finished’ hozirgi tugallangan zamon, u o‘tgan zamonga ‘had finished’ bo‘lib o‘tadi.",
+        "hint_uz": "Gapda hozirgi tugallangan zamon bor edi. Uni bir pog‘ona orqaga qanday suramiz?"
+      },
+      {
+        "prompt": "Tom said that he ___ the film the day before.",
+        "options": [
+          "had seen",
+          "has seen",
+          "sees",
+          "was seeing"
+        ],
+        "answer": "had seen",
+        "explanation_uz": "‘The day before’ harakat undan oldin tugallanganini bildiradi, shuning uchun past perfect kerak.",
+        "hint_uz": "‘The day before’ so‘z birikmasi qaysi zamon bilan mos keladi?"
+      }
+    ],
+    "production": {
+      "prompt_uz": "Reported speech bilan bitta gap yozing: birov sizga kecha yoki bugun nima degani haqida.",
+      "context_uz": "Do‘stingiz yoki oilangiz sizga kecha aytgan bir gapni boshqa odamga qayta ayting.",
+      "starter": "My friend said that"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "Lena said she ___ her homework an hour ago.",
+      "options": [
+        "had finished",
+        "has finished",
+        "is finishing",
+        "will finish"
+      ],
+      "answer": "had finished",
+      "level": "B1",
+      "explanation_uz": "Direct: ‘I have finished my homework.’ Hozirgi tugallangan → past perfect."
+    },
+    {
+      "prompt": "Mark said he ___ come to the meeting the next day.",
+      "options": [
+        "would",
+        "will",
+        "shall",
+        "is going to"
+      ],
+      "answer": "would",
+      "level": "B1",
+      "explanation_uz": "‘Will’ o‘tgan zamon kontekstida ‘would’ ga o‘tadi."
+    },
+    {
+      "prompt": "The teacher said the exam ___ the following Monday.",
+      "options": [
+        "was",
+        "is",
+        "has been",
+        "being"
+      ],
+      "answer": "was",
+      "level": "B1",
+      "explanation_uz": "Direct: ‘The exam is on Monday.’ — ‘is’ → ‘was’."
+    },
+    {
+      "prompt": "Omar said he ___ here since 2019.",
+      "options": [
+        "had lived",
+        "has lived",
+        "lives",
+        "is living"
+      ],
+      "answer": "had lived",
+      "level": "B1",
+      "explanation_uz": "‘Has lived’ hozirgi tugallangan, reported speech’da ‘had lived’ bo‘ladi."
+    },
+    {
+      "prompt": "Nina said she ___ the car to the garage the day before.",
+      "options": [
+        "had taken",
+        "takes",
+        "has taken",
+        "is taking"
+      ],
+      "answer": "had taken",
+      "level": "B1",
+      "explanation_uz": "‘The day before’ bilan o‘tgan zamon uchun past perfect: had taken."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "‘I am ready,’ she said. Qaysi gap to‘g‘ri qayta aytilgan?",
+      "options": [
+        "She said she was ready.",
+        "She said she is ready.",
+        "She said she will ready."
+      ],
+      "answer": "She said she was ready.",
+      "explanation_uz": "‘Am’ o‘tgan zamonga ‘was’ bo‘lib o‘tadi."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "‘I will call you tomorrow,’ he said. Qaysi gap to‘g‘ri qayta aytilgan?",
+      "options": [
+        "He said he would call me the next day.",
+        "He said he will call me the next day.",
+        "He said he called me the next day."
+      ],
+      "answer": "He said he would call me the next day.",
+      "explanation_uz": "‘Will’ → ‘would’, ‘tomorrow’ → ‘the next day’."
+    },
+    {
+      "kind": "gap",
+      "sentence": "She said she ___ tired after work.",
+      "answer": "was",
+      "alternatives": [],
+      "hint": "(zamonni bir pog‘ona orqaga suring)",
+      "explanation_uz": "Direct gap: ‘I am tired after work.’ ‘Am’ → ‘was’."
+    },
+    {
+      "kind": "gap",
+      "sentence": "She said she ___ the letter the previous night.",
+      "answer": "had written",
+      "alternatives": [],
+      "hint": "(had + V3)",
+      "explanation_uz": "Direct gap: ‘I wrote the letter last night.’ Past simple → past perfect: had written."
+    },
+    {
+      "kind": "order",
+      "answer": "She said that she would call us later.",
+      "distractors": [
+        "will",
+        "is"
+      ],
+      "translation_uz": "U keyinroq bizga qo‘ng‘iroq qilishini aytdi.",
+      "explanation_uz": "‘Will’ → ‘would’, shuning uchun ‘would call’ keladi."
+    },
+    {
+      "kind": "order",
+      "answer": "He said he had forgotten his keys at home.",
+      "distractors": [
+        "did",
+        "has"
+      ],
+      "translation_uz": "U kalitlarini uyda unutganini aytdi.",
+      "explanation_uz": "O‘tgan zamon ichidagi harakat uchun past perfect: had forgotten."
+    },
+    {
+      "kind": "spot",
+      "sentence": "He said he will finish the report by Friday.",
+      "wrong": "will",
+      "correction": "would",
+      "explanation_uz": "Reported speech’da ‘will’ ‘would’ ga o‘tadi."
+    }
+  ]
+}

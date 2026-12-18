@@ -1,0 +1,809 @@
+/* Designer d3 grammar scenes. Every selector starts with gs-<topic_id>.
+   Base styles show the final, readable state. Motion only runs when reduced motion is not requested. */
+
+.gs-b2-future-perfect-continuous,
+.gs-b2-tense-review,
+.gs-b2-mixed-conditionals,
+.gs-b2-wish,
+.gs-b2-past-modals,
+.gs-b2-advanced-passive,
+.gs-b2-causative,
+.gs-b2-process-passive,
+.gs-b2-participle-clauses,
+.gs-b2-reduced-relatives,
+.gs-b2-concession,
+.gs-b2-purpose-result,
+.gs-b2-articles-advanced,
+.gs-b2-determiners,
+.gs-b2-inversion,
+.gs-b2-emphasis,
+.gs-b2-reported-advanced,
+.gs-c1-inversion-conditional,
+.gs-c1-subjunctive,
+.gs-c1-fronting,
+.gs-c1-ellipsis,
+.gs-c1-nominalisation,
+.gs-c1-hedging,
+.gs-c1-complex-noun-phrases,
+.gs-c1-advanced-modality,
+.gs-c1-tense-aspect,
+.gs-c1-nonfinite,
+.gs-c1-advanced-comparison,
+.gs-c1-discourse,
+.gs-c1-register,
+.gs-c1-punctuation,
+.gs-c1-agreement,
+.gs-c1-academic-synthesis {
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+  color: #f1f7fb;
+  font-family: inherit;
+}
+
+.gs-b2-future-perfect-continuous svg,
+.gs-b2-tense-review svg,
+.gs-b2-mixed-conditionals svg,
+.gs-b2-wish svg,
+.gs-b2-past-modals svg,
+.gs-b2-advanced-passive svg,
+.gs-b2-causative svg,
+.gs-b2-process-passive svg,
+.gs-b2-participle-clauses svg,
+.gs-b2-reduced-relatives svg,
+.gs-b2-concession svg,
+.gs-b2-purpose-result svg,
+.gs-b2-articles-advanced svg,
+.gs-b2-determiners svg,
+.gs-b2-inversion svg,
+.gs-b2-emphasis svg,
+.gs-b2-reported-advanced svg,
+.gs-c1-inversion-conditional svg,
+.gs-c1-subjunctive svg,
+.gs-c1-fronting svg,
+.gs-c1-ellipsis svg,
+.gs-c1-nominalisation svg,
+.gs-c1-hedging svg,
+.gs-c1-complex-noun-phrases svg,
+.gs-c1-advanced-modality svg,
+.gs-c1-tense-aspect svg,
+.gs-c1-nonfinite svg,
+.gs-c1-advanced-comparison svg,
+.gs-c1-discourse svg,
+.gs-c1-register svg,
+.gs-c1-punctuation svg,
+.gs-c1-agreement svg,
+.gs-c1-academic-synthesis svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- B2 ---------- */
+
+/* 1. Future perfect continuous: a bar grows along a timeline to a future flag */
+.gs-b2-future-perfect-continuous-bar {
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+}
+.gs-b2-future-perfect-continuous-flag {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gs-b2-future-perfect-continuous-bar {
+    animation: gs-b2-future-perfect-continuous-grow 6s ease-in-out infinite;
+  }
+  .gs-b2-future-perfect-continuous-flag {
+    animation: gs-b2-future-perfect-continuous-flag 6s ease infinite;
+  }
+  @keyframes gs-b2-future-perfect-continuous-grow {
+    0% { transform: scaleX(0.05); }
+    60%, 100% { transform: scaleX(1); }
+  }
+  @keyframes gs-b2-future-perfect-continuous-flag {
+    0%, 50% { opacity: 0; }
+    65%, 100% { opacity: 1; }
+  }
+}
+
+/* 2. Tense review: three tense rows light up one after another */
+.gs-b2-tense-review-h1,
+.gs-b2-tense-review-h2,
+.gs-b2-tense-review-h3 {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gs-b2-tense-review-h1 { animation: gs-b2-tense-review-hl 6s ease-in-out infinite 0s; }
+  .gs-b2-tense-review-h2 { animation: gs-b2-tense-review-hl 6s ease-in-out infinite -2s; }
+  .gs-b2-tense-review-h3 { animation: gs-b2-tense-review-hl 6s ease-in-out infinite -4s; }
+  @keyframes gs-b2-tense-review-hl {
+    0% { opacity: 0.2; }
+    5%, 28% { opacity: 1; }
+    33%, 100% { opacity: 0.2; }
+  }
+}
+
+/* 3. Mixed conditionals: a past branch (top) feeds a present result (bottom) */
+.gs-b2-mixed-conditionals-top,
+.gs-b2-mixed-conditionals-curve {
+  fill: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gs-b2-mixed-conditionals-top {
+    stroke-dasharray: 260;
+    animation: gs-b2-mixed-conditionals-draw 6s ease infinite 0s;
+  }
+  .gs-b2-mixed-conditionals-curve {
+    stroke-dasharray: 260;
+    animation: gs-b2-mixed-conditionals-draw 6s ease infinite 2.4s;
+  }
+  @keyframes gs-b2-mixed-conditionals-draw {
+    0% { stroke-dashoffset: 260; }
+    40%, 100% { stroke-dashoffset: 0; }
+  }
+}
+
+/* 4. Wish: a reality card, then a dashed wish card appears */
+.gs-b2-wish-right {
+  opacity: 1;
+}
+.gs-b2-wish-arrow {
+  fill: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gs-b2-wish-right {
+    animation: gs-b2-wish-fade 6s ease infinite;
+  }
+  .gs-b2-wish-arrow {
+    stroke-dasharray: 120;
+    animation: gs-b2-wish-draw 6s ease infinite;
+  }
+  @keyframes gs-b2-wish-fade {
+    0%, 20% { opacity: 0; }
+    40%, 100% { opacity: 1; }
+  }
+  @keyframes gs-b2-wish-draw {
+    0%, 25% { stroke-dashoffset: 120; }
+    55%, 100% { stroke-dashoffset: 0; }
+  }
+}
+
+/* 5. Past modals: arcs from now back to the past */
+.gs-b2-past-modals-arc {
+  fill: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gs-b2-past-modals-arc1 {
+    stroke-dasharray: 320;
+    animation: gs-b2-past-modals-draw 6s ease infinite 0s;
+  }
+  .gs-b2-past-modals-arc2 {
+    stroke-dasharray: 320;
+    animation: gs-b2-past-modals-draw 6s ease infinite 2s;
+  }
+  @keyframes gs-b2-past-modals-draw {
+    0% { stroke-dashoffset: 320; }
+    40%, 100% { stroke-dashoffset: 0; }
+  }
+}
+
+/* 6. Advanced passive: a parcel moves along a belt and gets stamped DONE */
+.gs-b2-advanced-passive-box {
+  transform: translateX(200px);
+}
+.gs-b2-advanced-passive-stamp {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gs-b2-advanced-passive-box {
+    animation: gs-b2-advanced-passive-move 6s ease-in-out infinite;
+  }
+  .gs-b2-advanced-passive-stamp {
+    animation: gs-b2-advanced-passive-stamp 6s ease infinite;
+  }
+  @keyframes gs-b2-advanced-passive-move {
+    0% { transform: translateX(0); }
+    60%, 100% { transform: translateX(200px); }
+  }
+  @keyframes gs-b2-advanced-passive-stamp {
+    0%, 55% { opacity: 0; }
+    70%, 100% { opacity: 1; }
+  }
+}
+
+/* 7. Causative: a task card goes to a mechanic and returns as a finished car */
+.gs-b2-causative-task {
+  opacity: 0;
+  transform: translateX(120px);
+}
+.gs-b2-causative-result {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gs-b2-causative-task {
+    animation: gs-b2-causative-task 6s ease-in-out infinite;
+  }
+  .gs-b2-causative-result {
+    animation: gs-b2-causative-result 6s ease infinite;
+  }
+  @keyframes gs-b2-causative-task {
+    0% { transform: translateX(0); opacity: 1; }
+    35% { transform: translateX(120px); opacity: 1; }
+    40%, 100% { transform: translateX(120px); opacity: 0; }
+  }
+  @keyframes gs-b2-causative-result {
+    0%, 45% { opacity: 0; }
+    60%, 100% { opacity: 1; }
+  }
+}
+
+/* 8. Process passive: a product moves through four stations */
+.gs-b2-process-passive-glow {
+  opacity: 0.35;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gs-b2-process-passive-s1 { animation: gs-b2-process-passive-hl 6s ease-in-out infinite 0s; }
+  .gs-b2-process-passive-s2 { animation: gs-b2-process-passive-hl 6s ease-in-out infinite -4.5s; }
+  .gs-b2-process-passive-s3 { animation: gs-b2-process-passive-hl 6s ease-in-out infinite -3s; }
+  .gs-b2-process-passive-s4 { animation: gs-b2-process-passive-hl 6s ease-in-out infinite -1.5s; }
+  @keyframes gs-b2-process-passive-hl {
+    0% { opacity: 0; }
+    5%, 20% { opacity: 1; }
+    30%, 100% { opacity: 0; }
+  }
+}
+
+/* 9. Participle clauses: two sentences merge into one short clause */
+.gs-b2-participle-clauses-full {
+  opacity: 0;
+}
+.gs-b2-participle-clauses-merged {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gs-b2-participle-clauses-full {
+    animation: gs-b2-participle-clauses-fa 6s ease-in-out infinite;
+  }
+  .gs-b2-participle-clauses-merged {
+    animation: gs-b2-participle-clauses-fb 6s ease-in-out infinite;
+  }
+  @keyframes gs-b2-participle-clauses-fa {
+    0%, 40% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+  }
+  @keyframes gs-b2-participle-clauses-fb {
+    0%, 40% { opacity: 0; }
+    50%, 100% { opacity: 1; }
+  }
+}
+
+/* 10. Reduced relatives: "who is" fades out of a long sentence */
+.gs-b2-reduced-relatives-full {
+  opacity: 0;
+}
+.gs-b2-reduced-relatives-short {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gs-b2-reduced-relatives-full {
+    animation: gs-b2-reduced-relatives-fa 6s ease-in-out infinite;
+  }
+  .gs-b2-reduced-relatives-short {
+    animation: gs-b2-reduced-relatives-fb 6s ease-in-out infinite;
+  }
+  @keyframes gs-b2-reduced-relatives-fa {
+    0%, 40% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+  }
+  @keyframes gs-b2-reduced-relatives-fb {
+    0%, 40% { opacity: 0; }
+    50%, 100% { opacity: 1; }
+  }
+}
+
+/* 11. Concession: a seesaw where the main clause outweighs the obstacle */
+.gs-b2-concession-beam {
+  transform-box: view-box;
+  transform-origin: 180px 120px;
+  transform: rotate(6deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gs-b2-concession-beam {
+    animation: gs-b2-concession-tilt 6s ease-in-out infinite;
+  }
+  @keyframes gs-b2-concession-tilt {
+    0%, 20% { transform: rotate(-6deg); }
+    60%, 100% { transform: rotate(6deg); }
+  }
+}
+
+/* 12. Purpose and result: an arrow to a target, then dominoes fall */
+.gs-b2-purpose-result-arrow {
+  fill: none;
+}
+.gs-b2-purpose-result-dom {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform: rotate(75deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gs-b2-purpose-result-arrow {
+    stroke-dasharray: 200;
+    animation: gs-b2-purpose-result-draw 6s ease infinite;
+  }
+  .gs-b2-purpose-result-dom {
+    animation: gs-b2-purpose-result-fall 6s ease-in infinite;
+  }
+  @keyframes gs-b2-purpose-result-draw {
+    0% { stroke-dashoffset: 200; }
+    35%, 100% { stroke-dashoffset: 0; }
+  }
+  @keyframes gs-b2-purpose-result-fall {
+    0%, 40% { transform: rotate(0deg); }
+    60%, 100% { transform: rotate(75deg); }
+  }
+}
+
+/* 13. Articles: three nouns, each with its own article rule */
+.gs-b2-articles-advanced-r1,
+.gs-b2-articles-advanced-r2,
+.gs-b2-articles-advanced-r3 {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gs-b2-articles-advanced-r1 { animation: gs-b2-articles-advanced-hl 6s ease-in-out infinite 0s; }
+  .gs-b2-articles-advanced-r2 { animation: gs-b2-articles-advanced-hl 6s ease-in-out infinite -2s; }
+  .gs-b2-articles-advanced-r3 { animation: gs-b2-articles-advanced-hl 6s ease-in-out infinite -4s; }
+  @keyframes gs-b2-articles-advanced-hl {
+    0% { opacity: 0.2; }
+    5%, 28% { opacity: 1; }
+    33%, 100% { opacity: 0.2; }
+  }
+}
+
+/* 14. Determiners: rows showing all, both, neither */
+.gs-b2-determiners-row1,
+.gs-b2-determiners-row2,
+.gs-b2-determiners-row3 {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gs-b2-determiners-row1 { animation: gs-b2-determiners-hl 6s ease-in-out infinite 0s; }
+  .gs-b2-determiners-row2 { animation: gs-b2-determiners-hl 6s ease-in-out infinite -2s; }
+  .gs-b2-determiners-row3 { animation: gs-b2-determiners-hl 6s ease-in-out infinite -4s; }
+  @keyframes gs-b2-determiners-hl {
+    0% { opacity: 0.2; }
+    5%, 28% { opacity: 1; }
+    33%, 100% { opacity: 0.2; }
+  }
+}
+
+/* 15. Inversion: "I have never seen" becomes "Never have I seen" */
+.gs-b2-inversion-i {
+  transform: translateX(0);
+}
+.gs-b2-inversion-never {
+  transform: translateX(0);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gs-b2-inversion-i {
+    animation: gs-b2-inversion-mvi 6s ease-in-out infinite;
+  }
+  .gs-b2-inversion-never {
+    animation: gs-b2-inversion-mvn 6s ease-in-out infinite;
+  }
+  @keyframes gs-b2-inversion-mvi {
+    0%, 10% { transform: translateX(-160px); }
+    45%, 100% { transform: translateX(0); }
+  }
+  @keyframes gs-b2-inversion-mvn {
+    0%, 10% { transform: translateX(160px); }
+    45%, 100% { transform: translateX(0); }
+  }
+}
+
+/* 16. Emphasis (cleft): a spotlight on the emphasised block */
+.gs-b2-emphasis-mid {
+  opacity: 1;
+}
+.gs-b2-emphasis-cleft {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gs-b2-emphasis-mid {
+    animation: gs-b2-emphasis-pulse 6s ease-in-out infinite;
+  }
+  .gs-b2-emphasis-cleft {
+    animation: gs-b2-emphasis-in 6s ease infinite;
+  }
+  @keyframes gs-b2-emphasis-pulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+  @keyframes gs-b2-emphasis-in {
+    0%, 20% { opacity: 0; }
+    40%, 100% { opacity: 1; }
+  }
+}
+
+/* 17. Reporting verbs: admit, deny, suggest, warn take turns */
+.gs-b2-reported-advanced-p1,
+.gs-b2-reported-advanced-p2,
+.gs-b2-reported-advanced-p3,
+.gs-b2-reported-advanced-p4 {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gs-b2-reported-advanced-p1 { animation: gs-b2-reported-advanced-hl 6s ease-in-out infinite 0s; }
+  .gs-b2-reported-advanced-p2 { animation: gs-b2-reported-advanced-hl 6s ease-in-out infinite -4.5s; }
+  .gs-b2-reported-advanced-p3 { animation: gs-b2-reported-advanced-hl 6s ease-in-out infinite -3s; }
+  .gs-b2-reported-advanced-p4 { animation: gs-b2-reported-advanced-hl 6s ease-in-out infinite -1.5s; }
+  @keyframes gs-b2-reported-advanced-hl {
+    0% { opacity: 0.2; }
+    5%, 20% { opacity: 1; }
+    25%, 100% { opacity: 0.2; }
+  }
+}
+
+/* ---------- C1 ---------- */
+
+/* 18. Conditional inversion: "If I had known" becomes "Had I known" */
+.gs-c1-inversion-conditional-if {
+  opacity: 0;
+}
+.gs-c1-inversion-conditional-had {
+  transform: translateX(0);
+}
+.gs-c1-inversion-conditional-known {
+  transform: translateX(0);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gs-c1-inversion-conditional-if {
+    animation: gs-c1-inversion-conditional-fade 6s ease infinite;
+  }
+  .gs-c1-inversion-conditional-had {
+    animation: gs-c1-inversion-conditional-mvh 6s ease-in-out infinite;
+  }
+  .gs-c1-inversion-conditional-known {
+    animation: gs-c1-inversion-conditional-mvk 6s ease-in-out infinite;
+  }
+  @keyframes gs-c1-inversion-conditional-fade {
+    0% { opacity: 1; }
+    30%, 100% { opacity: 0; }
+  }
+  @keyframes gs-c1-inversion-conditional-mvh {
+    0%, 10% { transform: translateX(160px); }
+    45%, 100% { transform: translateX(0); }
+  }
+  @keyframes gs-c1-inversion-conditional-mvk {
+    0%, 10% { transform: translateX(80px); }
+    45%, 100% { transform: translateX(0); }
+  }
+}
+
+/* 19. Subjunctive: a switch slides from real (is) to unreal (were) */
+.gs-c1-subjunctive-knob {
+  transform: translateX(0);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gs-c1-subjunctive-knob {
+    animation: gs-c1-subjunctive-slide 6s ease-in-out infinite;
+  }
+  @keyframes gs-c1-subjunctive-slide {
+    0%, 20% { transform: translateX(-240px); }
+    50%, 100% { transform: translateX(0); }
+  }
+}
+
+/* 20. Fronting: the object moves to the front of the sentence */
+.gs-c1-fronting-hw {
+  transform: translateX(0);
+}
+.gs-c1-fronting-he {
+  transform: translateX(0);
+}
+.gs-c1-fronting-adm {
+  transform: translateX(0);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gs-c1-fronting-hw {
+    animation: gs-c1-fronting-mvh 6s ease-in-out infinite;
+  }
+  .gs-c1-fronting-he {
+    animation: gs-c1-fronting-mvs 6s ease-in-out infinite;
+  }
+  .gs-c1-fronting-adm {
+    animation: gs-c1-fronting-mvs 6s ease-in-out infinite;
+  }
+  @keyframes gs-c1-fronting-mvh {
+    0%, 15% { transform: translateX(220px); }
+    50%, 100% { transform: translateX(0); }
+  }
+  @keyframes gs-c1-fronting-mvs {
+    0%, 15% { transform: translateX(-110px); }
+    50%, 100% { transform: translateX(0); }
+  }
+}
+
+/* 21. Ellipsis: the repeated verb fades out, leaving dots */
+.gs-c1-ellipsis-ghost {
+  opacity: 0.15;
+}
+.gs-c1-ellipsis-dots {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gs-c1-ellipsis-ghost {
+    animation: gs-c1-ellipsis-dim 6s ease-in-out infinite;
+  }
+  .gs-c1-ellipsis-dots {
+    animation: gs-c1-ellipsis-in 6s ease infinite;
+  }
+  @keyframes gs-c1-ellipsis-dim {
+    0%, 20% { opacity: 1; }
+    50%, 100% { opacity: 0.15; }
+  }
+  @keyframes gs-c1-ellipsis-in {
+    0%, 40% { opacity: 0; }
+    60%, 100% { opacity: 1; }
+  }
+}
+
+/* 22. Nominalisation: verb pill turns into a noun block */
+.gs-c1-nominalisation-verb {
+  opacity: 0;
+}
+.gs-c1-nominalisation-noun {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gs-c1-nominalisation-verb {
+    animation: gs-c1-nominalisation-fa 6s ease-in-out infinite;
+  }
+  .gs-c1-nominalisation-noun {
+    animation: gs-c1-nominalisation-fb 6s ease-in-out infinite;
+  }
+  @keyframes gs-c1-nominalisation-fa {
+    0%, 40% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+  }
+  @keyframes gs-c1-nominalisation-fb {
+    0%, 40% { opacity: 0; }
+    50%, 100% { opacity: 1; }
+  }
+}
+
+/* 23. Hedging: the dart lands on the wide "may suggest" ring, not the centre */
+.gs-c1-hedging-dart {
+  transform: translate(70px, -50px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gs-c1-hedging-dart {
+    animation: gs-c1-hedging-move 6s ease-in-out infinite;
+  }
+  @keyframes gs-c1-hedging-move {
+    0%, 20% { transform: translate(0, 0); }
+    50%, 100% { transform: translate(70px, -50px); }
+  }
+}
+
+/* 24. Complex noun phrases: the head noun first, then modifiers grow outwards */
+.gs-c1-complex-noun-phrases-mod1,
+.gs-c1-complex-noun-phrases-mod2 {
+  opacity: 1;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gs-c1-complex-noun-phrases-mod1 {
+    animation: gs-c1-complex-noun-phrases-grow 6s ease-out infinite 0s;
+  }
+  .gs-c1-complex-noun-phrases-mod2 {
+    animation: gs-c1-complex-noun-phrases-grow 6s ease-out infinite 0.9s;
+  }
+  @keyframes gs-c1-complex-noun-phrases-grow {
+    0% { opacity: 0; transform: scale(0.7); }
+    30%, 100% { opacity: 1; transform: scale(1); }
+  }
+}
+
+/* 25. Advanced modality: a certainty needle swings between might and must */
+.gs-c1-advanced-modality-needle {
+  transform-box: view-box;
+  transform-origin: 180px 170px;
+  transform: rotate(55deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gs-c1-advanced-modality-needle {
+    animation: gs-c1-advanced-modality-swing 6s ease-in-out infinite;
+  }
+  @keyframes gs-c1-advanced-modality-swing {
+    0% { transform: rotate(-55deg); }
+    50% { transform: rotate(55deg); }
+    100% { transform: rotate(-55deg); }
+  }
+}
+
+/* 26. Tense and aspect: a dot for a finished action, a bar for an ongoing one */
+.gs-c1-tense-aspect-bar {
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+  transform: scaleX(1);
+}
+.gs-c1-tense-aspect-dot {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gs-c1-tense-aspect-bar {
+    animation: gs-c1-tense-aspect-grow 6s ease-in-out infinite;
+  }
+  .gs-c1-tense-aspect-dot {
+    animation: gs-c1-tense-aspect-pop 6s ease infinite;
+  }
+  @keyframes gs-c1-tense-aspect-grow {
+    0% { transform: scaleX(0); }
+    60%, 100% { transform: scaleX(1); }
+  }
+  @keyframes gs-c1-tense-aspect-pop {
+    0%, 10% { opacity: 0; }
+    20%, 100% { opacity: 1; }
+  }
+}
+
+/* 27. Non-finite clauses: a long clause shrinks to a verbless phrase */
+.gs-c1-nonfinite-r1 {
+  opacity: 0;
+}
+.gs-c1-nonfinite-r2 {
+  opacity: 0;
+}
+.gs-c1-nonfinite-r3 {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gs-c1-nonfinite-r1 { animation: gs-c1-nonfinite-k1 6s ease-in-out infinite; }
+  .gs-c1-nonfinite-r2 { animation: gs-c1-nonfinite-k2 6s ease-in-out infinite; }
+  .gs-c1-nonfinite-r3 { animation: gs-c1-nonfinite-k3 6s ease-in-out infinite; }
+  @keyframes gs-c1-nonfinite-k1 {
+    0%, 30% { opacity: 1; }
+    36%, 100% { opacity: 0; }
+  }
+  @keyframes gs-c1-nonfinite-k2 {
+    0%, 30% { opacity: 0; }
+    33%, 63% { opacity: 1; }
+    69%, 100% { opacity: 0; }
+  }
+  @keyframes gs-c1-nonfinite-k3 {
+    0%, 63% { opacity: 0; }
+    66%, 96% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+}
+
+/* 28. Advanced comparison: "the more..., the better" bars rise together */
+.gs-c1-advanced-comparison-b1,
+.gs-c1-advanced-comparison-b2 {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform: scaleY(1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gs-c1-advanced-comparison-b1 {
+    animation: gs-c1-advanced-comparison-rise 6s ease-in-out infinite 0s;
+  }
+  .gs-c1-advanced-comparison-b2 {
+    animation: gs-c1-advanced-comparison-rise 6s ease-in-out infinite 0.4s;
+  }
+  @keyframes gs-c1-advanced-comparison-rise {
+    0% { transform: scaleY(0.1); }
+    40%, 100% { transform: scaleY(1); }
+  }
+}
+
+/* 29. Discourse markers: connector pills light up between sentences */
+.gs-c1-discourse-c1,
+.gs-c1-discourse-c2 {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gs-c1-discourse-c1 { animation: gs-c1-discourse-hl 6s ease-in-out infinite 0s; }
+  .gs-c1-discourse-c2 { animation: gs-c1-discourse-hl 6s ease-in-out infinite -3s; }
+  @keyframes gs-c1-discourse-hl {
+    0% { opacity: 0.2; }
+    5%, 30% { opacity: 1; }
+    40%, 100% { opacity: 0.2; }
+  }
+}
+
+/* 30. Register: a slider moves from informal to formal, sentences swap */
+.gs-c1-register-knob {
+  transform: translateX(0);
+}
+.gs-c1-register-inf {
+  opacity: 0;
+}
+.gs-c1-register-for {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gs-c1-register-knob {
+    animation: gs-c1-register-slide 6s ease-in-out infinite;
+  }
+  .gs-c1-register-inf {
+    animation: gs-c1-register-fa 6s ease-in-out infinite;
+  }
+  .gs-c1-register-for {
+    animation: gs-c1-register-fb 6s ease-in-out infinite;
+  }
+  @keyframes gs-c1-register-slide {
+    0%, 10% { transform: translateX(-260px); }
+    60%, 100% { transform: translateX(0); }
+  }
+  @keyframes gs-c1-register-fa {
+    0%, 25% { opacity: 1; }
+    35%, 100% { opacity: 0; }
+  }
+  @keyframes gs-c1-register-fb {
+    0%, 55% { opacity: 0; }
+    65%, 100% { opacity: 1; }
+  }
+}
+
+/* 31. Punctuation: pauses of different length at comma, semicolon and full stop */
+.gs-c1-punctuation-sep1,
+.gs-c1-punctuation-sep2,
+.gs-c1-punctuation-sep3 {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gs-c1-punctuation-sep1 { animation: gs-c1-punctuation-hl 6s ease-in-out infinite 0s; }
+  .gs-c1-punctuation-sep2 { animation: gs-c1-punctuation-hl 6s ease-in-out infinite -2s; }
+  .gs-c1-punctuation-sep3 { animation: gs-c1-punctuation-hl 6s ease-in-out infinite -4s; }
+  @keyframes gs-c1-punctuation-hl {
+    0% { opacity: 0.2; }
+    5%, 25% { opacity: 1; }
+    33%, 100% { opacity: 0.2; }
+  }
+}
+
+/* 32. Agreement: the head noun decides the verb; two examples swap */
+.gs-c1-agreement-ra {
+  opacity: 1;
+}
+.gs-c1-agreement-rb {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gs-c1-agreement-ra {
+    animation: gs-c1-agreement-fa 6s ease-in-out infinite;
+  }
+  .gs-c1-agreement-rb {
+    animation: gs-c1-agreement-fb 6s ease-in-out infinite;
+  }
+  @keyframes gs-c1-agreement-fa {
+    0%, 45% { opacity: 1; }
+    55%, 100% { opacity: 0; }
+  }
+  @keyframes gs-c1-agreement-fb {
+    0%, 45% { opacity: 0; }
+    55%, 100% { opacity: 1; }
+  }
+}
+
+/* 33. Academic synthesis: four building blocks snap into one paragraph */
+.gs-c1-academic-synthesis-c1,
+.gs-c1-academic-synthesis-c2,
+.gs-c1-academic-synthesis-c3,
+.gs-c1-academic-synthesis-c4 {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gs-c1-academic-synthesis-c1 { animation: gs-c1-academic-synthesis-in 6s ease-out infinite 0s; }
+  .gs-c1-academic-synthesis-c2 { animation: gs-c1-academic-synthesis-in 6s ease-out infinite 0.6s; }
+  .gs-c1-academic-synthesis-c3 { animation: gs-c1-academic-synthesis-in 6s ease-out infinite 1.2s; }
+  .gs-c1-academic-synthesis-c4 { animation: gs-c1-academic-synthesis-in 6s ease-out infinite 1.8s; }
+  @keyframes gs-c1-academic-synthesis-in {
+    0% { opacity: 0; transform: translateY(-14px); }
+    15%, 100% { opacity: 1; transform: translateY(0); }
+  }
+}

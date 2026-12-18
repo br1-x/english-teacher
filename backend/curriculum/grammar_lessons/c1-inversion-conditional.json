@@ -1,0 +1,281 @@
+{
+  "title": "Conditional inversion: had, were, should",
+  "material": "‘If’ tushirilib, yordamchi fe’l gap boshiga chiqarilgan shartli gaplar: had + S + V3 (o‘tmish noreal shart), were + S (hozirgi noreal shart), should + S + V1 (ehtimoli kam shart). Bu rasmiy va zich uslubga xos.",
+  "examples": [
+    "Had I known about the delay, I would have called you. — Kechikish haqida bilganimda, sizga qo‘ng‘iroq qilgan bo‘lardim.",
+    "Were I in your position, I would accept the offer. — Agar men sizning o‘rningizda bo‘lsam, taklifni qabul qilardim.",
+    "Should you have any questions, please contact our office. — Agar savollaringiz bo‘lsa, iltimos, ofisimizga murojaat qiling."
+  ],
+  "teaching": {
+    "objective_uz": "Rasmiy shartli gaplarni if siz (inversiya bilan) tuzish va tushunish",
+    "formula": "Had + S + V3, S + would have + V3  |  Were + S + (to + V1), S + would + V1  |  Should + S + V1, S + V1 / will",
+    "usage_uz": "Shart gapni rasmiy va ixcham qilish uchun ‘if’ tushiriladi va yordamchi fe’l gap boshiga chiqadi. Had o‘tmish, were hozirgi (noreal), should esa ehtimoli kam kelajak shartda ishlatiladi.",
+    "explanation_uz": "‘If’ tushirilib, yordamchi fe’l gap boshiga chiqarilsa, rasmiy va zich uslub hosil bo‘ladi: ‘Had I known, I would have told you’ ma’nosi ‘If I had known…’ bilan bir xil.\n\nUch asosiy shakl bor: had (o‘tmishga oid noreal shart), were (hozirgi yoki kelajakka oid noreal shart) va should (ehtimoli kam kelajak shart). ‘Were’ ni barcha shaxslar uchun ishlatish mumkin: ‘Were I you’ – rasmiy va qat’iy ohang.\n\nO‘zbek tilida bu ‘agar … bo‘lganida’ yoki ‘bo‘lsaydi’ ma’nosini beradi, lekin inglizchada ‘if’ tushganda gap boshida yordamchi fe’l keladi. Ko‘p o‘quvchilar ‘Had I known’ dan keyin ‘would’ o‘rniga ‘had’ yozadi – bu xato.\n\nAsosiy gapda o‘tmish shartda would have + V3, hozirgi shartda would + V1 bo‘ladi. ‘Should’ bilan ehtimoli kam shart rasmiy xatlarda ko‘p uchraydi: ‘Should you change your mind, let me know.’",
+    "forms": [
+      {
+        "label_uz": "O‘tmish noreal shart — had",
+        "pattern": "Had + S + V3, S + would have + V3",
+        "example": "Had she asked, we would have helped her."
+      },
+      {
+        "label_uz": "Hozirgi noreal shart — were",
+        "pattern": "Were + S + (noun / adj / to + V1), S + would + V1",
+        "example": "Were I you, I would ask for a refund."
+      },
+      {
+        "label_uz": "Ehtimoli kam kelajak — should",
+        "pattern": "Should + S + V1, S + V1 / will + V1",
+        "example": "Should you need extra time, let us know."
+      },
+      {
+        "label_uz": "Inkor — had not / were not",
+        "pattern": "Had + S + not + V3, … / Were + S + not + …",
+        "example": "Had they not been so busy, they would have come."
+      }
+    ],
+    "usage_cases_uz": [
+      "Rasmiy xat yoki emailda ehtimoli kam kelajak shart uchun should gap boshiga chiqadi: “Should you wish to cancel, please inform us in advance.”",
+      "O‘tmishdagi afsusni bildirganda had gap boshiga chiqadi, would have esa ikkinchi qismda keladi: “Had I studied harder, I would have passed.”",
+      "Maslahat yoki hozirgi xayoliy vaziyatni aytganda were gap boshida ishlatiladi: “Were I you, I would learn a second language.”"
+    ],
+    "signal_words": [],
+    "examples": [
+      {
+        "en": "Had I seen the sign, I would have turned back.",
+        "uz": "Belgini ko‘rganimda, orqaga qaytgan bo‘lardim.",
+        "note_uz": "Had + S + V3 (o‘tmish noreal shart)."
+      },
+      {
+        "en": "Were she more confident, she would speak in public.",
+        "uz": "U ko‘proq ishonchli bo‘lganida, jamoat oldida gapirardi.",
+        "note_uz": "Were + S (hozirgi noreal)."
+      },
+      {
+        "en": "Should you need any help, don't hesitate to ask.",
+        "uz": "Agar biror yordam kerak bo‘lsa, so‘rashdan tortinmang.",
+        "note_uz": "Should + S + V1 (ehtimoli kam)."
+      },
+      {
+        "en": "Had the company not invested early, it would have failed.",
+        "uz": "Agar kompaniya erta investitsiya qilmaganida, u bankrot bo‘lardi.",
+        "note_uz": "Inkor: had not."
+      },
+      {
+        "en": "Had you told me earlier, would I have made this mistake?",
+        "uz": "Agar oldinroq aytganingizda, men bu xatoni qilarmidim?",
+        "note_uz": "So‘roq: would I have + V3."
+      },
+      {
+        "en": "Were they to offer me the job, I would take it immediately.",
+        "uz": "Agar menga ishni taklif qilishsa, darhol qabul qilardim.",
+        "note_uz": "Were + S + to + V1: juda ehtimoli kam kelajak."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "Had I know about it, I would have helped.",
+        "right": "Had I known about it, I would have helped.",
+        "why_uz": "Had + V3 (known) kerak; ‘know’ emas."
+      },
+      {
+        "wrong": "Had I known, I would help you yesterday.",
+        "right": "Had I known, I would have helped you yesterday.",
+        "why_uz": "O‘tmish shartda asosiy gapda would have + V3 bo‘ladi."
+      },
+      {
+        "wrong": "Were I knew the answer, I would tell you.",
+        "right": "Were I to know the answer, I would tell you.",
+        "why_uz": "Were + S + to + V1 yoki were + ot / sifat tuzilmasi; ‘were knew’ noto‘g‘ri."
+      }
+    ],
+    "compare": {
+      "topic": "Oddiy if-shart (if I had known)",
+      "explanation_uz": "Oddiy shart gapda ‘if’ saqlanadi va yordamchi fe’l gap boshiga chiqmaydi. Inversiya rasmiy va ixcham, lekin ma’nosi bir xil.",
+      "examples": [
+        {
+          "en": "If I had known, I would have helped.",
+          "uz": "Bilganimda, yordam bergan bo‘lardim."
+        },
+        {
+          "en": "Had I known, I would have helped.",
+          "uz": "Bilganimda, yordam bergan bo‘lardim (rasmiy)."
+        }
+      ]
+    },
+    "ielts_tip_uz": "IELTS Writing Task 2 da rasmiy uslub uchun ‘Had governments invested in public transport earlier, traffic would have decreased.’ kabi gap Range ballini oshiradi. Bir paragrafda bittadan ko‘p bo‘lmasin. Speaking Part 3 da ‘Were I to choose…’ ham tabiiy eshitiladi.",
+    "discovery": {
+      "context_uz": "Do‘stingiz sizdan maslahat so‘radi va siz uning o‘rnida nima qilishni aytasiz.",
+      "examples": [
+        {
+          "en": "If I were you, I would apologise.",
+          "uz": "Agar men sizning o‘rningizda bo‘lsam, kechirim so‘rardim."
+        },
+        {
+          "en": "Were I in your place, I would apologise.",
+          "uz": "Agar men sizning o‘rningizda bo‘lsam, kechirim so‘rardim (rasmiy)."
+        }
+      ],
+      "question": {
+        "prompt": "Ikkala gapda ma’no bir xil. Ikkinchi gapda ‘if’ yo‘q, shuning uchun nima o‘zgardi?",
+        "options": [
+          "‘Were’ gap boshiga chiqdi, subject undan keyin keldi",
+          "‘Would’ gap boshiga chiqdi",
+          "‘You’ o‘rniga ‘I’ ishlatildi"
+        ],
+        "answer": "‘Were’ gap boshiga chiqdi, subject undan keyin keldi",
+        "explanation_uz": "‘If’ tushgach, yordamchi fe’l ‘were’ gap boshiga chiqdi va subject ‘I’ undan keyin keldi. Ma’no o‘zgarmadi, faqat uslub rasmiyroq bo‘ldi."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "___ I known about the problem, I would have warned you.",
+        "options": [
+          "Had",
+          "Were",
+          "Should",
+          "Did"
+        ],
+        "answer": "Had",
+        "explanation_uz": "Had + V3 (known): o‘tmishda sodir bo‘lmagan holat haqida noreal shart.",
+        "hint_uz": "Gap o‘tmishda sodir bo‘lmagan voqea haqida. Qaysi yordamchi fe’l shunga mos?"
+      },
+      {
+        "prompt": "___ you need any help, don't hesitate to call me.",
+        "options": [
+          "Should",
+          "Were",
+          "Had",
+          "Would"
+        ],
+        "answer": "Should",
+        "explanation_uz": "Should + S + V1: ehtimoli kam kelajak shart. ‘Were you need’ noto‘g‘ri.",
+        "hint_uz": "Bu ehtimoli kam kelajak shart. ‘You need’ fe’li bilan qaysi yordamchi fe’l mos?"
+      }
+    ],
+    "production": {
+      "prompt_uz": "Had, were yoki should bilan inversiyali bitta shartli gap yozing: o‘tmish yoki hozirgi xayoliy vaziyat haqida.",
+      "context_uz": "Siz biror imkoniyatni o‘tkazib yuborganingiz yoki o‘zingiz tanlagan hayot haqida gapirmoqchisiz.",
+      "starter": "Had I"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "___ the manager been informed earlier, the mistake would have been avoided.",
+      "options": [
+        "Had",
+        "Were",
+        "Would",
+        "Did"
+      ],
+      "answer": "Had",
+      "level": "C1",
+      "explanation_uz": "O‘tmish noreal shart: had + S + V3 (been informed)."
+    },
+    {
+      "prompt": "___ it not been for the rain, we would have finished the trip.",
+      "options": [
+        "Had",
+        "Were",
+        "Should",
+        "Did"
+      ],
+      "answer": "Had",
+      "level": "C1",
+      "explanation_uz": "O‘tmishga oid inkor shart: had it not been for."
+    },
+    {
+      "prompt": "___ you ever need assistance, please contact the support team.",
+      "options": [
+        "Should",
+        "Were",
+        "Had",
+        "Would"
+      ],
+      "answer": "Should",
+      "level": "C1",
+      "explanation_uz": "Ehtimoli kam kelajak shart: should + S + V1."
+    },
+    {
+      "prompt": "___ I in your position, I would ask for a second opinion.",
+      "options": [
+        "Were",
+        "Had",
+        "Should",
+        "Did"
+      ],
+      "answer": "Were",
+      "level": "C1",
+      "explanation_uz": "Hozirgi noreal shart: were + S."
+    },
+    {
+      "prompt": "___ she not been so tired, she would have enjoyed the concert.",
+      "options": [
+        "Had",
+        "Were",
+        "Did",
+        "Would"
+      ],
+      "answer": "Had",
+      "level": "C1",
+      "explanation_uz": "O‘tmish noreal inkor shart: had + S + not + V3."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "Had we left earlier, we would have caught the train.",
+        "Had we left earlier, we would caught the train."
+      ],
+      "answer": "Had we left earlier, we would have caught the train.",
+      "explanation_uz": "O‘tmish shartli asosiy gapda would have + V3."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi gap to‘g‘ri?",
+      "options": [
+        "Were I a student today, I would study abroad.",
+        "Were I a student today, I would studied abroad."
+      ],
+      "answer": "Were I a student today, I would study abroad.",
+      "explanation_uz": "Hozirgi noreal shartli asosiy gapda would + V1."
+    },
+    {
+      "kind": "gap",
+      "sentence": "___ the doctor arrived earlier, the patient would have survived.",
+      "answer": "Had",
+      "alternatives": [],
+      "hint": "(o‘tmish noreal shart)",
+      "explanation_uz": "O‘tmishga oid shartda had + S + V3."
+    },
+    {
+      "kind": "gap",
+      "sentence": "Should the price ___ too high, we will look for an alternative.",
+      "answer": "be",
+      "alternatives": [],
+      "hint": "(ehtimoli kam shart)",
+      "explanation_uz": "Should + S + V1: be."
+    },
+    {
+      "kind": "order",
+      "answer": "Had I noticed the deadline I would have submitted it earlier.",
+      "distractors": [
+        "were",
+        "should"
+      ],
+      "translation_uz": "Muddatni payqaganimda, uni oldinroq topshirgan bo‘lardim.",
+      "explanation_uz": "Had + S + V3, S + would have + V3."
+    },
+    {
+      "kind": "order",
+      "answer": "Were the offer better I would consider it seriously.",
+      "distractors": [
+        "had",
+        "should"
+      ],
+      "translation_uz": "Agar taklif yaxshiroq bo‘lganida, uni jiddiy ko‘rib chiqardim.",
+      "explanation_uz": "Were + S + sifat (hozirgi noreal); asosiy gap would + V1."
+    }
+  ]
+}

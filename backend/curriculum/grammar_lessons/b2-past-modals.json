@@ -1,0 +1,277 @@
+{
+  "title": "Should / could / might have: o‘tmish haqida taxmin va afsus",
+  "material": "‘Should have’, ‘could have’ va ‘might have’ o‘tmishdagi voqea haqida afsus, imkoniyat yoki taxmin bildiradi. Shakli: modal + have + V3. Masalan, «You should have called me» — menga qo‘ng‘iroq qilishing kerak edi, lekin qilmading.",
+  "examples": [
+    "You should have told me about the meeting. — Yig‘ilish haqida menga aytishing kerak edi.",
+    "We could have taken a taxi, but we walked instead. — Taksi olishimiz mumkin edi, lekin piyoda yurdik.",
+    "She might have forgotten the keys at the office. — U kalitlarni ofisda unutgan bo‘lishi mumkin."
+  ],
+  "teaching": {
+    "objective_uz": "O‘tmishdagi qilinmagan ish, imkoniyat yoki taxminni to‘g‘ri ifodalash",
+    "formula": "should / could / might + have + V3",
+    "usage_uz": "Bu konstruksiyalar o‘tmishda sodir bo‘lmagan yoki noaniq voqea haqida gapirishga yordam beradi. Har bir modal o‘zining ma’nosiga ega.",
+    "explanation_uz": "Should have o‘tmishda qilinishi kerak bo‘lgan, lekin qilinmagan ish haqida afsus yoki tanqidni bildiradi: «You should have called» — qo‘ng‘iroq qilishing kerak edi. Could have esa o‘tmishda qilish imkoni bo‘lganini, lekin qilinmaganini ko‘rsatadi. Might have esa o‘tmishda biror ish bo‘lgan bo‘lishi mumkin, degan taxminni bildiradi.\n\nO‘zbek tilida bu ma’nolar «-ishi kerak edi», «-ishi mumkin edi» va «-gan bo‘lishi mumkin» kabi shakllar bilan beriladi. Ingliz tilida esa modal fe’l va have + V3 birgalikda ishlatiladi.\n\nEng ko‘p xato — have o‘rniga of yozish: «should of» deyish noto‘g‘ri, bu faqat nutqda eshitiladi. Yozuvda should have to‘g‘ri.\n\nB2 darajasida muhim: ‘might have’ faqat taxmin uchun, ‘should have’ esa baho va afsus uchun. Ularni bir-birining o‘rniga ishlatish ma’noni o‘zgartiradi.",
+    "forms": [
+      {
+        "label_uz": "Afsus va maslahat (o‘tmish)",
+        "pattern": "subject + should have + V3",
+        "example": "You should have checked the weather."
+      },
+      {
+        "label_uz": "O‘tmishdagi imkoniyat",
+        "pattern": "subject + could have + V3",
+        "example": "We could have won the match."
+      },
+      {
+        "label_uz": "O‘tmishdagi taxmin",
+        "pattern": "subject + might have + V3",
+        "example": "He might have missed the bus."
+      }
+    ],
+    "usage_cases_uz": [
+      "Biror kishi qilishi kerak edi, lekin qilmagan bo‘lsa, afsus bildirganda",
+      "O‘tmishda boshqa imkoniyat bo‘lgan, lekin tanlanmagan bo‘lsa",
+      "Hozir sababini bilmagan o‘tmish voqeasi haqida taxmin qilganda"
+    ],
+    "signal_words": [
+      "yesterday",
+      "last night",
+      "last year",
+      "at that time"
+    ],
+    "examples": [
+      {
+        "en": "You should have told me about the meeting.",
+        "uz": "Yig‘ilish haqida menga aytishing kerak edi.",
+        "note_uz": "Afsus va tanqid: should have + V3."
+      },
+      {
+        "en": "We could have taken a taxi, but we walked instead.",
+        "uz": "Taksi olishimiz mumkin edi, lekin biz piyoda yurdik.",
+        "note_uz": "Imkoniyat bo‘lgan, lekin qilinmagan: could have + V3."
+      },
+      {
+        "en": "She might have forgotten the keys at the office.",
+        "uz": "U kalitlarni ofisda unutgan bo‘lishi mumkin.",
+        "note_uz": "O‘tmish haqida taxmin: might have + V3."
+      },
+      {
+        "en": "He should not have spoken so rudely to his teacher.",
+        "uz": "U o‘qituvchisi bilan shunchalik qo‘pol gaplashmasligi kerak edi.",
+        "note_uz": "Inkor: should not have + V3, afsus."
+      },
+      {
+        "en": "I could not have finished the project without your help.",
+        "uz": "Yordamingiz bo‘lmasa, loyihani tugata olmagan bo‘lardim.",
+        "note_uz": "O‘tmishda imkonsizlik: could not have + V3."
+      },
+      {
+        "en": "Where could they have gone last night?",
+        "uz": "Ular kecha qayerga borgan bo‘lishi mumkin edi?",
+        "note_uz": "So‘roq gapda could gap boshida keladi."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "You should of called me.",
+        "right": "You should have called me.",
+        "why_uz": "‘Of’ emas, ‘have’ yoziladi."
+      },
+      {
+        "wrong": "She might to have seen him.",
+        "right": "She might have seen him.",
+        "why_uz": "Modal fe’ldan keyin ‘to’ kerak emas, to‘g‘ridan-to‘g‘ri have keladi."
+      },
+      {
+        "wrong": "I could have went there yesterday.",
+        "right": "I could have gone there yesterday.",
+        "why_uz": "Have dan keyin V3 kerak: gone."
+      }
+    ],
+    "compare": {
+      "topic": "Should (hozirgi maslahat)",
+      "explanation_uz": "‘Should’ hozirgi yoki kelajakdagi maslahat uchun ishlatiladi. ‘Should have’ esa o‘tmishda qilinmagan ishga afsus bildiradi.",
+      "examples": [
+        {
+          "en": "You should study more now.",
+          "uz": "Hozir ko‘proq o‘qishing kerak."
+        },
+        {
+          "en": "You should have studied more last year.",
+          "uz": "O‘tgan yili ko‘proq o‘qishing kerak edi."
+        }
+      ]
+    },
+    "ielts_tip_uz": "IELTS Writing Task 2da o‘tmish imkoniyatlarini tahlil qiling: «Governments could have invested more in public transport, but they did not». Bu fikrni asoslashga yordam beradi.",
+    "discovery": {
+      "context_uz": "Sinfdoshingiz imtihondan yiqildi va siz uning tayyorgarligi haqida o‘ylayapsiz.",
+      "examples": [
+        {
+          "en": "She should have studied more for the exam.",
+          "uz": "U imtihonga ko‘proq tayyorlanishi kerak edi."
+        },
+        {
+          "en": "She might have studied more for the exam.",
+          "uz": "U imtihonga ehtimol ko‘proq tayyorlangan bo‘lishi mumkin."
+        }
+      ],
+      "question": {
+        "prompt": "Ikkinchi jumlada ‘might have’ bilan nimani aytmoqchimiz?",
+        "options": [
+          "Bu taxmin: u ehtimol ko‘proq o‘qigan",
+          "U albatta buni qilishi kerak edi",
+          "U buni qilishni xohlamagan"
+        ],
+        "answer": "Bu taxmin: u ehtimol ko‘proq o‘qigan",
+        "explanation_uz": "‘Might have’ noaniq taxminni bildiradi. ‘Should have’ esa afsus yoki baho bildirgan edi."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "You ___ your passport before the trip. Now we cannot travel.",
+        "options": [
+          "should have checked",
+          "should checked",
+          "should to check",
+          "should have check"
+        ],
+        "answer": "should have checked",
+        "explanation_uz": "O‘tmishda qilinishi kerak bo‘lgan, lekin qilinmagan ish: should have + V3 (checked).",
+        "hint_uz": "Gap afsus bildiradi: o‘tmishda qilinishi kerak edi. Modal dan keyin qaysi shakl kerak?"
+      },
+      {
+        "prompt": "I ___ the train, but I took the bus. It was slower.",
+        "options": [
+          "could have taken",
+          "could have took",
+          "could took",
+          "could taken"
+        ],
+        "answer": "could have taken",
+        "explanation_uz": "Poyezdga chiqish imkoni bo‘lgan, lekin tanlanmagan. Have dan keyin V3: taken.",
+        "hint_uz": "Imkoniyat bor edi, lekin boshqa variant tanlangan. Have dan keyin qaysi V3 shakli kerak?"
+      }
+    ],
+    "production": {
+      "prompt_uz": "‘Should have’ yoki ‘could have’ bilan o‘tgan haftadagi bir afsus yoki imkoniyatingiz haqida bitta gap yozing.",
+      "context_uz": "Imtihon, sayohat yoki ish haqidagi voqeani o‘ylang.",
+      "starter": "I should have"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "He ___ me a message. I didn’t see it on my phone.",
+      "options": [
+        "might have sent",
+        "might sent",
+        "might to send",
+        "might have send"
+      ],
+      "answer": "might have sent",
+      "level": "B2",
+      "explanation_uz": "Xabar yuborilgan bo‘lishi mumkin — o‘tmish taxmini. Have dan keyin V3: sent."
+    },
+    {
+      "prompt": "We ___ earlier, so we would not have missed the start.",
+      "options": [
+        "should have left",
+        "should left",
+        "should have leave",
+        "should to leave"
+      ],
+      "answer": "should have left",
+      "level": "B2",
+      "explanation_uz": "Erta chiqish kerak edi, lekin chiqilmagan. Should have + V3: left."
+    },
+    {
+      "prompt": "I ___ the answer, but I was too nervous to speak.",
+      "options": [
+        "could have known",
+        "could know",
+        "could have knew",
+        "could to know"
+      ],
+      "answer": "could have known",
+      "level": "B2",
+      "explanation_uz": "Javobni bilish imkoni bo‘lgan, lekin gapirolmagan. Have dan keyin V3: known."
+    },
+    {
+      "prompt": "She ___ the museum yesterday, but it was closed.",
+      "options": [
+        "could have visited",
+        "could visit",
+        "should visited",
+        "might visiting"
+      ],
+      "answer": "could have visited",
+      "level": "B2",
+      "explanation_uz": "Muzeyga borish imkoni bo‘lgan, lekin u yopiq bo‘lgan. Could have + V3."
+    },
+    {
+      "prompt": "They ___ so late. Their car must have broken down.",
+      "options": [
+        "should not have been",
+        "should not be",
+        "should not been",
+        "should not to be"
+      ],
+      "answer": "should not have been",
+      "level": "B2",
+      "explanation_uz": "Kechikmasliklari kerak edi, lekin kechikishgan. Should not have been: be fe’lining V3 shakli."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi jumla to‘g‘ri?",
+      "options": [
+        "You should have told me earlier.",
+        "You should have tell me earlier."
+      ],
+      "answer": "You should have told me earlier.",
+      "explanation_uz": "Have dan keyin V3 kerak: told."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi jumla to‘g‘ri?",
+      "options": [
+        "They might have seen the notice.",
+        "They might to have seen the notice."
+      ],
+      "answer": "They might have seen the notice.",
+      "explanation_uz": "Modal fe’ldan keyin to kerak emas."
+    },
+    {
+      "kind": "gap",
+      "sentence": "The lights were on, so she ___ at home last night.",
+      "answer": "might have been",
+      "hint": "Chiroqlar yonib turgan — taxmin.",
+      "explanation_uz": "Chiroqlar yonganidan ehtimol uy ichida bo‘lgan. Taxmin uchun might have been."
+    },
+    {
+      "kind": "gap",
+      "sentence": "We ___ the bus, but we decided to walk.",
+      "answer": "could have taken",
+      "hint": "Imkoniyat bor edi, lekin tanlanmadi.",
+      "explanation_uz": "Avtobusga chiqish imkoni bo‘lgan, lekin tanlanmagan: could have taken."
+    },
+    {
+      "kind": "order",
+      "answer": "You should have called me before you left.",
+      "distractors": [
+        "might"
+      ],
+      "explanation_uz": "Tartib: subject + should have called + before you left. Afsus haqida gap.",
+      "translation_uz": "Ketishingdan oldin menga qo‘ng‘iroq qilishing kerak edi."
+    },
+    {
+      "kind": "order",
+      "answer": "They could have won the game if they had tried harder.",
+      "distractors": [
+        "would"
+      ],
+      "explanation_uz": "Imkoniyat haqida: could have won, shart if they had tried.",
+      "translation_uz": "Agar ko‘proq harakat qilganlarida, ular o‘yinni yutib olishlari mumkin edi."
+    }
+  ]
+}

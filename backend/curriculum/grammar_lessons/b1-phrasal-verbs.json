@@ -1,0 +1,283 @@
+{
+  "title": "Phrasal verbs: fe’l + partikula",
+  "material": "Phrasal verb — fe’l va partikula (up, off, out, after, into va boshqalar) birgalikda yangi ma’no beradigan birikma. Ko‘p hollarda ma’no fe’lning o‘zidan butunlay farq qiladi, shuning uchun har birini gap bilan birga yodlash kerak. Ba’zilari ajratilishi mumkin, ba’zilari esa birga turishi shart.",
+  "examples": [
+    "Please turn off the light. — Iltimos, chiroqni o‘chiring.",
+    "I looked after my little brother yesterday. — Men kecha kichik akamga qaradim.",
+    "The plane took off at seven. — Samolyot soat yettida uchib ketdi."
+  ],
+  "teaching": {
+    "objective_uz": "Phrasal verbni to‘g‘ri tuzish va olmoshni fe’l bilan to‘g‘ri joylashtirish",
+    "formula": "verb + particle + object (turn off the light / turn it off)",
+    "usage_uz": "Phrasal verb kundalik suhbatda ko‘p ishlatiladi. Ularni to‘g‘ri joylashtirish gapni tabiiy va aniq qiladi.",
+    "explanation_uz": "Phrasal verb ikki yoki undan ko‘p so‘zdan iborat: fe’l va partikula. Partikula ko‘pincha kichik predlog yoki ravish bo‘ladi, u fe’lning ma’nosini o‘zgartiradi. Masalan, «turn» — burmoq, «turn off» — o‘chirmoq.\n\nAjratilishi mumkin bo‘lgan phrasal verbda ot obyekt partikuladan oldin ham, keyin ham kelishi mumkin: «turn the light off» yoki «turn off the light». Lekin olmosh (it, them, him) doim fe’l bilan partikula orasiga tushadi: «turn it off», «pick them up». «Turn off it» deyish xato.\n\nO‘zbek tilida fe’l qo‘shimchalar bilan o‘zgaradi, ingliz tilida esa fe’l va partikula alohida so‘z bo‘lib turadi. Shu sababli partikulaning joyi muhim. Ayrim phrasal verblar, masalan «look after» yoki «run into», ajratilmaydi: «look after the children» to‘g‘ri, «look the children after» noto‘g‘ri.\n\nB1 darajasida eng muhimi — har bir phrasal verbning ma’nosini gap ichida yodlash va olmoshli shaklni to‘g‘ri qo‘llashdir.",
+    "forms": [
+      {
+        "label_uz": "Ajratiladigan (olmosh bilan)",
+        "pattern": "verb + it/them + particle",
+        "example": "Please turn it off."
+      },
+      {
+        "label_uz": "Ajratiladigan (ot bilan)",
+        "pattern": "verb + particle + noun  /  verb + noun + particle",
+        "example": "She picked up the phone. / She picked the phone up."
+      },
+      {
+        "label_uz": "Ajratilmaydigan",
+        "pattern": "verb + particle + noun (partikulani ajratib bo‘lmaydi)",
+        "example": "He looks after his parents."
+      },
+      {
+        "label_uz": "Obyektsiz",
+        "pattern": "verb + particle",
+        "example": "The plane took off on time."
+      }
+    ],
+    "usage_cases_uz": [
+      "Uyda yoki ishda buyruq va iltimos berganda (turn off, pick up, clean up)",
+      "Kimgadir qarash yoki biror narsani topish haqida gapirganda (look after, look for)",
+      "Rasmiy bo‘lmagan suhbatda kundalik ishlar haqida gapirganda"
+    ],
+    "signal_words": [
+      "up",
+      "off",
+      "out",
+      "after",
+      "into"
+    ],
+    "examples": [
+      {
+        "en": "Could you turn the TV off? It is too loud.",
+        "uz": "Televizorni o‘chirib qo‘yasizmi? Juda baland.",
+        "note_uz": "Ot obyekt partikuladan oldin ham, keyin ham kelishi mumkin."
+      },
+      {
+        "en": "Could you turn it off? It is too loud.",
+        "uz": "Uni o‘chirib qo‘yasizmi? Juda baland.",
+        "note_uz": "Olmosh ‘it’ doim fe’l bilan ‘off’ orasida turadi."
+      },
+      {
+        "en": "I didn’t pick up the phone because I was busy.",
+        "uz": "Men telefonni ko‘tarmadim, chunki band edim.",
+        "note_uz": "Inkor shaklda ham tartib o‘zgarmaydi: fe’l + partikula."
+      },
+      {
+        "en": "She looks after her younger sister every evening.",
+        "uz": "U har kech singlisiga qaraydi.",
+        "note_uz": "‘look after’ ajratilmaydi, obyekt doim undan keyin keladi."
+      },
+      {
+        "en": "The meeting was put off until next week.",
+        "uz": "Yig‘ilish keyingi haftaga qoldirildi.",
+        "note_uz": "Passiv gapda ham phrasal verb birgalikda turadi."
+      },
+      {
+        "en": "Let’s go out for dinner tonight.",
+        "uz": "Keling, bu kechki ovqatga chiqamiz.",
+        "note_uz": "‘go out’ obyektsiz phrasal verb; ortidan ot kelmaydi."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "Turn off it, please.",
+        "right": "Turn it off, please.",
+        "why_uz": "Olmosh fe’l va partikula orasiga tushadi."
+      },
+      {
+        "wrong": "I looked the children after yesterday.",
+        "right": "I looked after the children yesterday.",
+        "why_uz": "‘look after’ ajratilmaydigan phrasal verb."
+      },
+      {
+        "wrong": "She picked up it from the table.",
+        "right": "She picked it up from the table.",
+        "why_uz": "Olmosh partikuladan oldin keladi."
+      }
+    ],
+    "compare": {
+      "topic": "Phrasal verb va oddiy fe’l",
+      "explanation_uz": "Oddiy fe’l o‘z ma’nosini saqlaydi, phrasal verb esa partikula bilan yangi ma’no beradi. «Look» — qaramoq, «look for» — izlamoq, «look after» — qaramoq (kimgadir g‘amxo‘rlik qilmoq).",
+      "examples": [
+        {
+          "en": "I looked at the picture.",
+          "uz": "Men rasmga qaradim."
+        },
+        {
+          "en": "I looked for my keys all morning.",
+          "uz": "Kalitlarimni butun ertalab qidirdim."
+        }
+      ]
+    },
+    "ielts_tip_uz": "IELTS Speaking Part 1 va 2da phrasal verb tabiiy tuyuladi: «I usually look after my health by going to the gym» kabi. Ammo ularni haddan tashqari ko‘p ishlatmang, aniq so‘zlarni ham afzal ko‘ring.",
+    "discovery": {
+      "context_uz": "Do‘stingiz uyiga kelganingizda siz unga televizorni o‘chirishni va kitoblarni joyiga qo‘yishni aytasiz.",
+      "examples": [
+        {
+          "en": "Please turn the TV off before dinner.",
+          "uz": "Iltimos, ovqatdan oldin televizorni o‘chiring."
+        },
+        {
+          "en": "Please turn it off before dinner.",
+          "uz": "Iltimos, ovqatdan oldin uni o‘chiring."
+        }
+      ],
+      "question": {
+        "prompt": "Ikkala jumlada ‘off’ so‘zi qayerda turibdi va ‘it’ bilan qanday farq bor?",
+        "options": [
+          "Olmosh bo‘lganda u fe’l bilan ‘off’ orasiga tushadi",
+          "Olmosh bo‘lganda ‘off’ gapning oxiriga tushmaydi",
+          "Ikkala jumlada ham ‘off’ ishlatilmaydi"
+        ],
+        "answer": "Olmosh bo‘lganda u fe’l bilan ‘off’ orasiga tushadi",
+        "explanation_uz": "Ot bo‘lganda ikkala joy ham mumkin, lekin olmosh doim fe’l va partikula orasida turadi."
+      }
+    },
+    "guided": [
+      {
+        "prompt": "She ___ her coat before she went out into the snow.",
+        "options": [
+          "put on",
+          "put in",
+          "put up",
+          "put off"
+        ],
+        "answer": "put on",
+        "explanation_uz": "‘put on’ kiyim kiyish ma’nosini beradi. Qolgan variantlar boshqa ma’nolarga ega.",
+        "hint_uz": "Gap kiyim haqida. ‘Put’ bilan kiyimni tanlaydigan partikulani o‘ylang."
+      },
+      {
+        "prompt": "The football match has been ___ until next Sunday because of the rain.",
+        "options": [
+          "put off",
+          "put of",
+          "off put",
+          "put down"
+        ],
+        "answer": "put off",
+        "explanation_uz": "‘put off’ — kechiktirmoq, keyinga qoldirmoq. ‘put of’ yoki ‘off put’ noto‘g‘ri tartib, ‘put down’ esa boshqa ma’noda.",
+        "hint_uz": "O‘yin vaqti o‘zgargan. Partikula ‘kechiktirish’ ma’nosini beradimi, o‘ylab ko‘ring."
+      }
+    ],
+    "production": {
+      "prompt_uz": "Phrasal verbdan foydalanib bitta o‘z gapingizni yozing.",
+      "context_uz": "Uyingizda yoki ishda har kuni qiladigan bir ishni tasvirlang.",
+      "starter": ""
+    }
+  },
+  "questions": [
+    {
+      "prompt": "We need to ___ the meeting because the manager is sick.",
+      "options": [
+        "put off",
+        "put on",
+        "put out",
+        "put up"
+      ],
+      "answer": "put off",
+      "level": "B1",
+      "explanation_uz": "‘put off’ — keyinga qoldirmoq. Yig‘ilish bekor qilinmaydi, faqat vaqti o‘zgaradi."
+    },
+    {
+      "prompt": "Please ___ before you go to bed. The room is too bright.",
+      "options": [
+        "turn it off",
+        "turn off it",
+        "turn off the",
+        "off turn it"
+      ],
+      "answer": "turn it off",
+      "level": "B1",
+      "explanation_uz": "Olmosh ‘it’ phrasal verb ichida fe’l va ‘off’ orasiga tushadi."
+    },
+    {
+      "prompt": "While my parents were away, I ___ their dog.",
+      "options": [
+        "looked after",
+        "looked for",
+        "looked at",
+        "looked up"
+      ],
+      "answer": "looked after",
+      "level": "B1",
+      "explanation_uz": "‘look after’ — qaramoq, parvarish qilmoq. Qolgan variantlar boshqa ma’nolarda."
+    },
+    {
+      "prompt": "The plane ___ at six in the morning, exactly on time.",
+      "options": [
+        "took off",
+        "took on",
+        "took up",
+        "took out"
+      ],
+      "answer": "took off",
+      "level": "B1",
+      "explanation_uz": "‘take off’ — uchib ketmoq, havoga ko‘tarilmoq. Samolyot haqida gapirilganda shu phrasal verb ishlatiladi."
+    },
+    {
+      "prompt": "He ___ his old school friend at the party; they had not met for ten years.",
+      "options": [
+        "ran into",
+        "ran out",
+        "ran off",
+        "ran over"
+      ],
+      "answer": "ran into",
+      "level": "B1",
+      "explanation_uz": "‘run into’ — tasodifan uchrashmoq. Do‘st bilan kutilmagan uchrashuv ma’nosida."
+    }
+  ],
+  "drills": [
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi jumla to‘g‘ri?",
+      "options": [
+        "Turn it off, please.",
+        "Turn off it, please."
+      ],
+      "answer": "Turn it off, please.",
+      "explanation_uz": "Olmosh phrasal verbning ichiga tushadi: fe’l + olmosh + partikula."
+    },
+    {
+      "kind": "choose",
+      "prompt_uz": "Qaysi jumla to‘g‘ri?",
+      "options": [
+        "She looks after her cat.",
+        "She looks her cat after."
+      ],
+      "answer": "She looks after her cat.",
+      "explanation_uz": "‘look after’ ajratilmaydi; obyekt partikuladan keyin keladi."
+    },
+    {
+      "kind": "gap",
+      "sentence": "Please ___ the radio; it is too loud.",
+      "answer": "turn down",
+      "hint": "Ovoz balandligini kamaytirish haqida.",
+      "explanation_uz": "‘turn down’ — ovozni pasaytirmoq."
+    },
+    {
+      "kind": "gap",
+      "sentence": "They decided to ___ the old house and build a new one.",
+      "answer": "tear down",
+      "hint": "Eski binoni yer bilan tenglashtirish.",
+      "explanation_uz": "‘tear down’ — buzib tashlamoq, yerga yakson qilmoq."
+    },
+    {
+      "kind": "order",
+      "answer": "I have to pick my son up at five.",
+      "distractors": [
+        "took"
+      ],
+      "explanation_uz": "‘pick up’ — olib ketmoq. Olmosh bo‘lmagani uchun ot ‘my son’ ham ‘up’ dan oldin yoki keyin kelishi mumkin, bu yerda ‘pick my son up’ tartibi to‘g‘ri.",
+      "translation_uz": "Men o‘g‘limni soat beshda olib ketishim kerak."
+    },
+    {
+      "kind": "order",
+      "answer": "Could you switch the light off, please?",
+      "distractors": [
+        "took"
+      ],
+      "explanation_uz": "‘switch off’ — o‘chirmoq. Ot obyekt ‘the light’ partikuladan oldin kelgan holat to‘g‘ri.",
+      "translation_uz": "Iltimos, chiroqni o‘chirib qo‘yasizmi?"
+    }
+  ]
+}
