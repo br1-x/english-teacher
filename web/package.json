@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "vite",
     "gen:grammar-scenes": "node scripts/gen-grammar-scenes.mjs",
+    "gen:guide-scenes": "node scripts/gen-guide-scenes.mjs",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "test:guest-browser": "playwright test --config playwright.guest.config.ts",
     "build": "tsc --noEmit && vite build",

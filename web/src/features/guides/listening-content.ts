@@ -26,34 +26,53 @@ export const LISTENING_GUIDE: Guide = {
       blocks: [
         {
           title: "Umumiy",
-          text: "There are 10 questions in listening section 1. Mavzu deyarli har doim xizmat bilan bogʼliq: mehmonxona bron qilish, kursga yozilish, ijaraga uy, sport klubi, sugʼurta, sayohat agentligi.",
-          note: "SECTION 1 ⇒ service",
-        },
-        {
-          title: "SPELLING",
-          text: "Spiker soʼzni harfma-harf aytadi yoki raqamni oʼqiydi — siz uni xatosiz yozishingiz kerak.",
-          tags: ["names", "surnames", "address", "post codes", "number", "price", "email", "time", "date of birth", "month of birth", "year of birth", "years", "date"],
-        },
-        {
-          title: "TEXT / INFORMATION",
-          text: "Tushirib qoldirilgan joylarga mos keladigan toʼgʼri soʼzni topishimiz kerak boʼladi ⇒ A1, A2, B1. Odatda form, note yoki table completion: «Name: ____», «Room type: ____», «Cost per night: £____».",
+          text: "There are 10 questions in listening section 1. Ikki kishi orasidagi kundalik suhbat: mehmonxona bron qilish, sport klubiga yozilish, uy ijarasi, sugʼurta yoki sayohat agentligi. Maqsad — ism, manzil, raqam va sanani aniq yozish.",
+          note: "SECTION 1 ⇒ service · ism, raqam, sana",
         },
         {
           title: "Savol turlari",
           items: [
-            "Form completion — anketa toʼldirish (eng koʼp)",
-            "Note / table completion — qisqa yozuvlar yoki jadval",
-            "Baʼzan multiple choice yoki sentence completion",
+            "Form completion — anketa toʼldirish (eng koʼp): «Name: ____», «Arrival date: ____».",
+            "Note yoki table completion — qisqa yozuvlar va jadval katakchalari.",
+            "Baʼzan multiple choice yoki sentence completion — kam uchraydi, lekin tayyor boʼling.",
+            "Javob odatda audiodagi soʼzning aynan oʼzi boʼladi, paraphrase kam.",
           ],
         },
         {
-          title: "Maslahatlar",
+          title: "SPELLING va raqamlar",
+          text: "Spiker ism, familiya, manzil, postcode, email va boshqa maʼlumotni harfma-harf yoki raqam-raqam aytadi. Siz uni xatosiz yozishingiz kerak.",
+          tags: ["names", "surnames", "address", "post codes", "number", "price", "email", "time", "date of birth", "date"],
+          examples: [
+            { en: "That's Johnson — J-O-H-N-S-O-N.", uz: "Harflarni eshitib, bosh harf bilan yozing: Johnson." },
+            { en: "The postcode is CB2 7QT.", uz: "Harf va raqamlarni aralashtirmang: CB2 7QT." },
+          ],
+        },
+        {
+          title: "Tuzatish signali",
+          text: "Spiker koʼpincha avval xato aytib, keyin toʼgʼrilaydi. Javob — toʼgʼrilangan oxirgi variant.",
+          examples: [
+            { en: "It's on the 15th... sorry, I mean the 16th.", uz: "Javob: 16th. «sorry», «I mean» — tuzatish belgisi." },
+            { en: "We were going to stay four nights, but now it's just three.", uz: "Javob: three. «but now» — yangi qaror." },
+          ],
+          note: "Shu soʼzlarni eshitsangiz, javobni hali yozmang — tuzatishni kuting.",
+        },
+        {
+          title: "Xavfli joylar",
+          items: [
+            "Word limit: «ONE WORD AND/OR A NUMBER» boʼlsa, «12 May» toʼgʼri, «on 12 May» xato.",
+            "Koʼplik: raqamdan keyingi ot koʼplikda — «3 bedrooms», «2 children».",
+            "13 va 30 ni adashtirish: thirTEEN / THIRty (urgʼuga quloq soling).",
+            "Telefon raqami: «double five» = 55, «oh» = 0, «double» ikki marta takrorlanadi.",
+          ],
+        },
+        {
+          title: "IELTS band tip",
           tone: "tip",
           items: [
-            "Audio boshlanishidan oldin savollarni oʼqib, har bir boʼshliqqa nima kerakligini belgilang: ism, raqam, sana yoki soʼz?",
-            "Harflarni eshitayotganda katta harf bilan yozing — A/E/I aralashib ketmaydi.",
-            "Spiker aytgan narsasini toʼgʼrilashi mumkin («Sorry, it's 15, not 50») — oxirgi variantni yozing.",
-            "Raqamlarni raqam bilan yozing (15, £7.50) — soʼz bilan yozish vaqt oladi va xato koʼpayadi.",
+            "Audio boshlanishidan oldin savollarni oʼqing: har boʼshliqqa qanday maʼlumot kerak — ism, raqam, sana yoki soʼz?",
+            "Harflarni bosh harf bilan yozing (A/E/I aralashmaydi), raqamlarni raqam bilan yozing (15, £7.50).",
+            "Email belgilarini soʼz bilan emas, belgi bilan yozing: «dot» = ., «at» = @.",
+            "Bitta javobni yoʼqotsangiz ham keyingi savolga oʼting — audio kutib turmaydi.",
           ],
         },
       ],
@@ -64,297 +83,121 @@ export const LISTENING_GUIDE: Guide = {
       ],
       lesson: [
         {
-          "mood": "wave",
-          "title": "Section 1 bilan tanishamiz",
-          "say": "Salom! Bugun Listening'ning eng oson qismi — Section 1 ni birga oʼrganamiz.",
-          "body": "Section 1 — ikki kishi orasidagi kundalik suhbat. Odatda biri xizmat koʼrsatadi (mehmonxona xodimi, kurs administratori), ikkinchisi maʼlumot soʼraydi yoki roʼyxatdan oʼtadi.",
-          "points": [
+          mood: "wave",
+          title: "Section 1 bilan tanishamiz",
+          say: "Salom! Bugun Listening'ning eng oson qismi — Section 1 ni birga oʼrganamiz.",
+          body: "Section 1 — ikki kishi orasidagi kundalik suhbat. Biri xizmat koʼrsatadi, ikkinchisi maʼlumot soʼraydi yoki roʼyxatdan oʼtadi.",
+          points: [
             "10 ta savol (1–10)",
             "2 ta spiker",
             "Daraja: A1 · A2 · B1",
-            "Savollar audiodagi tartib bilan keladi"
-          ]
+            "Savollar audiodagi tartib bilan keladi",
+          ],
         },
         {
-          "mood": "teach",
-          "title": "Mavzu deyarli doim — service",
-          "say": "Eslab qoling: SECTION 1 ⇒ service!",
-          "body": "Mehmonxona bron qilish, sport klubiga aʼzo boʼlish, uy ijarasi, kursga yozilish, sugʼurta, sayohat agentligi — hammasi xizmat bilan bogʼliq vaziyatlar.",
-          "examples": [
-            {
-              "en": "I'd like to book a double room for three nights.",
-              "uz": "Uch kechaga ikki kishilik xona bron qilmoqchiman."
-            },
-            {
-              "en": "Could I have your surname, please?",
-              "uz": "Familiyangizni ayta olasizmi?"
-            }
-          ]
+          mood: "teach",
+          title: "Mavzu deyarli doim — service",
+          say: "Eslab qoling: SECTION 1 ⇒ service!",
+          body: "Mehmonxona, sport klubi, uy ijarasi, kurs, sugʼurta, sayohat agentligi — hammasi xizmat bilan bogʼliq vaziyatlar.",
+          examples: [
+            { en: "I'd like to book a double room for three nights.", uz: "Uch kechaga ikki kishilik xona bron qilmoqchiman." },
+            { en: "Could I have your surname, please?", uz: "Familiyangizni ayta olasizmi?" },
+          ],
         },
         {
-          "mood": "listen",
-          "title": "Vaqt qanday taqsimlanadi",
-          "say": "Audio faqat bir marta eshittiriladi, shuning uchun vaqtni bilish muhim.",
-          "points": [
-            "Audio boshlanishidan oldin savollarni oʼqish uchun qisqa vaqt beriladi",
-            "Section oʼrtasida yana qisqa tanaffus boʼladi",
-            "Paper testda oxirida javoblarni koʼchirish uchun 10 daqiqa beriladi",
-            "Computer testda javobni darhol yozasiz, oxirida 2 daqiqa tekshirish vaqti bor"
-          ]
+          mood: "listen",
+          title: "SPELLING — Section 1 ning yuragi",
+          say: "Spiker harfma-harf aytadi. Siz xatosiz yozasiz.",
+          body: "Spelling qilinadigan narsalar: ism, familiya, manzil, postcode, email, sana, narx va vaqt.",
+          examples: [
+            { en: "That's Johnson — J-O-H-N-S-O-N.", uz: "Bosh harf bilan, aytilgan harflar aynan yoziladi." },
+            { en: "The postcode is CB2 7QT.", uz: "Harf va raqamni aralashtirmang." },
+          ],
         },
         {
-          "mood": "point",
-          "check": {
-            "question": "Section 1 da odatda nechta spiker boʼladi?",
-            "options": [
-              "1 ta",
-              "2 ta",
-              "4 ta"
-            ],
-            "answer": "2 ta",
-            "explain": "Section 1 — ikki kishi orasidagi kundalik suhbat."
+          mood: "point",
+          title: "Narx va £ belgisi",
+          say: "Keling, tekshirib koʼramiz!",
+          check: {
+            question: "«Total cost: £____» boʼshligʼiga nima keladi?",
+            options: ["ism", "raqam (narx)", "kun nomi"],
+            answer: "raqam (narx)",
+            explain: "£ belgisi javob narx ekanini bildiradi: raqam yozing.",
           },
-          "say": "Keling, tekshirib koʼramiz!"
         },
         {
-          "mood": "teach",
-          "title": "Asosiy savol turi: form completion",
-          "say": "Section 1 da eng koʼp anketa yoki jadval toʼldirasiz.",
-          "body": "Sizga «Name: ____», «Date of arrival: ____», «Cost: £____» kabi boʼsh joylar beriladi. Spiker shu maʼlumotni aytadi, siz yozasiz.",
-          "examples": [
-            {
-              "en": "Name: Sarah ________",
-              "uz": "Boʼshliqqa familiya keladi — odatda harfma-harf aytiladi."
-            },
-            {
-              "en": "Total cost: £ ________",
-              "uz": "£ belgisi bor — javob raqam boʼladi."
-            }
-          ]
+          mood: "surprised",
+          title: "Tuzatish — oxirgi variant",
+          say: "Diqqat: spiker koʼpincha xato aytib, keyin toʼgʼrilaydi.",
+          examples: [
+            { en: "It's on the 15th... sorry, I mean the 16th.", uz: "Javob — 16th. Oxirgi aytilgan variantni yozing." },
+            { en: "We were going to stay four nights, but now it's just three.", uz: "Javob — three." },
+          ],
         },
         {
-          "mood": "idea",
-          "title": "Oldindan javob turini taxmin qiling",
-          "say": "Audio boshlanmasdan har bir boʼshliqqa qanday maʼlumot kerakligini belgilang.",
-          "points": [
-            "Ism yoki familiya → harflar",
-            "Telefon yoki postcode → raqam va harf aralash",
-            "Sana yoki kun → oy nomi, raqam",
-            "Narx → raqam va valyuta"
-          ]
-        },
-        {
-          "mood": "listen",
-          "title": "SPELLING — Section 1 ning yuragi",
-          "say": "Spiker soʼzni harfma-harf aytadi. Siz uni xatosiz yozishingiz kerak.",
-          "body": "Spelling qilinadigan narsalar: names, surnames, address, post codes, email, date of birth, month, year, price, time.",
-          "examples": [
-            {
-              "en": "That's Johnson — J-O-H-N-S-O-N.",
-              "uz": "Harflarni eshitib, bosh harf bilan yozing."
-            },
-            {
-              "en": "The postcode is CB2 7QT.",
-              "uz": "Harf va raqamlarni aralashtirib yubormang."
-            }
-          ]
-        },
-        {
-          "mood": "point",
-          "check": {
-            "question": "«Total cost: £____» boʼshligʼiga nima keladi?",
-            "options": [
-              "ism",
-              "raqam (narx)",
-              "kun nomi"
-            ],
-            "answer": "raqam (narx)",
-            "explain": "£ belgisi javob narx ekanini bildiradi."
+          mood: "oops",
+          title: "Bitta harf ham muhim",
+          say: "Ehtiyot boʼling — bu xato juda koʼp uchraydi!",
+          mistake: {
+            wrong: "Names: jonson",
+            right: "Names: Johnson",
+            why: "Ism bosh harf bilan yoziladi va aytilgan harflar aynan yoziladi. Bitta harf xato boʼlsa ham javob xato.",
           },
-          "say": "Qani, bilimingizni sinaymiz!"
         },
         {
-          "mood": "teach",
-          "title": "Raqamlar va «double»",
-          "say": "Telefon raqamlarida inglizlar «double» va «oh» deydi.",
-          "examples": [
-            {
-              "en": "Double five, oh, seven.",
-              "uz": "= 5507 (double five = 55, oh = 0)"
-            },
-            {
-              "en": "Thirteen... no, thirty.",
-              "uz": "13 va 30 ni urgʼu farqlaydi: thirTEEN / THIRty."
-            }
-          ]
-        },
-        {
-          "mood": "surprised",
-          "title": "Spiker fikrini oʼzgartiradi!",
-          "say": "Diqqat: Section 1 da spiker koʼpincha avval xato aytib, keyin toʼgʼrilaydi.",
-          "examples": [
-            {
-              "en": "It's on the 15th... sorry, I mean the 16th.",
-              "uz": "Javob — 16th. Oxirgi aytilgan variantni yozing."
-            },
-            {
-              "en": "We were going to stay four nights, but now it's just three.",
-              "uz": "Javob — three."
-            }
-          ]
-        },
-        {
-          "mood": "oops",
-          "mistake": {
-            "wrong": "Names: jonson",
-            "right": "Names: Johnson",
-            "why": "Ism va familiya katta harf bilan, aytilgan harflar boʼyicha aynan yoziladi. Bitta harf xato boʼlsa ham javob xato."
+          mood: "point",
+          title: "Word limit",
+          say: "Koʼrsatmadagi soʼz chegarasini tagiga chizing!",
+          body: "«ONE WORD ONLY» boʼlsa, artikl (the, a) ham soʼz hisoblanadi.",
+          check: {
+            question: "Koʼrsatma: ONE WORD ONLY. Qaysi javob toʼgʼri?",
+            options: ["the park", "park", "a big park"],
+            answer: "park",
+            explain: "Faqat bitta soʼz yoziladi, artiklsiz.",
           },
-          "say": "Ehtiyot boʼling — bu xato juda koʼp uchraydi!"
         },
         {
-          "mood": "point",
-          "check": {
-            "question": "«It's 50 pounds... oh sorry, 15 pounds» — qaysi javob toʼgʼri?",
-            "options": [
-              "50",
-              "15",
-              "65"
-            ],
-            "answer": "15",
-            "explain": "Spiker toʼgʼrilagandan keyingi oxirgi variant javob boʼladi."
-          },
-          "say": "Kichik savol — tez javob bering!"
-        },
-        {
-          "mood": "teach",
-          "title": "Soʼz chegarasi (word limit)",
-          "say": "Koʼrsatmadagi soʼz chegarasini doim tagiga chizing!",
-          "body": "«ONE WORD AND/OR A NUMBER» boʼlsa, «12 May» toʼgʼri, «on 12 May» esa xato. Chegaradan oshsa, javob toʼgʼri boʼlsa ham ball berilmaydi.",
-          "examples": [
-            {
-              "en": "Write ONE WORD AND/OR A NUMBER.",
-              "uz": "Bitta soʼz, yoki raqam, yoki bitta soʼz + raqam."
-            }
-          ]
-        },
-        {
-          "mood": "oops",
-          "mistake": {
-            "wrong": "Room type: a double room",
-            "right": "Room type: double",
-            "why": "Koʼrsatma ONE WORD boʼlsa, artikl va qoʼshimcha soʼzlar chegarani buzadi."
-          },
-          "say": "Oops! Koʼpchilik shu yerda ball yoʼqotadi."
-        },
-        {
-          "mood": "oops",
-          "mistake": {
-            "wrong": "Number of children: 2 child",
-            "right": "Number of children: 2 children",
-            "why": "Koʼplik shakli muhim. Raqam 1 dan katta boʼlsa, ot koʼplikda yoziladi."
-          },
-          "say": "Bu tuzoqqa tushmang!"
-        },
-        {
-          "mood": "idea",
-          "title": "Paraphrase Section 1 da ham bor",
-          "say": "Savoldagi soʼz audioda boshqacha aytilishi mumkin.",
-          "examples": [
-            {
-              "en": "Q: Preferred day → Audio: Thursday would suit me best.",
-              "uz": "preferred → would suit me best"
-            },
-            {
-              "en": "Q: Reason for calling → Audio: I'm ringing because...",
-              "uz": "calling = ringing (British English)"
-            }
-          ]
-        },
-        {
-          "mood": "point",
-          "check": {
-            "question": "Koʼrsatma ONE WORD ONLY. Qaysi javob toʼgʼri?",
-            "options": [
-              "the park",
-              "park",
-              "a big park"
-            ],
-            "answer": "park",
-            "explain": "Faqat bitta soʼz yoziladi, artiklsiz."
-          },
-          "say": "Esingizda qoldimi? Tekshiramiz!"
-        },
-        {
-          "mood": "celebrate",
-          "title": "Xulosa",
-          "say": "Barakalla! Section 1 ni oʼzlashtirdingiz.",
-          "points": [
+          mood: "celebrate",
+          title: "Xulosa",
+          say: "Barakalla! Section 1 ni oʼzlashtirdingiz.",
+          points: [
             "Mavzu — service, 2 spiker, 10 savol",
             "Oldindan javob turini taxmin qiling",
             "Harflarni bosh harf bilan, raqamlarni raqam bilan yozing",
             "Toʼgʼrilangan oxirgi variantni yozing",
-            "Soʼz chegarasi va koʼplikni tekshiring"
-          ]
-        }
+            "Soʼz chegarasi va koʼplikni tekshiring",
+          ],
+        },
       ],
       mistakes: [
         {
-          "title": "Ism yoki manzilni xato yozish",
-          "wrong": "Mr Smyth → Smith",
-          "right": "Smyth (aytilgan harflar boʼyicha)",
-          "why": "Spelling qilingan soʼz aynan aytilgan harflar bilan yozilishi shart.",
-          "tip": "Harflarni eshitayotganda katta harf bilan yozing — A/E/I aralashmaydi."
+          title: "Ism yoki manzilni xato yozish",
+          wrong: "Mr Smyth → Smith",
+          right: "Smyth (aytilgan harflar boʼyicha)",
+          why: "Spelling qilingan soʼz aynan aytilgan harflar bilan yozilishi shart.",
+          tip: "Harflarni eshitayotganda bosh harf bilan yozing — A/E/I aralashmaydi.",
         },
         {
-          "title": "13 va 30 ni adashtirish",
-          "wrong": "13",
-          "right": "30",
-          "why": "-teen soʼzlarida urgʼu oxirida (thirTEEN), -ty soʼzlarida boshida (THIRty).",
-          "tip": "Urgʼuga quloq soling, kontekstni ham tekshiring (narx, yosh, sana)."
+          title: "Koʼplik -s ni tushirib qoldirish",
+          wrong: "3 bedroom",
+          right: "3 bedrooms",
+          why: "Raqamdan keyingi ot koʼplikda boʼlsa, -s ni yozish shart. Grammatik xato javobni xato qiladi.",
+          tip: "Raqamdan keyingi otni har doim tekshiring.",
         },
         {
-          "title": "Toʼgʼrilanishni eshitmay qolish",
-          "wrong": "15th",
-          "right": "16th",
-          "why": "Spiker «sorry», «actually», «I mean» deb oldingi gapini toʼgʼrilaydi.",
-          "tip": "Bu soʼzlarni eshitsangiz, javobni hali yozmang — oxirgisini kuting."
+          title: "Soʼz chegarasidan oshish",
+          wrong: "on 12 May (ONE WORD AND/OR A NUMBER)",
+          right: "12 May",
+          why: "Chegaradan oshgan javob, hatto maʼnosi toʼgʼri boʼlsa ham, ball olmaydi.",
+          tip: "Koʼrsatmani audio boshlanishidan oldin belgilang.",
         },
         {
-          "title": "Koʼplik -s ni tushirib qoldirish",
-          "wrong": "3 bedroom",
-          "right": "3 bedrooms",
-          "why": "Grammatik jihatdan notoʼgʼri javob xato hisoblanadi.",
-          "tip": "Raqamdan keyingi otni har doim tekshiring."
+          title: "Tuzatilgan javobni eshitmay qolish",
+          wrong: "15th",
+          right: "16th",
+          why: "Spiker «sorry», «I mean» deb oldingi gapini toʼgʼrilaydi.",
+          tip: "Shu soʼzlarni eshitsangiz, javobni yozmasdan oxirgi variantni kuting.",
         },
-        {
-          "title": "Soʼz chegarasidan oshish",
-          "wrong": "a swimming pool (ONE WORD)",
-          "right": "pool",
-          "why": "Chegaradan oshgan javob toʼgʼri maʼnoda boʼlsa ham 0 ball.",
-          "tip": "Koʼrsatmani audio boshlanishidan oldin belgilang."
-        },
-        {
-          "title": "«Double» va «oh» ni tushunmaslik",
-          "wrong": "5 07",
-          "right": "5507",
-          "why": "«Double five» = 55, «oh» = 0.",
-          "tip": "Telefon raqamlarini guruh-guruh qilib yozing."
-        },
-        {
-          "title": "Email belgilarini notoʼgʼri yozish",
-          "wrong": "anna dot lee at mail dot com",
-          "right": "anna.lee@mail.com",
-          "why": "«dot» = . , «at» = @, «underscore» = _, «dash» = -.",
-          "tip": "Belgilarni soʼz bilan emas, belgi bilan yozing."
-        },
-        {
-          "title": "Keyingi savolni oʼtkazib yuborish",
-          "wrong": "Bitta javobni kutib, keyingisini ham boy berish",
-          "right": "Keyingi savolning kalit soʼzini kuzatish",
-          "why": "Savollar ketma-ket keladi, audio kutmaydi.",
-          "tip": "Bir vaqtda ikki savolni kuzating."
-        }
       ],
     },
     {
@@ -372,32 +215,56 @@ export const LISTENING_GUIDE: Guide = {
       blocks: [
         {
           title: "Umumiy",
-          text: "There are 10 questions in listening section 2. Bitta odam maʼlumot beradi: muzey gidi, festival tashkilotchisi, yangi sport markazi menejeri, radio boshlovchisi.",
+          text: "There are 10 questions in listening section 2. Bitta spiker kundalik ijtimoiy mavzuda gapiradi: muzey gidi, festival, yangi sport markazi yoki radio eʼloni. Bu monolog — suhbat emas, faqat bitta ovoz.",
           note: "SECTION 2 ⇒ tour · facilities · radio",
         },
         {
           title: "Savol turlari",
-          tags: ["map / plan labelling", "multiple choice", "matching", "note completion", "sentence completion"],
-        },
-        {
-          title: "MAP / PLAN",
-          text: "Xarita yoki bino rejasi beriladi, siz joylarni A–H harflari bilan belgilaysiz. Spiker yoʼnalish beradi: «Go past the reception, and the café is on your left, opposite the shop».",
-          examples: [
-            { en: "opposite", uz: "roʼparasida" },
-            { en: "next to / beside", uz: "yonida" },
-            { en: "at the far end of the corridor", uz: "yoʼlakning oxirida" },
-            { en: "to the left of the entrance", uz: "kirishning chap tomonida" },
-            { en: "in the north-east corner", uz: "shimoli-sharqiy burchakda" },
+          items: [
+            "Map / plan labelling — xarita yoki bino rejasida joylarni A–H harflari bilan belgilash.",
+            "Multiple choice — A, B, C dan bitta yoki bir nechta toʼgʼri javob.",
+            "Matching — variantlarni kalit soʼz orqali moslash (roʼyxat paraphrase bilan aytiladi).",
+            "Note yoki sentence completion — qisqa javoblar, Section 1 ga oʼxshash.",
           ],
         },
         {
-          title: "Maslahatlar",
+          title: "Xarita va yoʼnalish",
+          text: "Spiker yoʼnalish beradi: «Go past the reception, and the café is on your left, opposite the shop». Siz shu yoʼnalishni xaritada kuzatasiz.",
+          table: {
+            head: ["Ibora", "Maʼnosi"],
+            rows: [
+              ["opposite", "roʼparasida"],
+              ["next to / beside", "yonida"],
+              ["at the far end of the corridor", "yoʼlakning oxirida"],
+              ["to the left / right of", "chapida / oʼngida"],
+              ["in the north-east corner", "shimoli-sharqiy burchakda"],
+              ["turn left / bear right", "chapga burilish / oʼngga ogʼish"],
+            ],
+          },
+        },
+        {
+          title: "Multiple choice va distractor",
+          text: "Hamma variant audioda tilga olinishi mumkin. Distractor — aytilgan, lekin toʼgʼri boʼlmagan variant. Spiker uni «but», «actually», «in fact» bilan rad etadi.",
+          examples: [
+            { en: "Many people think the tour lasts an hour, but in fact it takes ninety minutes.", uz: "«an hour» — distractor. Javob: ninety minutes (90 daqiqa)." },
+            { en: "The café used to close at six, but not any more.", uz: "«used to» — eski holat. Yangi holat javob boʼladi." },
+          ],
+        },
+        {
+          title: "Signal va matching",
+          items: [
+            "Matching'da paraphrase kuting: «suitable for children» → «kids will love it».",
+            "Yangi qism signali: «Moving on to the facilities...», «Now, let me tell you about...».",
+            "Savolni oldindan oʼqing va kalit soʼzni (café, gift shop, ticket) tagiga chizing.",
+          ],
+        },
+        {
+          title: "IELTS band tip",
           tone: "tip",
           items: [
-            "Xaritada avval «Siz shu yerdasiz» (You are here) va kirishni toping — yoʼnalishlar shundan boshlanadi.",
-            "Multiple choice'da hamma variant audioda tilga olinishi mumkin — qaysi biri savolga aniq javob ekanini tinglang.",
-            "Matching'da variantlar koʼp boʼlsa, har birining kalit soʼzini oldindan tagiga chizing.",
-            "Soʼzlar paraphrase qilinadi: savolda «cheap», audioda «it won't cost much».",
+            "Xaritani audio oldidan qisqa koʼzdan kechiring: kirish, «You are here», shimol (N).",
+            "Chap/oʼng spiker yurayotgan yoʼnalishga nisbatan aytiladi — qogʼozga nisbatan emas.",
+            "Bitta javob notoʼgʼri boʼlsa ham, keyingi savolning kalit soʼziga oʼting.",
           ],
         },
       ],
@@ -408,263 +275,121 @@ export const LISTENING_GUIDE: Guide = {
       ],
       lesson: [
         {
-          "mood": "wave",
-          "title": "Section 2 — monolog",
-          "say": "Endi Section 2! Bu safar faqat bitta odam gapiradi.",
-          "body": "Bitta spiker kundalik ijtimoiy mavzuda maʼlumot beradi: muzey gidi, festival tashkilotchisi, yangi sport markazi menejeri, radio eʼloni.",
-          "points": [
+          mood: "wave",
+          title: "Section 2 — monolog",
+          say: "Endi Section 2! Bu safar faqat bitta odam gapiradi.",
+          body: "Bitta spiker kundalik ijtimoiy mavzuda maʼlumot beradi: muzey gidi, festival, sport markazi, radio eʼloni.",
+          points: [
             "10 ta savol (11–20)",
             "1 spiker (baʼzan qisqa kirish bilan)",
             "Daraja: A2 · B1 · B2",
-            "Savollar tartib bilan keladi"
-          ]
+            "Savollar tartib bilan keladi",
+          ],
         },
         {
-          "mood": "teach",
-          "title": "Savol turlari",
-          "say": "Section 2 da savollar xilma-xil boʼladi.",
-          "points": [
+          mood: "teach",
+          title: "Savol turlari",
+          say: "Section 2 da savollar xilma-xil boʼladi.",
+          points: [
             "Map / plan labelling — xarita yoki bino rejasi",
             "Multiple choice — A, B, C dan tanlash",
             "Matching — roʼyxatni moslash",
-            "Note / sentence completion"
-          ]
+            "Note / sentence completion",
+          ],
         },
         {
-          "mood": "listen",
-          "title": "Map labelling qanday ishlaydi",
-          "say": "Xaritada joylarni harflar bilan belgilaysiz.",
-          "body": "Avval «You are here» va kirish joyini toping. Spiker yoʼnalishni aynan shu nuqtadan boshlab aytadi.",
-          "examples": [
-            {
-              "en": "Go past the reception and the café is on your left.",
-              "uz": "Qabulxonadan oʼting, kafe chap tomonda."
-            },
-            {
-              "en": "The gift shop is opposite the main entrance.",
-              "uz": "Sovgʼa doʼkoni asosiy kirishning roʼparasida."
-            }
-          ]
+          mood: "listen",
+          title: "Map labelling — birinchi qadam",
+          say: "Xaritada joylarni harflar bilan belgilaysiz.",
+          body: "Avval «You are here» va kirish joyini toping. Spiker yoʼnalishni shu nuqtadan boshlab aytadi.",
+          examples: [
+            { en: "Go past the reception and the café is on your left.", uz: "Qabulxonadan oʼting, kafe chap tomonda." },
+            { en: "The gift shop is opposite the main entrance.", uz: "Sovgʼa doʼkoni asosiy kirishning roʼparasida." },
+          ],
         },
         {
-          "mood": "point",
-          "check": {
-            "question": "Section 2 da nechta spiker asosiy gapiradi?",
-            "options": [
-              "1 ta",
-              "2 ta",
-              "3–4 ta"
-            ],
-            "answer": "1 ta",
-            "explain": "Section 2 — monolog, bitta spiker."
+          mood: "point",
+          title: "Opposite nimani bildiradi?",
+          say: "Qani, bilimingizni sinaymiz!",
+          check: {
+            question: "«The gift shop is opposite the main entrance» nimani bildiradi?",
+            options: ["kirish yonida", "kirish roʼparasida", "kirish orqasida"],
+            answer: "kirish roʼparasida",
+            explain: "opposite = roʼparasida. next to = yonida.",
           },
-          "say": "Keling, tekshirib koʼramiz!"
         },
         {
-          "mood": "teach",
-          "title": "Yoʼnalish soʼzlari",
-          "say": "Bu soʼzlarni bilmasangiz, xaritada adashasiz.",
-          "examples": [
-            {
-              "en": "opposite",
-              "uz": "roʼparasida"
-            },
-            {
-              "en": "next to / beside",
-              "uz": "yonida"
-            },
-            {
-              "en": "at the far end of",
-              "uz": "oxirida"
-            },
-            {
-              "en": "in the north-east corner",
-              "uz": "shimoli-sharqiy burchakda"
-            },
-            {
-              "en": "turn left / bear right",
-              "uz": "chapga burilish / oʼngga ogʼish"
-            }
-          ]
+          mood: "teach",
+          title: "Multiple choice — distractor",
+          say: "Section 2 da hamma variant tilga olinishi mumkin!",
+          body: "Distractor — audioda aytilgan, lekin javob boʼlmagan variant. «but in fact» dan keyingi gap odatda toʼgʼri javob.",
+          examples: [
+            { en: "Many people think the tour lasts an hour, but in fact it takes ninety minutes.", uz: "«an hour» — distractor. Javob: 90 daqiqa." },
+          ],
         },
         {
-          "mood": "idea",
-          "title": "Xaritani oldindan oʼrganing",
-          "say": "Audio boshlanishidan oldin xaritani tez koʼzdan kechiring.",
-          "points": [
-            "Kirish va «You are here» ni toping",
-            "Yoʼlak, zinapoya, daraxt kabi belgilarni nomlang",
-            "Shimol (N) qayerdaligini tekshiring",
-            "Savollardagi joy nomlarini tagiga chizing"
-          ]
-        },
-        {
-          "mood": "oops",
-          "mistake": {
-            "wrong": "Spiker «on your left» dedi — siz xaritada oʼz chapingizga qaradingiz",
-            "right": "Yoʼnalishni spiker turgan joydan hisoblash",
-            "why": "Chap/oʼng spiker yurayotgan yoʼnalishga nisbatan aytiladi, qogʼozga nisbatan emas."
+          mood: "point",
+          title: "But in fact",
+          say: "Kichik savol — tez javob bering!",
+          check: {
+            question: "«Many people think the tour lasts an hour, but in fact it takes ninety minutes.» Tur necha daqiqa davom etadi?",
+            options: ["60 daqiqa", "90 daqiqa", "120 daqiqa"],
+            answer: "90 daqiqa",
+            explain: "«but in fact» dan keyingi gap toʼgʼri javob.",
           },
-          "say": "Ehtiyot boʼling — bu xato juda koʼp uchraydi!"
         },
         {
-          "mood": "point",
-          "check": {
-            "question": "«opposite the entrance» nimani bildiradi?",
-            "options": [
-              "kirish yonida",
-              "kirish roʼparasida",
-              "kirish orqasida"
-            ],
-            "answer": "kirish roʼparasida",
-            "explain": "opposite = roʼparasida."
+          mood: "oops",
+          title: "Birinchi eshitilgan variant",
+          say: "Oops! Koʼpchilik shu yerda ball yoʼqotadi.",
+          mistake: {
+            wrong: "Birinchi eshitilgan variantni tanlash",
+            right: "Butun gapni eshitib, rad etilgan variantni chiqarib tashlash",
+            why: "Spiker koʼpincha avval xato variantni aytadi, keyin uni rad etadi.",
           },
-          "say": "Qani, bilimingizni sinaymiz!"
         },
         {
-          "mood": "teach",
-          "title": "Multiple choice va distractorlar",
-          "say": "Section 2 da hamma variant audioda tilga olinishi mumkin!",
-          "body": "Distractor — audioda aytilgan, lekin javob boʼlmagan variant. Spiker uni rad etadi yoki «but», «however» bilan oʼzgartiradi.",
-          "examples": [
-            {
-              "en": "Many people think the tour lasts an hour, but in fact it takes ninety minutes.",
-              "uz": "«an hour» — distractor. Javob: 90 minutes."
-            }
-          ]
-        },
-        {
-          "mood": "oops",
-          "mistake": {
-            "wrong": "Birinchi eshitilgan variantni tanlash",
-            "right": "Butun gapni eshitib, rad etilgan variantni chiqarib tashlash",
-            "why": "Spiker koʼpincha avval xato variantni aytadi, keyin uni rad etadi."
-          },
-          "say": "Oops! Koʼpchilik shu yerda ball yoʼqotadi."
-        },
-        {
-          "mood": "teach",
-          "title": "Matching savollari",
-          "say": "Matching da roʼyxatdagi variantlar paraphrase bilan aytiladi.",
-          "examples": [
-            {
-              "en": "Option: suitable for children → Audio: kids will love it.",
-              "uz": "suitable for children = kids will love it"
-            },
-            {
-              "en": "Option: free of charge → Audio: you won't have to pay anything.",
-              "uz": "free = won't have to pay"
-            }
-          ]
-        },
-        {
-          "mood": "point",
-          "check": {
-            "question": "«Some say it's closed on Mondays, but actually it opens every day.» Muzey dushanba kuni:",
-            "options": [
-              "yopiq",
-              "ochiq",
-              "faqat ertalab ochiq"
-            ],
-            "answer": "ochiq",
-            "explain": "«but actually» oldingi fikrni rad etadi."
-          },
-          "say": "Kichik savol — tez javob bering!"
-        },
-        {
-          "mood": "idea",
-          "title": "Signal soʼzlar",
-          "say": "Bu soʼzlar keyingi savolga oʼtganingizni bildiradi.",
-          "examples": [
-            {
-              "en": "Moving on to the facilities...",
-              "uz": "Yangi qism — keyingi savollar"
-            },
-            {
-              "en": "Now, let me tell you about...",
-              "uz": "Yangi mavzu boshlanmoqda"
-            }
-          ]
-        },
-        {
-          "mood": "oops",
-          "mistake": {
-            "wrong": "Bitta savolda qotib qolish",
-            "right": "Keyingi savolning kalit soʼziga oʼtish",
-            "why": "Audio kutmaydi. Bitta javobni boy bersangiz ham, qolganlarini saqlab qoling."
-          },
-          "say": "Bu tuzoqqa tushmang!"
-        },
-        {
-          "mood": "point",
-          "check": {
-            "question": "Map labelling da birinchi nima qilish kerak?",
-            "options": [
-              "Javoblarni taxmin qilib yozish",
-              "«You are here» va kirishni topish",
-              "Savollarni oʼtkazib yuborish"
-            ],
-            "answer": "«You are here» va kirishni topish",
-            "explain": "Spiker yoʼnalishlarni shu nuqtadan boshlab aytadi."
-          },
-          "say": "Esingizda qoldimi? Tekshiramiz!"
-        },
-        {
-          "mood": "celebrate",
-          "title": "Xulosa",
-          "say": "Ajoyib! Section 2 sirlari endi sizda.",
-          "points": [
+          mood: "celebrate",
+          title: "Xulosa",
+          say: "Ajoyib! Section 2 sirlari endi sizda.",
+          points: [
             "1 spiker, ijtimoiy mavzu",
             "Xaritani oldindan oʼrganing",
             "Chap/oʼng spiker yoʼnalishiga nisbatan",
-            "Distractorlarni «but / actually» orqali taning",
-            "Matching da paraphrase kuting"
-          ]
-        }
+            "Distractorlarni «but / in fact» orqali taning",
+            "Matching da paraphrase kuting",
+          ],
+        },
       ],
       mistakes: [
         {
-          "title": "Chap va oʼngni adashtirish",
-          "wrong": "Oʼz chapingizga qarash",
-          "right": "Spiker yurgan yoʼnalishga nisbatan",
-          "why": "Yoʼnalish yurayotgan odam nuqtai nazaridan aytiladi.",
-          "tip": "Barmogʼingiz bilan xaritada spiker yoʼlini kuzatib boring."
+          title: "Chap va oʼngni adashtirish",
+          wrong: "Oʼz chapingizga qarash",
+          right: "Spiker yurgan yoʼnalishga nisbatan",
+          why: "Yoʼnalish yurayotgan odam nuqtai nazaridan aytiladi.",
+          tip: "Xaritada spiker yoʼlini barmogʼingiz bilan kuzating.",
         },
         {
-          "title": "Distractorga ilinish",
-          "wrong": "Birinchi aytilgan variant",
-          "right": "Rad etilmagan, tasdiqlangan variant",
-          "why": "Section 2 da hamma variantlar odatda tilga olinadi.",
-          "tip": "«but», «however», «actually», «not any more» soʼzlariga eʼtibor bering."
+          title: "Distractorga ilinish",
+          wrong: "Birinchi aytilgan variant",
+          right: "Rad etilmagan, tasdiqlangan variant",
+          why: "Section 2 da variantlar odatda tilga olinadi, toʼgʼri javob keyinroq aniqlanadi.",
+          tip: "«but», «however», «actually», «not any more» soʼzlariga eʼtibor bering.",
         },
         {
-          "title": "Xaritani oldindan koʼrmaslik",
-          "wrong": "Audio boshlangach xaritani oʼrganish",
-          "right": "Tayyorgarlik vaqtida belgilarni nomlab olish",
-          "why": "Audio paytida xaritani tushunishga vaqt yetmaydi.",
-          "tip": "Kirish, zinapoya va kompas belgilarini oldindan toping."
+          title: "Xaritani oldindan koʼrmaslik",
+          wrong: "Audio boshlangach xaritani oʼrganish",
+          right: "Tayyorgarlik vaqtida kirish va belgilarni nomlab olish",
+          why: "Audio paytida xaritani tushunishga vaqt yetmaydi.",
+          tip: "Kirish, zinapoya va kompas belgilarini oldindan toping.",
         },
         {
-          "title": "Paraphrase ni tanimaslik",
-          "wrong": "Variantdagi soʼzni aynan kutish",
-          "right": "Maʼno boʼyicha moslash",
-          "why": "Matching variantlari audioda boshqa soʼzlar bilan aytiladi.",
-          "tip": "Har bir variantning 1–2 sinonimini oldindan oʼylang."
+          title: "Paraphrase ni tanimaslik",
+          wrong: "Variantdagi soʼzni aynan kutish",
+          right: "Maʼno boʼyicha moslash",
+          why: "Matching variantlari audioda boshqa soʼzlar bilan aytiladi.",
+          tip: "Har bir variantning 1–2 sinonimini oldindan oʼylab qoʼying.",
         },
-        {
-          "title": "Ikkala javobni «Choose TWO» da boshqa joyga yozish",
-          "wrong": "Ikki harfni bitta katakka",
-          "right": "Har bir harf alohida katakka",
-          "why": "Har bir harf alohida savol hisoblanadi.",
-          "tip": "Tartibi muhim emas, lekin ikkala javob ham yozilishi kerak."
-        },
-        {
-          "title": "Signal soʼzlarni oʼtkazib yuborish",
-          "wrong": "Qaysi savolda ekaningizni yoʼqotish",
-          "right": "«Moving on to...» da keyingi savolga oʼtish",
-          "why": "Monologda tanaffus kam, joyni yoʼqotish oson.",
-          "tip": "Har bir savol oldiga uning kalit soʼzini yozib qoʼying."
-        }
       ],
     },
     {
@@ -682,40 +407,56 @@ export const LISTENING_GUIDE: Guide = {
       blocks: [
         {
           title: "Umumiy",
-          text: "There are 10 questions in listening section 3. Akademik kontekst: assignment, presentation, research method, kurs tanlash. Spikerlar bir-birining gapini boʼlib, fikrini oʼzgartiradi.",
+          text: "There are 10 questions in listening section 3. Akademik kontekst: 2–4 kishi (talabalar yoki talaba va tutor) assignment, presentation, tadqiqot usuli yoki kurs tanlovi haqida gaplashadi. Fikrlar tez oʼzgaradi.",
           note: "SECTION 3 ⇒ university · discussion",
         },
         {
           title: "Savol turlari",
-          tags: ["multiple choice", "choose TWO letters", "matching (opinions)", "flow-chart completion", "sentence completion"],
+          items: [
+            "Multiple choice — bitta javob yoki «Choose TWO letters» (beshta variantdan ikkitasi).",
+            "Matching — kim nima deydi (speaker A, B, C bilan fikrlarni moslash).",
+            "Flow-chart yoki sentence completion — jarayon va qaror ketma-ketligi.",
+            "Baʼzan table yoki summary completion.",
+          ],
         },
         {
           title: "Kimning fikri?",
-          text: "Matching savollarida kim nima deyotganini ajratish kerak. Rozilik va norozilik iboralarini taniy oling:",
+          text: "Matching savollarida kim nima deyotganini ajratish kerak. Quyidagi iboralar rozilik yoki norozilikni bildiradi:",
+          table: {
+            head: ["Ibora", "Maʼnosi"],
+            rows: [
+              ["I couldn't agree more.", "Butunlay roziman"],
+              ["I'm not so sure about that.", "Ishonchim komil emas — rozi emas"],
+              ["That's a fair point, but…", "Qisman rozi, keyin eʼtiroz"],
+              ["Actually, I've changed my mind.", "Fikr oʼzgardi — oldingisi javob emas"],
+            ],
+          },
+        },
+        {
+          title: "Fikr oʼzgarishi va yakuniy qaror",
+          text: "Talabalar avval reja aytadi, keyin uni oʼzgartiradi. Savol «what did they decide» boʼlsa, oxirgi qaror javob boʼladi.",
           examples: [
-            { en: "I couldn't agree more.", uz: "Butunlay qoʼshilaman — rozi." },
-            { en: "I'm not so sure about that.", uz: "Bunga ishonchim komil emas — rozi emas." },
-            { en: "That's a fair point, but…", uz: "Toʼgʼri gap, lekin… — qisman rozi, keyin eʼtiroz." },
-            { en: "Actually, I've changed my mind.", uz: "Aslida fikrimni oʼzgartirdim — oldingi fikr javob emas." },
+            { en: "At first we planned a survey, but in the end we chose interviews.", uz: "Javob: interviews. «in the end» — yakuniy qaror." },
+            { en: "On second thoughts, a questionnaire might be better.", uz: "Yangi fikr: yakuniy qarorni oxirigacha kuting." },
           ],
         },
         {
           title: "Paraphrase misollari",
-          text: "Section 3 da savoldagi fikr audioda boshqa soʼzlar bilan aytiladi:",
+          text: "Savoldagi fikr audioda boshqa soʼzlar bilan aytiladi:",
           examples: [
-            { en: "Q: The tutor thinks the topic is too broad. → Audio: You might want to narrow it down a bit.", uz: "too broad → narrow it down: tutor mavzuni toraytirishni maslahat beryapti.", speak: "You might want to narrow it down a bit." },
-            { en: "Q: The questionnaire was poorly designed. → Audio: Some of the questions were really confusing.", uz: "poorly designed → confusing questions.", speak: "Some of the questions were really confusing." },
+            { en: "Q: The data collection was boring. → Audio: Gathering all those figures was pretty tedious.", uz: "boring = tedious; data collection = gathering figures.", speak: "Gathering all those figures was pretty tedious." },
+            { en: "Q: The tutor thinks the topic is too broad. → Audio: You might want to narrow it down a bit.", uz: "too broad = narrow it down: tutor mavzuni toraytirishni maslahat beryapti.", speak: "You might want to narrow it down a bit." },
           ],
           note: "Batafsil: «Sinonim va paraphrase» boʼlimi.",
         },
         {
-          title: "Maslahatlar",
+          title: "IELTS band tip",
           tone: "tip",
           items: [
-            "Paraphrase eng qiyin shu yerda: savoldagi soʼz audioda deyarli hech qachon aynan takrorlanmaydi.",
-            "«Choose TWO» savollarida ikkala harf alohida ball beradi — bittasini bilsangiz ham yozing.",
-            "Tutor aytgan fikr koʼpincha yakuniy qaror boʼladi — talaba fikri esa oʼzgarishi mumkin.",
+            "«Choose TWO letters» da ikki harf alohida ball beradi — bittasini bilsangiz ham yozing.",
             "Savollar orasidagi pauzada keyingi 2–3 savolni oʼqing, oldingisiga qaytmang.",
+            "Tutor maslahati koʼpincha yakuniy qaror boʼladi — talaba fikri esa oʼzgarishi mumkin.",
+            "Akademik soʼzlarni oʼrganing: methodology, sample, findings, deadline.",
           ],
         },
       ],
@@ -726,243 +467,121 @@ export const LISTENING_GUIDE: Guide = {
       ],
       lesson: [
         {
-          "mood": "wave",
-          "title": "Section 3 — akademik suhbat",
-          "say": "Section 3 ga xush kelibsiz! Endi universitetga oʼtamiz.",
-          "body": "2–4 kishi — odatda talabalar yoki talaba va tutor — kurs ishi, loyiha, tadqiqot yoki taqdimot haqida muhokama qiladi.",
-          "points": [
+          mood: "wave",
+          title: "Section 3 — akademik suhbat",
+          say: "Section 3 ga xush kelibsiz! Endi universitetga oʼtamiz.",
+          body: "2–4 kishi — odatda talabalar yoki talaba va tutor — kurs ishi, loyiha yoki tadqiqot haqida muhokama qiladi.",
+          points: [
             "10 ta savol (21–30)",
             "2–4 spiker",
             "Daraja: B1 · B2 · C1",
-            "Savollar tartib bilan keladi"
-          ]
+            "Savollar tartib bilan keladi",
+          ],
         },
         {
-          "mood": "teach",
-          "title": "Savol turlari",
-          "say": "Section 3 da fikr va qarorlar haqida savollar koʼp.",
-          "points": [
+          mood: "teach",
+          title: "Savol turlari",
+          say: "Section 3 da fikr va qarorlar haqida savollar koʼp.",
+          points: [
             "Multiple choice (bitta yoki «Choose TWO letters»)",
-            "Matching — kim nima deydi, qaysi fikr",
-            "Flow-chart yoki sentence completion"
-          ]
+            "Matching — kim nima deydi",
+            "Flow-chart yoki sentence completion",
+          ],
         },
         {
-          "mood": "listen",
-          "title": "Kimning fikri?",
-          "say": "Eng muhimi — kim nima deganini ajratish.",
-          "body": "Spikerlar bir-birining gapini boʼladi, rozi boʼladi yoki eʼtiroz bildiradi. Javob koʼpincha yakuniy kelishuvda boʼladi.",
-          "examples": [
-            {
-              "en": "I couldn't agree more.",
-              "uz": "Butunlay roziman."
-            },
-            {
-              "en": "I'm not so sure about that.",
-              "uz": "Bunga ishonchim komil emas."
-            },
-            {
-              "en": "That's a fair point, but...",
-              "uz": "Toʼgʼri gap, lekin... — qisman rozi"
-            }
-          ]
+          mood: "listen",
+          title: "Kimning fikri?",
+          say: "Eng muhimi — kim nima deganini ajratish.",
+          body: "Spikerlar bir-birining gapini boʼladi, rozi boʼladi yoki eʼtiroz bildiradi.",
+          examples: [
+            { en: "I couldn't agree more.", uz: "Butunlay roziman." },
+            { en: "I'm not so sure about that.", uz: "Bunga ishonchim komil emas." },
+            { en: "That's a fair point, but...", uz: "Toʼgʼri gap, lekin... — qisman rozi." },
+          ],
         },
         {
-          "mood": "point",
-          "check": {
-            "question": "«I'm not so sure about that» nimani bildiradi?",
-            "options": [
-              "rozilik",
-              "shubha / norozilik",
-              "savol"
-            ],
-            "answer": "shubha / norozilik",
-            "explain": "Spiker oldingi fikrga qoʼshilmayapti."
+          mood: "point",
+          title: "Shubha yoki rozilik?",
+          say: "Keling, tekshirib koʼramiz!",
+          check: {
+            question: "«I'm not so sure about that» nimani bildiradi?",
+            options: ["rozilik", "shubha / norozilik", "savol"],
+            answer: "shubha / norozilik",
+            explain: "Spiker oldingi fikrga qoʼshilmayapti.",
           },
-          "say": "Keling, tekshirib koʼramiz!"
         },
         {
-          "mood": "surprised",
-          "title": "Fikr oʼzgaradi!",
-          "say": "Section 3 da talabalar fikrini tez-tez oʼzgartiradi.",
-          "examples": [
-            {
-              "en": "At first I wanted to do a survey, but now I think interviews would be better.",
-              "uz": "Yakuniy qaror — interviews."
-            },
-            {
-              "en": "Actually, I've changed my mind.",
-              "uz": "Oldingi fikr endi javob emas."
-            }
-          ]
+          mood: "surprised",
+          title: "Fikr oʼzgaradi!",
+          say: "Section 3 da talabalar fikrini tez-tez oʼzgartiradi.",
+          examples: [
+            { en: "At first I wanted to do a survey, but now I think interviews would be better.", uz: "Yakuniy qaror — interviews." },
+            { en: "Actually, I've changed my mind.", uz: "Oldingi fikr endi javob emas." },
+          ],
         },
         {
-          "mood": "oops",
-          "mistake": {
-            "wrong": "Birinchi aytilgan reja — survey",
-            "right": "Yakuniy qaror — interviews",
-            "why": "Savol «what do they decide» deb soʼrasa, oxirgi qaror javob boʼladi."
+          mood: "oops",
+          title: "Birinchi reja emas, yakuniy qaror",
+          say: "Ehtiyot boʼling — bu xato juda koʼp uchraydi!",
+          mistake: {
+            wrong: "Birinchi aytilgan reja — survey",
+            right: "Yakuniy qaror — interviews",
+            why: "Savol «what do they decide» deb soʼrasa, oxirgi qaror javob boʼladi.",
           },
-          "say": "Ehtiyot boʼling — bu xato juda koʼp uchraydi!"
         },
         {
-          "mood": "teach",
-          "title": "Tutor va talaba",
-          "say": "Tutor fikri koʼpincha yakuniy boʼladi.",
-          "body": "Tutor maslahat beradi: «Why not...?», «You might want to...», «I'd suggest...». Talabalar odatda shu maslahatga qoʼshiladi.",
-          "examples": [
-            {
-              "en": "You might want to narrow your topic down a bit.",
-              "uz": "Tutor mavzuni toraytirishni maslahat beryapti."
-            }
-          ]
-        },
-        {
-          "mood": "point",
-          "check": {
-            "question": "«At first we planned a survey, but in the end we chose interviews.» Ular nimani tanladi?",
-            "options": [
-              "survey",
-              "interviews",
-              "ikkalasini"
-            ],
-            "answer": "interviews",
-            "explain": "«in the end» — yakuniy qaror."
+          mood: "point",
+          title: "In the end",
+          say: "Qani, bilimingizni sinaymiz!",
+          check: {
+            question: "«At first we planned a survey, but in the end we chose interviews.» Ular nimani tanladi?",
+            options: ["survey", "interviews", "ikkalasini"],
+            answer: "interviews",
+            explain: "«in the end» — yakuniy qaror.",
           },
-          "say": "Qani, bilimingizni sinaymiz!"
         },
         {
-          "mood": "teach",
-          "title": "Choose TWO letters",
-          "say": "Bu savolda ikki harf alohida ball beradi.",
-          "body": "Beshta variantdan ikkitasini tanlaysiz. Audioda odatda uchta-toʼrttasi tilga olinadi, lekin faqat ikkitasi savolga aniq mos keladi.",
-          "points": [
-            "Har bir harf — alohida ball",
-            "Bittasini bilsangiz ham yozing",
-            "Tartib muhim emas"
-          ]
-        },
-        {
-          "mood": "idea",
-          "title": "Paraphrase eng kuchli shu yerda",
-          "say": "Savoldagi soʼz audioda deyarli hech qachon aynan aytilmaydi.",
-          "examples": [
-            {
-              "en": "Q: The data collection was boring. → Audio: Gathering all those figures was pretty tedious.",
-              "uz": "boring = tedious; data collection = gathering figures"
-            },
-            {
-              "en": "Q: They need more visuals. → Audio: It's lacking images and charts.",
-              "uz": "need more = lacking"
-            }
-          ]
-        },
-        {
-          "mood": "oops",
-          "mistake": {
-            "wrong": "Talaba A ning fikrini talaba B ga yozish",
-            "right": "Har spikerning ismini va fikrini belgilab borish",
-            "why": "Matching da kim gapirgani muhim. Ovoz va ismga eʼtibor bering."
-          },
-          "say": "Oops! Koʼpchilik shu yerda ball yoʼqotadi."
-        },
-        {
-          "mood": "point",
-          "check": {
-            "question": "«tedious» soʼzining maʼnosi:",
-            "options": [
-              "qiziqarli",
-              "zerikarli",
-              "qiyin"
-            ],
-            "answer": "zerikarli",
-            "explain": "tedious = boring."
-          },
-          "say": "Kichik savol — tez javob bering!"
-        },
-        {
-          "mood": "idea",
-          "title": "Strategiya",
-          "say": "Section 3 uchun mening maslahatlarim:",
-          "points": [
-            "Tayyorgarlikda spikerlar ismini va savollardagi fikr soʼzlarini belgilang",
-            "Bir vaqtda 2 savolni kuzating",
-            "«but», «actually», «in the end» soʼzlarida diqqatni oshiring",
-            "Audio tugagach, notoʼgʼri variantlarni chiqarib tashlang"
-          ]
-        },
-        {
-          "mood": "oops",
-          "mistake": {
-            "wrong": "Audioda aynan eshitilgan soʼz bor variantni tanlash",
-            "right": "Maʼno boʼyicha toʼgʼri variantni tanlash",
-            "why": "Aynan takrorlangan soʼz koʼpincha distractor boʼladi."
-          },
-          "say": "Bu tuzoqqa tushmang!"
-        },
-        {
-          "mood": "celebrate",
-          "title": "Xulosa",
-          "say": "Zoʼr! Section 3 ham qoʼlingizda.",
-          "points": [
+          mood: "celebrate",
+          title: "Xulosa",
+          say: "Zoʼr! Section 3 ham qoʼlingizda.",
+          points: [
             "2–4 spiker, akademik mavzu",
             "Kim nima deganini ajrating",
             "Yakuniy qaror muhim, birinchi fikr emas",
             "Tutor maslahati koʼpincha yakuniy",
-            "Paraphrase va distractorlarga tayyor turing"
-          ]
-        }
+            "Paraphrase va distractorlarga tayyor turing",
+          ],
+        },
       ],
       mistakes: [
         {
-          "title": "Kim gapirganini adashtirish",
-          "wrong": "Fikrni boshqa spikerga bogʼlash",
-          "right": "Ism va ovoz boʼyicha belgilash",
-          "why": "Matching savollarida kim gapirgani javobni belgilaydi.",
-          "tip": "Spikerlar ismini savol yoniga yozib qoʼying."
+          title: "Kim gapirganini adashtirish",
+          wrong: "Fikrni boshqa spikerga bogʼlash",
+          right: "Ism va ovoz boʼyicha belgilash",
+          why: "Matching savollarida kim gapirgani javobni belgilaydi.",
+          tip: "Spikerlar ismini savol yoniga yozib qoʼying.",
         },
         {
-          "title": "Oʼzgargan fikrni eʼtiborsiz qoldirish",
-          "wrong": "Birinchi fikr",
-          "right": "Yakuniy qaror",
-          "why": "Talabalar muhokama davomida fikrini oʼzgartiradi.",
-          "tip": "«Actually», «on second thoughts», «in the end» signallarini kuting."
+          title: "Oʼzgargan fikrni eʼtiborsiz qoldirish",
+          wrong: "Birinchi fikr",
+          right: "Yakuniy qaror",
+          why: "Talabalar muhokama davomida fikrini oʼzgartiradi.",
+          tip: "«Actually», «on second thoughts», «in the end» signallarini kuting.",
         },
         {
-          "title": "Aynan eshitilgan soʼzga ishonish",
-          "wrong": "Audioda takrorlangan variant",
-          "right": "Paraphrase qilingan toʼgʼri variant",
-          "why": "Aynan takrorlangan soʼz koʼpincha tuzoq.",
-          "tip": "Har variant uchun «bu nima demoqchi?» deb oʼylang."
+          title: "Aynan eshitilgan soʼzga ishonish",
+          wrong: "Audioda takrorlangan variant",
+          right: "Paraphrase qilingan toʼgʼri variant",
+          why: "Aynan takrorlangan soʼz koʼpincha distractor boʼladi.",
+          tip: "Har variant uchun «bu nima demoqchi?» deb oʼylang.",
         },
         {
-          "title": "Choose TWO da bittasini yozmaslik",
-          "wrong": "Faqat bitta harf",
-          "right": "Ikki harf",
-          "why": "Har bir harf alohida ball beradi.",
-          "tip": "Ishonchsiz boʼlsangiz ham ikkinchi harfni taxmin qiling."
+          title: "Choose TWO da bittasini yozmaslik",
+          wrong: "Faqat bitta harf",
+          right: "Ikki harf",
+          why: "Har bir harf alohida ball beradi.",
+          tip: "Ishonchsiz boʼlsangiz ham ikkinchi harfni taxmin qiling.",
         },
-        {
-          "title": "Rozilik va norozilikni farqlamaslik",
-          "wrong": "«That's a fair point, but...» = rozi",
-          "right": "Qisman rozi, keyin eʼtiroz",
-          "why": "«but» dan keyingi qism asosiy fikr.",
-          "tip": "Rozilik iboralarini roʼyxat qilib yodlang."
-        },
-        {
-          "title": "Tutor maslahatini eʼtiborsiz qoldirish",
-          "wrong": "Talabaning dastlabki rejasi",
-          "right": "Tutor tavsiya qilgan reja",
-          "why": "Tutor fikri odatda yakuniy qarorga aylanadi.",
-          "tip": "«Why not...?», «I'd suggest...» iboralariga eʼtibor bering."
-        },
-        {
-          "title": "Akademik soʼzlarni bilmaslik",
-          "wrong": "methodology, sample, findings ni tushunmaslik",
-          "right": "Akademik soʼz boyligini oshirish",
-          "why": "Section 3 universitet muhitida boʼladi.",
-          "tip": "assignment, deadline, data, survey, presentation soʼzlarini oʼrganing."
-        }
       ],
     },
     {
@@ -980,40 +599,57 @@ export const LISTENING_GUIDE: Guide = {
       blocks: [
         {
           title: "Umumiy",
-          text: "There are 10 questions in listening section 4. Maʼruza: tarix, biologiya, texnologiya, psixologiya, ekologiya. Oʼrtada toʼxtash yoʼq — 10 ta savolni avvaldan oʼqib olasiz.",
+          text: "There are 10 questions in listening section 4. Bitta lektor tarix, biologiya, texnologiya, psixologiya yoki ekologiya haqida maʼruza oʼqiydi. Oʼrtada toʼxtash yoʼq — 10 savolni avvaldan oʼqib olasiz.",
           note: "SECTION 4 ⇒ lecture · no break",
         },
         {
           title: "Savol turlari",
-          tags: ["note completion", "summary completion", "sentence completion", "table completion", "baʼzan multiple choice"],
-        },
-        {
-          title: "Maʼruza tuzilishi",
-          text: "Lektor rejasini oldindan aytadi — shu signal soʼzlar keyingi savolga oʼtayotganingizni bildiradi:",
-          examples: [
-            { en: "First of all, I'd like to look at…", uz: "Birinchi qism boshlanyapti." },
-            { en: "Moving on to…", uz: "Keyingi mavzuga oʼtyapti — keyingi savollar." },
-            { en: "The main reason for this was…", uz: "Sabab aytiladi — koʼpincha javob shu yerda." },
-            { en: "To sum up…", uz: "Xulosa — oxirgi savollar." },
+          items: [
+            "Note completion — eng koʼp uchraydigan tur.",
+            "Summary completion — bir paragraf boʼshliqlar bilan.",
+            "Sentence yoki table completion.",
+            "Baʼzan multiple choice.",
           ],
         },
         {
-          title: "Paraphrase misollari",
-          text: "Note completion'da boʼshliq atrofidagi soʼzlar audioda sinonim bilan aytiladi:",
+          title: "Maʼruza tuzilishi (signal soʼzlar)",
+          text: "Lektor rejasini oldindan aytadi. Bu signallar keyingi savollar guruhiga oʼtganingizni bildiradi:",
+          table: {
+            head: ["Signal", "Maʼnosi"],
+            rows: [
+              ["First of all, I'd like to look at…", "Birinchi qism boshlanmoqda"],
+              ["Moving on to…", "Keyingi mavzu — keyingi savollar"],
+              ["The main reason for this was…", "Sabab — javob shu yerda boʼlishi mumkin"],
+              ["To sum up…", "Xulosa — oxirgi savollar"],
+            ],
+          },
+        },
+        {
+          title: "Gap-fill: javob turini taxmin qilish",
+          text: "Boʼshliq oldi va keyingi soʼzlar javob turini aytib beradi: noun, verb yoki adjective?",
+          examples: [
+            { en: "The plant was used as a ____ by early settlers.", uz: "«a» dan keyin sanaladigan ot: medicine." },
+            { en: "Numbers fell because of ____.", uz: "«because of» dan keyin ot: pollution." },
+            { en: "Students must ____ their forms by Friday.", uz: "«must» dan keyin asosiy shakldagi feʼl: submit." },
+          ],
+        },
+        {
+          title: "Paraphrase notes ichida",
+          text: "Notes dagi boʼshliq atrofidagi gap audioda sinonim bilan aytiladi, javob soʼzi esa koʼpincha aynan takrorlanadi:",
           examples: [
             { en: "Notes: The species is threatened by ____. → Audio: The biggest danger these birds face is habitat loss.", uz: "threatened by → the biggest danger. Javob: habitat loss.", speak: "The biggest danger these birds face is habitat loss." },
-            { en: "Notes: The method was first used in ____. → Audio: This technique was originally developed in Japan.", uz: "first used → originally developed. Javob: Japan.", speak: "This technique was originally developed in Japan." },
+            { en: "Notes: Population fell because of ____. → Audio: The decline was largely due to pollution.", uz: "fell → decline; because of → due to. Javob: pollution.", speak: "The decline was largely due to pollution." },
           ],
-          note: "Batafsil: «Sinonim va paraphrase» boʼlimi.",
+          note: "Qoida: atrofdagi gap paraphrase boʼladi, lekin javob soʼzi odatda aynan aytilgan shaklda yoziladi.",
         },
         {
-          title: "Maslahatlar",
+          title: "IELTS band tip",
           tone: "tip",
           items: [
-            "Boʼshliq oldi va keyingi soʼzlarga qarab soʼz turkumini taxmin qiling: noun, verb yoki adjective?",
-            "Javob deyarli har doim audiodagi soʼzning aynan oʼzi — lekin atrofidagi gap paraphrase boʼladi.",
-            "Bitta javobni eshitmay qolsangiz, darhol keyingisiga oʼting — maʼruza kutib turmaydi.",
-            "Akademik soʼzlarning spellingiga eʼtibor bering: environment, government, temperature.",
+            "Tayyorgarlikda 10 ta savolni oʼqing va har boʼshliq uchun soʼz turkumini yozib qoʼying.",
+            "Bitta javobni eshitmasangiz, darhol keyingisiga oʼting — maʼruza kutib turmaydi.",
+            "Akademik spellingni tekshiring: environment, government, temperature.",
+            "Oxirida spelling va koʼplikni tekshiring, lekin yangi savolga vaqt qoldiring.",
           ],
         },
       ],
@@ -1024,232 +660,108 @@ export const LISTENING_GUIDE: Guide = {
       ],
       lesson: [
         {
-          "mood": "wave",
-          "title": "Section 4 — maʼruza",
-          "say": "Va nihoyat — Section 4, eng qiyin qism. Lekin qoʼrqmang!",
-          "body": "Bitta lektor akademik mavzuda maʼruza oʼqiydi: tarix, biologiya, texnologiya, psixologiya, ekologiya.",
-          "points": [
+          mood: "wave",
+          title: "Section 4 — maʼruza",
+          say: "Va nihoyat — Section 4, eng qiyin qism. Lekin qoʼrqmang!",
+          body: "Bitta lektor akademik mavzuda maʼruza oʼqiydi: tarix, biologiya, texnologiya, psixologiya, ekologiya.",
+          points: [
             "10 ta savol (31–40)",
             "1 spiker (lektor)",
             "Daraja: B2 · C1",
-            "Oʼrtada tanaffus yoʼq"
-          ]
+            "Oʼrtada tanaffus yoʼq",
+          ],
         },
         {
-          "mood": "teach",
-          "title": "Tanaffussiz!",
-          "say": "Section 4 da oʼrtada toʼxtash yoʼq — 10 savolni oldindan oʼqib olasiz.",
-          "body": "Shuning uchun tayyorgarlik vaqtida barcha savollarni koʼzdan kechirish va kalit soʼzlarni belgilash juda muhim."
+          mood: "teach",
+          title: "Tanaffussiz!",
+          say: "Section 4 da oʼrtada toʼxtash yoʼq — 10 savolni oldindan oʼqib olasiz.",
+          body: "Tayyorgarlik vaqtida barcha savollarni koʼzdan kechiring va kalit soʼzlarni belgilang.",
         },
         {
-          "mood": "teach",
-          "title": "Savol turlari",
-          "say": "Bu yerda asosan gap-fill boʼladi.",
-          "points": [
-            "Note completion — eng koʼp uchraydi",
-            "Summary completion",
-            "Sentence yoki table completion",
-            "Baʼzan multiple choice"
-          ]
-        },
-        {
-          "mood": "point",
-          "check": {
-            "question": "Section 4 ning oʼziga xos jihati:",
-            "options": [
-              "Ikki spiker suhbati",
-              "Oʼrtada tanaffus yoʼq",
-              "Faqat xarita savollari"
-            ],
-            "answer": "Oʼrtada tanaffus yoʼq",
-            "explain": "Lektor 10 savolni toʼxtamasdan qamrab oladi."
+          mood: "point",
+          title: "Because of dan keyin",
+          say: "Keling, tekshirib koʼramiz!",
+          check: {
+            question: "«Numbers fell because of ____.» boʼshliqqa qanday soʼz turi kerak?",
+            options: ["feʼl (verb)", "ot (noun)", "sifat (adjective)"],
+            answer: "ot (noun)",
+            explain: "because of dan keyin odatda ot keladi.",
           },
-          "say": "Keling, tekshirib koʼramiz!"
         },
         {
-          "mood": "listen",
-          "title": "Maʼruza tuzilishi",
-          "say": "Lektor rejasini signal soʼzlar bilan aytadi.",
-          "examples": [
-            {
-              "en": "First of all, I'd like to look at...",
-              "uz": "Birinchi qism boshlanmoqda"
-            },
-            {
-              "en": "Moving on to...",
-              "uz": "Keyingi qism — keyingi savollar"
-            },
-            {
-              "en": "The main reason for this was...",
-              "uz": "Sabab — koʼpincha javob shu yerda"
-            },
-            {
-              "en": "To sum up...",
-              "uz": "Xulosa — oxirgi savollar"
-            }
-          ]
+          mood: "listen",
+          title: "Maʼruza tuzilishi",
+          say: "Lektor rejasini signal soʼzlar bilan aytadi.",
+          examples: [
+            { en: "First of all, I'd like to look at...", uz: "Birinchi qism boshlanmoqda." },
+            { en: "Moving on to...", uz: "Keyingi qism — keyingi savollar." },
+            { en: "The main reason for this was...", uz: "Sabab — koʼpincha javob shu yerda." },
+            { en: "To sum up...", uz: "Xulosa — oxirgi savollar." },
+          ],
         },
         {
-          "mood": "idea",
-          "title": "Signallar joyingizni saqlaydi",
-          "say": "Notes dagi sarlavhalar maʼruza qismlariga mos keladi.",
-          "body": "Agar notes da «History», «Causes», «Effects» sarlavhalari boʼlsa, lektor ham shu tartibda gapiradi. «Moving on to the effects» desa — «Effects» qismiga oʼting."
-        },
-        {
-          "mood": "oops",
-          "mistake": {
-            "wrong": "Bitta javobni kutib, keyingi 3 tasini boy berish",
-            "right": "Darhol keyingi savolga oʼtish",
-            "why": "Maʼruza kutmaydi. Bitta javob yoʼqolsa, keyingi signalni qidiring."
+          mood: "point",
+          title: "Sinonim orqali javob",
+          say: "Qani, bilimingizni sinaymiz!",
+          check: {
+            question: "Notes: «Population fell because of ____». Audio: «The decline was largely due to pollution.» Javob nima?",
+            options: ["decline", "pollution", "largely"],
+            answer: "pollution",
+            explain: "fell = decline, because of = due to. Javob soʼzi aynan aytilgan: pollution.",
           },
-          "say": "Ehtiyot boʼling — bu xato juda koʼp uchraydi!"
         },
         {
-          "mood": "point",
-          "check": {
-            "question": "«Moving on to...» iborasi nimani bildiradi?",
-            "options": [
-              "Maʼruza tugadi",
-              "Keyingi qismga oʼtilmoqda",
-              "Misol keltirilmoqda"
-            ],
-            "answer": "Keyingi qismga oʼtilmoqda",
-            "explain": "Bu signal keyingi savollar guruhiga oʼtganingizni bildiradi."
+          mood: "oops",
+          title: "Joyni yoʼqotish",
+          say: "Ehtiyot boʼling — bu xato juda koʼp uchraydi!",
+          mistake: {
+            wrong: "Bitta javobni kutib, keyingi 3 tasini boy berish",
+            right: "Darhol keyingi signal va savolga oʼtish",
+            why: "Maʼruza kutmaydi. Bitta javob yoʼqolsa, keyingi signalni qidiring.",
           },
-          "say": "Qani, bilimingizni sinaymiz!"
         },
         {
-          "mood": "teach",
-          "title": "Soʼz turkumini taxmin qilish",
-          "say": "Boʼshliq atrofidagi soʼzlar javob turini aytib beradi.",
-          "examples": [
-            {
-              "en": "The plant was used as a ____ by early settlers.",
-              "uz": "«a» dan keyin — sanaladigan ot (masalan medicine)."
-            },
-            {
-              "en": "Numbers fell because of ____.",
-              "uz": "«because of» dan keyin — ot (masalan pollution)."
-            }
-          ]
-        },
-        {
-          "mood": "idea",
-          "title": "Javob soʼzi aynan, atrofi paraphrase",
-          "say": "Gap-fill da javob odatda audiodagi soʼzning aynan oʼzi.",
-          "examples": [
-            {
-              "en": "Notes: Population fell because of ____. → Audio: The decline was largely due to pollution.",
-              "uz": "fell = decline; because of = due to. Javob: pollution."
-            }
-          ]
-        },
-        {
-          "mood": "oops",
-          "mistake": {
-            "wrong": "enviroment",
-            "right": "environment",
-            "why": "Akademik soʼzlarda spelling xatosi javobni xato qiladi."
-          },
-          "say": "Oops! Koʼpchilik shu yerda ball yoʼqotadi."
-        },
-        {
-          "mood": "point",
-          "check": {
-            "question": "«The decline was largely due to pollution.» «Numbers fell because of ____» ga javob:",
-            "options": [
-              "decline",
-              "pollution",
-              "largely"
-            ],
-            "answer": "pollution",
-            "explain": "decline = fell, due to = because of; javob — pollution."
-          },
-          "say": "Kichik savol — tez javob bering!"
-        },
-        {
-          "mood": "oops",
-          "mistake": {
-            "wrong": "Notes dagi soʼzlarni audioda aynan kutish",
-            "right": "Sinonimlarni kutish",
-            "why": "Notes paraphrase qilingan, faqat javob soʼzi aynan aytiladi."
-          },
-          "say": "Bu tuzoqqa tushmang!"
-        },
-        {
-          "mood": "idea",
-          "title": "Strategiya",
-          "say": "Section 4 uchun reja:",
-          "points": [
-            "Tayyorgarlikda barcha 10 savolni oʼqing va sarlavhalarni belgilang",
-            "Har boʼshliq uchun soʼz turkumini yozib qoʼying",
-            "Signal soʼzlar bilan joyingizni kuzating",
-            "Oxirida spelling va koʼplikni tekshiring"
-          ]
-        },
-        {
-          "mood": "celebrate",
-          "title": "Xulosa",
-          "say": "Tabriklayman! Endi Section 4 ham sizga tanish.",
-          "points": [
+          mood: "celebrate",
+          title: "Xulosa",
+          say: "Tabriklayman! Endi Section 4 ham sizga tanish.",
+          points: [
             "1 lektor, akademik mavzu, tanaffussiz",
-            "Asosan note/summary completion",
+            "Asosan note / summary completion",
             "Signal soʼzlar — xaritangiz",
             "Javob soʼzi aynan, atrofi paraphrase",
-            "Spellingga eʼtibor bering"
-          ]
-        }
+            "Spellingga eʼtibor bering",
+          ],
+        },
       ],
       mistakes: [
         {
-          "title": "Joyni yoʼqotish",
-          "wrong": "Bitta savolda qotib qolish",
-          "right": "Keyingi sarlavha yoki signalni qidirish",
-          "why": "Tanaffus yoʼq, maʼruza davom etadi.",
-          "tip": "Notes dagi sarlavhalarni barmogʼingiz bilan kuzating."
+          title: "Joyni yoʼqotish",
+          wrong: "Bitta savolda qotib qolish",
+          right: "Keyingi sarlavha yoki signalni qidirish",
+          why: "Tanaffus yoʼq, maʼruza davom etadi.",
+          tip: "Notes dagi sarlavhalarni barmogʼingiz bilan kuzating.",
         },
         {
-          "title": "Signal soʼzlarni eshitmaslik",
-          "wrong": "«Moving on...» dan keyin eski savolda qolish",
-          "right": "Yangi qismga oʼtish",
-          "why": "Signal yangi savollar guruhini bildiradi.",
-          "tip": "First, Next, Moving on, Finally, To sum up ni yodlang."
+          title: "Akademik soʼzlarda spelling",
+          wrong: "goverment, temprature",
+          right: "government, temperature",
+          why: "Bitta harf xatosi javobni xato qiladi.",
+          tip: "Koʼp uchraydigan akademik soʼzlarning spellingini mashq qiling.",
         },
         {
-          "title": "Akademik soʼzlarda spelling",
-          "wrong": "goverment, temprature",
-          "right": "government, temperature",
-          "why": "Bitta harf xatosi — 0 ball.",
-          "tip": "IELTS da koʼp uchraydigan 100 ta akademik soʼz spellingini mashq qiling."
+          title: "Soʼz turkumini hisobga olmaslik",
+          wrong: "Numbers fell because of polluted.",
+          right: "Numbers fell because of pollution.",
+          why: "Javob gapga grammatik jihatdan mos kelishi kerak.",
+          tip: "Boʼshliqdan oldin va keyingi soʼzga qarang.",
         },
         {
-          "title": "Soʼz turkumini hisobga olmaslik",
-          "wrong": "Numbers fell because of polluted.",
-          "right": "Numbers fell because of pollution.",
-          "why": "Javob gapga grammatik jihatdan mos kelishi kerak.",
-          "tip": "Boʼshliqdan oldin va keyingi soʼzga qarang."
+          title: "Paraphrase ni kutmaslik",
+          wrong: "Notes dagi soʼzni audioda aynan kutish",
+          right: "Sinonim eshitib, javob soʼzini ushlash",
+          why: "Section 4 da atrofdagi gap deyarli doim paraphrase boʼladi.",
+          tip: "cause = lead to, result in; rise = increase, growth.",
         },
-        {
-          "title": "Soʼz chegarasidan oshish",
-          "wrong": "the pollution of rivers (TWO WORDS)",
-          "right": "river pollution",
-          "why": "Chegaradan oshgan javob xato.",
-          "tip": "Ortiqcha artikl va predloglarni olib tashlang."
-        },
-        {
-          "title": "Paraphrase ni tanimaslik",
-          "wrong": "Notes dagi soʼzni aynan kutish",
-          "right": "Sinonimni eshitish",
-          "why": "Section 4 da atrofdagi gap deyarli doim paraphrase.",
-          "tip": "cause = lead to, result in; rise = increase, growth."
-        },
-        {
-          "title": "Koʼplikni tushirib qoldirish",
-          "wrong": "seed",
-          "right": "seeds",
-          "why": "Lektor koʼplikda aytsa, koʼplikda yoziladi.",
-          "tip": "Oxirgi «s» tovushiga quloq soling."
-        }
       ],
     },
   ],
@@ -1261,8 +773,8 @@ export const LISTENING_GUIDE: Guide = {
       summary: "Javobni eshitishdan oldin topishga tayyorlanish: koʼrsatma, kalit soʼzlar, javob turi va sinonimlarni oldindan taxmin qilish.",
       accent: "violet",
       facts: [
-        { label: "Tayyorgarlik", value: "Har section oldidan ≈ 30 soniya" },
-        { label: "Tekshirish", value: "Section oxirida ≈ 30 soniya" },
+        { label: "Tayyorgarlik", value: "Har section oldidan qisqa vaqt (odatda ≈ 30 soniya)" },
+        { label: "Tekshirish", value: "Section oxirida qisqa vaqt" },
         { label: "Qoida", value: "Oʼqing → belgilang → taxmin qiling" },
       ],
       blocks: [
@@ -1271,7 +783,7 @@ export const LISTENING_GUIDE: Guide = {
           items: [
             "1. Koʼrsatmani oʼqing: «NO MORE THAN TWO WORDS AND/OR A NUMBER», «Choose TWO letters». Soʼz chegarasini belgilab qoʼying.",
             "2. Sarlavha va mavzuni oʼqing: kim gapiradi, qayerda, nima haqida? Bu kontekstni oldindan beradi.",
-            "3. Har savoldagi kalit soʼzlarni belgilang (highlight): ism, sana, joy, raqam va asosiy fikr soʼzlari.",
+            "3. Har savoldagi kalit soʼzlarni belgilang: ism, sana, joy, raqam va asosiy fikr soʼzlari.",
             "4. Javob turini taxmin qiling: ism? raqam? sana? noun yoki verb? birlik yoki koʼplik?",
             "5. Fikr soʼzlarining sinonimini oʼylab qoʼying: audioda aynan oʼsha soʼz kamdan-kam aytiladi.",
           ],
@@ -1289,15 +801,15 @@ export const LISTENING_GUIDE: Guide = {
         },
         {
           title: "Qaysi soʼzni belgilash kerak?",
-          text: "Ikki xil kalit soʼz bor. Audioda oʼzgarmaydigan soʼzlar (ism, raqam, sana, joy nomi) sizga «hozir shu savol» deb signal beradi. Fikr soʼzlari (cheap, popular, problem) esa paraphrase qilinadi, ularning sinonimini kuting.",
-          note: "Listening mashqida savol matnini bosib turing va suring: kalit soʼzlar sariq rangda belgilanadi.",
+          text: "Ikki xil kalit soʼz bor. Audioda oʼzgarmaydigan soʼzlar (ism, raqam, sana, joy nomi) «hozir shu savol» degan signal beradi. Fikr soʼzlari (cheap, popular, problem) esa paraphrase qilinadi, ularning sinonimini kuting.",
+          note: "Amaliyotda savol matnini ajratib, kalit soʼzlarni tagiga chizing.",
         },
         {
           title: "Audio paytida",
           tone: "tip",
           items: [
             "Savollar tartib bilan keladi, shuning uchun bir vaqtda 2 savolni kuzating: hozirgi va keyingisi.",
-            "Javobni eshitgan zahoti qisqa yozing, toʼliq va toza yozishni tekshirish vaqtiga qoldiring.",
+            "Javobni eshitgan zahoti qisqa yozing, toʼliq tekshirishni oxirgi vaqtga qoldiring.",
             "Spiker «but», «actually», «sorry», «in fact» desa, javob oʼzgaryapti: diqqat qiling.",
             "Bitta javobni oʼtkazib yuborsangiz, keyingi savolning kalit soʼzini qidiring, orqaga qaytmang.",
           ],
@@ -1308,14 +820,117 @@ export const LISTENING_GUIDE: Guide = {
             "Spelling va koʼplik (-s) ni tekshiring.",
             "Soʼz chegarasini tekshiring: «TWO WORDS» boʼlsa, 3 ta soʼz xato hisoblanadi.",
             "Javob gap ichiga grammatik jihatdan mos tushishini tekshiring.",
-            "Boʼsh qoldirmang: notoʼgʼri javob uchun ball olinmaydi, taxmin esa ball olib kelishi mumkin.",
+            "Boʼsh qoldirmang: notoʼgʼri javob uchun ball ayirilmaydi, taxmin esa ball olib kelishi mumkin.",
           ],
         },
       ],
       prompts: [
         "Savolni 30 soniyada qanday tahlil qilaman?",
         "Gap-fill da javob turini qanday taxmin qilaman?",
-        "Qaysi soʼzlarni highlight qilish kerak?",
+        "Qaysi soʼzlarni belgilash kerak?",
+      ],
+      lesson: [
+        {
+          mood: "wave",
+          title: "Savolni tahlil qilish",
+          say: "Audio boshlanmasdan oldin savolni tahlil qilishni oʼrganamiz.",
+          body: "Har savol uchun uchta narsa: koʼrsatma, kalit soʼz, javob turi. Shularni oʼqib boʼlgach, audio sizni kutib oladi.",
+        },
+        {
+          mood: "teach",
+          title: "5 qadam",
+          say: "Oʼqing → belgilang → taxmin qiling.",
+          points: [
+            "Koʼrsatmani oʼqing va soʼz chegarasini belgilang",
+            "Sarlavha va kontekstni tushuning",
+            "Kalit soʼzlarni tagiga chizing",
+            "Javob turini taxmin qiling",
+            "Sinonimlarni oʼylab qoʼying",
+          ],
+        },
+        {
+          mood: "point",
+          title: "Joy yoki sana?",
+          say: "Keling, tekshirib koʼramiz!",
+          check: {
+            question: "«The hotel is located near the ____.» Boʼshliqqa qaysi soʼz turi kerak?",
+            options: ["sifat", "joy nomi (noun)", "feʼl"],
+            answer: "joy nomi (noun)",
+            explain: "«the» dan keyin noun keladi.",
+          },
+        },
+        {
+          mood: "idea",
+          title: "Kalit soʼzni tagiga chizing",
+          say: "Ism, raqam va sana audioda oʼzgarmaydi — ularni belgilang.",
+          points: [
+            "Ism, joy, raqam, sana — aynan eshitiladi",
+            "Cheap, problem kabi fikr soʼzlari — sinonimi kutiladi",
+            "Savolni bir marta oʼqib, kalit soʼzlarni eslab qolmang: yozing",
+          ],
+        },
+        {
+          mood: "point",
+          title: "Feʼl yoki ot?",
+          say: "Qani, bilimingizni sinaymiz!",
+          check: {
+            question: "«Students must ____ their forms by Friday.» Boʼshliqqa nima keladi?",
+            options: ["submit", "forms", "quickly"],
+            answer: "submit",
+            explain: "«must» dan keyin asosiy shakldagi feʼl keladi.",
+          },
+        },
+        {
+          mood: "oops",
+          title: "Koʼrsatmani oʼqimaslik",
+          say: "Ehtiyot boʼling — bu xato juda koʼp uchraydi!",
+          mistake: {
+            wrong: "Koʼrsatmani oʼqimay, javobni koʼp soʼz bilan yozish",
+            right: "NO MORE THAN TWO WORDS koʼrsatmasini tekshirib, qisqa yozish",
+            why: "Soʼz chegarasidan oshgan javob, hatto toʼgʼri boʼlsa ham, ball olmaydi.",
+          },
+        },
+        {
+          mood: "celebrate",
+          title: "Xulosa",
+          say: "Barakalla! Tahlil qilish endi sizning odatingiz.",
+          points: [
+            "Koʼrsatma va kalit soʼz birinchi",
+            "Javob turini oldindan taxmin qiling",
+            "Audio paytida qisqa yozing",
+            "Oxirida spelling va koʼplikni tekshiring",
+          ],
+        },
+      ],
+      mistakes: [
+        {
+          title: "Koʼrsatmani oʼqimaslik",
+          wrong: "Koʼrsatmani oʼqimay, javob yozish",
+          right: "NO MORE THAN TWO WORDS koʼrsatmasini tekshirish",
+          why: "Soʼz chegarasi javobning toʼgʼri yoki xato ekanini belgilaydi.",
+          tip: "Koʼrsatmani audio boshlanishidan oldin tagiga chizing.",
+        },
+        {
+          title: "Javob turini eʼtiborsiz qoldirish",
+          wrong: "«must» dan keyin «the forms» yozish",
+          right: "submit (feʼl)",
+          why: "must dan keyin feʼl keladi, ot emas.",
+          tip: "Boʼshliqdan oldingi va keyingi soʼzga qarang.",
+        },
+        {
+          title: "Kalit soʼzlarni belgilamaslik",
+          wrong: "Savolni bir marta oʼqib, eslab qolishga harakat",
+          right: "Kalit soʼzlarni tagiga chizish",
+          why: "Audio tez oʼtadi, belgilanmagan soʼzni eslash qiyin boʼladi.",
+          tip: "Ism, raqam va sanani alohida belgilang.",
+        },
+        {
+          title: "Javobni yozish uchun toʼxtab qolish",
+          wrong: "Bitta javobni toʼliq yozish uchun audioni boy berish",
+          right: "Qisqa yozib, keyingi savolga oʼtish",
+          why: "Har savol 1 ball, keyingi javobni boy berish qimmatga tushadi.",
+          tip: "Toʼliq tekshirishni oxirgi 30 soniyaga qoldiring.",
+        },
       ],
     },
     {
@@ -1370,7 +985,7 @@ export const LISTENING_GUIDE: Guide = {
           },
         },
         {
-          title: "Section 4 maʼruza iboralari",
+          title: "Akademik iboralar",
           table: {
             head: ["Savolda", "Audioda", "Maʼnosi"],
             rows: [
@@ -1388,18 +1003,10 @@ export const LISTENING_GUIDE: Guide = {
           },
         },
         {
-          title: "Section 3: fikr paraphrase qilinadi",
+          title: "Section 3 va 4 misollari",
           examples: [
-            { en: "Q: The student found the data collection boring. → Audio: Honestly, gathering all those figures was pretty tedious.", uz: "found boring → pretty tedious; data collection → gathering figures.", speak: "Honestly, gathering all those figures was pretty tedious." },
             { en: "Q: The tutor suggests reducing the sample size. → Audio: Why not cut down the number of participants?", uz: "suggests → Why not…; reduce → cut down; sample size → number of participants.", speak: "Why not cut down the number of participants?" },
-            { en: "Q: They agree the presentation needs more visuals. → Audio: We both feel it's lacking images and charts.", uz: "needs more → lacking; visuals → images and charts.", speak: "We both feel it's lacking images and charts." },
-          ],
-        },
-        {
-          title: "Section 4: gap-fill atrofi paraphrase",
-          examples: [
             { en: "Notes: Early settlers used the plant as a ____. → Audio: The first people to live there relied on it mainly as a medicine.", uz: "early settlers → the first people to live there; used as → relied on it as. Javob: medicine.", speak: "The first people to live there relied on it mainly as a medicine." },
-            { en: "Notes: Population fell because of ____. → Audio: The decline was largely due to pollution.", uz: "fell → decline; because of → due to. Javob: pollution.", speak: "The decline was largely due to pollution." },
           ],
           note: "Qoida: boʼshliq atrofidagi gap paraphrase qilinadi, lekin javob soʼzi odatda audioda aynan aytilgan shaklda yoziladi.",
         },
@@ -1416,7 +1023,7 @@ export const LISTENING_GUIDE: Guide = {
           tone: "tip",
           items: [
             "Har bir Listening testidan keyin transcript'ni oching va savol ↔ audio juftliklarini toping.",
-            "Yangi sinonim juftliklarini lugʼatga saqlang: transcript'da soʼzni bosing, keyin «Lugʼatga».",
+            "Yangi sinonim juftliklarini lugʼatga saqlang.",
             "Haftada bitta Section 4 maʼruzasini transcript bilan tinglab, signal soʼzlarni belgilang.",
           ],
         },
@@ -1425,6 +1032,105 @@ export const LISTENING_GUIDE: Guide = {
         "Section 3 da paraphrase'ni qanday tanib olaman?",
         "«Increase» soʼzining sinonimlarini misollar bilan bering",
         "Distractor bilan toʼgʼri javobni qanday ajrataman?",
+      ],
+      lesson: [
+        {
+          mood: "wave",
+          title: "Paraphrase nima?",
+          say: "Savol va audio har doim bir xil soʼzlar bilan aytilmaydi. Keling, sinonimlarni koʼramiz!",
+          body: "Maʼno bir xil boʼladi, soʼz boshqa. Section 3 va 4 da ball shu yerda yoʼqoladi.",
+        },
+        {
+          mood: "teach",
+          title: "Maʼno bir xil, soʼz boshqa",
+          say: "Eslab qoling: maʼno bir xil, soʼz boshqa.",
+          points: [
+            "Sinonim: increase → rise",
+            "Soʼz turkumi: increase (verb) → rise (noun)",
+            "Inkor: not difficult → straightforward",
+          ],
+        },
+        {
+          mood: "idea",
+          title: "Juftliklarni yodlang",
+          say: "Bu juftliklar Section 3 va 4 da tez-tez chiqadi.",
+          examples: [
+            { en: "Q: Numbers have increased. → Audio: There's been a significant rise.", uz: "increase = rise" },
+            { en: "Q: The course is too expensive. → Audio: I just can't afford the fees.", uz: "expensive = can't afford" },
+          ],
+        },
+        {
+          mood: "point",
+          title: "Expensive sinonimi",
+          say: "Keling, tekshirib koʼramiz!",
+          check: {
+            question: "Savoldagi «expensive» soʼzining audiodagi sinonimi qaysi?",
+            options: ["cheap", "costly", "easy"],
+            answer: "costly",
+            explain: "expensive = costly / pricey. cheap — qarama-qarshi maʼno.",
+          },
+        },
+        {
+          mood: "oops",
+          title: "Aynan takrorlangan soʼz",
+          say: "Bu tuzoqqa tushmang!",
+          mistake: {
+            wrong: "I thought about the library... → library (A)",
+            right: "café (B)",
+            why: "Aynan takrorlangan soʼz koʼpincha rad etilgan variant boʼladi.",
+          },
+        },
+        {
+          mood: "point",
+          title: "Qaysi soʼz paraphrase?",
+          say: "Qani, bilimingizni sinaymiz!",
+          check: {
+            question: "«Numbers have increased» — audioda qaysi soʼz bu maʼnoni aytadi?",
+            options: ["rise", "significant", "been"],
+            answer: "rise",
+            explain: "increase = rise (oshmoq maʼnosi).",
+          },
+        },
+        {
+          mood: "celebrate",
+          title: "Xulosa",
+          say: "Zoʼr! Paraphrase endi sizga tanish.",
+          points: [
+            "Maʼno bir xil, soʼz boshqa",
+            "Aynan takrorlangan soʼz — koʼpincha tuzoq",
+            "Akademik iboralar roʼyxatini yodlang",
+          ],
+        },
+      ],
+      mistakes: [
+        {
+          title: "Faqat aynan soʼzni kutish",
+          wrong: "«increase» ni faqat aynan eshitishni kutish",
+          right: "rise, grow, go up ni ham tanish",
+          why: "Audio sinonim bilan aytadi, aynan soʼz kam uchraydi.",
+          tip: "Har kalit soʼz uchun 2–3 sinonim yozib qoʼying.",
+        },
+        {
+          title: "Aynan eshitilgan variantni tanlash",
+          wrong: "library (A) deb yozish",
+          right: "café (B)",
+          why: "Aynan takrorlangan soʼz koʼpincha rad etilgan variant boʼladi.",
+          tip: "«but», «so», «let's» soʼzlaridan keyingi gapni tinglang.",
+        },
+        {
+          title: "Sinonimni notoʼgʼri tanlash",
+          wrong: "expensive ning sinonimi sifatida cheap",
+          right: "costly, pricey, can't afford",
+          why: "Savolning antonimi emas, sinonimini tanlash kerak.",
+          tip: "Har soʼz uchun «shu bilan bir xil maʼno?» deb oʼylang.",
+        },
+        {
+          title: "Akademik iboralarni bilmaslik",
+          wrong: "research shows ni tushunmaslik",
+          right: "studies indicate, evidence suggests",
+          why: "Section 4 da akademik iboralar koʼp, ularni tanimasangiz javobni eshitmaysiz.",
+          tip: "Yuqoridagi akademik jadvalni yodlang.",
+        },
       ],
     },
     {
@@ -1445,7 +1151,7 @@ export const LISTENING_GUIDE: Guide = {
           items: [
             "4 ta section, har birida 10 ta savol. Qiyinlik Section 1 dan 4 ga qarab oshadi.",
             "Audio faqat bir marta eshittiriladi — qayta tinglash yoʼq.",
-            "Har section oldidan savollarni oʼqish uchun vaqt beriladi.",
+            "Har section oldidan savollarni oʼqish uchun qisqa vaqt beriladi.",
             "Academic va General Training uchun Listening bir xil.",
           ],
         },
@@ -1455,10 +1161,10 @@ export const LISTENING_GUIDE: Guide = {
             head: ["Format", "Qoʼshimcha vaqt"],
             rows: [
               ["Qogʼozda (paper-based)", "10 daqiqa — javoblarni answer sheet'ga koʼchirish"],
-              ["Kompyuterda (computer-delivered)", "2 daqiqa — javoblarni tekshirish"],
+              ["Kompyuterda (computer-delivered)", "Javob ekranga darhol yoziladi; oxirida qisqa tekshirish vaqti boʼlishi ehtimol"],
             ],
           },
-          note: "Kompyuterda javobni darhol ekranga yozasiz — koʼchirish vaqti yoʼq, shuning uchun spellingni shu zahoti tekshiring.",
+          note: "Kompyuterda koʼchirish yoʼq, shuning uchun spellingni shu zahoti tekshiring. Aniq vaqt qoidasini rasmiy saytdan tekshiring.",
         },
         {
           title: "Soʼz chegarasi",
@@ -1468,7 +1174,7 @@ export const LISTENING_GUIDE: Guide = {
             { en: "ONE WORD AND/OR A NUMBER", uz: "Bitta soʼz, yoki raqam, yoki ikkalasi (masalan: 3 rooms)." },
             { en: "NO MORE THAN TWO WORDS AND/OR A NUMBER", uz: "Koʼpi bilan 2 ta soʼz va/yoki bitta raqam (masalan: river bank, 25 May)." },
           ],
-          note: "Raqam (15, 2024) bir raqam hisoblanadi. Defis bilan yozilgan soʼz (part-time) bitta soʼz.",
+          note: "Raqam (15, 2024) bitta raqam hisoblanadi. Defis bilan yozilgan soʼz (part-time) bitta soʼz.",
         },
         {
           title: "Ball jadvali (taxminiy)",
@@ -1480,12 +1186,120 @@ export const LISTENING_GUIDE: Guide = {
               ["16–17", "5.0"], ["13–15", "4.5"], ["10–12", "4.0"],
             ],
           },
-          note: "Jadval testdan testga biroz farq qilishi mumkin — bu rasmiy namunaviy chegaralar.",
+          note: "Jadval testdan testga biroz farq qilishi mumkin — bu namunaviy chegaralar.",
+        },
+        {
+          title: "IELTS band tip",
+          tone: "tip",
+          items: [
+            "Boʼsh javob qoldirmang — notoʼgʼri javob uchun ball ayirilmaydi.",
+            "Bitta savolga 2 daqiqa sarflamang: qisqa taxmin qilib, keyingisiga oʼting.",
+          ],
         },
       ],
       prompts: [
         "Listeningda 7.0 olish uchun nechta toʼgʼri javob kerak?",
         "Paper va computer IELTS listening farqi nima?",
+      ],
+      lesson: [
+        {
+          mood: "wave",
+          title: "Imtihon formati",
+          say: "Salom! Avval Listening imtihoni qanday ishlashini bilib olamiz.",
+          body: "40 ta savol, 4 ta section, taxminan 30 daqiqa. Audio faqat bir marta eshittiriladi.",
+        },
+        {
+          mood: "teach",
+          title: "Tuzilish",
+          say: "Har section 10 ta savoldan iborat.",
+          points: [
+            "Section 1 — eng oson, Section 4 — eng qiyin",
+            "Har section oldidan savollarni oʼqish uchun vaqt",
+            "Academic va General Training uchun bir xil",
+          ],
+        },
+        {
+          mood: "point",
+          title: "Audio necha marta?",
+          say: "Keling, tekshirib koʼramiz!",
+          check: {
+            question: "IELTS Listening audiosi necha marta eshittiriladi?",
+            options: ["1 marta", "2 marta", "istalgancha"],
+            answer: "1 marta",
+            explain: "Audio faqat bir marta eshittiriladi — qayta tinglash yoʼq.",
+          },
+        },
+        {
+          mood: "idea",
+          title: "Paper yoki computer",
+          say: "Imtihon turiga qarab koʼchirish vaqti farq qiladi.",
+          points: [
+            "Paper-based: javobni answer sheet ga koʼchirish uchun qoʼshimcha vaqt",
+            "Computer-delivered: javobni ekranga darhol yozasiz",
+            "Ikkala holatda ham spellingni oxirida tekshiring",
+          ],
+        },
+        {
+          mood: "point",
+          title: "Koʼchirish vaqti",
+          say: "Qani, bilimingizni sinaymiz!",
+          check: {
+            question: "Paper-based testda javoblarni koʼchirish uchun necha daqiqa beriladi?",
+            options: ["2 daqiqa", "10 daqiqa", "vaqt berilmaydi"],
+            answer: "10 daqiqa",
+            explain: "Qogʼozda oxirida 10 daqiqa javoblarni answer sheet ga koʼchirish uchun beriladi.",
+          },
+        },
+        {
+          mood: "oops",
+          title: "Boʼsh qoldirish",
+          say: "Bu tuzoqqa tushmang!",
+          mistake: {
+            wrong: "Bilmasam, javob yozmayman",
+            right: "Har doim taxmin yozing",
+            why: "Notoʼgʼri javob uchun ball ayirilmaydi, boʼsh javob esa hech narsa bermaydi.",
+          },
+        },
+        {
+          mood: "celebrate",
+          title: "Xulosa",
+          say: "Barakalla! Imtihon formati endi sizga tanish.",
+          points: [
+            "40 ta savol, 1 ball har biri",
+            "Audio bir marta",
+            "Soʼz chegarasi va koʼchirish vaqtini tekshiring",
+          ],
+        },
+      ],
+      mistakes: [
+        {
+          title: "Javobni boʼsh qoldirish",
+          wrong: "Bilmasam, javob yozmayman",
+          right: "Har doim taxmin yozing",
+          why: "Notoʼgʼri javob uchun ball ayirilmaydi.",
+          tip: "Taxmin ham ball olib kelishi mumkin.",
+        },
+        {
+          title: "Paper testda koʼchirishni kechiktirish",
+          wrong: "Javoblarni oxirgi 2 daqiqada koʼchirish",
+          right: "10 daqiqalik koʼchirish vaqtidan ehtiyotkorlik bilan foydalanish",
+          why: "Shoshqaloqlikda xato va chalkashlik koʼp boʼladi.",
+          tip: "Javob raqamlarini tekshirib, toʼgʼri katakka yozing.",
+        },
+        {
+          title: "Soʼz chegarasini tekshirmaslik",
+          wrong: "a big park (ONE WORD ONLY)",
+          right: "park",
+          why: "Chegaradan oshgan javob toʼgʼri maʼnoda boʼlsa ham ball olmaydi.",
+          tip: "Koʼrsatmani audio boshlanishidan oldin belgilang.",
+        },
+        {
+          title: "Bitta savolga koʼp vaqt berish",
+          wrong: "Bitta savolda qotib qolib, keyingi savollarni boy berish",
+          right: "Qisqa taxmin qilib keyingisiga oʼtish",
+          why: "Har savol 1 ball; boshqa savollarni boy bermaslik muhim.",
+          tip: "Javob topilmasa, kalit soʼzni yozib qoʼying va davom eting.",
+        },
       ],
     },
     {
@@ -1501,65 +1315,56 @@ export const LISTENING_GUIDE: Guide = {
           examples: [
             { en: "A · E · I", uz: "A — «ey», E — «ii», I — «ay». A va I ni koʼp almashtirishadi.", speak: "A. E. I." },
             { en: "G · J", uz: "G — «jii», J — «jey». Teskari eshitiladi!", speak: "G. J." },
-            { en: "B · P · V", uz: "B — «bii», P — «pii», V — «vii». Lablarga eʼtibor.", speak: "B. P. V." },
+            { en: "B · P · V", uz: "B — «bii», P — «pii», V — «vii». Lablarga eʼtibor bering.", speak: "B. P. V." },
             { en: "M · N", uz: "M — «em», N — «en».", speak: "M. N." },
             { en: "S · F", uz: "S — «es», F — «ef».", speak: "S. F." },
-            { en: "Y · I", uz: "Y — «uay», I — «ay».", speak: "Y. I." },
             { en: "H · R · W", uz: "H — «eych», R — «aa», W — «dabl-yu».", speak: "H. R. W." },
             { en: "Q · U · K", uz: "Q — «kyu», U — «yu», K — «key».", speak: "Q. U. K." },
-            { en: "Z", uz: "British — «zed», American — «zii».", speak: "Z" },
           ],
         },
         {
           title: "Double, triple va «oh»",
           examples: [
             { en: "double L → LL", uz: "«Phillips — P, H, I, double L, I, P, S» ⇒ PHILLIPS", speak: "Phillips. P, H, I, double L, I, P, S." },
-            { en: "triple seven → 777", uz: "Telefon raqamida bir xil 3 ta raqam.", speak: "My number is oh seven, triple seven, four two one." },
+            { en: "triple seven → 777", uz: "Telefon raqamida bir xil 3 ta raqam.", speak: "Oh seven, triple seven, four two one." },
             { en: "oh → 0", uz: "Raqamlarda «oh» — nol. «zero» ham deyiladi.", speak: "Oh seven nine one." },
           ],
         },
         {
-          title: "Postcode va telefon",
+          title: "Postcode",
           examples: [
-            { en: "CB2 1TN", uz: "«C, B, two, one, T, N» — harflar va raqamlar aralash. Katta harf bilan yozing.", speak: "The postcode is C B two, one T N." },
-            { en: "SW1A 2AA", uz: "Britaniya postcode'lari 2 qism: hudud + koʼcha.", speak: "S W one A, two double A." },
-            { en: "07700 900461", uz: "Telefon raqami guruhlab aytiladi — pauzalarni tinglang.", speak: "oh seven seven double oh, nine double oh, four six one." },
+            { en: "CB2 1TN", uz: "«C, B, two, one, T, N» — harf va raqamlar aralash. Katta harf bilan yozing.", speak: "C B two, one T N." },
+            { en: "SW1A 2AA", uz: "Britaniya postcode'i ikki qismdan iborat: chiqish va kirish kodi. Boʼshliq bilan ajratiladi.", speak: "S W one A, two double A." },
+            { en: "07700 900461", uz: "Telefon raqami guruhlab aytiladi — pauzalarni tinglang.", speak: "Oh seven seven double oh, nine double oh, four six one." },
           ],
         },
         {
           title: "Raqamlar: 13 yoki 30?",
           text: "-teen soʼzlarida urgʼu oxirida, -ty soʼzlarida boshida:",
-          examples: [
-            { en: "thirTEEN (13) · THIRty (30)", uz: "Urgʼu qayerda — shunga qarab ajrating.", speak: "thirteen. thirty." },
-            { en: "fourTEEN (14) · FORty (40)", uz: "FORTY — «u» harfisiz yoziladi!", speak: "fourteen. forty." },
-            { en: "fifTEEN (15) · FIFty (50)", uz: "", speak: "fifteen. fifty." },
-          ],
+          table: {
+            head: ["Yozilishi", "Raqam", "Eslab qolish"],
+            rows: [
+              ["thirTEEN", "13", "urgʼu oxirida"],
+              ["THIRty", "30", "urgʼu boshida"],
+              ["fourTEEN / FORty", "14 / 40", "FORty — «u» yoʼq"],
+              ["fifTEEN / FIFty", "15 / 50", "bir xil qoida"],
+            ],
+          },
         },
         {
-          title: "Sana va oylar",
+          title: "Sana, oy va yillar",
           examples: [
-            { en: "the twenty-first of March → 21 March", uz: "21 March, 21st March yoki March 21 — hammasi qabul qilinadi.", speak: "The twenty-first of March." },
+            { en: "the twenty-first of March → 21 March", uz: "21 March, 21st March yoki March 21 — hammasi qabul qilinadi (tekshirib oling)." , speak: "The twenty-first of March." },
             { en: "nineteen ninety-eight → 1998", uz: "Yillar ikki qismga boʼlib aytiladi.", speak: "Nineteen ninety-eight." },
-            { en: "two thousand and five → 2005", uz: "", speak: "Two thousand and five." },
           ],
-          note: "Oylar spellingi: February, April, August, September, October — harfni tushirib qoldirmang. Wednesday ham koʼp xato yoziladi.",
+          note: "Oylar spellingi: February, April, August, September, October — harfni tushirib qoldirmang.",
         },
         {
-          title: "Email va belgilar",
+          title: "Email va narx",
           examples: [
-            { en: "@ — at", uz: "", speak: "at" },
-            { en: ". — dot", uz: "", speak: "dot" },
-            { en: "_ — underscore", uz: "", speak: "underscore" },
-            { en: "- — dash / hyphen", uz: "", speak: "dash" },
-            { en: "jsmith_92@mail.com", uz: "«J, smith, underscore, nine two, at, mail dot com». «all one word» — boʼsh joysiz, «lower case» — kichik harflar.", speak: "J smith, underscore, nine two, at mail dot com." },
-          ],
-        },
-        {
-          title: "Narxlar",
-          examples: [
-            { en: "£12.50", uz: "«twelve pounds fifty» — 12.50 deb yozing.", speak: "twelve pounds fifty" },
-            { en: "$5.99", uz: "«five ninety-nine».", speak: "five ninety-nine" },
-            { en: "75p", uz: "«seventy-five pence».", speak: "seventy-five pence" },
+            { en: "jsmith_92@mail.com", uz: "«J, smith, underscore, nine two, at, mail dot com». «all one word» — boʼsh joysiz.", speak: "J smith, underscore, nine two, at mail dot com." },
+            { en: "£12.50", uz: "«twelve pounds fifty» — 12.50 deb yozing.", speak: "Twelve pounds fifty." },
+            { en: "75p", uz: "«seventy-five pence».", speak: "Seventy-five pence." },
           ],
           note: "Agar boʼshliq oldida £ belgisi bor boʼlsa, faqat raqamni yozing.",
         },
@@ -1568,6 +1373,106 @@ export const LISTENING_GUIDE: Guide = {
         "G va J harflarini qanday farqlay olaman?",
         "Email manzilni spelling qilganda nimalarga eʼtibor beraman?",
         "13 va 30 ni eshitganda qanday ajrataman?",
+      ],
+      lesson: [
+        {
+          mood: "wave",
+          title: "Harflar va talaffuz",
+          say: "Salom! Spelling mashqlarini birga qilamiz.",
+          body: "Section 1 da harflar, raqamlar va postcode koʼp keladi. Ularni toʼgʼri eshitish — ball demak.",
+        },
+        {
+          mood: "teach",
+          title: "Chalkash harflar",
+          say: "Bu juftliklarni alohida eslab qoling.",
+          points: [
+            "G — «jii», J — «jey»: teskari eshitiladi",
+            "B · P · V: lablarga eʼtibor",
+            "A · E · I: ey, ii, ay",
+          ],
+        },
+        {
+          mood: "listen",
+          title: "Double va triple",
+          say: "Telefon raqamida «double» va «oh» tez aytiladi.",
+          examples: [
+            { en: "double five → 55", uz: "Ikki marta 5." },
+            { en: "oh → 0", uz: "Nol." },
+          ],
+        },
+        {
+          mood: "point",
+          title: "Double five",
+          say: "Keling, tekshirib koʼramiz!",
+          check: {
+            question: "«Double five» telefon raqamida nechaga teng?",
+            options: ["5 → 5", "55", "25"],
+            answer: "55",
+            explain: "double = ikki marta. Ikkita 5 — 55.",
+          },
+        },
+        {
+          mood: "point",
+          title: "-ty va urgʼu",
+          say: "Qani, bilimingizni sinaymiz!",
+          check: {
+            question: "«THIRty» qaysi raqam?",
+            options: ["13", "30", "15"],
+            answer: "30",
+            explain: "-ty soʼzlarida urgʼu boshida. THIRty = 30.",
+          },
+        },
+        {
+          mood: "oops",
+          title: "Double ni tushunmaslik",
+          say: "Oops! Koʼpchilik shu yerda ball yoʼqotadi.",
+          mistake: {
+            wrong: "5 07",
+            right: "5507",
+            why: "«Double five» = 55, «oh» = 0. Raqamlarni guruhlab yozing, boʼshliq qoʼymang.",
+          },
+        },
+        {
+          mood: "celebrate",
+          title: "Xulosa",
+          say: "Barakalla! Harflar va raqamlar sizga tanish.",
+          points: [
+            "Chalkash harflarni tinglang",
+            "Double va oh ni toʼgʼri oʼqing",
+            "Postcode — harf va raqam aralash",
+            "Raqamda urgʼuga eʼtibor bering",
+          ],
+        },
+      ],
+      mistakes: [
+        {
+          title: "G va J ni almashtirish",
+          wrong: "«J» aytilgan joyga G yozish",
+          right: "Aytilgan harfni aynan yozish",
+          why: "Harflar teskari eshitiladi, lekin spelling aynan aytilganidek boʼlishi kerak.",
+          tip: "G va J ni alohida eslab qoling: jii va jey.",
+        },
+        {
+          title: "Double va triple ni tushunmaslik",
+          wrong: "5 07",
+          right: "5507",
+          why: "Double five = 55, oh = 0.",
+          tip: "Telefon raqamlarini guruh-guruh qilib yozing.",
+        },
+        {
+          title: "Postcode ni notoʼgʼri yozish",
+          wrong: "cb27qt",
+          right: "CB2 7QT",
+          why: "Postcode harf va raqamdan iborat, katta harf bilan yoziladi.",
+          tip: "Boʼshliqni ham tekshiring: postcode ikki qismdan iborat.",
+        },
+        {
+          title: "Oy nomini qisqartirish",
+          wrong: "Feb",
+          right: "February",
+          why: "Oy nomini toʼliq yozish xavfsiz; qisqartma ehtimol xato hisoblanadi.",
+          tip: "Oy nomlari spellingini alohida mashq qiling.",
+        },
       ],
     },
     {
@@ -1584,7 +1489,7 @@ export const LISTENING_GUIDE: Guide = {
           examples: [
             { en: "accommodation", uz: "double C, double M" },
             { en: "necessary", uz: "bitta C, double S" },
-            { en: "environment", uz: "N harfi tushib qoladi" },
+            { en: "environment", uz: "ikkinchi N harfini unutmang" },
             { en: "library", uz: "R harfini unutmang" },
           ],
         },
@@ -1606,14 +1511,10 @@ export const LISTENING_GUIDE: Guide = {
           ],
         },
         {
-          title: "Keyingi savolni oʼtkazib yuborish",
-          text: "Bitta javobni kutib qolsangiz, keyingi 2–3 tasini ham eshitmay qolasiz. Eshitmagan joyni boʼsh qoldirib, darhol davom eting — oxirida taxmin bilan toʼldiring.",
-        },
-        {
-          title: "Bosh harflar va birliklar",
+          title: "IELTS band tip",
+          tone: "tip",
           items: [
-            "Ism, shahar, oy nomlarini katta harf bilan yozish xavfsiz. Hammasini KATTA HARF bilan yozish ham mumkin.",
-            "Boʼshliqdan keyin «km» yoki «kg» yozilgan boʼlsa, birlikni takrorlamang.",
+            "Bitta javobni kutib qolsangiz, keyingi 2–3 tasini ham eshitmay qolasiz. Eshitmagan joyni boʼsh qoldirib, darhol davom eting.",
             "Boʼsh javob qoldirmang — notoʼgʼri javob uchun ball ayirilmaydi.",
           ],
         },
@@ -1621,6 +1522,104 @@ export const LISTENING_GUIDE: Guide = {
       prompts: [
         "Distractor'larni qanday taniyman?",
         "Listeningda eng koʼp xato yoziladigan soʼzlar qaysilar?",
+      ],
+      lesson: [
+        {
+          mood: "wave",
+          title: "Ball yoʼqotmaslik",
+          say: "Salom! Bu yerda eng koʼp uchraydigan xatolarni birga koʼramiz.",
+          body: "Koʼpchilik bilimini emas, shu kichik xatolarni yoʼqotadi: spelling, koʼplik, chegara va tuzoqlar.",
+        },
+        {
+          mood: "teach",
+          title: "Spelling va koʼplik",
+          say: "Eng kichik harf ham javobni xato qiladi.",
+          examples: [
+            { en: "accommodation", uz: "double C, double M" },
+            { en: "necessary", uz: "bitta C, double S" },
+          ],
+        },
+        {
+          mood: "point",
+          title: "Koʼplik qoidasi",
+          say: "Keling, tekshirib koʼramiz!",
+          check: {
+            question: "Savol: «two ____» — toʼgʼri javob qaysi?",
+            options: ["two ticket", "two tickets", "twotickets"],
+            answer: "two tickets",
+            explain: "Raqamdan keyingi ot koʼplikda yoziladi.",
+          },
+        },
+        {
+          mood: "listen",
+          title: "Distractor",
+          say: "Spiker oʼz fikrini oʼzgartirsa, oxirgisini yozing.",
+          examples: [
+            { en: "It's on Tuesday — actually, no, it's been moved to Thursday.", uz: "Javob: Thursday" },
+          ],
+        },
+        {
+          mood: "point",
+          title: "Oxirgi variant",
+          say: "Qani, bilimingizni sinaymiz!",
+          check: {
+            question: "«It's on Tuesday — actually, no, it's been moved to Thursday.» Javob qaysi?",
+            options: ["Tuesday", "Thursday", "Tuesday yoki Thursday"],
+            answer: "Thursday",
+            explain: "«actually, no» dan keyingi gap oxirgi, toʼgʼri variant.",
+          },
+        },
+        {
+          mood: "oops",
+          title: "Birinchi aytilgan variant",
+          say: "Bu tuzoqqa tushmang!",
+          mistake: {
+            wrong: "Tuesday",
+            right: "Thursday",
+            why: "Birinchi aytilgan variant spiker tomonidan rad etilgan boʼlishi mumkin.",
+          },
+        },
+        {
+          mood: "celebrate",
+          title: "Xulosa",
+          say: "Barakalla! Xatolarni endi tanirsiz.",
+          points: [
+            "Spelling va koʼplikni tekshiring",
+            "Soʼz chegarasidan oshmang",
+            "Oxirgi, tasdiqlangan variantni yozing",
+            "Boʼsh qoldirmang",
+          ],
+        },
+      ],
+      mistakes: [
+        {
+          title: "Spelling xatosi",
+          wrong: "accomodation",
+          right: "accommodation",
+          why: "Bitta harf xato boʼlsa ham javob notoʼgʼri hisoblanadi.",
+          tip: "Koʼp uchraydigan akademik va kundalik soʼzlarni mashq qiling.",
+        },
+        {
+          title: "Koʼplikni tushirib qoldirish",
+          wrong: "two ticket",
+          right: "two tickets",
+          why: "Raqamdan keyingi ot koʼplikda boʼlishi kerak.",
+          tip: "Raqamdan keyingi otni har doim tekshiring.",
+        },
+        {
+          title: "Soʼz chegarasidan oshish",
+          wrong: "the old bridge (TWO WORDS)",
+          right: "old bridge",
+          why: "Artikl ham soʼz hisoblanadi, chegaradan oshsa javob xato.",
+          tip: "Koʼrsatmani audio boshlanishidan oldin belgilang.",
+        },
+        {
+          title: "Chalgʼituvchi javobga ilinish",
+          wrong: "Birinchi aytilgan variant",
+          right: "Spiker tasdiqlagan oxirgi variant",
+          why: "Spiker koʼpincha avval xato aytib, keyin toʼgʼrilaydi.",
+          tip: "«actually», «sorry», «in fact» soʼzlarini kuting.",
+        },
       ],
     },
   ],

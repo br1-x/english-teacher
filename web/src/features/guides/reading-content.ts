@@ -25,28 +25,42 @@ export const READING_GUIDE: Guide = {
       ],
       blocks: [
         {
-          title: "Umumiy",
-          text: "Passage 1 odatda tasviriy matn: biror ixtiro tarixi, hayvon yoki oʼsimlik, shahar, sport turi. Fikr-mulohazadan koʼra faktlar koʼp: sana, raqam, ism, joy.",
+          title: "Passage 1 nima",
+          text: "Passage 1 odatda tasviriy matn: biror ixtiro tarixi, hayvon yoki oʼsimlik, shahar, sport turi. Fikr-mulohazadan koʼra faktlar koʼp: sana, raqam, ism, joy. Savollar ham shu faktlarni tekshiradi, shuning uchun javob odatda matnda aniq yozilgan boʼladi.",
+          tags: ["True / False / Not Given", "note completion", "table completion", "sentence completion", "short answer"],
           note: "PASSAGE 1 ⇒ facts · description",
         },
         {
-          title: "Koʼp chiqadigan savol turlari",
-          tags: ["True / False / Not Given", "note completion", "table completion", "sentence completion", "short answer"],
-        },
-        {
-          title: "Strategiya",
+          title: "Strategiya: qadamma-qadam",
           items: [
-            "Avval savollarni oʼqing va kalit soʼzlarni belgilang: ism, sana, raqam, katta harf bilan yozilgan soʼzlar.",
-            "Completion savollari matn tartibida keladi: 1-savol javobi 2-savoldan oldin joylashgan.",
-            "Javobni matndan aynan koʼchiring: spelling ham, koʼplik shakli ham matndagidek boʼlsin.",
-            "Bu passage'ga 17 daqiqadan koʼp sarflamang: keyingi passage'lar qiyinroq va vaqt kerak boʼladi.",
+            "1-qadam: Savollarni oʼqing va kalit soʼzlarni belgilang: ism, sana, raqam, katta harf bilan yozilgan soʼzlar.",
+            "2-qadam: Kalit soʼzni matndan koʼz bilan qidiring (scanning). Butun matnni sekin oʼqimang.",
+            "3-qadam: Topgan joyingizda faqat atrofidagi 2–3 gapni oʼqing va javobni shu yerdan oling.",
+            "4-qadam: Completion savollari matn tartibida keladi: 1-savol javobi 2-savoldan oldin joylashgan. Shu tartib qidiruvni qisqartiradi.",
+            "5-qadam: Javobni matndan aynan koʼchiring: spelling ham, koʼplik shakli ham matndagidek boʼlsin.",
+            "6-qadam: Passage 1 ga ≈ 17 daqiqadan koʼp sarflamang, keyingi passage'lar qiyinroq.",
           ],
         },
         {
           title: "Misol",
           examples: [
-            { en: "Text: The first bicycles, built in the 1810s, had no pedals. → Q: Early bicycles were moved by ____.", uz: "Pedal yoʼq edi, demak keyingi gapda javob bor: «riders pushed with their feet» → feet. Javob matndan aynan olinadi." },
+            { en: "Text: The first bicycles, built in the 1810s, had no pedals. Riders pushed themselves along with their feet. → Q: Early bicycles were moved by ____.", uz: "Savoldagi kalit soʼz «early bicycles». Matnda «riders pushed … with their feet» bor, demak javob: feet. Javob matndan aynan olinadi, «with» yoki «their» qoʼshilmaydi." },
           ],
+        },
+        {
+          title: "Tuzoqlar",
+          tone: "warn",
+          items: [
+            "Oʼz bilimingizga tayanish: «hamma biladi» deb javob yozsangiz, matnda boʼlmasa ball olinmaydi.",
+            "True va False ni aralashtirish: matn aksini aytsa FALSE, umuman aytmasa NOT GIVEN.",
+            "Spelling xatosi: matndagi soʼzning bitta harfi notoʼgʼri boʼlsa javob xato hisoblanadi.",
+            "Soʼz chegarasidan oshish: «NO MORE THAN TWO WORDS» boʼlsa, uchinchi soʼz javobni buzadi.",
+          ],
+        },
+        {
+          title: "Band tip",
+          tone: "tip",
+          text: "Passage 1 ning maqsadi — eng kam xato bilan deyarli hamma javobni olish. Bu passage'dagi xatolar yuqori bandga oʼtishda eng arzon ball yoʼqotish boʼladi (ehtimol). Tezlik va aniqlik birga kerak: avval tez, keyin matn bilan tekshirib chiqing.",
         },
       ],
       prompts: [
@@ -56,234 +70,128 @@ export const READING_GUIDE: Guide = {
       ],
       lesson: [
         {
-          "mood": "wave",
-          "title": "Passage 1 bilan tanishamiz",
-          "say": "Salom! Reading'ning birinchi matni — eng oson va eng tez yechiladigani.",
-          "body": "Passage 1 odatda tasviriy, faktlarga boy matn: ixtiro tarixi, hayvon yoki oʼsimlik, shahar, sport turi.",
-          "points": [
+          mood: "wave",
+          title: "Passage 1 bilan tanishamiz",
+          say: "Salom! Reading'ning birinchi matni — eng oson va eng tez yechiladigani.",
+          body: "Passage 1 odatda tasviriy, faktlarga boy matn: ixtiro tarixi, hayvon yoki oʼsimlik, shahar, sport turi.",
+          points: [
             "≈ 13 savol (1–13)",
             "≈ 700–900 soʼz",
             "Daraja: B1 · B2",
-            "Tavsiya vaqti: ≈ 17 daqiqa"
-          ]
+            "Tavsiya vaqti: ≈ 17 daqiqa",
+          ],
         },
         {
-          "mood": "teach",
-          "title": "Reading formati",
-          "say": "Avval umumiy qoidani eslaylik.",
-          "points": [
+          mood: "teach",
+          title: "Reading formati",
+          say: "Avval umumiy qoidani eslaylik.",
+          points: [
             "3 ta matn, 40 ta savol, 60 daqiqa",
-            "Javoblarni koʼchirish uchun qoʼshimcha vaqt YOʼQ",
-            "Notoʼgʼri javob uchun ball olinmaydi — boʼsh qoldirmang"
-          ]
+            "Paper testda javoblarni varaqaga koʼchirish ham shu 60 daqiqa ichida",
+            "Notoʼgʼri javob uchun ball kamaytirilmaydi, shuning uchun boʼsh qoldirmang",
+            "Passage 1 da savol turlari: TFNG, note, table, sentence completion, short answer",
+          ],
         },
         {
-          "mood": "read",
-          "title": "Koʼp chiqadigan savol turlari",
-          "say": "Passage 1 da faktlarni tekshiradigan savollar koʼp.",
-          "points": [
-            "True / False / Not Given",
-            "Note yoki table completion",
-            "Sentence completion",
-            "Short answer questions"
-          ]
-        },
-        {
-          "mood": "point",
-          "check": {
-            "question": "Reading da javoblarni koʼchirish uchun qoʼshimcha vaqt beriladimi?",
-            "options": [
+          mood: "point",
+          title: "Tekshiramiz",
+          say: "Keling, tekshirib koʼramiz!",
+          check: {
+            question: "Reading'da paper testda javoblarni varaqaga koʼchirish uchun qoʼshimcha vaqt beriladimi?",
+            options: [
               "Ha, 10 daqiqa",
               "Yoʼq",
-              "Faqat computer testda"
+              "Faqat computer testda",
             ],
-            "answer": "Yoʼq",
-            "explain": "Reading 60 daqiqa ichida javob varaqasini ham toʼldirasiz."
+            answer: "Yoʼq",
+            explain: "Reading 60 daqiqa ichida javob varaqasini ham toʼldirasiz. Listening'dagidek qoʼshimcha 10 daqiqa yoʼq.",
           },
-          "say": "Keling, tekshirib koʼramiz!"
         },
         {
-          "mood": "teach",
-          "title": "True / False / Not Given",
-          "say": "Bu savol faktni matn bilan solishtiradi.",
-          "examples": [
-            {
-              "en": "Text: The museum opened in 1998. → Q: The museum opened in the 1980s.",
-              "uz": "Matn aksini aytadi → FALSE"
-            },
-            {
-              "en": "Text: The museum opened in 1998. → Q: The museum was popular when it opened.",
-              "uz": "Matnda yoʼq → NOT GIVEN"
-            },
-            {
-              "en": "Text: Visitor numbers doubled in the first year. → Q: More people came over time.",
-              "uz": "Paraphrase → TRUE"
-            }
-          ]
+          mood: "teach",
+          title: "True / False / Not Given",
+          say: "Bu savol faktni matn bilan solishtiradi.",
+          examples: [
+            { en: "Text: The museum opened in 1998. → Q: The museum opened in the 1980s.", uz: "Matn aksini aytadi → FALSE" },
+            { en: "Text: The museum opened in 1998. → Q: The museum was popular when it opened.", uz: "Matnda yoʼq → NOT GIVEN" },
+            { en: "Text: Visitor numbers doubled in the first year. → Q: More people came over time.", uz: "Paraphrase → TRUE" },
+          ],
         },
         {
-          "mood": "idea",
-          "title": "False va Not Given",
-          "say": "Oʼzingizga bitta savol bering: «Matnda bunga QARSHI gap bormi?»",
-          "body": "Qarshi gap bor boʼlsa — FALSE. Umuman maʼlumot yoʼq boʼlsa — NOT GIVEN. Oʼz bilimingizni ishlatmang!"
-        },
-        {
-          "mood": "oops",
-          "mistake": {
-            "wrong": "Oʼz bilimimga koʼra bu toʼgʼri → TRUE",
-            "right": "Faqat matnga tayanish → NOT GIVEN",
-            "why": "Javob faqat matnda yozilganiga asoslanadi, umumiy bilimga emas."
+          mood: "oops",
+          say: "Ehtiyot boʼling — bu xato juda koʼp uchraydi!",
+          mistake: {
+            wrong: "Oʼz bilimimga koʼra bu toʼgʼri → TRUE",
+            right: "Faqat matnga tayanish → NOT GIVEN",
+            why: "Javob faqat matnda yozilganiga asoslanadi, umumiy bilimga emas.",
           },
-          "say": "Ehtiyot boʼling — bu xato juda koʼp uchraydi!"
         },
         {
-          "mood": "point",
-          "check": {
-            "question": "Matn: «Some species migrate in winter.» Savol: «All species migrate in winter.»",
-            "options": [
+          mood: "point",
+          title: "Kuchli soʼz",
+          say: "Qani, bilimingizni sinaymiz!",
+          check: {
+            question: "Matn: «Some species migrate in winter.» Savol: «All species migrate in winter.»",
+            options: [
               "TRUE",
               "FALSE",
-              "NOT GIVEN"
+              "NOT GIVEN",
             ],
-            "answer": "FALSE",
-            "explain": "some ≠ all — matn aksini aytadi."
+            answer: "FALSE",
+            explain: "some va all bir xil emas: matn «hammasi» emas, «baʼzilari» deydi, shuning uchun savol aksini aytadi.",
           },
-          "say": "Qani, bilimingizni sinaymiz!"
         },
         {
-          "mood": "teach",
-          "title": "Completion savollari",
-          "say": "Note va table completion da javob matndan aynan olinadi.",
-          "body": "Completion savollari matn tartibida keladi: 3-savol javobi 2 va 4-savol javoblari orasida boʼladi.",
-          "examples": [
-            {
-              "en": "Notes: The first bicycles had no ____.",
-              "uz": "Matn: «The first bicycles, built in the 1810s, had no pedals.» Javob: pedals"
-            }
-          ]
+          mood: "teach",
+          title: "Completion savollari",
+          say: "Note va table completion da javob matndan aynan olinadi.",
+          body: "Completion savollari matn tartibida keladi: 3-savol javobi 2 va 4-savol javoblari orasida boʼladi.",
+          examples: [
+            { en: "Notes: The first bicycles had no ____.", uz: "Matn: «The first bicycles, built in the 1810s, had no pedals.» Javob: pedals" },
+          ],
         },
         {
-          "mood": "oops",
-          "mistake": {
-            "wrong": "Javob: pedal",
-            "right": "Javob: pedals",
-            "why": "Matndagi shaklni aynan koʼchiring — koʼplik ham, spelling ham."
-          },
-          "say": "Oops! Koʼpchilik shu yerda ball yoʼqotadi."
-        },
-        {
-          "mood": "teach",
-          "title": "Scanning — tez qidirish",
-          "say": "Butun matnni sekin oʼqimang!",
-          "body": "Savoldagi oʼzgarmaydigan kalit soʼzni qidiring: ism, sana, raqam, katta harfli soʼz. Topgach, faqat atrofidagi 2–3 gapni diqqat bilan oʼqing.",
-          "points": [
-            "ismlar",
-            "sanalar",
-            "raqamlar va foizlar",
-            "ilmiy atamalar"
-          ]
-        },
-        {
-          "mood": "point",
-          "check": {
-            "question": "Completion savollari qanday tartibda keladi?",
-            "options": [
-              "Tasodifiy",
-              "Matn tartibida",
-              "Teskari tartibda"
-            ],
-            "answer": "Matn tartibida",
-            "explain": "Bu qidiruvni ancha qisqartiradi."
-          },
-          "say": "Kichik savol — tez javob bering!"
-        },
-        {
-          "mood": "idea",
-          "title": "Paraphrase Passage 1 da ham",
-          "say": "Savoldagi soʼz matnda boshqacha yozilgan boʼladi.",
-          "examples": [
-            {
-              "en": "Q: Early bicycles → Text: The first bicycles",
-              "uz": "early = first"
-            },
-            {
-              "en": "Q: became popular → Text: gained widespread acceptance",
-              "uz": "popular = widespread acceptance"
-            }
-          ]
-        },
-        {
-          "mood": "oops",
-          "mistake": {
-            "wrong": "Passage 1 ga 25 daqiqa sarflash",
-            "right": "≈ 17 daqiqada tugatish",
-            "why": "Passage 2 va 3 qiyinroq, ularga koʼproq vaqt kerak."
-          },
-          "say": "Bu tuzoqqa tushmang!"
-        },
-        {
-          "mood": "celebrate",
-          "title": "Xulosa",
-          "say": "Barakalla! Passage 1 ni tez va aniq yechishni bilasiz.",
-          "points": [
+          mood: "celebrate",
+          title: "Xulosa",
+          say: "Barakalla! Passage 1 ni tez va aniq yechishni bilasiz.",
+          points: [
             "Faktlarga boy matn, ≈ 13 savol",
             "TFNG: qarshi gap → FALSE, yoʼq → NOT GIVEN",
             "Completion javobini matndan aynan koʼchiring",
             "Scanning bilan kalit soʼzni toping",
-            "≈ 17 daqiqada tugating"
-          ]
-        }
+            "≈ 17 daqiqada tugating",
+          ],
+        },
       ],
       mistakes: [
         {
-          "title": "Javobni notoʼgʼri koʼchirish",
-          "wrong": "enviroment",
-          "right": "environment",
-          "why": "Matndan koʼchirilgan soʼzda bitta harf xatosi ham 0 ball.",
-          "tip": "Javobni yozgach, matndagi soʼz bilan harfma-harf solishtiring."
+          title: "Javobni notoʼgʼri koʼchirish",
+          wrong: "enviroment",
+          right: "environment",
+          why: "Matndan koʼchirilgan soʼzda bitta harf xatosi ham javobni xato qiladi.",
+          tip: "Javobni yozgach, matndagi soʼz bilan harfma-harf solishtiring.",
         },
         {
-          "title": "Koʼplik shaklini oʼzgartirish",
-          "wrong": "pedal",
-          "right": "pedals",
-          "why": "Matndagi shakl aynan saqlanadi.",
-          "tip": "Boʼshliq oldidagi soʼz (a/many/several) shaklni koʼrsatadi."
+          title: "Koʼplik shaklini oʼzgartirish",
+          wrong: "pedal",
+          right: "pedals",
+          why: "Matndagi shakl aynan saqlanadi.",
+          tip: "Boʼshliq oldidagi soʼz (a / many / several) shaklni koʼrsatadi.",
         },
         {
-          "title": "Oʼz bilimiga tayanish",
-          "wrong": "Hamma biladi → TRUE",
-          "right": "Matnda yoʼq → NOT GIVEN",
-          "why": "IELTS faqat matnni tekshiradi.",
-          "tip": "Har javob uchun matndan dalil gapni toping."
+          title: "Oʼz bilimiga tayanish",
+          wrong: "Hamma biladi → TRUE",
+          right: "Matnda yoʼq → NOT GIVEN",
+          why: "IELTS faqat matnni tekshiradi.",
+          tip: "Har javob uchun matndan dalil gapni toping.",
         },
         {
-          "title": "False va Not Given ni adashtirish",
-          "wrong": "Maʼlumot yoʼq → FALSE",
-          "right": "Maʼlumot yoʼq → NOT GIVEN",
-          "why": "FALSE uchun matn aksini aytishi kerak.",
-          "tip": "«Qarshi gap bormi?» deb soʼrang."
+          title: "FALSE va NOT GIVEN ni adashtirish",
+          wrong: "Maʼlumot yoʼq → FALSE",
+          right: "Maʼlumot yoʼq → NOT GIVEN",
+          why: "FALSE uchun matn aksini aytishi kerak.",
+          tip: "«Matnda bunga qarshi gap bormi?» deb soʼrang.",
         },
-        {
-          "title": "Kuchli soʼzlarni eʼtiborsiz qoldirish",
-          "wrong": "some = all",
-          "right": "some ≠ all",
-          "why": "all, always, only, never kabi soʼzlar javobni oʼzgartiradi.",
-          "tip": "Savoldagi kuchli soʼzlarni tagiga chizing."
-        },
-        {
-          "title": "Soʼz chegarasidan oshish",
-          "wrong": "the wooden frame (ONE WORD)",
-          "right": "frame",
-          "why": "Chegaradan oshgan javob xato.",
-          "tip": "Artiklni olib tashlang, faqat kerakli soʼzni yozing."
-        },
-        {
-          "title": "Vaqtni notoʼgʼri taqsimlash",
-          "wrong": "Passage 1 ga 25 daqiqa",
-          "right": "≈ 17 daqiqa",
-          "why": "Oxirgi matnlarga vaqt yetmay qoladi.",
-          "tip": "Har passage oxirida soatga qarang."
-        }
       ],
     },
     {
@@ -300,36 +208,49 @@ export const READING_GUIDE: Guide = {
       ],
       blocks: [
         {
-          title: "Umumiy",
+          title: "Passage 2 nima",
           text: "Passage 2 koʼpincha biror muammo, loyiha yoki tadqiqotni tushuntiradi. Paragraflar A, B, C… harflari bilan belgilanadi, chunki matching savollari aynan paragraflarga tayanadi.",
+          tags: ["matching headings", "matching information", "matching features", "multiple choice", "summary completion"],
           note: "PASSAGE 2 ⇒ paragraphs A–G · matching",
         },
         {
-          title: "Koʼp chiqadigan savol turlari",
-          tags: ["matching headings", "matching information", "matching features", "multiple choice", "summary completion"],
-        },
-        {
           title: "Matching headings",
-          text: "Har paragrafga mos sarlavhani tanlaysiz. Sarlavha paragrafning ASOSIY gʼoyasi, bitta detali emas.",
+          text: "Har paragrafga mos sarlavhani tanlaysiz. Sarlavha paragrafning ASOSIY gʼoyasi, bitta detali emas. Odatda sarlavhalar paragraflardan koʼp boʼladi (ehtimol bittasi ortiqcha), va misol uchun berilgan sarlavha qayta ishlatilmaydi.",
           items: [
-            "Avval paragrafni oʼqing (birinchi va oxirgi gap, keyin oʼrtasini koʼz bilan oʼtkazing), keyin sarlavhalarga qarang.",
-            "Paragrafda tilga olingan, lekin asosiy boʼlmagan detal haqidagi sarlavha distractor boʼladi.",
-            "Ishonchingiz komil boʼlgan sarlavhalarni roʼyxatdan oʼchirib boring.",
-            "Bu tur matn tartibida emas: alohida, odatda birinchi navbatda bajariladi.",
+            "Paragrafning birinchi va oxirgi gapini oʼqing, oʼrtasini koʼz bilan oʼtkazing.",
+            "Paragrafni bitta gap bilan oʼzingiz xulosa qiling, keyin sarlavhalarga qarang.",
+            "Ishonchingiz komil boʼlgan sarlavhani roʼyxatdan chizib tashlang.",
           ],
         },
         {
-          title: "Matching information",
-          text: "«Which paragraph contains…?» Bu savollar tartibsiz keladi va baʼzi paragraflar ishlatilmaydi yoki ikki marta ishlatiladi. Uni boshqa savollardan keyin, matnni yaxshi tanib olganda bajaring.",
+          title: "Matching information va matching features",
+          text: "«Which paragraph contains…?» (matching information) savollari tartibsiz keladi va baʼzi paragraflar ishlatilmaydi yoki bir necha marta ishlatiladi. Matching features'da (olim ↔ fikr) avval matndagi barcha ismlarni belgilab chiqing.",
+          examples: [
+            { en: "NB You may use any letter more than once.", uz: "Bitta olim yoki paragraf bir nechta fikrga mos kelishi mumkin. Bu qatorni oʼqimaslik ball yoʼqotadi." },
+          ],
         },
         {
-          title: "Maslahatlar",
+          title: "Strategiya: qadamma-qadam",
+          items: [
+            "1-qadam: Passage'ni 2–3 daqiqada skimming qiling: har paragraf uchun 3–4 soʼzli izoh yozing.",
+            "2-qadam: Matching headings'ni yeching: avval ravshan sarlavhalar, keyin qolganlari.",
+            "3-qadam: Summary completion'ga oʼting: box dagi soʼzni gapga ham maʼno, ham grammatika jihatidan mos qilib tanlang.",
+            "4-qadam: Matching information ni oxirida yeching: matnni yaxshi tanib olganingizda qidirish osonroq.",
+          ],
+        },
+        {
+          title: "Tuzoqlar",
+          tone: "warn",
+          items: [
+            "Detal haqidagi sarlavha: paragrafda eslatilgan bitta narsa tuzoq boʼladi, asosiy gʼoyani qidiring.",
+            "Bir xil soʼzga ilinish: sarlavha va paragrafda bir xil soʼz boʼlishi javob degani emas. Maʼno boʼyicha moslang.",
+            "«NB» qatorini oʼqimaslik: harfni qayta ishlatish mumkinligini unutmang.",
+          ],
+        },
+        {
+          title: "Band tip",
           tone: "tip",
-          items: [
-            "Matching features'da (olim ↔ fikr) avval matndagi barcha ismlarni belgilab chiqing.",
-            "«NB You may use any letter more than once» yozuvi boʼlsa, bitta javob bir necha marta toʼgʼri boʼlishi mumkin.",
-            "Summary completion'da soʼzlar roʼyxati (box) berilsa, javob grammatik jihatdan ham mos boʼlishi kerak.",
-          ],
+          text: "Passage 2 da matching savollari butun testdagi ballning katta qismini tashkil qiladi. Bu yerda 1–2 ta xatoga yoʼl qoʼyish mumkin, lekin matching headings ni chala yechib qoʼymang — har bir toʼgʼri sarlavha alohida ball (ehtimol).",
         },
       ],
       prompts: [
@@ -339,208 +260,118 @@ export const READING_GUIDE: Guide = {
       ],
       lesson: [
         {
-          "mood": "wave",
-          "title": "Passage 2",
-          "say": "Endi Passage 2 — oʼrta qiyinlikdagi matn.",
-          "body": "Odatda muammo va yechim, tadqiqot natijalari yoki biror sohaning rivojlanishi haqida. Paragraflar A, B, C... harflari bilan belgilanadi.",
-          "points": [
+          mood: "wave",
+          title: "Passage 2",
+          say: "Endi Passage 2 — oʼrta qiyinlikdagi matn.",
+          body: "Odatda muammo va yechim, tadqiqot natijalari yoki biror sohaning rivojlanishi haqida. Paragraflar A, B, C... harflari bilan belgilanadi.",
+          points: [
             "≈ 13 savol (14–26)",
             "≈ 800–1000 soʼz",
             "Daraja: B2",
-            "Tavsiya vaqti: ≈ 20 daqiqa"
-          ]
+            "Tavsiya vaqti: ≈ 20 daqiqa",
+          ],
         },
         {
-          "mood": "teach",
-          "title": "Savol turlari",
-          "say": "Passage 2 da matching savollari koʼp.",
-          "points": [
-            "Matching headings — paragrafga sarlavha",
-            "Matching information — maʼlumot qaysi paragrafda",
-            "Matching features — fikr ↔ olim yoki narsa",
-            "Multiple choice, summary completion"
-          ]
+          mood: "teach",
+          title: "Savol turlari",
+          say: "Passage 2 da matching savollari koʼp.",
+          points: [
+            "Matching headings: paragrafga sarlavha",
+            "Matching information: maʼlumot qaysi paragrafda",
+            "Matching features: fikr ↔ olim yoki narsa",
+            "Multiple choice va summary completion",
+          ],
         },
         {
-          "mood": "read",
-          "title": "Matching headings",
-          "say": "Sarlavha paragrafning ASOSIY gʼoyasi, bitta detali emas.",
-          "body": "Paragrafning birinchi va oxirgi gapini oʼqing, oʼrtasini koʼz bilan oʼtkazing. Keyin sarlavhalarga qarang.",
-          "examples": [
-            {
-              "en": "Paragraph about why a project failed, mentioning cost once.",
-              "uz": "«High costs» emas, «Reasons for failure» — asosiy gʼoya."
-            }
-          ]
+          mood: "read",
+          title: "Matching headings",
+          say: "Sarlavha paragrafning ASOSIY gʼoyasi, bitta detali emas.",
+          body: "Paragrafning birinchi va oxirgi gapini oʼqing, oʼrtasini koʼz bilan oʼtkazing. Keyin sarlavhalarga qarang.",
+          examples: [
+            { en: "Paragraph about why a project failed, mentioning cost once.", uz: "«High costs» emas, «Reasons for failure» — asosiy gʼoya." },
+          ],
         },
         {
-          "mood": "point",
-          "check": {
-            "question": "Matching headings da sarlavha nimani aks ettiradi?",
-            "options": [
+          mood: "point",
+          title: "Tekshiramiz",
+          say: "Keling, tekshirib koʼramiz!",
+          check: {
+            question: "Matching headings da sarlavha nimani aks ettiradi?",
+            options: [
               "Paragrafdagi birinchi raqamni",
               "Paragrafning asosiy gʼoyasini",
-              "Paragrafdagi eng uzun gapni"
+              "Paragrafdagi eng uzun gapni",
             ],
-            "answer": "Paragrafning asosiy gʼoyasini",
-            "explain": "Bitta detal haqidagi sarlavha — odatda tuzoq."
+            answer: "Paragrafning asosiy gʼoyasini",
+            explain: "Bitta detal haqidagi sarlavha odatda tuzoq boʼladi. Sarlavha butun paragrafni qamrab olishi kerak.",
           },
-          "say": "Keling, tekshirib koʼramiz!"
         },
         {
-          "mood": "oops",
-          "mistake": {
-            "wrong": "Paragrafda «cost» soʼzi bor → «The cost of the project»",
-            "right": "Asosiy gʼoya → «Why the project was abandoned»",
-            "why": "Bitta soʼz mos kelgani sarlavha toʼgʼri degani emas."
+          mood: "oops",
+          say: "Ehtiyot boʼling — bu xato juda koʼp uchraydi!",
+          mistake: {
+            wrong: "Paragrafda «cost» soʼzi bor → «The cost of the project»",
+            right: "Asosiy gʼoya → «Why the project was abandoned»",
+            why: "Bitta soʼz mos kelgani sarlavha toʼgʼri degani emas.",
           },
-          "say": "Ehtiyot boʼling — bu xato juda koʼp uchraydi!"
         },
         {
-          "mood": "idea",
-          "title": "Sarlavhalarni oʼchirib boring",
-          "say": "Ishonchingiz komil boʼlgan sarlavhalarni roʼyxatdan chizib qoʼying.",
-          "points": [
-            "Sarlavhalar paragraflardan koʼproq boʼladi",
-            "Bir sarlavha faqat bir marta ishlatiladi",
-            "Misol uchun berilgan sarlavhani darhol chiqarib tashlang"
-          ]
+          mood: "teach",
+          title: "Matching information",
+          say: "«Which paragraph contains...?» — bu tartibsiz savol.",
+          body: "Javoblar matn tartibida emas, baʼzi paragraflar ishlatilmaydi yoki ikki marta ishlatiladi. Uni boshqa savollardan keyin, matnni yaxshi tanib olganda bajaring.",
         },
         {
-          "mood": "teach",
-          "title": "Matching information",
-          "say": "«Which paragraph contains...?» — bu tartibsiz savol.",
-          "body": "Javoblar matn tartibida emas, baʼzi paragraflar ishlatilmaydi yoki ikki marta ishlatiladi. Uni boshqa savollardan keyin, matnni yaxshi tanib olganda bajaring."
+          mood: "idea",
+          title: "Paraphrase",
+          say: "Matching variantlari matnda boshqa soʼzlar bilan yozilgan.",
+          examples: [
+            { en: "Q: a solution to the problem → Text: one way to tackle this issue", uz: "solution = way to tackle; problem = issue" },
+            { en: "Q: an unexpected result → Text: the findings surprised researchers", uz: "unexpected = surprised" },
+          ],
         },
         {
-          "mood": "point",
-          "check": {
-            "question": "Matching information savollari qachon yechilgani maʼqul?",
-            "options": [
-              "Birinchi boʼlib",
-              "Boshqa savollardan keyin",
-              "Umuman yechilmaydi"
-            ],
-            "answer": "Boshqa savollardan keyin",
-            "explain": "Matnni yaxshi bilganingizda qidirish osonroq."
-          },
-          "say": "Qani, bilimingizni sinaymiz!"
-        },
-        {
-          "mood": "teach",
-          "title": "Matching features",
-          "say": "Olim ↔ fikr moslashtirish.",
-          "body": "Avval matndagi barcha ismlarni belgilab chiqing. Keyin har bir fikrni ism atrofidagi gaplar bilan solishtiring.",
-          "examples": [
-            {
-              "en": "NB You may use any letter more than once.",
-              "uz": "Bitta olim bir nechta fikrga mos kelishi mumkin."
-            }
-          ]
-        },
-        {
-          "mood": "oops",
-          "mistake": {
-            "wrong": "Har harfni faqat bir marta ishlatish",
-            "right": "«NB» boʼlsa, harfni qayta ishlatish mumkin",
-            "why": "Koʼrsatmadagi «NB» qatorini oʼqimaslik ball yoʼqotadi."
-          },
-          "say": "Oops! Koʼpchilik shu yerda ball yoʼqotadi."
-        },
-        {
-          "mood": "idea",
-          "title": "Paraphrase",
-          "say": "Matching variantlari matnda boshqa soʼzlar bilan yozilgan.",
-          "examples": [
-            {
-              "en": "Q: a solution to the problem → Text: one way to tackle this issue",
-              "uz": "solution = way to tackle; problem = issue"
-            },
-            {
-              "en": "Q: an unexpected result → Text: the findings surprised researchers",
-              "uz": "unexpected = surprised"
-            }
-          ]
-        },
-        {
-          "mood": "point",
-          "check": {
-            "question": "«tackle an issue» maʼnosi:",
-            "options": [
-              "muammoni hal qilish",
-              "muammoni yaratish",
-              "muammoni eʼtiborsiz qoldirish"
-            ],
-            "answer": "muammoni hal qilish",
-            "explain": "tackle = hal qilishga kirishmoq."
-          },
-          "say": "Kichik savol — tez javob bering!"
-        },
-        {
-          "mood": "oops",
-          "mistake": {
-            "wrong": "Summary da roʼyxatdagi grammatik mos kelmaydigan soʼzni tanlash",
-            "right": "Gapga grammatik jihatdan mos soʼzni tanlash",
-            "why": "Box dan tanlangan soʼz gapga ham maʼno, ham grammatika jihatidan mos boʼlishi kerak."
-          },
-          "say": "Bu tuzoqqa tushmang!"
-        },
-        {
-          "mood": "celebrate",
-          "title": "Xulosa",
-          "say": "Ajoyib! Passage 2 ning tuzoqlarini endi bilasiz.",
-          "points": [
+          mood: "celebrate",
+          title: "Xulosa",
+          say: "Ajoyib! Passage 2 ning tuzoqlarini endi bilasiz.",
+          points: [
             "Paragraflar A–G, matching savollari koʼp",
             "Sarlavha — asosiy gʼoya, detal emas",
             "Matching information ni oxirida yeching",
             "«NB» koʼrsatmasini oʼqing",
-            "≈ 20 daqiqa"
-          ]
-        }
+            "≈ 20 daqiqa",
+          ],
+        },
       ],
       mistakes: [
         {
-          "title": "Detal haqidagi sarlavhani tanlash",
-          "wrong": "Paragrafda eslatilgan bitta narsa",
-          "right": "Paragrafning asosiy gʼoyasi",
-          "why": "Sarlavhalar roʼyxatida detallarga mos tuzoqlar ataylab qoʼyiladi.",
-          "tip": "Paragrafni bitta gap bilan oʼzingiz xulosa qiling, keyin sarlavhani qidiring."
+          title: "Detal haqidagi sarlavhani tanlash",
+          wrong: "Paragrafda eslatilgan bitta narsa",
+          right: "Paragrafning asosiy gʼoyasi",
+          why: "Sarlavhalar roʼyxatida detallarga mos tuzoqlar ataylab qoʼyiladi.",
+          tip: "Paragrafni bitta gap bilan oʼzingiz xulosa qiling, keyin sarlavhani qidiring.",
         },
         {
-          "title": "Bir xil soʼzga ilinish",
-          "wrong": "Sarlavha va paragrafda bir xil soʼz bor → javob",
-          "right": "Maʼno boʼyicha moslash",
-          "why": "Aynan takrorlangan soʼz koʼpincha tuzoq.",
-          "tip": "Sinonim va umumiy maʼnoga qarang."
+          title: "«NB» qatorini oʼqimaslik",
+          wrong: "Harfni faqat bir marta ishlatish",
+          right: "NB boʼlsa, qayta ishlatish",
+          why: "Bitta olim yoki paragraf bir nechta fikrga mos kelishi mumkin.",
+          tip: "Koʼrsatmani har doim toʼliq oʼqing.",
         },
         {
-          "title": "Matching information ni birinchi yechish",
-          "wrong": "Butun matnni har savol uchun qayta oʼqish",
-          "right": "Boshqa savollardan keyin yechish",
-          "why": "Bu savollar tartibsiz, koʼp vaqt oladi.",
-          "tip": "Paragraflar yoniga qisqa izoh yozib boring."
+          title: "Matching information ni birinchi yechish",
+          wrong: "Butun matnni har savol uchun qayta oʼqish",
+          right: "Boshqa savollardan keyin yechish",
+          why: "Bu savollar tartibsiz, koʼp vaqt oladi.",
+          tip: "Paragraflar yoniga qisqa izoh yozib boring.",
         },
         {
-          "title": "«NB» qatorini oʼqimaslik",
-          "wrong": "Harfni faqat bir marta ishlatish",
-          "right": "NB boʼlsa, qayta ishlatish",
-          "why": "Bitta olim bir nechta fikrga mos kelishi mumkin.",
-          "tip": "Koʼrsatmani har doim toʼliq oʼqing."
+          title: "Summary da grammatikani tekshirmaslik",
+          wrong: "Maʼnosi mos, lekin feʼl shakli notoʼgʼri soʼz",
+          right: "Gapga toʼliq mos soʼz",
+          why: "Box dagi bir nechta soʼz maʼnoga yaqin boʼladi, faqat bittasi grammatik toʼgʼri.",
+          tip: "Tayyor gapni ovoz chiqarmasdan oʼqib koʼring.",
         },
-        {
-          "title": "Misol sarlavhasini qayta ishlatish",
-          "wrong": "Example uchun berilgan sarlavhani tanlash",
-          "right": "Uni roʼyxatdan chiqarib tashlash",
-          "why": "Misolda ishlatilgan sarlavha boshqa javob boʼlmaydi.",
-          "tip": "Misolni darhol chizib qoʼying."
-        },
-        {
-          "title": "Summary da grammatikani tekshirmaslik",
-          "wrong": "Maʼnosi mos, lekin feʼl shakli notoʼgʼri soʼz",
-          "right": "Gapga toʼliq mos soʼz",
-          "why": "Box dagi bir nechta soʼz maʼnoga yaqin boʼladi, faqat bittasi grammatik toʼgʼri.",
-          "tip": "Tayyor gapni ovoz chiqarmasdan oʼqib koʼring."
-        }
       ],
     },
     {
@@ -557,13 +388,10 @@ export const READING_GUIDE: Guide = {
       ],
       blocks: [
         {
-          title: "Umumiy",
+          title: "Passage 3 nima",
           text: "Passage 3 koʼpincha argumentli matn: muallif biror nazariyani tahlil qiladi, boshqa olimlarning fikrlarini keltiradi va oʼz pozitsiyasini bildiradi. Psixologiya, falsafa, til, ilm-fan tarixi koʼp uchraydi.",
-          note: "PASSAGE 3 ⇒ argument · writer's views",
-        },
-        {
-          title: "Koʼp chiqadigan savol turlari",
           tags: ["Yes / No / Not Given", "multiple choice", "matching sentence endings", "summary completion (box)", "matching features"],
+          note: "PASSAGE 3 ⇒ argument · writer's views",
         },
         {
           title: "Yes / No / Not Given",
@@ -574,21 +402,35 @@ export const READING_GUIDE: Guide = {
           ],
         },
         {
-          title: "Multiple choice",
+          title: "Multiple choice va matching sentence endings",
           items: [
-            "Savol tartib bilan keladi. Avval savol oʼzagini (stem) oʼqing, variantlarni keyin.",
-            "Har bir variantni matn bilan solishtiring: «toʼgʼri, lekin savolga javob emas» variant eng xavfli distractor.",
-            "«The writer's main purpose is…» savoli odatda oxirgi savol: butun matn haqida oʼylang.",
+            "Multiple choice: avval savol oʼzagini (stem) oʼqing, variantlarni keyin. Har variantni matn bilan solishtiring.",
+            "«The writer's main purpose is…» savoli odatda butun matn haqida: oxirgi paragrafni ham, birinchisini ham hisobga oling.",
+            "Matching sentence endings: gap boshidagi kalit soʼzni matndan topib, maʼno va grammatika jihatidan mos oxirini tanlang.",
           ],
         },
         {
-          title: "Maslahatlar",
-          tone: "tip",
+          title: "Strategiya: qadamma-qadam",
           items: [
-            "Muallif fikrini bildiruvchi soʼzlarni belgilang: however, I would argue, it seems unlikely, arguably.",
-            "Bir savolga 2 daqiqadan koʼp vaqt ketsa, taxminiy javob yozib, keyingisiga oʼting.",
-            "Passage 3 uchun eng koʼp vaqt qoldiring: 1 va 2 ni tezroq yeching.",
+            "1-qadam: Muallif ovozini belgilang: however, I would argue, it seems unlikely, arguably kabi soʼzlarni tagiga chizing.",
+            "2-qadam: YNNG savollarida muallifning egasini tekshiring: «many researchers believe» — bu muallif emas.",
+            "3-qadam: MCQ da ikki variant qolsa, matndagi aniq dalilga qarang.",
+            "4-qadam: Bir savolga 2 daqiqadan koʼp sarflasangiz, taxminiy javob yozib keyingisiga oʼting.",
           ],
+        },
+        {
+          title: "Tuzoqlar",
+          tone: "warn",
+          items: [
+            "Boshqalar fikrini muallifniki deb olish: «claim», «believe», «argue» oldidagi egani tekshiring.",
+            "Toʼgʼri, lekin keraksiz variant: MCQ distractorlari koʼpincha matnda haqiqatan yozilgan boʼladi.",
+            "Hedging soʼzlarini eʼtiborsiz qoldirish: may, might, seems, arguably fikrning kuchini oʼzgartiradi.",
+          ],
+        },
+        {
+          title: "Band tip",
+          tone: "tip",
+          text: "Passage 3 ga eng koʼp vaqt qoldiring, lekin uni tugatish shart emas: 1 va 2 ni tezroq yechsangiz, 3 uchun vaqt yetadi (ehtimol). Yuqori bandga tushmaydigan asosiy sabab — Passage 3 da «ishonchli» deb taxmin qilib qoʼyilgan javoblar.",
         },
       ],
       prompts: [
@@ -598,233 +440,117 @@ export const READING_GUIDE: Guide = {
       ],
       lesson: [
         {
-          "mood": "wave",
-          "title": "Passage 3 — eng qiyin matn",
-          "say": "Passage 3 ga keldik — eng uzun va eng qiyin matn. Birga yengamiz!",
-          "body": "Koʼpincha argumentli matn: muallif nazariyani tahlil qiladi, olimlar fikrini keltiradi va oʼz pozitsiyasini bildiradi.",
-          "points": [
+          mood: "wave",
+          title: "Passage 3 — eng qiyin matn",
+          say: "Passage 3 ga keldik — eng uzun va eng qiyin matn. Birga yengamiz!",
+          body: "Koʼpincha argumentli matn: muallif nazariyani tahlil qiladi, olimlar fikrini keltiradi va oʼz pozitsiyasini bildiradi.",
+          points: [
             "≈ 14 savol (27–40)",
             "≈ 900–1100 soʼz",
             "Daraja: B2 · C1",
-            "Tavsiya vaqti: ≈ 23 daqiqa"
-          ]
+            "Tavsiya vaqti: ≈ 23 daqiqa",
+          ],
         },
         {
-          "mood": "teach",
-          "title": "Savol turlari",
-          "say": "Bu yerda muallifning fikri tekshiriladi.",
-          "points": [
-            "Yes / No / Not Given",
-            "Multiple choice",
-            "Matching sentence endings",
-            "Summary completion (box bilan)",
-            "Matching features"
-          ]
-        },
-        {
-          "mood": "read",
-          "title": "Yes / No / Not Given",
-          "say": "TFNG faktni, YNNG esa MUALLIFNING FIKRINI tekshiradi.",
-          "points": [
+          mood: "read",
+          title: "Yes / No / Not Given",
+          say: "TFNG faktni, YNNG esa MUALLIFNING FIKRINI tekshiradi.",
+          points: [
             "YES — muallif shunday hisoblaydi",
             "NO — muallif aksini hisoblaydi",
-            "NOT GIVEN — muallif bu haqda fikr bildirmagan"
-          ]
+            "NOT GIVEN — muallif bu haqda fikr bildirmagan",
+          ],
         },
         {
-          "mood": "point",
-          "check": {
-            "question": "Yes/No/Not Given nimani tekshiradi?",
-            "options": [
+          mood: "point",
+          title: "Tekshiramiz",
+          say: "Keling, tekshirib koʼramiz!",
+          check: {
+            question: "Yes/No/Not Given nimani tekshiradi?",
+            options: [
               "Faktlarni",
               "Muallifning fikrini",
-              "Grammatikani"
+              "Grammatikani",
             ],
-            "answer": "Muallifning fikrini",
-            "explain": "YNNG — muallifning qarashlari haqida."
+            answer: "Muallifning fikrini",
+            explain: "YNNG muallifning qarashlari haqida. Fakt haqidagi savollar TFNG da tekshiriladi.",
           },
-          "say": "Keling, tekshirib koʼramiz!"
         },
         {
-          "mood": "teach",
-          "title": "Muallif va boshqalar fikri",
-          "say": "Eng katta tuzoq — boshqalarning fikrini muallifniki deb oʼylash.",
-          "examples": [
-            {
-              "en": "Text: Many researchers believe the theory is outdated. → Q: The writer believes the theory is outdated.",
-              "uz": "Bu tadqiqotchilar fikri → NOT GIVEN"
-            },
-            {
-              "en": "Text: It would be a mistake to assume technology alone can solve this. → Q: Technology is the only solution.",
-              "uz": "Muallif rad etadi → NO"
-            }
-          ]
+          mood: "teach",
+          title: "Boshqalar fikri va muallif fikri",
+          say: "Eng katta tuzoq — boshqalarning fikrini muallifniki deb oʼylash.",
+          examples: [
+            { en: "Text: Many researchers believe the theory is outdated. → Q: The writer believes the theory is outdated.", uz: "Bu tadqiqotchilar fikri → NOT GIVEN" },
+            { en: "Text: It would be a mistake to assume technology alone can solve this. → Q: Technology is the only solution.", uz: "Muallif rad etadi → NO" },
+          ],
         },
         {
-          "mood": "oops",
-          "mistake": {
-            "wrong": "«Many researchers believe X» → Writer believes X: YES",
-            "right": "→ NOT GIVEN (muallif oʼz fikrini aytmagan)",
-            "why": "Boshqalar fikri muallif fikri emas."
+          mood: "oops",
+          say: "Ehtiyot boʼling — bu xato juda koʼp uchraydi!",
+          mistake: {
+            wrong: "«Many researchers believe X» → Writer believes X: YES",
+            right: "→ NOT GIVEN (muallif oʼz fikrini aytmagan)",
+            why: "Boshqalar fikri muallif fikri emas.",
           },
-          "say": "Ehtiyot boʼling — bu xato juda koʼp uchraydi!"
         },
         {
-          "mood": "idea",
-          "title": "Muallif ovozini toping",
-          "say": "Muallif fikrini bildiradigan soʼzlarni tagiga chizing.",
-          "examples": [
-            {
-              "en": "However, I would argue that...",
-              "uz": "Muallifning oʼz fikri"
-            },
-            {
-              "en": "It seems unlikely that...",
-              "uz": "Muallif shubha bildirmoqda"
-            },
-            {
-              "en": "Arguably, ...",
-              "uz": "Ehtiyotkor fikr"
-            }
-          ]
-        },
-        {
-          "mood": "point",
-          "check": {
-            "question": "Matn: «Critics claim the plan is too costly.» Savol: «The writer thinks the plan is too costly.»",
-            "options": [
+          mood: "point",
+          title: "Kichik sinov",
+          say: "Qani, bilimingizni sinaymiz!",
+          check: {
+            question: "Matn: «Critics claim the plan is too costly.» Savol: «The writer thinks the plan is too costly.»",
+            options: [
               "YES",
               "NO",
-              "NOT GIVEN"
+              "NOT GIVEN",
             ],
-            "answer": "NOT GIVEN",
-            "explain": "Bu tanqidchilar fikri, muallifniki emas."
+            answer: "NOT GIVEN",
+            explain: "Bu tanqidchilar fikri, muallifniki emas. Muallif oʼz fikrini bildirmagan.",
           },
-          "say": "Qani, bilimingizni sinaymiz!"
         },
         {
-          "mood": "teach",
-          "title": "Multiple choice",
-          "say": "Savol oʼzagini (stem) avval oʼqing.",
-          "body": "Har variantni matn bilan solishtiring. Eng xavfli distractor — matnda toʼgʼri yozilgan, lekin savolga javob boʼlmagan variant.",
-          "points": [
-            "Savollar matn tartibida",
-            "«Writer's main purpose» savoli — butun matn haqida",
-            "Ikki variant qolsa, matndagi aniq dalilga qarang"
-          ]
-        },
-        {
-          "mood": "oops",
-          "mistake": {
-            "wrong": "Matnda bor gapni tanlash",
-            "right": "Savolga aniq javob beradigan gapni tanlash",
-            "why": "Variant toʼgʼri fakt boʼlishi mumkin, lekin boshqa savolga tegishli."
-          },
-          "say": "Oops! Koʼpchilik shu yerda ball yoʼqotadi."
-        },
-        {
-          "mood": "teach",
-          "title": "Matching sentence endings",
-          "say": "Gap boshini toʼgʼri oxiri bilan ulang.",
-          "body": "Savollar matn tartibida. Gap boshidagi kalit soʼzni matndan topib, maʼno va grammatika jihatidan mos oxirini tanlang."
-        },
-        {
-          "mood": "point",
-          "check": {
-            "question": "«The writer's main purpose is...» savolida nimaga qarash kerak?",
-            "options": [
-              "Faqat birinchi paragrafga",
-              "Butun matnga",
-              "Faqat oxirgi gapga"
-            ],
-            "answer": "Butun matnga",
-            "explain": "Asosiy maqsad butun matndan kelib chiqadi."
-          },
-          "say": "Kichik savol — tez javob bering!"
-        },
-        {
-          "mood": "idea",
-          "title": "Vaqt strategiyasi",
-          "say": "Passage 3 ga eng koʼp vaqt qoldiring.",
-          "points": [
-            "Passage 1–2 ni tezroq yeching",
-            "Bir savolga 2 daqiqadan koʼp sarflamang",
-            "Ishonchsiz javobni belgilab, keyinroq qayting",
-            "Hech bir savolni boʼsh qoldirmang"
-          ]
-        },
-        {
-          "mood": "oops",
-          "mistake": {
-            "wrong": "Qiyin savolda 5 daqiqa qolib ketish",
-            "right": "Taxmin qilib, keyingisiga oʼtish",
-            "why": "Oxirgi savollar ham bir xil ball beradi."
-          },
-          "say": "Bu tuzoqqa tushmang!"
-        },
-        {
-          "mood": "celebrate",
-          "title": "Xulosa",
-          "say": "Zoʼr! Endi eng qiyin matn ham sizga qoʼrqinchli emas.",
-          "points": [
+          mood: "celebrate",
+          title: "Xulosa",
+          say: "Zoʼr! Endi eng qiyin matn ham sizga qoʼrqinchli emas.",
+          points: [
             "Argumentli matn, ≈ 14 savol",
             "YNNG — muallif fikri",
             "Boshqalar fikri ≠ muallif fikri",
             "MCQ da toʼgʼri, lekin keraksiz variantlardan saqlaning",
-            "≈ 23 daqiqa qoldiring"
-          ]
-        }
+            "≈ 23 daqiqa qoldiring",
+          ],
+        },
       ],
       mistakes: [
         {
-          "title": "Boshqalar fikrini muallifniki deb olish",
-          "wrong": "Researchers believe X → YES",
-          "right": "→ NOT GIVEN",
-          "why": "YNNG faqat muallifning oʼz qarashini tekshiradi.",
-          "tip": "«claim», «believe», «argue» oldidagi egani tekshiring."
+          title: "Boshqalar fikrini muallifniki deb olish",
+          wrong: "Researchers believe X → YES",
+          right: "→ NOT GIVEN",
+          why: "YNNG faqat muallifning oʼz qarashini tekshiradi.",
+          tip: "«claim», «believe», «argue» oldidagi egani tekshiring.",
         },
         {
-          "title": "Yes/No ni True/False kabi yechish",
-          "wrong": "Faktni solishtirish",
-          "right": "Muallif pozitsiyasini aniqlash",
-          "why": "Passage 3 da savol fikr haqida.",
-          "tip": "«Muallif bunga rozimi?» deb soʼrang."
+          title: "NO va NOT GIVEN ni adashtirish",
+          wrong: "Fikr bildirilmagan → NO",
+          right: "→ NOT GIVEN",
+          why: "NO uchun muallif aksini aytishi kerak.",
+          tip: "Matnda muallifning qarshi gapini toping.",
         },
         {
-          "title": "NO va NOT GIVEN ni adashtirish",
-          "wrong": "Fikr bildirilmagan → NO",
-          "right": "→ NOT GIVEN",
-          "why": "NO uchun muallif aksini aytishi kerak.",
-          "tip": "Matnda muallifning qarshi gapini toping."
+          title: "Hedging soʼzlarini eʼtiborsiz qoldirish",
+          wrong: "«may» = «definitely»",
+          right: "«may» — ehtimol",
+          why: "may, might, seems, arguably fikrning kuchini oʼzgartiradi.",
+          tip: "Savoldagi va matndagi ishonch darajasini solishtiring.",
         },
         {
-          "title": "Toʼgʼri, lekin keraksiz variant",
-          "wrong": "Matnda bor faktni tanlash",
-          "right": "Savolga aniq javob beradigan variant",
-          "why": "MCQ distractorlari koʼpincha matnda haqiqatan yozilgan boʼladi.",
-          "tip": "Variantni savol oʼzagi bilan birga oʼqing."
+          title: "Vaqt yetmay qolishi",
+          wrong: "Passage 1 ga ortiqcha vaqt",
+          right: "Passage 3 ga ≈ 23 daqiqa",
+          why: "Eng qiyin matn oxirida keladi.",
+          tip: "17 / 20 / 23 daqiqa rejasiga amal qiling.",
         },
-        {
-          "title": "Hedging soʼzlarini eʼtiborsiz qoldirish",
-          "wrong": "«may» = «definitely»",
-          "right": "«may» — ehtimol",
-          "why": "may, might, seems, arguably fikrning kuchini oʼzgartiradi.",
-          "tip": "Savoldagi va matndagi ishonch darajasini solishtiring."
-        },
-        {
-          "title": "Vaqt yetmay qolishi",
-          "wrong": "Passage 1 ga ortiqcha vaqt",
-          "right": "Passage 3 ga ≈ 23 daqiqa",
-          "why": "Eng qiyin matn oxirida keladi.",
-          "tip": "17 / 20 / 23 daqiqa rejasiga amal qiling."
-        },
-        {
-          "title": "Summary box dan maʼnosi yaqin, lekin notoʼgʼri soʼz",
-          "wrong": "Sinonimga oʼxshash soʼz",
-          "right": "Kontekstga aniq mos soʼz",
-          "why": "Box da ataylab yaqin maʼnoli soʼzlar beriladi.",
-          "tip": "Matndagi tegishli gapni toping va solishtiring."
-        }
       ],
     },
   ],
@@ -848,7 +574,7 @@ export const READING_GUIDE: Guide = {
             "60 daqiqa ichida 3 ta matn va 40 ta savol.",
             "Listening'dan farqli oʼlaroq, javoblarni koʼchirish uchun qoʼshimcha vaqt berilmaydi: paper testda javob varaqasini shu 60 daqiqa ichida toʼldirasiz.",
             "Computer testda javobni darhol ekranga yozasiz va matnni highlight qilishingiz mumkin.",
-            "Notoʼgʼri javob uchun ball olinmaydi: hech bir savolni boʼsh qoldirmang.",
+            "Notoʼgʼri javob uchun ball kamaytirilmaydi: hech bir savolni boʼsh qoldirmang.",
           ],
         },
         {
@@ -861,6 +587,7 @@ export const READING_GUIDE: Guide = {
               ["Passage 3", "≈ 23 daqiqa", "Eng qiyin, eng koʼp vaqt"],
             ],
           },
+          note: "Jami 60 daqiqa: 17 + 20 + 23. Taxminiy reja, oʼzingizga moslang.",
         },
         {
           title: "Soʼz chegarasi",
@@ -871,7 +598,7 @@ export const READING_GUIDE: Guide = {
           items: [
             "Academic: 3 ta uzun akademik matn (jurnal, kitob, gazetadan).",
             "General Training: Section 1 kundalik qisqa matnlar (eʼlon, reklama), Section 2 ish bilan bogʼliq matnlar, Section 3 bitta uzunroq umumiy matn.",
-            "Savol turlari bir xil, lekin General Training'da bir xil band uchun koʼproq toʼgʼri javob kerak.",
+            "Savol turlari oʼxshash, lekin band boʼyicha ball jadvali farq qiladi (ehtimol General Training da bir xil band uchun koʼproq toʼgʼri javob kerak).",
           ],
         },
         {
@@ -900,6 +627,109 @@ export const READING_GUIDE: Guide = {
         "General Training va Academic Reading farqi nima?",
         "Javob varaqasini qachon toʼldirish kerak?",
       ],
+      lesson: [
+        {
+          mood: "wave",
+          title: "Imtihon formati",
+          say: "Salom! Avval Reading imtihonining umumiy tuzilishini koʼrib chiqamiz.",
+          body: "Reading 60 daqiqa davom etadi: 3 ta matn va 40 ta savol. Har bir toʼgʼri javob 1 ball.",
+          points: [
+            "3 ta matn, 40 ta savol",
+            "60 daqiqa, javob koʼchirish ham ichida",
+            "Har bir toʼgʼri javob 1 ball",
+          ],
+        },
+        {
+          mood: "timer",
+          title: "Vaqt rejasi",
+          say: "Vaqtni boshqarish — Reading'ning asosiy koʼnikmasi.",
+          points: [
+            "Passage 1: ≈ 17 daqiqa",
+            "Passage 2: ≈ 20 daqiqa",
+            "Passage 3: ≈ 23 daqiqa",
+          ],
+          mistake: {
+            wrong: "Passage 1 ga 25 daqiqa sarflash",
+            right: "≈ 17 daqiqada tugatish",
+            why: "Passage 2 va 3 qiyinroq, ularga koʼproq vaqt kerak.",
+          },
+        },
+        {
+          mood: "point",
+          title: "Tekshiramiz",
+          say: "Keling, tekshirib koʼramiz!",
+          check: {
+            question: "Paper testda javob varaqasini qachon toʼldirasiz?",
+            options: [
+              "Testdan keyin 10 daqiqa ichida",
+              "Shu 60 daqiqa ichida",
+              "Faqat oxirgi passage dan keyin",
+            ],
+            answer: "Shu 60 daqiqa ichida",
+            explain: "Reading da qoʼshimcha koʼchirish vaqti yoʼq. Varaqani passage tugagach toʼldirib boring.",
+          },
+        },
+        {
+          mood: "teach",
+          title: "Soʼz chegarasi",
+          say: "Soʼz chegarasi — eng oddiy, lekin eng koʼp xato qilinadigan qoida.",
+          examples: [
+            { en: "NO MORE THAN TWO WORDS → «a large wooden frame» (3 soʼz)", uz: "Xato: uchta soʼz boʼldi." },
+            { en: "ONE WORD AND/OR A NUMBER → «15 kilometres»", uz: "Toʼgʼri: bitta soʼz va raqam." },
+          ],
+        },
+        {
+          mood: "idea",
+          title: "Academic yoki General Training",
+          say: "Savol turlari oʼxshash, lekin matnlar farq qiladi.",
+          points: [
+            "Academic: 3 ta uzun akademik matn",
+            "General Training: kundalik va ish matnlari, Section 3 — bitta uzun matn",
+            "Har ikkisida ham 40 ta savol va 60 daqiqa",
+          ],
+        },
+        {
+          mood: "celebrate",
+          title: "Xulosa",
+          say: "Barakalla! Imtihon formatini endi bilasiz.",
+          points: [
+            "60 daqiqa, 3 passage, 40 savol",
+            "Javobni koʼchirish uchun vaqt alohida berilmaydi",
+            "Soʼz chegarasiga qatʼiy amal qiling",
+            "Vaqtni 17 / 20 / 23 daqiqa boʼyicha rejalashtiring",
+          ],
+        },
+      ],
+      mistakes: [
+        {
+          title: "Javob varaqasini oxirida toʼldirish",
+          wrong: "Hamma javobni testdan keyin koʼchirish",
+          right: "Har passage tugaganda varaqaga yozish",
+          why: "Paper testda vaqt tugab, varaqa boʼsh qolishi mumkin.",
+          tip: "Har passage tugaganda 1–2 daqiqa ajrating.",
+        },
+        {
+          title: "Soʼz chegarasini eʼtiborsiz qoldirish",
+          wrong: "«about 15 kilometres» (3 soʼz)",
+          right: "«15 kilometres» (ONE WORD AND/OR A NUMBER)",
+          why: "Koʼrsatilgan chegara oshsa, toʼgʼri maʼno ham xato hisoblanadi.",
+          tip: "Savoldagi «NO MORE THAN…» yoki «ONE WORD…» ni tagiga chizing.",
+        },
+        {
+          title: "Vaqtni notoʼgʼri rejalashtirish",
+          wrong: "Passage 1 ga 25 daqiqa",
+          right: "≈ 17 daqiqa",
+          why: "Oxirgi matnlarga vaqt yetmay qoladi.",
+          tip: "Har passage oxirida soatga qarang.",
+        },
+        {
+          title: "Academic va General Training ni adashtirish",
+          wrong: "General Training da Academic matnlari",
+          right: "General Training da kundalik va ish matnlari",
+          why: "Matn turi imtihon turiga qarab farq qiladi.",
+          tip: "Oʼz imtihon turingizni tekshirib, shu turdagi matnlar bilan mashq qiling.",
+        },
+      ],
     },
     {
       id: "skimming",
@@ -909,7 +739,7 @@ export const READING_GUIDE: Guide = {
       accent: "violet",
       facts: [
         { label: "Skimming", value: "2–3 daqiqa" },
-        { label: "Scanning", value: "Har savolga ≈ 30 soniya" },
+        { label: "Scanning", value: "Har savolga ≈ 30 soniya (taxminiy)" },
         { label: "Detal", value: "Faqat kerakli 2–3 gap" },
       ],
       blocks: [
@@ -924,7 +754,7 @@ export const READING_GUIDE: Guide = {
         },
         {
           title: "Scanning: aniq soʼzni topish",
-          text: "Savoldagi oʼzgarmaydigan kalit soʼzni matndan koʼz bilan qidirasiz, matnni oʼqimaysiz:",
+          text: "Savoldagi oʼzgarmaydigan kalit soʼzni matndan koʼz bilan qidirasiz, matnni oʼqimaysiz. Eng yaxshi kalit soʼzlar:",
           tags: ["ismlar", "sanalar", "raqamlar", "foizlar", "katta harfli soʼzlar", "ilmiy atamalar"],
         },
         {
@@ -939,11 +769,118 @@ export const READING_GUIDE: Guide = {
             "Tartibli savollarda 5-savol javobi 4 va 6-savol javoblari orasida joylashadi: bu qidiruvni qisqartiradi.",
           ],
         },
+        {
+          title: "Tuzoqlar",
+          tone: "warn",
+          items: [
+            "Hamma soʼzni oʼqishga urinish: vaqt tugaydi va asosiy gʼoya ham esda qolmaydi.",
+            "Scanning da faqat aynan bir xil soʼzni qidirish: javob sinonim bilan yozilgan boʼlishi mumkin.",
+          ],
+        },
+        {
+          title: "Band tip",
+          tone: "tip",
+          text: "Skimming va scanning Passage 2 va 3 da eng katta vaqtni tejaydi. Mashq qilishda har bir paragraf uchun 3–4 soʼzli izoh yozish odatini shakllantiring (ehtimol bu ogʼzaki ham yaxshi ishlaydi).",
+        },
       ],
       prompts: [
         "Skimming va scanning farqi nima?",
         "Topic sentence nima va uni qanday topaman?",
         "Matnni oʼqimasdan javob topish mumkinmi?",
+      ],
+      lesson: [
+        {
+          mood: "wave",
+          title: "Tez oʼqish",
+          say: "Salom! Bugun matnni sekin oʼqimasdan qanday tez ishlashni oʼrganamiz.",
+          body: "Reading'da vaqt eng katta muammo. Ikki asosiy usul bor: skimming va scanning.",
+        },
+        {
+          mood: "read",
+          title: "Skimming",
+          say: "Skimming — matnning umumiy gʼoyasini tez olish.",
+          points: [
+            "Sarlavha va kichik sarlavhalarni oʼqing",
+            "Har paragrafning birinchi va oxirgi gapini oʼqing",
+            "Har paragraf uchun 2–3 soʼzli izoh yozing",
+          ],
+        },
+        {
+          mood: "search",
+          title: "Scanning",
+          say: "Scanning — aniq soʼzni koʼz bilan qidirish.",
+          body: "Savoldagi ism, sana yoki raqamni matnda qidiring. Topgach, faqat atrofidagi 2–3 gapni oʼqing.",
+          examples: [
+            { en: "Q: What year did the museum open? → Scan: 1998", uz: "Raqam topildi — uning atrofidagi gapni oʼqing." },
+          ],
+        },
+        {
+          mood: "point",
+          title: "Tekshiramiz",
+          say: "Keling, tekshirib koʼramiz!",
+          check: {
+            question: "Scanning da nimani qidirasiz?",
+            options: [
+              "Butun matnning har bir gapini",
+              "Oʼzgarmaydigan kalit soʼzni",
+              "Muallifning fikrini",
+            ],
+            answer: "Oʼzgarmaydigan kalit soʼzni",
+            explain: "Scanning da ism, sana yoki raqam kabi oʼzgarmas soʼz qidiriladi, matn oʼqilmaydi.",
+          },
+        },
+        {
+          mood: "oops",
+          say: "Oops! Koʼpchilik shu yerda vaqtni boy beradi.",
+          mistake: {
+            wrong: "Butun paragrafni har savol uchun qayta oʼqish",
+            right: "Kalit soʼzni topib, faqat atrofidagi 2–3 gapni oʼqish",
+            why: "Butun paragrafni takror oʼqish vaqtni tugatadi.",
+          },
+        },
+        {
+          mood: "idea",
+          title: "Tartib",
+          say: "Savollar tartibini ham ishlating.",
+          points: [
+            "Matn tartibidagi savollarda javoblar ham shu tartibda",
+            "Tartibsiz savollar (matching) oxirida",
+            "Oldingi javob qayerda boʼlsa, keyingisi undan keyin keladi",
+          ],
+        },
+        {
+          mood: "celebrate",
+          title: "Xulosa",
+          say: "Zoʼr! Tez oʼqishning ikki usulini bilasiz.",
+          points: [
+            "Skimming — umumiy gʼoya, 2–3 daqiqa",
+            "Scanning — kalit soʼzni koʼz bilan qidirish",
+            "Detal — faqat kerakli 2–3 gap",
+          ],
+        },
+      ],
+      mistakes: [
+        {
+          title: "Matnni soʼzma-soʼz oʼqish",
+          wrong: "Birinchi paragrafdan oxirigacha sekin oʼqish",
+          right: "Skimming, keyin scanning",
+          why: "Vaqt tugaydi, asosiy gʼoya ham esda qolmaydi.",
+          tip: "Savollarni oʼqib, kalit soʼzni tanlang.",
+        },
+        {
+          title: "Faqat aynan bir xil soʼzni qidirish",
+          wrong: "Savoldagi «early» soʼzini matndan qidirish",
+          right: "Sinonim «first» soʼzini qidirish",
+          why: "Matnda soʼzlar sinonim bilan almashtirilgan boʼladi.",
+          tip: "Har kalit soʼz uchun 2 ta sinonim xayolga keltiring.",
+        },
+        {
+          title: "Detaldan keyin paragrafni qayta oʼqish",
+          wrong: "Javob topgach, butun paragrafni yana oʼqish",
+          right: "Faqat 2–3 gapni oʼqish",
+          why: "Keraksiz takror oʼqish vaqt olib ketadi.",
+          tip: "Javob topilgach, darhol keyingi savolga oʼting.",
+        },
       ],
     },
     {
@@ -1000,11 +937,125 @@ export const READING_GUIDE: Guide = {
             "Tayyor gapni oʼqib koʼring: grammatik jihatdan toʼgʼri chiqishi kerak.",
           ],
         },
+        {
+          title: "Strategiya: savol turiga qarab",
+          items: [
+            "Tartibli savollar (TFNG, completion, MCQ): matn tartibida, 2–3 daqiqa har biriga.",
+            "Tartibsiz savollar (matching): oxirida, paragraflar izohi bilan.",
+            "Yes/No/Not Given: muallifning ovozini tekshiring, faktni emas.",
+          ],
+        },
+        {
+          title: "Band tip",
+          tone: "tip",
+          text: "Har bir savol turini bir martadan koʼp mashq qiling: tur oʼzi maslahat beradi. Eng koʼp ball yoʼqotadigan tur — TFNG (ehtimol), shuning uchun uni alohida takrorlang.",
+        },
       ],
       prompts: [
         "False va Not Given ni qanday ajrataman?",
         "Matching sentence endings'ni qanday yechaman?",
         "Summary completion'da box boʼlsa nima qilay?",
+      ],
+      lesson: [
+        {
+          mood: "wave",
+          title: "11 xil savol turi",
+          say: "Salom! Reading'da 11 xil savol turi uchraydi. Ularni bitta-bitta tanishtiraman.",
+          body: "Har bir tur nimani tekshirishini bilsangiz, javob tezroq topiladi.",
+        },
+        {
+          mood: "teach",
+          title: "Savol turlari",
+          say: "Eng koʼp uchraydiganlari shular:",
+          points: [
+            "True / False / Not Given — fakt",
+            "Yes / No / Not Given — muallif fikri",
+            "Matching — paragraf yoki odam bilan bogʼlash",
+            "Completion — matndagi soʼz bilan toʼldirish",
+          ],
+        },
+        {
+          mood: "point",
+          title: "Tekshiramiz",
+          say: "Keling, tekshirib koʼramiz!",
+          check: {
+            question: "Yes/No/Not Given savoli nimani tekshiradi?",
+            options: [
+              "Muallifning fikrini",
+              "Faktni",
+              "Grammatikani",
+            ],
+            answer: "Muallifning fikrini",
+            explain: "YNNG da muallif bu fikrga qoʼshiladimi yoki yoʼqmi, shuni tekshirasiz.",
+          },
+        },
+        {
+          mood: "teach",
+          title: "False va Not Given",
+          say: "Eng koʼp ball yoʼqotiladigan joy shu.",
+          body: "FALSE — matn aksini aytadi. NOT GIVEN — matnda bu haqda maʼlumot yoʼq.",
+          examples: [
+            { en: "Text: The museum opened in 1998. → Q: The museum opened in the 1980s.", uz: "FALSE" },
+            { en: "Text: The museum opened in 1998. → Q: The museum was popular when it opened.", uz: "NOT GIVEN" },
+          ],
+        },
+        {
+          mood: "oops",
+          say: "Ehtiyot boʼling — bu xato juda koʼp uchraydi!",
+          mistake: {
+            wrong: "Matnda yoʼq savol → FALSE",
+            right: "Matnda yoʼq savol → NOT GIVEN",
+            why: "FALSE uchun matn aksini aytishi kerak.",
+          },
+        },
+        {
+          mood: "point",
+          title: "Kuchli soʼz",
+          say: "Qani, bilimingizni sinaymiz!",
+          check: {
+            question: "Matn: «The drug is usually effective.» Savol: «The drug always works.»",
+            options: [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN",
+            ],
+            answer: "FALSE",
+            explain: "usually va always farq qiladi. «Odatda» va «har doim» bir xil emas.",
+          },
+        },
+        {
+          mood: "celebrate",
+          title: "Xulosa",
+          say: "Zoʼr! Savol turlarini endi tanib olasiz.",
+          points: [
+            "Har bir turda nima tekshirilishini biling",
+            "FALSE va NOT GIVEN ni ajrating",
+            "Kuchli soʼzlarni tagiga chizing",
+          ],
+        },
+      ],
+      mistakes: [
+        {
+          title: "Kuchli soʼzni eʼtiborsiz qoldirish",
+          wrong: "some = all",
+          right: "some ≠ all",
+          why: "all, always, only, never kabi soʼzlar javobni oʼzgartiradi.",
+          tip: "Savoldagi kuchli soʼzlarni tagiga chizing.",
+        },
+        {
+          title: "Completion da oʼz soʼzingizni yozish",
+          wrong: "Matnda «pedals» deyilgan, siz «bicycle wheels» yozdingiz",
+          right: "Matndagi aynan soʼz: pedals",
+          why: "Completion javobi matndan aynan olinadi.",
+          tip: "Javobni yozishdan oldin matndagi soʼzni koʼrib chiqing.",
+        },
+        {
+          title: "Summary box dagi maʼnosi yaqin, lekin notoʼgʼri soʼz",
+          wrong: "Sinonimga oʼxshash soʼz",
+          right: "Kontekstga aniq mos soʼz",
+          why: "Box da ataylab yaqin maʼnoli soʼzlar beriladi.",
+          tip: "Matndagi tegishli gapni toping va solishtiring.",
+        },
       ],
     },
     {
@@ -1052,15 +1103,103 @@ export const READING_GUIDE: Guide = {
           tone: "tip",
           items: [
             "Har bir testdan keyin savol ↔ matn juftliklarini yozib chiqing.",
-            "Yangi sinonimlarni lugʼatga saqlang: Reading matnida soʼzni bosing, keyin «Lugʼatga».",
+            "Yangi sinonimlarni alohida daftarga yoki lugʼatga yozib boring.",
             "Kuniga 10 ta akademik soʼzni sinonimlari bilan takrorlang.",
           ],
+        },
+        {
+          title: "Band tip",
+          tone: "tip",
+          text: "Paraphrase'ni tanishning eng yaxshi yoʼli — har bir xato javobdan keyin «qaysi soʼz almashtirilgan?» deb savol berish. Bu odat Passage 2 va 3 dagi matching va YNNG savollarida eng koʼp foyda beradi (ehtimol).",
         },
       ],
       prompts: [
         "Paraphrase'ni tez tanish uchun nima qilay?",
         "Readingda koʼp chiqadigan akademik soʼzlar roʼyxatini bering",
         "«Significant» soʼzining sinonimlari qaysilar?",
+      ],
+      lesson: [
+        {
+          mood: "wave",
+          title: "Paraphrase",
+          say: "Salom! Reading'ning eng muhim koʼnikmasi — sinonimni tanish.",
+          body: "Savoldagi soʼzlar matnda deyarli hech qachon aynan takrorlanmaydi.",
+        },
+        {
+          mood: "teach",
+          title: "Qanday paraphrase qilinadi",
+          say: "Savoldagi soʼz oʼrniga matnda sinonim keladi.",
+          examples: [
+            { en: "Q: Scientists were surprised → Text: The findings came as a shock", uz: "surprised = came as a shock" },
+          ],
+        },
+        {
+          mood: "point",
+          title: "Tekshiramiz",
+          say: "Keling, tekshirib koʼramiz!",
+          check: {
+            question: "«significant» soʼzining maʼnosi qaysi?",
+            options: [
+              "Muhim",
+              "Kichik",
+              "Eski",
+            ],
+            answer: "Muhim",
+            explain: "significant, important, crucial bir xil maʼnoga yaqin. Ular savolda va matnda almashinib keladi.",
+          },
+        },
+        {
+          mood: "oops",
+          say: "Bu tuzoqqa tushmang!",
+          mistake: {
+            wrong: "Savoldagi «early» soʼzini matndan qidirish",
+            right: "«first» yoki «initial» kabi sinonimni qidirish",
+            why: "Matnda soʼz aynan chiqmasligi mumkin.",
+          },
+        },
+        {
+          mood: "idea",
+          title: "Juftliklar",
+          say: "Eng koʼp uchraydigan juftliklarni eslab qoling.",
+          points: [
+            "show → demonstrate, indicate",
+            "cause → lead to, result in",
+            "reduce → decline, cut",
+          ],
+        },
+        {
+          mood: "celebrate",
+          title: "Xulosa",
+          say: "Zoʼr! Paraphrase endi sizga tanish.",
+          points: [
+            "Savol ↔ matn juftliklarini izlang",
+            "Aynan takror soʼz — ehtiyot boʼling",
+            "Har kuni 10 ta soʼz takrorlang",
+          ],
+        },
+      ],
+      mistakes: [
+        {
+          title: "Aynan takror soʼzga ishonish",
+          wrong: "Savoldagi soʼz matnda bor, demak javob shu",
+          right: "Sinonimni qidirish",
+          why: "Aynan takror soʼz koʼpincha distractor boʼladi.",
+          tip: "Toʼgʼri javob boshqa joyda, sinonim bilan boʼlishi mumkin.",
+        },
+        {
+          title: "Sinonimni bilmaslik",
+          wrong: "«significant» → kichik",
+          right: "«significant» → muhim",
+          why: "Sinonim bilmasangiz, matnni tushunish qiyin boʼladi.",
+          tip: "Har kuni 10 ta akademik soʼzni sinonimlari bilan takrorlang.",
+        },
+        {
+          title: "Paraphrase ni fakt deb oʼylash",
+          wrong: "Matnda boshqa soʼz bilan aytilgan → FALSE",
+          right: "Matnda boshqa soʼz bilan aytilgan → TRUE",
+          why: "Paraphrase maʼnoni oʼzgartirmaydi, faqat soʼzni.",
+          tip: "Maʼno bir xilmi, shuni tekshiring.",
+        },
       ],
     },
     {
@@ -1104,6 +1243,101 @@ export const READING_GUIDE: Guide = {
         "Not Given xatolaridan qanday qutulaman?",
         "Readingda vaqt yetmayapti, nima qilay?",
         "Javobni matndan koʼchirganda qanday xatolar boʼladi?",
+      ],
+      lesson: [
+        {
+          mood: "wave",
+          title: "Xatolar",
+          say: "Salom! Bu boʼlimda Reading'da eng koʼp ball yoʼqotiladigan xatolarni koʼramiz.",
+          body: "Bu xatolar bilim yetishmasligidan emas, odatlardan kelib chiqadi. Ularni tuzatish oson.",
+        },
+        {
+          mood: "oops",
+          title: "Oʼz bilimiga tayanish",
+          say: "Bu eng koʼp uchraydigan xato.",
+          mistake: {
+            wrong: "Hamma biladi → TRUE",
+            right: "Matnda yoʼq → NOT GIVEN",
+            why: "IELTS faqat matnni tekshiradi.",
+          },
+        },
+        {
+          mood: "point",
+          title: "Tekshiramiz",
+          say: "Keling, tekshirib koʼramiz!",
+          check: {
+            question: "Matnda yoʼq boʼlsa, javob qaysi boʼladi?",
+            options: [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN",
+            ],
+            answer: "NOT GIVEN",
+            explain: "Matnda yoʼq boʼlsa, faqat NOT GIVEN toʼgʼri javob boʼladi.",
+          },
+        },
+        {
+          mood: "timer",
+          title: "Bitta savolda qotib qolish",
+          say: "Vaqtni nazorat qiling.",
+          body: "Bir savolga 2 daqiqadan koʼp ketsa, taxmin qilib keyingisiga oʼting. Oxirida vaqt qolsa, qaytasiz.",
+        },
+        {
+          mood: "point",
+          title: "Kichik sinov",
+          say: "Qani, bilimingizni sinaymiz!",
+          check: {
+            question: "Savolga 2 daqiqadan koʼp ketsa nima qilasiz?",
+            options: [
+              "Shu savolda qolaman",
+              "Taxmin qilib keyingisiga oʼtaman",
+              "Passage ni boshidan oʼqiyman",
+            ],
+            answer: "Taxmin qilib keyingisiga oʼtaman",
+            explain: "Vaqt boshqa savollarga ham kerak. Oxirida vaqt qolsa, qaytasiz.",
+          },
+        },
+        {
+          mood: "celebrate",
+          title: "Xulosa",
+          say: "Barakalla! Endi bu xatolardan qochishni bilasiz.",
+          points: [
+            "Matnda boʼlmasa NOT GIVEN",
+            "Soʼz chegarasiga qatʼiy amal qiling",
+            "Har passage tugaganda javobni varaqaga yozing",
+            "Bitta savolga 2 daqiqadan koʼp ketmasin",
+          ],
+        },
+      ],
+      mistakes: [
+        {
+          title: "Oʼz bilimiga tayanish",
+          wrong: "Hamma biladi → TRUE",
+          right: "Matnda yoʼq → NOT GIVEN",
+          why: "IELTS faqat matnni tekshiradi.",
+          tip: "Har javob uchun matndan dalil gapni toping.",
+        },
+        {
+          title: "Soʼz chegarasidan oshish",
+          wrong: "the wooden frame (ONE WORD)",
+          right: "frame",
+          why: "Chegaradan oshgan javob xato.",
+          tip: "Artiklni olib tashlang, faqat kerakli soʼzni yozing.",
+        },
+        {
+          title: "Javob varaqasini oxirida toʼldirish",
+          wrong: "Hamma javobni oxirida koʼchirish",
+          right: "Har passage tugaganda koʼchirish",
+          why: "Vaqt tugasa, varaqa boʼsh qolishi mumkin.",
+          tip: "Har passage oxirida 1–2 daqiqa ajrating.",
+        },
+        {
+          title: "Bitta savolda qotib qolish",
+          wrong: "Qiyin savolda 5 daqiqa qolib ketish",
+          right: "Taxmin qilib, keyingisiga oʼtish",
+          why: "Oxirgi savollar ham bir xil ball beradi.",
+          tip: "2 daqiqa qoidasiga amal qiling.",
+        },
       ],
     },
   ],

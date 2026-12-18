@@ -7,6 +7,7 @@ import "./guides.css"
 import { IconArrowRight, IconLightbulb, IconSpeaker, IconWarning } from "../../components/icons.tsx"
 import { useTts } from "../tts/useTts.ts"
 import { AskBox } from "./AskBox.tsx"
+import { GuideScene } from "./GuideScene.tsx"
 import type { Guide, GuideAccent, GuideBlock, GuideMistake, GuideSection } from "./types.ts"
 
 const ACCENTS: Record<GuideAccent, { text: string; bg: string; card: string; border: string; dot: string; head: string }> = {
@@ -148,6 +149,8 @@ function SectionView({ guide, section, next }: { guide: Guide; section: GuideSec
           </dl>
         )}
       </header>
+
+      <GuideScene guideId={guide.id} sectionId={section.id} />
 
       {tabs.length > 1 && <div className="guide-tabs -mx-1 bg-ink-950/90 px-1 py-2 backdrop-blur-md">
         <Segmented value={tab} onChange={setTab} options={tabs} />

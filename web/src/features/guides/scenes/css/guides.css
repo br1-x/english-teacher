@@ -1,0 +1,338 @@
+/* Shared styles for IELTS guide scenes. Every class starts with gs-<guide>-<section>.
+   Base styles are the final, readable state; keyframes animate from/through other states,
+   so reduced-motion users see the base state with no animation. */
+
+.gscene {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto 16px;
+}
+.gscene svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+}
+.gscene svg text {
+  font-family: inherit;
+}
+
+.gs-loader {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  aspect-ratio: 16 / 9;
+  margin: 0 auto 16px;
+  border-radius: 16px;
+  background: #1f2c33;
+  border: 1px solid #37464f;
+  opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gscene,
+  .gscene * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------- listening-section-1: dictated letters fill a form ---------- */
+.gs-listening-section-1-wave { animation: gs-listening-section-1-wave 2.4s ease-in-out infinite both; }
+@keyframes gs-listening-section-1-wave { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
+.gs-listening-section-1-letter { animation: gs-listening-section-1-letter 7s ease-out infinite both; }
+@keyframes gs-listening-section-1-letter {
+  0% { opacity: 0; transform: translateY(-8px); }
+  12%, 88% { opacity: 1; transform: none; }
+  96%, 100% { opacity: 0; transform: none; }
+}
+.gs-listening-section-1-ok { transform-box: fill-box; transform-origin: center; animation: gs-listening-section-1-ok 7s ease-in-out infinite both; }
+@keyframes gs-listening-section-1-ok {
+  0%, 55% { opacity: 0; transform: scale(0.5); }
+  68%, 92% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.5); }
+}
+
+/* ---------- listening-section-2: map route with a moving pin ---------- */
+.gs-listening-section-2-route { stroke-dasharray: 2 10; animation: gs-listening-section-2-route 1.4s linear infinite; }
+@keyframes gs-listening-section-2-route { to { stroke-dashoffset: -24; } }
+.gs-listening-section-2-pin { animation: gs-listening-section-2-pin 7s ease-in-out infinite both; }
+@keyframes gs-listening-section-2-pin {
+  0% { opacity: 0; transform: translate(40px, 130px); }
+  6% { opacity: 1; }
+  45% { transform: translate(150px, 60px); }
+  84% { opacity: 1; transform: translate(280px, 70px); }
+  94%, 100% { opacity: 0; transform: translate(280px, 70px); }
+}
+
+/* ---------- listening-section-3: speakers change their opinion ---------- */
+.gs-listening-section-3-a { animation: gs-listening-section-3-a 7s ease-in-out infinite both; }
+@keyframes gs-listening-section-3-a { 0% { opacity: 1; } 35%, 100% { opacity: 0.25; } }
+.gs-listening-section-3-b { animation: gs-listening-section-3-b 7s ease-in-out infinite both; }
+@keyframes gs-listening-section-3-b {
+  0%, 30% { opacity: 0.25; }
+  45%, 90% { opacity: 1; }
+  100% { opacity: 0.25; }
+}
+.gs-listening-section-3-marker { animation: gs-listening-section-3-marker 7s ease-in-out infinite both; }
+@keyframes gs-listening-section-3-marker {
+  0%, 15% { transform: translate(0px, 0px); fill: #ffb020; }
+  65%, 100% { transform: translate(220px, 0px); fill: #58cc02; }
+}
+
+/* ---------- listening-section-4: lecture path with signposts ---------- */
+.gs-listening-section-4-road { stroke-dasharray: 4 14; animation: gs-listening-section-4-road 1.2s linear infinite; }
+@keyframes gs-listening-section-4-road { to { stroke-dashoffset: -18; } }
+.gs-listening-section-4-dot { animation: gs-listening-section-4-dot 7s linear infinite both; }
+@keyframes gs-listening-section-4-dot {
+  0% { opacity: 0; transform: translate(0px, 0px); }
+  6% { opacity: 1; }
+  90% { opacity: 1; transform: translate(272px, 0px); }
+  100% { opacity: 0; transform: translate(272px, 0px); }
+}
+.gs-listening-section-4-glow { animation: gs-listening-section-4-glow 7s ease-in-out infinite both; }
+@keyframes gs-listening-section-4-glow {
+  0%, 10% { opacity: 0; }
+  25%, 85% { opacity: 0.45; }
+  95%, 100% { opacity: 0; }
+}
+
+/* ---------- listening-analysis: read, mark keywords, predict ---------- */
+.gs-listening-analysis-hl { transform-box: fill-box; transform-origin: left center; animation: gs-listening-analysis-hl 7s ease-in-out infinite both; }
+@keyframes gs-listening-analysis-hl {
+  0% { transform: scaleX(0); }
+  25%, 85% { transform: scaleX(1); }
+  100% { transform: scaleX(0); }
+}
+.gs-listening-analysis-note { animation: gs-listening-analysis-note 7s ease-in-out infinite both; }
+@keyframes gs-listening-analysis-note {
+  0%, 30% { opacity: 0; }
+  42%, 90% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.gs-listening-analysis-chip { animation: gs-listening-analysis-chip 7s ease-out infinite both; }
+@keyframes gs-listening-analysis-chip {
+  0% { opacity: 0; transform: translateY(8px); }
+  12%, 88% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: none; }
+}
+
+/* ---------- listening-paraphrase: balance scale levels out ---------- */
+.gs-listening-paraphrase-beam { transform-box: view-box; transform-origin: 160px 80px; animation: gs-listening-paraphrase-beam 7s ease-in-out infinite both; }
+@keyframes gs-listening-paraphrase-beam {
+  0%, 15% { transform: rotate(-10deg); }
+  50%, 88% { transform: rotate(0deg); }
+  100% { transform: rotate(-10deg); }
+}
+.gs-listening-paraphrase-tag { animation: gs-listening-paraphrase-tag 7s ease-in-out infinite both; }
+@keyframes gs-listening-paraphrase-tag {
+  0%, 55% { opacity: 0; }
+  70%, 88% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ---------- listening-overview: one listen, 40 items, a clock ---------- */
+.gs-listening-overview-hand { transform-box: view-box; transform-origin: 64px 90px; animation: gs-listening-overview-hand 7s ease-in-out infinite both; }
+@keyframes gs-listening-overview-hand {
+  0% { transform: rotate(0deg); }
+  80%, 100% { transform: rotate(180deg); }
+}
+.gs-listening-overview-cell { animation: gs-listening-overview-cell 7s linear infinite both; }
+@keyframes gs-listening-overview-cell {
+  0% { fill: #17222a; }
+  3%, 92% { fill: #58cc02; }
+  100% { fill: #17222a; }
+}
+
+/* ---------- listening-letters: spelling tiles and confusable pairs ---------- */
+.gs-listening-letters-tile { animation: gs-listening-letters-tile 7s ease-out infinite both; }
+@keyframes gs-listening-letters-tile {
+  0% { opacity: 0; transform: translateY(-10px); }
+  10%, 86% { opacity: 1; transform: none; }
+  96%, 100% { opacity: 0; transform: none; }
+}
+.gs-listening-letters-pill { animation: gs-listening-letters-pill 7s ease-in-out infinite both; }
+@keyframes gs-listening-letters-pill {
+  0%, 40% { opacity: 0.2; }
+  55%, 100% { opacity: 1; }
+}
+
+/* ---------- listening-mistakes: wrong answer corrected on the sheet ---------- */
+.gs-listening-mistakes-wrong { animation: gs-listening-mistakes-wrong 7s ease-in-out infinite both; }
+@keyframes gs-listening-mistakes-wrong {
+  0% { opacity: 1; }
+  28%, 100% { opacity: 0; }
+}
+.gs-listening-mistakes-right { animation: gs-listening-mistakes-right 7s ease-in-out infinite both; }
+@keyframes gs-listening-mistakes-right {
+  0%, 30% { opacity: 0; }
+  42%, 90% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.gs-listening-mistakes-x { animation: gs-listening-mistakes-x 7s ease-in-out infinite both; }
+@keyframes gs-listening-mistakes-x {
+  0%, 12% { opacity: 0; }
+  20%, 30% { opacity: 1; }
+  36%, 100% { opacity: 0; }
+}
+
+/* ---------- reading-passage-1: find the matching sentence ---------- */
+.gs-reading-passage-1-hl { transform-box: fill-box; transform-origin: left center; animation: gs-reading-passage-1-hl 7s ease-in-out infinite both; }
+@keyframes gs-reading-passage-1-hl {
+  0% { transform: scaleX(0); }
+  22%, 82% { transform: scaleX(1); }
+  100% { transform: scaleX(0); }
+}
+.gs-reading-passage-1-found { transform-box: fill-box; transform-origin: center; animation: gs-reading-passage-1-found 7s ease-out infinite both; }
+@keyframes gs-reading-passage-1-found {
+  0%, 40% { opacity: 0; transform: scale(0.7); }
+  52%, 88% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.7); }
+}
+
+/* ---------- reading-passage-2: headings dropped onto paragraphs ---------- */
+.gs-reading-passage-2-chip { animation: gs-reading-passage-2-chip 7s ease-in-out infinite both; }
+@keyframes gs-reading-passage-2-chip {
+  0% { opacity: 0; transform: translateY(-62px); }
+  14%, 74% { opacity: 1; transform: translateY(0px); }
+  84%, 100% { opacity: 0; transform: translateY(0px); }
+}
+.gs-reading-passage-2-para { animation: gs-reading-passage-2-para 7s ease-in-out infinite both; }
+@keyframes gs-reading-passage-2-para {
+  0%, 20% { stroke: #37464f; }
+  35%, 74% { stroke: #58cc02; }
+  84%, 100% { stroke: #37464f; }
+}
+
+/* ---------- reading-passage-3: statements sorted into YES / NO / NOT GIVEN ---------- */
+.gs-reading-passage-3-card { animation: gs-reading-passage-3-card 8s ease-in-out infinite both; }
+@keyframes gs-reading-passage-3-card {
+  0% { transform: translate(0px, 0px); }
+  12%, 22% { transform: translate(-104px, 110px); }
+  32%, 42% { transform: translate(0px, 0px); }
+  52%, 62% { transform: translate(0px, 110px); }
+  72%, 80% { transform: translate(0px, 0px); }
+  90%, 100% { transform: translate(104px, 110px); }
+}
+
+/* ---------- reading-overview: three passages, one timer ---------- */
+.gs-reading-overview-card { animation: gs-reading-overview-card 7s ease-in-out infinite both; }
+@keyframes gs-reading-overview-card {
+  0%, 10% { stroke: #37464f; }
+  30%, 100% { stroke: #58cc02; }
+}
+.gs-reading-overview-bar { transform-box: fill-box; transform-origin: left center; animation: gs-reading-overview-bar 7s linear infinite both; }
+@keyframes gs-reading-overview-bar {
+  0% { transform: scaleX(0); }
+  85%, 100% { transform: scaleX(1); }
+}
+
+/* ---------- reading-skimming: fast sweep versus precise scan ---------- */
+.gs-reading-skimming-sweep { animation: gs-reading-skimming-sweep 7s ease-in-out infinite both; }
+@keyframes gs-reading-skimming-sweep {
+  0% { opacity: 0; transform: translateY(0px); }
+  8% { opacity: 0.9; }
+  40% { opacity: 0.9; transform: translateY(128px); }
+  46%, 100% { opacity: 0; transform: translateY(128px); }
+}
+.gs-reading-skimming-skim { animation: gs-reading-skimming-skim 7s ease-in-out infinite both; }
+@keyframes gs-reading-skimming-skim {
+  0%, 40% { opacity: 1; }
+  50%, 100% { opacity: 0.35; }
+}
+.gs-reading-skimming-scan { animation: gs-reading-skimming-scan 7s ease-in-out infinite both; }
+@keyframes gs-reading-skimming-scan {
+  0%, 45% { opacity: 0.35; }
+  55%, 90% { opacity: 1; }
+  100% { opacity: 0.35; }
+}
+.gs-reading-skimming-target { animation: gs-reading-skimming-target 7s ease-in-out infinite both; }
+@keyframes gs-reading-skimming-target {
+  0%, 55% { opacity: 0; }
+  65%, 88% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ---------- reading-question-types: tiles light in turn ---------- */
+.gs-reading-question-types-tile { animation: gs-reading-question-types-tile 7s ease-in-out infinite both; }
+@keyframes gs-reading-question-types-tile {
+  0%, 100% { stroke: #37464f; }
+  12%, 26% { stroke: #58cc02; }
+  40%, 90% { stroke: #37464f; }
+}
+
+/* ---------- reading-paraphrase: word pairs joined by a drawn link ---------- */
+.gs-reading-paraphrase-link { stroke-dasharray: 100; animation: gs-reading-paraphrase-link 7s ease-in-out infinite both; }
+@keyframes gs-reading-paraphrase-link {
+  0% { stroke-dashoffset: 100; }
+  30%, 84% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 100; }
+}
+
+/* ---------- reading-mistakes: stuck on one question ---------- */
+.gs-reading-mistakes-hand { transform-box: view-box; transform-origin: 160px 66px; animation: gs-reading-mistakes-hand 7s ease-out infinite both; }
+@keyframes gs-reading-mistakes-hand {
+  0% { transform: rotate(0deg); }
+  40%, 100% { transform: rotate(300deg); }
+}
+.gs-reading-mistakes-stuck { animation: gs-reading-mistakes-stuck 3.5s ease-in-out infinite both; }
+@keyframes gs-reading-mistakes-stuck {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+/* ---------- writing-task-1: two series drawn on a chart ---------- */
+.gs-writing-task-1-line { stroke-dasharray: 100; animation: gs-writing-task-1-line 7s ease-in-out infinite both; }
+@keyframes gs-writing-task-1-line {
+  0% { stroke-dashoffset: 100; }
+  40%, 100% { stroke-dashoffset: 0; }
+}
+.gs-writing-task-1-tag { animation: gs-writing-task-1-tag 7s ease-out infinite both; }
+@keyframes gs-writing-task-1-tag {
+  0%, 60% { opacity: 0; transform: translateY(-6px); }
+  72%, 100% { opacity: 1; transform: none; }
+}
+
+/* ---------- writing-task-2: essay built up block by block ---------- */
+.gs-writing-task-2-block { animation: gs-writing-task-2-block 7s ease-out infinite both; }
+@keyframes gs-writing-task-2-block {
+  0% { opacity: 0; transform: translateY(-22px); }
+  12%, 88% { opacity: 1; transform: translateY(0px); }
+  96%, 100% { opacity: 0; transform: translateY(0px); }
+}
+
+/* ---------- writing-criteria: four criteria bars rise to the band ---------- */
+.gs-writing-criteria-fill {
+  transform-box: fill-box;
+  transform-origin: left center;
+  transform: scaleX(var(--to));
+  animation: gs-writing-criteria-fill 7s ease-out infinite both;
+}
+@keyframes gs-writing-criteria-fill {
+  0%, 10% { transform: scaleX(0.15); }
+  45%, 100% { transform: scaleX(var(--to)); }
+}
+
+/* ---------- writing-mistakes: short essay below the word limit ---------- */
+.gs-writing-mistakes-strike { transform-box: fill-box; transform-origin: left center; animation: gs-writing-mistakes-strike 7s ease-out infinite both; }
+@keyframes gs-writing-mistakes-strike {
+  0%, 25% { transform: scaleX(0); }
+  40%, 85% { transform: scaleX(1); }
+  100% { transform: scaleX(0); }
+}
+.gs-writing-mistakes-count {
+  transform-box: fill-box;
+  transform-origin: left center;
+  transform: scaleX(var(--to));
+  animation: gs-writing-mistakes-count 7s ease-out infinite both;
+}
+@keyframes gs-writing-mistakes-count {
+  0%, 10% { transform: scaleX(0); }
+  55%, 100% { transform: scaleX(var(--to)); }
+}
+.gs-writing-mistakes-warn { animation: gs-writing-mistakes-warn 3.5s ease-in-out infinite both; }
+@keyframes gs-writing-mistakes-warn {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
