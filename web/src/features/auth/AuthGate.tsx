@@ -163,7 +163,7 @@ export function AuthGate({ children, guestLanding }: { children: ReactNode; gues
       </div>
       {/* Auth card */}
       <div className="flex flex-1 flex-col items-center px-5 pb-10">
-        <Link to="/" className="mb-5 inline-flex min-h-11 items-center text-sm font-semibold text-mist-300 hover:underline">← Bepul darslarni sinab ko‘rish</Link>
+        <Link to="/" className="mb-5 inline-flex min-h-11 items-center text-sm font-semibold text-mist-300 hover:underline">← Sinab ko‘rish</Link>
         <div className="w-full max-w-sm overflow-hidden rounded-3xl border border-line/10 bg-ink-900 shadow-2xl">
           {/* Tabs */}
           <div className="flex border-b border-line/10">
