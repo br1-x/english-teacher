@@ -174,6 +174,8 @@ function AppRoutes() {
   useWarmMainSections()
   return (
     <Routes>
+      <Route path="/download" element={<DownloadPage />} />
+      <Route path="/offline/grammar" element={<OfflineGrammarPage />} />
       <Route element={<AppShell />}>
         <Route index element={<Navigate to={DEFAULT_PATH} replace />} />
         {NAV_ITEMS.map((item) => {
@@ -197,8 +199,6 @@ function AppRoutes() {
         <Route path="/grammar/handbook/:topicId" element={<HandbookPage />} />
         <Route path="/learn/listening" element={<ListeningGuide />} />
         <Route path="/learn/listening/:sectionId" element={<ListeningGuideSection />} />
-        <Route path="/offline/grammar" element={<OfflineGrammarPage />} />
-        <Route path="/download" element={<DownloadPage />} />
         <Route path="/learn/reading" element={<ReadingGuide />} />
         <Route path="/learn/reading/:sectionId" element={<ReadingGuideSection />} />
         <Route path="/learn/writing" element={<WritingGuide />} />
