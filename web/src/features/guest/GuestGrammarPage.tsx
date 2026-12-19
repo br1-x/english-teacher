@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { ContinueLinks, GuestFrame } from './GuestFrame.tsx'
 import { loadGrammarTopic, type GrammarTopic } from './guest-content.ts'
+import { GuestLessonFlow } from './GuestLessonFlow.tsx'
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return <section className="guest-section"><p className="guest-eyebrow">{title}</p>{children}</section>
@@ -15,6 +16,7 @@ function Paragraphs({ text }: { text: string }) {
 export function GuestGrammarPage({ topicId }: { topicId: string }) {
   const [topic, setTopic] = useState<GrammarTopic | null>(null)
   const [state, setState] = useState<'loading' | 'ready' | 'missing'>('loading')
+  const [reference, setReference] = useState(false)
   useEffect(() => {
     let active = true
     setState('loading')
@@ -37,11 +39,17 @@ export function GuestGrammarPage({ topicId }: { topicId: string }) {
     </main>
   </GuestFrame>
 
+  if (!reference) return <GuestLessonFlow key={topic.id} topic={topic} onReference={() => { setReference(true); window.scrollTo({ top: 0 }) }} />
+  return <LessonReference topic={topic} onBack={() => { setReference(false); window.scrollTo({ top: 0 }) }} />
+}
+
+/** Full written theory for the lesson, shown on demand from the lesson flow. */
+function LessonReference({ topic, onBack }: { topic: GrammarTopic; onBack: () => void }) {
   const teaching = topic.teaching
   const examples = teaching.examples ?? []
   return <GuestFrame>
     <main id="guest-main" className="guest-lesson-main guest-coral">
-      <div className="guest-lesson-top"><Link to="/">← Barcha bepul darslar</Link><span>{topic.level} · GRAMMATIKA</span></div>
+      <div className="guest-lesson-top"><button type="button" className="guest-text-button" onClick={onBack}>← Mashqqa qaytish</button><span>{topic.level} · GRAMMATIKA</span></div>
       <div className="guest-question-heading">
         <p className="guest-eyebrow">{topic.level} · SELFENG KURSI</p>
         <h1 tabIndex={-1}>{topic.title}</h1>

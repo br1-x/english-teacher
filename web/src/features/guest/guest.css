@@ -223,3 +223,11 @@
 .guest-shadow-sentence { width: 100%; text-align: left; padding: 14px 16px; border-radius: 12px; border: 1px solid #c8cdc9; background: #fff; color: var(--g-ink); font-size: 15px; line-height: 1.6; }
 .guest-shadow-sentence.is-current { border-color: var(--g-accent); background: var(--g-tint); }
 
+
+/* Header CTA: big green Duolingo-style buttons (APK-style), used by the guest header. */
+.guest-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 12px 22px; border-radius: 14px; background: #58cc02; color: #fff; font-size: 14px; font-weight: 900; letter-spacing: .02em; text-transform: uppercase; box-shadow: 0 4px 0 #46a302; transition: transform .12s, box-shadow .12s; white-space: nowrap; }
+.guest-cta:hover { transform: translateY(-1px); }
+.guest-cta:active { transform: translateY(3px); box-shadow: 0 1px 0 #46a302; }
+.guest-cta-alt { background: #1cb0f6; box-shadow: 0 4px 0 #1899d6; }
+.guest-cta-alt:active { box-shadow: 0 1px 0 #1899d6; }
+@media (max-width: 440px) { .guest-header { flex-wrap: wrap; } .guest-header > span { width: 100%; display: flex; gap: 10px; } .guest-header > span > .guest-cta { flex: 1; padding-inline: 10px; font-size: 12px; } }
