@@ -405,7 +405,8 @@ class SignupBot:
             return
         password_hash = await asyncio.to_thread(self.hash_password, password)
         account = User(name=name, username=login, password_hash=password_hash, telegram_id=telegram_id, phone=phone,
-                       level=settings.student_level, estimated_band=0, weak_areas=[])
+                       level=settings.student_level, estimated_band=0, weak_areas=[],
+                       registration_channel='telegram')
         session.add(account)
         try:
             await session.flush()
@@ -413,6 +414,9 @@ class SignupBot:
                 session.add(SkillStat(user_id=account.id, skill=skill, current_difficulty=account.level))
             await session.execute(delete(TelegramSignup).where(TelegramSignup.telegram_id == telegram_id))
             await session.commit()
+            from services.admin_notify import notify_new_user, registration_notice  # local: avoids an import cycle
+            notify_new_user(registration_notice(name=name, login=login, phone=phone, level=account.level,
+                                                ip=None, channel='telegram', tested=False))
         except IntegrityError:
             await session.rollback()
             if await self.login_taken(session, login):

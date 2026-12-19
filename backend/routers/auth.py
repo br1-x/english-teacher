@@ -18,6 +18,7 @@ from crud import DEFAULT_SKILLS
 from database import get_session
 from deps import COOKIE_NAME, get_current_user
 from models import AuthSession, SkillStat, User
+from services.admin_notify import client_ip, notify_new_user, registration_notice
 
 router = APIRouter(prefix='/api/auth', tags=['auth'])
 # Bounded, per-process protection; rate-limit the proxy too for multi-worker hosting.
@@ -117,15 +118,21 @@ async def register(body: Registration, request: Request, response: Response,
     if not settings.web_registration:
         raise HTTPException(403, f"Roʼyxatdan oʼtish Telegram bot orqali: @{settings.telegram_bot_username}")
     throttle(request)
+    ip = client_ip(request)
     user = User(name=body.name, username=body.username,
                 password_hash=await asyncio.to_thread(hash_password, body.password),
-                level=settings.student_level, estimated_band=0, weak_areas=[])
+                level=settings.student_level, estimated_band=0, weak_areas=[],
+                registration_ip=ip, registration_channel='web')
     session.add(user)
     try:
         await session.flush()
         for skill in DEFAULT_SKILLS:
             session.add(SkillStat(user_id=user.id, skill=skill, current_difficulty=user.level))
-        return await issue_session(session, user, request, response)
+        notice = registration_notice(name=user.name, login=user.username, phone=None, level=user.level,
+                                     ip=ip, channel='web', tested=False)
+        result = await issue_session(session, user, request, response)
+        notify_new_user(notice)
+        return result
     except IntegrityError:
         await session.rollback()
         raise HTTPException(409, 'Bu login band. Boshqa login tanlang.')

@@ -50,3 +50,6 @@ trafilatura>=1.9,<2.0
 # hot-reload) test kutubxonasi ham shu yerga qo'shildi:
 #     docker compose exec backend pytest
 pytest>=8.3,<9.0
+
+# Excel export for the admin /db page.
+openpyxl==3.1.5

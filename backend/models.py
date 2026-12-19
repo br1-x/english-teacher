@@ -123,6 +123,9 @@ class User(Base):
     # Telegram sign-up (@selfengapp, migration 0020): the linked Telegram user and the confirmed Uzbek phone.
     telegram_id: Mapped[int | None] = mapped_column(BigInteger, unique=True, index=True, nullable=True)
     phone: Mapped[str | None] = mapped_column(String(16), unique=True, index=True, nullable=True)
+    # Ro'yxatdan o'tish ma'lumoti (admin xabari uchun): IP manzil va kanal (web | telegram).
+    registration_ip: Mapped[str | None] = mapped_column(String(45), nullable=True)
+    registration_channel: Mapped[str | None] = mapped_column(String(16), nullable=True)
 
     created_at: Mapped[dt.datetime] = mapped_column(
         DateTime, server_default=func.now(), nullable=False

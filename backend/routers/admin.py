@@ -3,7 +3,9 @@ from __future__ import annotations
 
 import datetime as dt
 
-from fastapi import APIRouter, Depends
+from io import BytesIO
+
+from fastapi import APIRouter, Depends, Response
 from sqlalchemy import Integer, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -276,3 +278,25 @@ async def stats(
                   "test_pool": await test_pool.coverage(session)},
         "learners": learners,
     }
+
+
+@router.get("/users.xlsx", summary="Foydalanuvchilar jadvali (Excel): daraja, ism, telefon")
+async def users_xlsx(_admin: User = Depends(require_admin), session: AsyncSession = Depends(get_session)):
+    import openpyxl  # local import: only the admin export needs it
+
+    rows = (await session.execute(select(User.level, User.name, User.phone).order_by(User.created_at, User.id))).all()
+    workbook = openpyxl.Workbook()
+    sheet = workbook.active
+    sheet.title = "Foydalanuvchilar"
+    sheet.append(["Daraja", "Ism", "Telefon"])
+    for level, name, phone in rows:
+        sheet.append([level or "", name or "", phone or ""])
+    for column, width in zip("ABC", (12, 32, 18)):
+        sheet.column_dimensions[column].width = width
+    buffer = BytesIO()
+    workbook.save(buffer)
+    return Response(
+        content=buffer.getvalue(),
+        media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        headers={"Content-Disposition": 'attachment; filename="selfeng-foydalanuvchilar.xlsx"'},
+    )
