@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
+import { isNative } from '../../native.ts'
 import { ExternalLink } from '../../components/ExternalLink.tsx'
 import { TELEGRAM_BOT_URL } from '../../config/links.ts'
 import './guest.css'
@@ -14,7 +15,10 @@ export function GuestFrame({ children }: { children: ReactNode }) {
         <img src={`${import.meta.env.BASE_URL}selfeng-mark.svg`} width="34" height="34" alt="" className="guest-logo" />
         <span>Self<span>ENG</span><small>O‘zingiz uchun. Har kuni.</small></span>
       </Link>
-      <Link className="guest-signin" to="/login">Hisobim bor <span aria-hidden="true">↗</span></Link>
+      <span className="flex items-center gap-5">
+        {!isNative && <Link className="guest-signin" to="/download">Yuklab olish</Link>}
+        <Link className="guest-signin" to="/login">Hisobim bor <span aria-hidden="true">↗</span></Link>
+      </span>
     </header>
     {children}
     <footer className="guest-footer"><span>SelfENG · Kichik qadam. Haqiqiy ko‘nikma.</span><span>O‘zbekcha tushuning. Inglizcha ayting.</span></footer>

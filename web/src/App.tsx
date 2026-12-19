@@ -174,8 +174,6 @@ function AppRoutes() {
   useWarmMainSections()
   return (
     <Routes>
-      <Route path="/download" element={<DownloadPage />} />
-      <Route path="/offline/grammar" element={<OfflineGrammarPage />} />
       <Route element={<AppShell />}>
         <Route index element={<Navigate to={DEFAULT_PATH} replace />} />
         {NAV_ITEMS.map((item) => {
@@ -308,6 +306,8 @@ export default function App() {
     <Routes>
       <Route path="/free/nega-eshitmadim" element={<ListeningDiscovery />} />
       <Route path="/free/:lessonId" element={<GuestLessonPage />} />
+      <Route path="/download" element={<DownloadPage />} />
+      <Route path="/offline/grammar" element={<OfflineGrammarPage />} />
       <Route path="*" element={<AuthGate guestLanding={<GuestLanding />}><ConnectivityBanner /><LearnerApp /></AuthGate>} />
     </Routes>
   </BrowserRouter>
