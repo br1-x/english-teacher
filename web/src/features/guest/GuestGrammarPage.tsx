@@ -32,7 +32,7 @@ export function GuestGrammarPage({ topicId }: { topicId: string }) {
   if (!topic) return <GuestFrame>
     <main id="guest-main" className="guest-lesson-main">
       <h1 tabIndex={-1}>Dars topilmadi.</h1>
-      <p>Bepul darslardan birini tanlang.</p>
+      <p>Sinab ko‘rish uchun darslardan birini tanlang.</p>
       <Link className="guest-text-button guest-back-link" to="/">← Barcha bepul darslar</Link>
     </main>
   </GuestFrame>

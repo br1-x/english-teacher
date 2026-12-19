@@ -52,7 +52,7 @@ export function GuestLanding() {
         </div>
       </section>
       <section className="guest-catalog" aria-labelledby="guest-catalog-title">
-        <div className="guest-section-heading"><div><p className="guest-eyebrow">BEPUL DARSLAR</p><h2 id="guest-catalog-title">Grammatika va shadowing.</h2></div></div>
+        <div className="guest-section-heading"><div><p className="guest-eyebrow">SINAB KO‘RISH UCHUN DARSLAR</p><h2 id="guest-catalog-title">Grammatika va shadowing.</h2></div></div>
         {failed && <p role="alert" className="guest-storage-error">Darslar ro‘yxatini yuklab bo‘lmadi. Sahifani yangilab ko‘ring.</p>}
         {!failed && (!grammar || !shadow) && <p className="guest-small">Yuklanmoqda…</p>}
         <div className="guest-lessons">
@@ -85,8 +85,8 @@ export function GuestLessonPage() {
   return <GuestFrame>
     <main id="guest-main" className="guest-lesson-main">
       <h1 tabIndex={-1}>Dars topilmadi.</h1>
-      <p>Bepul darslardan birini tanlang.</p>
-      <Link className="guest-button guest-primary" to="/">Bepul darslarga qaytish <Arrow /></Link>
+      <p>Sinab ko‘rish uchun darslardan birini tanlang.</p>
+      <Link className="guest-button guest-primary" to="/">Darslarga qaytish <Arrow /></Link>
     </main>
   </GuestFrame>
 }
