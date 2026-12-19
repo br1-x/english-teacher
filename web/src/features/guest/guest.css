@@ -200,3 +200,26 @@
   .guest-completion-actions { flex-direction: column; align-items: stretch; }
 }
 @media (prefers-reduced-motion: reduce) { .guest *, .guest *::before, .guest *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+
+.guest-section { margin-top: 28px; }
+.guest-section > .guest-eyebrow { margin-bottom: 10px; color: var(--g-accent); }
+.guest-section p { font-size: 15px; line-height: 1.75; margin-top: 8px; }
+.guest-formula { display: inline-block; padding: 12px 16px; border-radius: 10px; background: var(--g-tint); color: var(--g-ink); font-size: 16px; }
+.guest-table-wrap { overflow-x: auto; margin-top: 10px; }
+.guest-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.guest-table th, .guest-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--g-line); vertical-align: top; }
+.guest-table th { font-size: 11px; letter-spacing: .08em; color: var(--g-muted); }
+.guest-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.guest-chip { padding: 6px 12px; border-radius: 999px; background: var(--g-tint); color: var(--g-accent); font-size: 13px; font-weight: 700; }
+.guest-examples { display: grid; gap: 12px; padding: 0; list-style: none; margin-top: 10px; }
+.guest-examples li { padding: 14px 16px; border: 1px solid var(--g-line); border-radius: 12px; background: #fff; }
+.guest-examples p { margin: 0; font-size: 15px; }
+.guest-examples span, .guest-examples small { display: block; font-size: 13px; color: var(--g-muted); margin-top: 4px; }
+.guest-speech-sentence { font-size: 19px; line-height: 1.6; }
+.guest-live-transcript { margin-top: 14px; padding: 14px 16px; border-radius: 12px; background: #fff; border: 1px solid var(--g-line); min-height: 56px; }
+.guest-live-transcript p:last-child { margin: 4px 0 0; font-size: 16px; }
+.guest-shadow-nav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+.guest-shadow-list { display: grid; gap: 10px; padding: 0; list-style: none; margin-top: 22px; }
+.guest-shadow-sentence { width: 100%; text-align: left; padding: 14px 16px; border-radius: 12px; border: 1px solid #c8cdc9; background: #fff; color: var(--g-ink); font-size: 15px; line-height: 1.6; }
+.guest-shadow-sentence.is-current { border-color: var(--g-accent); background: var(--g-tint); }
+

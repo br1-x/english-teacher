@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { GuestFrame } from './GuestExperience.tsx'
+import { GuestFrame } from './GuestFrame.tsx'
 import { CONNECTED_SPEECH } from './listening.ts'
 import { QuestionAnswer } from './QuestionTools.tsx'
-import type { GuestStep } from './lessons.ts'
+import type { GuestStep } from './QuestionTools.tsx'
 
 const question: GuestStep = {
   id: 'did-you', label: 'QULOQ BILAN TOPING', prompt: 'Gap boshida qaysi ikki so‘z aytildi?', context: '', answer: 1,

@@ -1,96 +1,66 @@
 import assert from 'node:assert/strict'
+import { readFileSync, readdirSync } from 'node:fs'
 import test from 'node:test'
-import { GUEST_LESSONS } from '../src/features/guest/lessons.ts'
-import { freshProgress, GUEST_PROGRESS_KEY, readGuestProgress, saveGuestProgress, updateLesson } from '../src/features/guest/progress.ts'
+import {
+  freeRoute, grammarPath, landingGrammar, landingShadowing, shadowPath, isSafeContentId,
+  type GrammarRow, type ShadowRow,
+} from '../src/features/guest/guest-content.ts'
 
-class MemoryStore {
-  data = new Map<string, string>()
-  getItem(key: string) { return this.data.get(key) ?? null }
-  setItem(key: string, value: string) { this.data.set(key, value) }
+const bundle = (name: string) => new URL(`../public/offline/${name}`, import.meta.url)
+const readJson = (name: string) => JSON.parse(readFileSync(bundle(name), 'utf8'))
+const FORBIDDEN = ['answer', 'answers', 'alternatives', 'correction', 'wrong_index', 'drills', 'questions', 'discovery', 'guided', 'production', 'solution', 'model_answer']
+
+function keys(value: unknown, out: string[] = []): string[] {
+  if (Array.isArray(value)) value.forEach(child => keys(child, out))
+  else if (value && typeof value === 'object') for (const [key, child] of Object.entries(value)) { out.push(key); keys(child, out) }
+  return out
 }
 
-test('every public lesson has a complete, explanatory multi-choice path', () => {
-  assert.equal(GUEST_LESSONS.length, 4)
-  assert.equal(new Set(GUEST_LESSONS.map(lesson => lesson.id)).size, 4)
-  for (const lesson of GUEST_LESSONS) {
-    assert.ok(lesson.takeaway && lesson.translation && lesson.recap.length >= 2)
-    assert.ok(lesson.steps.length >= 3)
-    assert.equal(new Set(lesson.steps.map(step => step.id)).size, lesson.steps.length)
-    for (const step of lesson.steps) {
-      assert.ok(step.choices.length >= 3)
-      assert.ok(step.choices[step.answer])
-      assert.equal(new Set(step.choices.map(choice => choice.text)).size, step.choices.length)
-      assert.ok(step.choices.every(choice => choice.explanation.length > 30))
-    }
+test('/free routes: grammar ids open teaching pages, shadow- prefix opens shadowing sets, junk is rejected', () => {
+  assert.deepEqual(freeRoute('a1-articles'), { kind: 'grammar', id: 'a1-articles' })
+  assert.deepEqual(freeRoute('shadow-a2-daily'), { kind: 'shadow', id: 'a2-daily' })
+  assert.equal(grammarPath('a1-be'), '/free/a1-be')
+  assert.equal(shadowPath('b1-travel'), '/free/shadow-b1-travel')
+  for (const id of [undefined, '', 'shadow-', '../etc', 'A1-Articles', 'shadow-../x', 'a1 be', '__proto__']) assert.equal(freeRoute(id), null, String(id))
+  assert.equal(isSafeContentId('a1-articles'), true)
+  assert.equal(isSafeContentId('a1/articles'), false)
+})
+
+test('landing picks the first eight A1 grammar topics and the first three shadowing sets in order', () => {
+  const grammar: GrammarRow[] = [
+    { id: 'a2-x', level: 'A2', title: 'x', order: 1 },
+    ...Array.from({ length: 10 }, (_, i) => ({ id: `a1-${i}`, level: 'A1', title: `t${i}`, order: 20 - i })),
+  ]
+  const picked = landingGrammar(grammar)
+  assert.equal(picked.length, 8)
+  assert.deepEqual(picked.map(row => row.order), [11, 12, 13, 14, 15, 16, 17, 18])
+  const shadow: ShadowRow[] = [3, 1, 2, 4].map(order => ({ id: `s${order}`, level: 'A2', title: '', emoji: '', order, count: 6 }))
+  assert.deepEqual(landingShadowing(shadow).map(row => row.id), ['s1', 's2', 's3'])
+})
+
+test('offline grammar bundle: every topic has teaching content and no answer keys or drills', () => {
+  const index = readJson('grammar/index.json') as GrammarRow[]
+  assert.equal(index.length, 101)
+  const files = readdirSync(new URL('../public/offline/grammar/', import.meta.url)).filter(name => name.endsWith('.json') && name !== 'index.json')
+  assert.equal(files.length, index.length)
+  for (const row of index) {
+    const topic = readJson(`grammar/${row.id}.json`)
+    assert.equal(topic.id, row.id)
+    assert.ok(topic.teaching && typeof topic.teaching === 'object', row.id)
+    const leaked = keys(topic).filter(key => FORBIDDEN.includes(key))
+    assert.deepEqual(leaked, [], `${row.id} leaks ${leaked.join(', ')}`)
   }
-  assert.ok(GUEST_LESSONS[1]!.steps.every(step => step.dialogue?.length))
 })
 
-test('a wrong choice survives refresh, cannot advance and can be retried', () => {
-  const lesson = GUEST_LESSONS[0]!
-  const wrong = (lesson.steps[0]!.answer + 1) % 3
-  let progress = updateLesson(freshProgress(), lesson.id, { type: 'choose', choice: wrong })
-  assert.equal(updateLesson(progress, lesson.id, { type: 'next' }), progress)
-  assert.equal(updateLesson(progress, lesson.id, { type: 'choose', choice: lesson.steps[0]!.answer }), progress)
-  const store = new MemoryStore()
-  assert.equal(saveGuestProgress(store, progress), true)
-  progress = readGuestProgress(store)
-  assert.equal(progress.lessons[lesson.id]?.choice, wrong)
-  progress = updateLesson(progress, lesson.id, { type: 'retry' })
-  assert.equal(progress.lessons[lesson.id]?.choice, null)
-  progress = updateLesson(progress, lesson.id, { type: 'choose', choice: lesson.steps[0]!.answer })
-  assert.equal(updateLesson(progress, lesson.id, { type: 'next' }).lessons[lesson.id]?.step, 1)
-})
-
-test('all four lessons complete in any order without an account or changing account storage', () => {
-  const store = new MemoryStore()
-  store.setItem('_selfeng_acc', '{"id":42}')
-  let progress = freshProgress()
-  for (const lesson of [...GUEST_LESSONS].reverse()) {
-    assert.equal(updateLesson(progress, lesson.id, { type: 'next' }), progress)
-    for (const step of lesson.steps) {
-      progress = updateLesson(progress, lesson.id, { type: 'choose', choice: step.answer })
-      saveGuestProgress(store, progress)
-      progress = readGuestProgress(store)
-      progress = updateLesson(progress, lesson.id, { type: 'next' })
-    }
-    assert.equal(progress.lessons[lesson.id]?.step, lesson.steps.length)
-    assert.equal(progress.lessons[lesson.id]?.completed, true)
-    assert.equal(updateLesson(progress, lesson.id, { type: 'next' }), progress)
+test('offline shadowing bundle mirrors the curated sets with six sentences each', () => {
+  const index = readJson('shadowing/index.json') as ShadowRow[]
+  assert.equal(index.length, 27)
+  for (const row of index) {
+    const set = readJson(`shadowing/${row.id}.json`)
+    assert.equal(set.id, row.id)
+    assert.equal(set.sentences.length, row.count)
+    assert.equal(row.count, 6)
+    assert.ok(set.sentences.every((sentence: unknown) => typeof sentence === 'string' && sentence.length > 0))
+    assert.deepEqual(keys(set).filter(key => ['answer', 'score', 'accuracy', 'user_id', 'recording', 'transcript'].includes(key)), [])
   }
-  saveGuestProgress(store, progress)
-  assert.deepEqual(readGuestProgress(store), progress)
-  assert.equal(store.getItem('_selfeng_acc'), '{"id":42}')
-  assert.deepEqual([...store.data.keys()].sort(), ['_selfeng_acc', GUEST_PROGRESS_KEY].sort())
-  const replay = updateLesson(progress, GUEST_LESSONS[0]!.id, { type: 'restart' })
-  assert.deepEqual(replay.lessons[GUEST_LESSONS[0]!.id], { step: 0, choice: null, completed: true })
-  assert.deepEqual(replay.lessons[GUEST_LESSONS[1]!.id], progress.lessons[GUEST_LESSONS[1]!.id])
-})
-
-test('invalid or obsolete storage cannot crash a lesson or select an out-of-range option', () => {
-  const store = new MemoryStore()
-  for (const raw of ['broken JSON', 'null', '[]', '{"version":2,"lessons":{}}']) {
-    store.setItem(GUEST_PROGRESS_KEY, raw)
-    assert.deepEqual(readGuestProgress(store), freshProgress())
-  }
-  const [first, second, third] = GUEST_LESSONS
-  store.setItem(GUEST_PROGRESS_KEY, JSON.stringify({ version: 1, lessons: {
-    [first!.id]: { step: 999, choice: 0 },
-    [second!.id]: { step: 1, choice: 30, completed: 'true' },
-    [third!.id]: { step: third!.steps.length, choice: 1 },
-    unknown: { step: 1 },
-  } }))
-  assert.deepEqual(readGuestProgress(store).lessons, {
-    [second!.id]: { step: 1, choice: null, completed: false },
-    [third!.id]: { step: third!.steps.length, choice: null, completed: true },
-  })
-  const progress = freshProgress()
-  for (const choice of [-1, 3, NaN, 1.5]) assert.equal(updateLesson(progress, first!.id, { type: 'choose', choice }), progress)
-  assert.equal(updateLesson(progress, 'unknown', { type: 'next' }), progress)
-})
-
-test('storage failures are reported without claiming a successful save', () => {
-  const broken = { getItem() { throw new Error('blocked') }, setItem() { throw new Error('quota') } }
-  assert.deepEqual(readGuestProgress(broken), freshProgress())
-  assert.equal(saveGuestProgress(broken, freshProgress()), false)
 })

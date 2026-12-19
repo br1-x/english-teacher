@@ -1,10 +1,6 @@
 import { test, expect, type Page } from '@playwright/test'
-import { GUEST_LESSONS } from '../../src/features/guest/lessons.ts'
-import { GUEST_PROGRESS_KEY } from '../../src/features/guest/progress.ts'
-import { BROKER_UPDATE } from '../../src/features/guest/broker.ts'
 
 const origin = 'http://127.0.0.1:4183'
-const seed = JSON.stringify({ version: 1, lessons: { 'tabiiy-inglizcha': { step: 3, choice: null, completed: true } } })
 const noOverflow = async (page: Page) => expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
 
 test.beforeEach(async ({ context }) => {
@@ -21,123 +17,51 @@ test.beforeEach(async ({ context }) => {
   })
 })
 
-test('root opens all four lessons; each completion shares a question, broker builds a factual update', async ({ page }, testInfo) => {
+test('landing lists real A1 grammar topics and shadowing sets; grammar page shows teaching without answer buttons', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', error => errors.push(error.message))
+  await page.goto('/')
+  await expect(page.locator('.guest-lesson-card.guest-coral')).toHaveCount(8)
+  await expect(page.locator('.guest-lesson-card.guest-blue')).toHaveCount(3)
+  await noOverflow(page)
+  await page.locator('a[href="/free/a1-articles"]').click()
+  await expect(page.getByRole('heading', { name: 'A / an / the artikllari' })).toBeVisible()
+  await expect(page.getByText('FORMULA', { exact: true })).toBeVisible()
+  await expect(page.locator('.guest-choice')).toHaveCount(0)
+  await expect(page.getByRole('link', { name: /Hisobga kirish/ })).toBeVisible()
+  await noOverflow(page)
+  expect(errors).toEqual([])
+})
+
+test('shadowing set plays text through speech synthesis and moves between sentences without grading', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', error => errors.push(error.message))
   await page.addInitScript(() => {
-    Object.defineProperty(navigator, 'share', { configurable: true, value: async (data: ShareData) => { (window as any).__shared = data } })
-    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (text: string) => { (window as any).__copied = text } } })
+    (window as any).__spoken = []
+    class FakeUtterance { text: string; lang = ''; rate = 1; onerror: unknown = null; constructor(text: string) { this.text = text } }
+    ;(window as any).SpeechSynthesisUtterance = FakeUtterance
+    Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { cancel() {}, speak(u: { text: string }) { (window as any).__spoken.push(u.text) } } })
   })
-  await page.goto('/')
-  await expect(page.getByRole('link', { name: 'Bepul darsni boshlash' })).toBeVisible()
-  await expect(page.locator('.guest-lesson-card')).toHaveCount(4)
-  await noOverflow(page)
-  for (const lesson of GUEST_LESSONS) {
-    await page.locator(`.guest-lesson-card[href="/free/${lesson.id}"]`).click()
-    for (let index = 0; index < lesson.steps.length; index++) {
-      const step = lesson.steps[index]!
-      await expect(page.getByRole('heading', { name: step.prompt, exact: true })).toBeVisible()
-      if (step.builder) {
-        for (let part = 0; part < step.builder.length; part++) {
-          const spec = step.builder[part]!
-          const group = page.locator('.guest-builder fieldset').nth(part)
-          await group.getByRole('button').nth((spec.answer + 1) % 3).click()
-          await expect(group.getByRole('status')).toContainText('Boshqa variantni sinang')
-          await group.getByRole('button').nth(spec.answer).click()
-          await expect(group.getByRole('status')).toContainText('To‘g‘ri')
-        }
-        await page.getByRole('button', { name: 'Matnni nusxalash' }).click()
-        expect(await page.evaluate(() => (window as any).__copied)).toBe(BROKER_UPDATE)
-        await page.screenshot({ path: testInfo.outputPath('broker-builder.png'), fullPage: true })
-      } else {
-        if (index === 0) {
-          await page.locator('.guest-choice').nth((step.answer + 1) % 3).click()
-          await page.reload()
-          await page.getByRole('button', { name: 'Qayta urinish' }).click()
-        }
-        await page.locator('.guest-choice').nth(step.answer).click()
-      }
-      await expect(page.getByRole('heading', { name: 'Ha, aynan shunday!' })).toBeVisible()
-      await noOverflow(page)
-      await page.getByRole('button', { name: index === 2 ? 'Darsni yakunlash' : 'Keyingi qadam' }).click()
-    }
-    await expect(page.getByRole('heading', { name: 'Bitta qadam oldinga.' })).toBeVisible()
-    await page.getByRole('button', { name: /Shu savolni ulashish/ }).click()
-    const shared = await page.evaluate(() => (window as any).__shared)
-    expect(shared.url).toBe(`https://selfeng.app/question/${lesson.id}/${lesson.steps[0]!.id}`)
-    expect(shared.text).toBe(lesson.steps[0]!.prompt)
-    await page.reload()
-    await expect(page.getByRole('heading', { name: 'Bitta qadam oldinga.' })).toBeVisible()
-    await noOverflow(page)
-    await page.getByRole('link', { name: '← Barcha bepul darslar', exact: true }).click()
-  }
-  await expect(page.getByText('4 / 4 dars tugallangan', { exact: true })).toBeVisible()
-  expect(errors).toEqual([])
-})
-
-test('fresh canonical shared link is answerable and never reads or changes lesson progress', async ({ page }) => {
-  const errors: string[] = []
-  page.on('pageerror', error => errors.push(error.message))
-  await page.addInitScript(({ key, value }) => {
-    localStorage.setItem(key, value)
-    const getItem = Storage.prototype.getItem
-    ;(window as any).__guestReads = 0
-    Storage.prototype.getItem = function (name) {
-      if (name === key) (window as any).__guestReads++
-      return getItem.call(this, name)
-    }
-  }, { key: GUEST_PROGRESS_KEY, value: seed })
-  await page.goto('https://selfeng.app/question/mehmonxonada/bron')
-  await expect(page.getByRole('heading', { name: 'Resepsionistga nima deysiz?' })).toBeVisible()
-  await page.locator('.guest-choice').nth(1).click()
-  await expect(page.getByRole('button', { name: 'Qayta urinish' })).toBeVisible()
-  await page.getByRole('button', { name: 'Qayta urinish' }).click()
-  await page.locator('.guest-choice').nth(0).click()
-  await expect(page.getByRole('heading', { name: 'Ha, aynan shunday!' })).toBeVisible()
-  expect(await page.evaluate(() => (window as any).__guestReads)).toBe(0)
-  expect(await page.evaluate(key => localStorage.getItem(key), GUEST_PROGRESS_KEY)).toBe(seed)
-  await page.getByRole('button', { name: 'Yana sinab ko‘rish' }).click()
-  expect(await page.locator('.guest-choice:enabled').count()).toBe(3)
+  await page.goto('/free/shadow-a2-daily')
+  await expect(page.getByRole('heading', { name: 'Tinglang, keyin takrorlang.' })).toBeVisible()
+  await expect(page.locator('.guest-shadow-sentence')).toHaveCount(6)
+  const first = await page.locator('.guest-speech-sentence').textContent()
+  await page.getByRole('button', { name: 'Gapni eshitish' }).click()
+  expect(await page.evaluate(() => (window as any).__spoken)).toEqual([first])
+  await page.getByRole('button', { name: 'Keyingi gap →' }).click()
+  await expect(page.getByText('GAP 2 / 6')).toBeVisible()
+  await expect(page.locator('.guest-speech-sentence')).not.toHaveText(first ?? '')
+  await expect(page.locator('.guest-choice')).toHaveCount(0)
   await noOverflow(page)
   expect(errors).toEqual([])
 })
 
-test('shared question also works in a completely empty browser; invalid IDs stay public', async ({ page }) => {
-  await page.goto('https://selfeng.app/question/kuchliroq-javob/sabab')
-  await page.locator('.guest-choice').nth(1).click()
-  await expect(page.getByRole('heading', { name: 'Ha, aynan shunday!' })).toBeVisible()
-  expect(await page.evaluate(key => localStorage.getItem(key), GUEST_PROGRESS_KEY)).toBeNull()
-  for (const path of ['/question/missing/bron', '/question/mehmonxonada/menga-maqul', '/question/too-short']) {
+test('unknown or invalid free ids show the not-found page', async ({ page }) => {
+  for (const path of ['/free/missing-topic', '/free/shadow-missing', '/free/shadow-A2']) {
     await page.goto(path)
-    await expect(page.getByRole('heading', { name: 'Savol topilmadi.' })).toBeVisible()
-    await expect(page.getByRole('link', { name: '← Barcha bepul darslar' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: /topilmadi\.$/ })).toBeVisible()
     await noOverflow(page)
   }
-})
-
-test('share cancellation, clipboard fallback and manual copy are honest and do not navigate externally', async ({ page }) => {
-  await page.addInitScript(({ key, value }) => {
-    localStorage.setItem(key, value)
-    Object.defineProperty(navigator, 'share', { configurable: true, value: async () => { throw new DOMException('cancelled', 'AbortError') } })
-    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (text: string) => { (window as any).__copied = text } } })
-  }, { key: GUEST_PROGRESS_KEY, value: seed })
-  await page.goto('/free/tabiiy-inglizcha')
-  const button = page.getByRole('button', { name: /Shu savolni ulashish/ })
-  await button.click()
-  await expect(page.getByText('Ulashish bekor qilindi.', { exact: true })).toBeVisible()
-  expect(await page.evaluate(() => (window as any).__copied)).toBeUndefined()
-  await page.evaluate(() => Object.defineProperty(navigator, 'share', { value: undefined, configurable: true }))
-  await button.click()
-  await expect(page.getByText('Savol va havola nusxalandi.', { exact: true })).toBeVisible()
-  expect(await page.evaluate(() => (window as any).__copied)).toContain('https://selfeng.app/question/tabiiy-inglizcha/menga-maqul')
-  await page.evaluate(() => {
-    Object.defineProperty(navigator, 'clipboard', { value: { writeText: async () => { throw new Error('denied') } }, configurable: true })
-    document.execCommand = () => false
-  })
-  await button.click()
-  await expect(page.getByRole('textbox', { name: 'Savolning ochiq havolasi' })).toHaveValue('https://selfeng.app/question/tabiiy-inglizcha/menga-maqul')
-  await expect(page.getByText(/Nusxalash ishlamadi/)).toBeVisible()
-  await noOverflow(page)
 })
 
 test('actual local audio plays normal first, then only the slow phrase; stopping and route cleanup work', async ({ page }, testInfo) => {
@@ -169,9 +93,9 @@ test('actual local audio plays normal first, then only the slow phrase; stopping
   expect(await page.locator('audio').nth(1).evaluate(audio => (audio as HTMLAudioElement).paused)).toBe(true)
   await page.evaluate(() => { (window as any).__oldAudio = document.querySelector('audio') })
   await page.getByRole('link', { name: '← Barcha bepul darslar', exact: true }).click()
-  expect(await page.evaluate(() => (window as any).__oldAudio.paused)).toBe(true)
-  expect(await page.evaluate(key => localStorage.getItem(key), GUEST_PROGRESS_KEY)).toBeNull()
+  await expect.poll(() => page.evaluate(() => (window as any).__oldAudio.paused)).toBe(true)
 })
+
 
 test('failed audio offers a text path without trapping the learner', async ({ page, context }) => {
   await context.route('**/guest-audio/**', route => route.abort())
@@ -184,6 +108,7 @@ test('failed audio offers a text path without trapping the learner', async ({ pa
   await expect(page.getByRole('heading', { name: 'Ha, aynan shunday!' })).toBeVisible()
   await noOverflow(page)
 })
+
 
 test('private routes still need login and existing account onboarding still opens', async ({ page, context }) => {
   await page.goto('/grammar')

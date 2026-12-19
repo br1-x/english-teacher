@@ -37,7 +37,6 @@ import { AuthGate, useAccount } from './features/auth/AuthGate.tsx'
 import { ConnectivityBanner } from './components/ConnectivityBanner.tsx'
 import { NetworkError } from './api/auth-fetch.ts'
 import { GuestLanding, GuestLessonPage } from './features/guest/GuestExperience.tsx'
-import { SharedQuestionPage } from './features/guest/SharedQuestionPage.tsx'
 import { ListeningDiscovery } from './features/guest/ListeningDiscovery.tsx'
 
 const TutorPage = lazy(() => import('./features/chat/TutorPage.tsx').then(m => ({ default: m.TutorPage })))
@@ -56,6 +55,7 @@ const LearnHubPage = lazy(() => import('./features/learn/LearnHubPage.tsx').then
 const PractiseHubPage = lazy(() => import('./features/practise/PractiseHubPage.tsx').then(m => ({ default: m.PractiseHubPage })))
 const AdminPage = lazy(() => import('./features/admin/AdminPage.tsx').then(m => ({ default: m.AdminPage })))
 const ListeningGuide = lazy(() => import('./features/guides/routes.tsx').then(m => ({ default: m.ListeningGuide })))
+const DownloadPage = lazy(() => import('./features/download/DownloadPage.tsx').then(m => ({ default: m.DownloadPage })))
 const OfflineGrammarPage = lazy(() => import('./features/offline/OfflineGrammarPage.tsx').then(m => ({ default: m.OfflineGrammarPage })))
 const ListeningGuideSection = lazy(() => import('./features/guides/routes.tsx').then(m => ({ default: m.ListeningGuideSection })))
 const ReadingGuide = lazy(() => import('./features/guides/routes.tsx').then(m => ({ default: m.ReadingGuide })))
@@ -198,6 +198,7 @@ function AppRoutes() {
         <Route path="/learn/listening" element={<ListeningGuide />} />
         <Route path="/learn/listening/:sectionId" element={<ListeningGuideSection />} />
         <Route path="/offline/grammar" element={<OfflineGrammarPage />} />
+        <Route path="/download" element={<DownloadPage />} />
         <Route path="/learn/reading" element={<ReadingGuide />} />
         <Route path="/learn/reading/:sectionId" element={<ReadingGuideSection />} />
         <Route path="/learn/writing" element={<WritingGuide />} />
@@ -305,8 +306,6 @@ function DeepLinkBridge() {
 export default function App() {
   return <BrowserRouter><DeepLinkBridge /><OpenInAppBanner /><InstallIosBanner />
     <Routes>
-      <Route path="/question/:lessonId/:questionId" element={<SharedQuestionPage />} />
-      <Route path="/question/*" element={<SharedQuestionPage />} />
       <Route path="/free/nega-eshitmadim" element={<ListeningDiscovery />} />
       <Route path="/free/:lessonId" element={<GuestLessonPage />} />
       <Route path="*" element={<AuthGate guestLanding={<GuestLanding />}><ConnectivityBanner /><LearnerApp /></AuthGate>} />

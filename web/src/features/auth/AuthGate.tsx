@@ -6,6 +6,7 @@ import { Button, ErrorBox, Loading } from '../../components/ui.tsx'
 import { ExternalLink } from '../../components/ExternalLink.tsx'
 import { IconTelegram } from '../../components/icons-brand.tsx'
 import { TELEGRAM_BOT_NAME, TELEGRAM_BOT_URL, TELEGRAM_CHANNEL_URL } from '../../config/links.ts'
+import { InstallButton } from '../install/InstallApp.tsx'
 
 const AccountContext = createContext<Account | null>(null)
 export function useAccount(): Account {
@@ -156,6 +157,10 @@ export function AuthGate({ children, guestLanding }: { children: ReactNode; gues
         </div>
       </div>
 
+      {/* Install card: iOS steps or the Android/desktop install button */}
+      <div className="mb-5 w-full max-w-sm">
+        <InstallButton />
+      </div>
       {/* Auth card */}
       <div className="flex flex-1 flex-col items-center px-5 pb-10">
         <Link to="/" className="mb-5 inline-flex min-h-11 items-center text-sm font-semibold text-mist-300 hover:underline">← Bepul darslarni sinab ko‘rish</Link>
