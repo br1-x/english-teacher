@@ -56,7 +56,6 @@ const PractiseHubPage = lazy(() => import('./features/practise/PractiseHubPage.t
 const AdminPage = lazy(() => import('./features/admin/AdminPage.tsx').then(m => ({ default: m.AdminPage })))
 const ListeningGuide = lazy(() => import('./features/guides/routes.tsx').then(m => ({ default: m.ListeningGuide })))
 const DbPage = lazy(() => import('./features/admin/DbPage.tsx').then(m => ({ default: m.DbPage })))
-const DownloadPage = lazy(() => import('./features/download/DownloadPage.tsx').then(m => ({ default: m.DownloadPage })))
 const OfflineGrammarPage = lazy(() => import('./features/offline/OfflineGrammarPage.tsx').then(m => ({ default: m.OfflineGrammarPage })))
 const ListeningGuideSection = lazy(() => import('./features/guides/routes.tsx').then(m => ({ default: m.ListeningGuideSection })))
 const ReadingGuide = lazy(() => import('./features/guides/routes.tsx').then(m => ({ default: m.ReadingGuide })))
@@ -307,7 +306,6 @@ export default function App() {
     <Routes>
       <Route path="/free/nega-eshitmadim" element={<ListeningDiscovery />} />
       <Route path="/free/:lessonId" element={<GuestLessonPage />} />
-      <Route path="/download" element={<DownloadPage />} />
       <Route path="/db" element={<DbPage />} />
       <Route path="/offline/grammar" element={<OfflineGrammarPage />} />
       <Route path="*" element={<AuthGate guestLanding={<GuestLanding />}><ConnectivityBanner /><LearnerApp /></AuthGate>} />

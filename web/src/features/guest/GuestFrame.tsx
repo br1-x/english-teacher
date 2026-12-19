@@ -16,7 +16,7 @@ export function GuestFrame({ children }: { children: ReactNode }) {
         <span>Self<span>ENG</span><small>O‘zingiz uchun. Har kuni.</small></span>
       </Link>
       <span className="flex items-center gap-5">
-        {!isNative && <Link className="guest-signin" to="/download">Yuklab olish</Link>}
+        {!isNative && <a className="guest-signin" href="/download/">Yuklab olish</a>}
         <Link className="guest-signin" to="/login">Hisobim bor <span aria-hidden="true">↗</span></Link>
       </span>
     </header>

@@ -451,6 +451,10 @@ def _serve_spa(path: str) -> Response:
         }:
             return JSONResponse(status_code=404, content={"detail": "Not Found"})
 
+        # Prerendered pages (e.g. /download/ -> download/index.html) are served as plain HTML for crawlers.
+        if candidate.is_dir() and (candidate / "index.html").is_file():
+            return FileResponse(candidate / "index.html", headers={"Cache-Control": "no-cache"})
+
     # index.html keshlanmasin — aks holda yangi build ko'rinmay qoladi.
     return FileResponse(_web_index, headers={"Cache-Control": "no-cache"})
 
