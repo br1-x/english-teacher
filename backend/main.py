@@ -20,9 +20,12 @@ Ishga tushirish (Docker):
 from __future__ import annotations
 
 import asyncio
+import json
 import logging
 import mimetypes
 from contextlib import asynccontextmanager
+from functools import lru_cache
+from html import escape as html_escape
 from collections.abc import AsyncIterator
 from pathlib import Path
 from typing import Any
@@ -31,6 +34,7 @@ from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import (
     FileResponse,
+    HTMLResponse,
     RedirectResponse,
     JSONResponse,
     PlainTextResponse,
@@ -456,7 +460,57 @@ def _serve_spa(path: str) -> Response:
             return FileResponse(candidate / "index.html", headers={"Cache-Control": "no-cache"})
 
     # index.html keshlanmasin — aks holda yangi build ko'rinmay qoladi.
-    return FileResponse(_web_index, headers={"Cache-Control": "no-cache"})
+    return HTMLResponse(_seo_index_html(path), headers={"Cache-Control": "no-cache"})
+
+
+_SEO_HOME_CANONICAL = '<link rel="canonical" href="https://selfeng.app/" />'
+_SEO_HOME_OG_URL = '<meta property="og:url" content="https://selfeng.app/" />'
+_SEO_HOME_TITLE = "<title>SelfENG — Learn English, every day</title>"
+
+
+@lru_cache(maxsize=1)
+def _guest_topic_titles() -> dict[str, str]:
+    """/free/<id> sahifalari uchun sarlavha: grammatika mavzulari va shadowing to'plamlari."""
+    titles: dict[str, str] = {}
+    sources = (
+        ("offline/grammar/index.json", ""),
+        ("offline/shadowing/index.json", "shadow-"),
+    )
+    for rel, prefix in sources:
+        try:
+            rows = json.loads((_web_dist / rel).read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if isinstance(rows, list):
+            for row in rows:
+                if isinstance(row, dict) and row.get("id") and row.get("title"):
+                    titles[prefix + str(row["id"])] = str(row["title"])
+    return titles
+
+
+def _seo_index_html(path: str) -> str:
+    """
+    index.html'ni har bir manzil uchun to'g'rilaydi: canonical va og:url shu sahifaning
+    o'z manzili bo'lsin (aks holda Google barcha /free/... sahifalarni bosh sahifaning
+    nusxasi deb hisoblaydi), /free/... sahifalarda esa sarlavha mavzuning nomi bo'lsin.
+    """
+    html = _web_index.read_text(encoding="utf-8")
+    clean = "/" + path.strip("/")
+    if clean == "/":
+        return html
+    url = f"https://selfeng.app{clean}"
+    html = html.replace(_SEO_HOME_CANONICAL, f'<link rel="canonical" href="{url}" />', 1)
+    html = html.replace(_SEO_HOME_OG_URL, f'<meta property="og:url" content="{url}" />', 1)
+    if clean.startswith("/free/"):
+        slug = clean.removeprefix("/free/")
+        title = _guest_topic_titles().get(slug)
+        if title:
+            html = html.replace(
+                _SEO_HOME_TITLE,
+                f"<title>{html_escape(title)} — SelfENG</title>",
+                1,
+            )
+    return html
 
 
 def _legacy_spa_redirect(request: Request, path: str = '') -> RedirectResponse:
